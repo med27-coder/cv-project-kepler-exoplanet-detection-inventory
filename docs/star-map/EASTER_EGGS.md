@@ -161,7 +161,7 @@ Not built yet; roughly from easiest to biggest.
 ### Around the trophies
 
 - **Holograms:** click any trophy in the Achievements tab: a projector beams it up with an ARTIFACT SCAN readout
-  (and a fact for each hard one). Pin up to three to your header with **SHOW ON MY HEADER**.
+  (and a fact for each hard one). Pin up to three to your explorer profile with **SHOW ON MY PROFILE**.
 - **Constellations:** each group's achievements are the stars of a constellation; complete the group and the
   figure draws itself.
 - **Unique trophies:** epic and secret achievements carry a symbol (Mars, Jupiter, the Golden Record, a rocket...).

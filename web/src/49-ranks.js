@@ -368,21 +368,15 @@ function paintRankArt(root, t = 1) {
   });
 }
 
-// ---- in the page header: emblem, rank name, bar, and the earned set badges (click: Achievements tab)
+// ---- in the page header: emblem, rank name, bar, count and percentage (click: the explorer profile)
 const rankBox = document.getElementById('rank');
 const rankCanvas = document.getElementById('rank-emblem');
 function renderHeaderRank() {
   const i = rankIndex(), n = ACHIEVEMENTS.filter(a => progress.ach[a.id]).length;
   document.getElementById('rank-name').textContent = rankName(i) + (progress.ach['star-gazer'] ? ' · STAR GAZER' : '');
   document.getElementById('rank-count').textContent = `${n}/${ACHIEVEMENTS.length}`
-    + (profilePreview() ? ` · ${Math.round(100 * n / ACHIEVEMENTS.length)}%` : '');   // 49h-profile.js
+    + ` · ${Math.round(100 * n / ACHIEVEMENTS.length)}%`;
   document.getElementById('rank-bar').style.width = `${Math.round(100 * n / ACHIEVEMENTS.length)}%`;
-  const badges = earnedBadges();
-  document.getElementById('rank-badges').innerHTML = badges.map(g =>
-    `<canvas width="16" height="16" data-badge="${esc(g)}" title="${esc(BADGES[g].name)}: every ${esc(g.toLowerCase())} achievement"></canvas>`).join('');
-  document.getElementById('rank-showcase').innerHTML = progress.showcase.filter(id => progress.ach[id]).map(id =>
-    `<canvas width="16" height="16" data-trophy="${esc(id)}" title="${esc(ACH.get(id)?.title || '')}"></canvas>`).join('');
-  paintRankArt(document.querySelector('.header-right'));
   const next = nextStage();
   rankBox.title = `Your star: ${rankName(i)}. ${STAGES[i].about}${next ? ` Next: ${next.stage.name} in ${plural(next.left, 'achievement')}.` : ''} Open your achievements.`;
   drawHeaderEmblem(performance.now());
@@ -394,7 +388,6 @@ function drawHeaderEmblem(now) {   // called by the animation loop (~8 fps with 
   const ctx = rankCanvas.getContext('2d'), t = REDUCED_MOTION ? 1 : now / 1000;
   ctx.clearRect(0, 0, 16, 16);
   drawArt(ctx, rankArt(), 0, 0, 1, t);
-  paintRankArt(document.querySelector('.header-right'), t);   // badges and showcase trophies move too
 }
 // The Achievements tab moves while it's open: emblems, badges and trophies (~8 frames a second).
 let achLast = 0, achLoop = false;   // one loop at a time, however often the tab re-renders
@@ -409,7 +402,7 @@ function pulseHeader() {
   void rankBox.offsetWidth;
   rankBox.classList.add('pulse');
 }
-rankBox.addEventListener('click', () => { detailEgg = null; galleryDialog.showModal(); showTab(profilePreview() ? 'profile' : 'ach'); });
+rankBox.addEventListener('click', () => { detailEgg = null; galleryDialog.showModal(); showTab('profile'); });   // 49h-profile.js
 
 // Called by achieve() with the rank and badges from before the new achievement.
 function afterAchievement(rankBefore, badgesBefore) {
@@ -419,7 +412,7 @@ function afterAchievement(rankBefore, badgesBefore) {
     pulseHeader();
   }
   for (const g of earnedBadges()) {
-    if (!badgesBefore.includes(g)) { toast('badge', `BADGE: ${BADGES[g].name}`, `Every ${g.toLowerCase()} achievement. It's on your shelf at the top of the page.`, null, BADGES[g].art); pulseHeader(); }
+    if (!badgesBefore.includes(g)) { toast('badge', `BADGE: ${BADGES[g].name}`, `Every ${g.toLowerCase()} achievement. It's on your explorer profile.`, null, BADGES[g].art); pulseHeader(); }
   }
   renderHeaderRank();
 }

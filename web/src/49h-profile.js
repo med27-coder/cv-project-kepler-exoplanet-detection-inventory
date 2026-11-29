@@ -1,10 +1,9 @@
-// ---------------------------------------------------------------- the explorer profile (preview: add ?profile to the address)
+// ---------------------------------------------------------------- the explorer profile (the rank in the header opens it)
 // docs/plans/EXPLORER_JOURNEY.md D and D2: progress first, icons second. The header keeps "who am I, how far
 // along": the rank emblem, its name, the bar, the count and the percentage; the badges and showcase trophies move
 // here. The profile's status panel says what was earned last, the rarest find (by the game's own tiers: there are
 // no player statistics), the closest achievement that isn't secret (so no spoilers) and the collection focus; then
 // a bar for each group of achievements, where unfound secrets show only as "+ ?". Nothing new is saved.
-function profilePreview() { return /[?&]profile\b/.test(location.search); }   // a declaration: safe at load
 
 const TIER_RANK = { common: 0, rare: 1, epic: 2, secret: 3, legend: 4 };
 
@@ -88,9 +87,9 @@ function renderProfile() {
       : '<span class="status">A badge comes with every achievement of a group; pick showcase trophies in the collection.</span>'}</p>
     <p class="profile-links">
       <button type="button" class="ghost" data-go="ach">VIEW COLLECTION</button>
-      <button type="button" class="ghost" data-go="log">CAPTAIN'S LOG</button>
+      ${LOG_PREVIEW ? '<button type="button" class="ghost" data-go="log">CAPTAIN\'S LOG</button>' : ''}
       <button type="button" class="ghost" data-go="pred">PREDICTIONS</button></p>
-    <p class="note">Your explorer profile. A preview: it may change.</p>`;
+`;
   pane.querySelector('.profile-head .profile-bar').style.width = `${pct}%`;
   pane.querySelectorAll('.profile-groups .profile-bar').forEach(b => { b.style.width = `${Math.round(100 * Number(b.dataset.share))}%`; });
   pane.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
@@ -100,9 +99,4 @@ function renderProfile() {
     showTab(b.dataset.go);
   }));
   paintRankArt(pane);
-}
-
-if (profilePreview()) {
-  document.getElementById('tab-profile').hidden = false;
-  document.body.classList.add('profile-preview');   // style.css: the header drops its badges and showcase
 }

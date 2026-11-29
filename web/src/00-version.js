@@ -6,6 +6,10 @@
 // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
 // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
 const HISTORY = [
+  { v: '1.9.9.1.3', date: '28 Nov 2026', notes: [
+    'New: your explorer profile. Click your star at the top of the page to see your newest and rarest finds, what to chase next, and how far along each collection is.',
+    'New: your badges and showcase trophies now live on your profile, and the top of the page shows how far along you are.',
+  ] },
   { v: '1.9.9.1.2', date: '28 Nov 2026', notes: [
     'New: keep your whole journey in one Explorer Archive file, to back it up or move it to another browser.',
     'New: a dashboard for your predictions: how many came true, how long NASA took, and how often you agreed with the AIs.',

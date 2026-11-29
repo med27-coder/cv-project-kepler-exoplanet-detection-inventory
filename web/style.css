@@ -252,7 +252,6 @@ dialog#gallery::backdrop { background: rgba(7, 11, 26, 0.8); }
 /* Captain's Log (49g-log.js, preview) */
 .log { list-style: none; margin: 8px 0 0; padding: 0; }
 /* the explorer profile (49h-profile.js, preview) */
-.profile-preview #rank-badges, .profile-preview #rank-showcase { display: none; }
 .profile-head { display: flex; gap: 12px; align-items: center; margin: 4px 0 8px; }
 .profile-emblem { width: 64px; height: 64px; image-rendering: pixelated; flex: none; }
 .profile-rank { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
@@ -356,8 +355,6 @@ dialog#gallery::backdrop { background: rgba(7, 11, 26, 0.8); }
 /* ---- rank in the header (49-ranks.js): emblem, name, bar, badges */
 button.gear { position: static; }
 .header-right { position: absolute; top: 4px; right: 0; display: flex; gap: 8px; align-items: center; }
-#rank-badges { display: flex; gap: 4px; }
-#rank-badges canvas { width: 24px; height: 24px; background: transparent; border: 0; }
 button.rank { display: flex; align-items: center; gap: 8px; padding: 4px 10px; font-size: 10px; height: 40px; }
 button.rank canvas { width: 32px; height: 32px; background: transparent; border: 0; }
 .rank-text { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
@@ -370,7 +367,7 @@ button.rank.pulse { animation: found-glow 1.6s ease-out; }
   .header-right { position: static; justify-content: flex-end; margin-bottom: 6px; }
 }
 @media (max-width: 600px) {
-  .rank-text, #rank-badges { display: none; }
+  .rank-text { display: none; }
 }
 /* ---- achievements tab */
 .rank-panel { display: flex; gap: 14px; align-items: center; padding: 10px; border: 2px solid var(--accent); margin-bottom: 8px; }
@@ -413,8 +410,6 @@ em.new { font: 8px var(--pixel); font-style: normal; color: var(--bg); backgroun
 #pane-pred tr.wrong td:last-child { color: var(--alert); }
 
 /* ---- trophies: hologram, constellations, showcase, unlock moment (49b-trophies.js) */
-#rank-showcase { display: flex; gap: 2px; }
-#rank-showcase canvas { width: 24px; height: 24px; background: transparent; border: 0; }
 .ach-list li[data-ach] { cursor: pointer; }
 .ach-list li[data-ach]:hover, .ach-list li[data-ach]:focus-visible { border-color: #9fd8ff; outline: none; }
 canvas.constellation { width: 100%; max-width: 480px; height: auto; background: transparent; border: 0; margin: 0 0 6px; }

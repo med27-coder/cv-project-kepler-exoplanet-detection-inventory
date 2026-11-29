@@ -122,6 +122,10 @@
   // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
   // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
   const HISTORY = [
+    { v: '1.9.9.1.3', date: '28 Nov 2026', notes: [
+      'New: your explorer profile. Click your star at the top of the page to see your newest and rarest finds, what to chase next, and how far along each collection is.',
+      'New: your badges and showcase trophies now live on your profile, and the top of the page shows how far along you are.',
+    ] },
     { v: '1.9.9.1.2', date: '28 Nov 2026', notes: [
       'New: keep your whole journey in one Explorer Archive file, to back it up or move it to another browser.',
       'New: a dashboard for your predictions: how many came true, how long NASA took, and how often you agreed with the AIs.',
@@ -5982,21 +5986,15 @@
     });
   }
 
-  // ---- in the page header: emblem, rank name, bar, and the earned set badges (click: Achievements tab)
+  // ---- in the page header: emblem, rank name, bar, count and percentage (click: the explorer profile)
   const rankBox = document.getElementById('rank');
   const rankCanvas = document.getElementById('rank-emblem');
   function renderHeaderRank() {
     const i = rankIndex(), n = ACHIEVEMENTS.filter(a => progress.ach[a.id]).length;
     document.getElementById('rank-name').textContent = rankName(i) + (progress.ach['star-gazer'] ? ' · STAR GAZER' : '');
     document.getElementById('rank-count').textContent = `${n}/${ACHIEVEMENTS.length}`
-      + (profilePreview() ? ` · ${Math.round(100 * n / ACHIEVEMENTS.length)}%` : '');   // 49h-profile.js
+      + ` · ${Math.round(100 * n / ACHIEVEMENTS.length)}%`;
     document.getElementById('rank-bar').style.width = `${Math.round(100 * n / ACHIEVEMENTS.length)}%`;
-    const badges = earnedBadges();
-    document.getElementById('rank-badges').innerHTML = badges.map(g =>
-      `<canvas width="16" height="16" data-badge="${esc(g)}" title="${esc(BADGES[g].name)}: every ${esc(g.toLowerCase())} achievement"></canvas>`).join('');
-    document.getElementById('rank-showcase').innerHTML = progress.showcase.filter(id => progress.ach[id]).map(id =>
-      `<canvas width="16" height="16" data-trophy="${esc(id)}" title="${esc(ACH.get(id)?.title || '')}"></canvas>`).join('');
-    paintRankArt(document.querySelector('.header-right'));
     const next = nextStage();
     rankBox.title = `Your star: ${rankName(i)}. ${STAGES[i].about}${next ? ` Next: ${next.stage.name} in ${plural(next.left, 'achievement')}.` : ''} Open your achievements.`;
     drawHeaderEmblem(performance.now());
@@ -6008,7 +6006,6 @@
     const ctx = rankCanvas.getContext('2d'), t = REDUCED_MOTION ? 1 : now / 1000;
     ctx.clearRect(0, 0, 16, 16);
     drawArt(ctx, rankArt(), 0, 0, 1, t);
-    paintRankArt(document.querySelector('.header-right'), t);   // badges and showcase trophies move too
   }
   // The Achievements tab moves while it's open: emblems, badges and trophies (~8 frames a second).
   let achLast = 0, achLoop = false;   // one loop at a time, however often the tab re-renders
@@ -6023,7 +6020,7 @@
     void rankBox.offsetWidth;
     rankBox.classList.add('pulse');
   }
-  rankBox.addEventListener('click', () => { detailEgg = null; galleryDialog.showModal(); showTab(profilePreview() ? 'profile' : 'ach'); });
+  rankBox.addEventListener('click', () => { detailEgg = null; galleryDialog.showModal(); showTab('profile'); });   // 49h-profile.js
 
   // Called by achieve() with the rank and badges from before the new achievement.
   function afterAchievement(rankBefore, badgesBefore) {
@@ -6033,7 +6030,7 @@
       pulseHeader();
     }
     for (const g of earnedBadges()) {
-      if (!badgesBefore.includes(g)) { toast('badge', `BADGE: ${BADGES[g].name}`, `Every ${g.toLowerCase()} achievement. It's on your shelf at the top of the page.`, null, BADGES[g].art); pulseHeader(); }
+      if (!badgesBefore.includes(g)) { toast('badge', `BADGE: ${BADGES[g].name}`, `Every ${g.toLowerCase()} achievement. It's on your explorer profile.`, null, BADGES[g].art); pulseHeader(); }
     }
     renderHeaderRank();
   }
@@ -6145,7 +6142,7 @@
   // ---------------------------------------------------------------- trophies: hologram, constellations, showcase
   // Click a trophy and a projector beams it up as a turning hologram, next to an ARTIFACT SCAN readout. Each
   // achievement group is a constellation whose stars light up as you earn them (complete it and the lines
-  // draw in). Up to three trophies can be pinned to the page header (the showcase). Unlocking can play a short
+  // draw in). Up to three trophies can be pinned to the explorer profile (the showcase). Unlocking can play a short
   // 8-bit fanfare (off by default). GALACTIC CENSUS has levels; secrets get a riddle once you've earned ten.
 
   // One line of lore per trophy in the readout (the rest show how they were earned).
@@ -6269,7 +6266,7 @@
         ${row('STATUS', on ? `ACQUIRED · ${esc(niceDate(on))}` : 'SIGNAL ENCRYPTED')}
         ${row('ORIGIN', hidden ? esc(secretHint(a) || 'Unknown. Keep exploring.') : esc(a.how) + esc(levelText(a)))}
         ${on && ARTIFACT_LOG[id] ? row('LOG', esc(ARTIFACT_LOG[id])) : ''}</dl>
-      ${on && id !== 'star-gazer' ? `<button type="button" class="ghost" id="holo-pin">${progress.showcase.includes(id) ? '★ ON MY HEADER' : '☆ SHOW ON MY HEADER'}</button>` : ''}
+      ${on && id !== 'star-gazer' ? `<button type="button" class="ghost" id="holo-pin">${progress.showcase.includes(id) ? '★ ON MY PROFILE' : '☆ SHOW ON MY PROFILE'}</button>` : ''}
       <button type="button" class="ghost" id="holo-close">CLOSE</button>`;
     holo.hidden = false;
     document.getElementById('holo-close').addEventListener('click', closeHologram);
@@ -6278,7 +6275,7 @@
       const list = progress.showcase.filter(x => x !== id);
       progress.showcase = progress.showcase.includes(id) ? list : [...list, id].slice(-3);   // up to three, newest stays
       saveProgress();
-      e.target.textContent = progress.showcase.includes(id) ? '★ ON MY HEADER' : '☆ SHOW ON MY HEADER';
+      e.target.textContent = progress.showcase.includes(id) ? '★ ON MY PROFILE' : '☆ SHOW ON MY PROFILE';
       renderHeaderRank();
     });
     requestAnimationFrame(drawHologram);
@@ -6978,13 +6975,12 @@
     document.getElementById('tab-log').hidden = false;
   }
 
-  // ---------------------------------------------------------------- the explorer profile (preview: add ?profile to the address)
+  // ---------------------------------------------------------------- the explorer profile (the rank in the header opens it)
   // docs/plans/EXPLORER_JOURNEY.md D and D2: progress first, icons second. The header keeps "who am I, how far
   // along": the rank emblem, its name, the bar, the count and the percentage; the badges and showcase trophies move
   // here. The profile's status panel says what was earned last, the rarest find (by the game's own tiers: there are
   // no player statistics), the closest achievement that isn't secret (so no spoilers) and the collection focus; then
   // a bar for each group of achievements, where unfound secrets show only as "+ ?". Nothing new is saved.
-  function profilePreview() { return /[?&]profile\b/.test(location.search); }   // a declaration: safe at load
 
   const TIER_RANK = { common: 0, rare: 1, epic: 2, secret: 3, legend: 4 };
 
@@ -7068,9 +7064,9 @@
         : '<span class="status">A badge comes with every achievement of a group; pick showcase trophies in the collection.</span>'}</p>
       <p class="profile-links">
         <button type="button" class="ghost" data-go="ach">VIEW COLLECTION</button>
-        <button type="button" class="ghost" data-go="log">CAPTAIN'S LOG</button>
+        ${LOG_PREVIEW ? '<button type="button" class="ghost" data-go="log">CAPTAIN\'S LOG</button>' : ''}
         <button type="button" class="ghost" data-go="pred">PREDICTIONS</button></p>
-      <p class="note">Your explorer profile. A preview: it may change.</p>`;
+  `;
     pane.querySelector('.profile-head .profile-bar').style.width = `${pct}%`;
     pane.querySelectorAll('.profile-groups .profile-bar').forEach(b => { b.style.width = `${Math.round(100 * Number(b.dataset.share))}%`; });
     pane.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
@@ -7080,11 +7076,6 @@
       showTab(b.dataset.go);
     }));
     paintRankArt(pane);
-  }
-
-  if (profilePreview()) {
-    document.getElementById('tab-profile').hidden = false;
-    document.body.classList.add('profile-preview');   // style.css: the header drops its badges and showcase
   }
 
   // ---------------------------------------------------------------- wiring

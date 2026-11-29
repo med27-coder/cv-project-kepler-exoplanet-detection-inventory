@@ -387,7 +387,7 @@ def test_galleria_game(browser, site):
 
 
 def test_rank_header_badges_and_podium(browser, site):
-    """The rank (a star's life) and earned badges show in the page header; next planets draws a podium."""
+    """The rank (a star's life) shows in the page header; badges and the showcase on the profile; a podium."""
     errors = []
     page = open_page(browser, site, errors)
     ids = ['first-light', 'star-hopper', 'dice', 'ghost', 'oracle', 'link', 'first-rock', 'eight-worlds', 'cousin',
@@ -396,9 +396,10 @@ def test_rank_header_badges_and_podium(browser, site):
                   " ach: Object.fromEntries(ids.map(i => [i, '2026-10-14']))}))", ids)
     page.reload()
     page.wait_for_function("() => document.getElementById('rank-name').textContent === 'RED GIANT'")   # 12 achievements
-    assert page.locator('#rank-badges canvas').count() == 1                                     # famous worlds done
-    assert page.locator('#rank-count').inner_text() == '12/81'
-    page.click('#rank')                                                                           # opens the tab
+    assert page.locator('#rank-count').inner_text() == '12/81 · 15%'
+    page.click('#rank')                                                                           # the profile
+    assert page.locator('#pane-profile .profile-shelf canvas[data-badge]').count() == 1           # famous worlds done
+    page.click('#tab-ach')
     assert page.locator('#pane-ach .rank-panel').is_visible()
     assert page.locator('.badge-shelf li.on').count() == 1
     assert page.locator('.ach-list canvas[data-trophy="lock"]').count() > 0                      # space locks
@@ -406,8 +407,9 @@ def test_rank_header_badges_and_podium(browser, site):
     page.click('li[data-ach="eight-worlds"]')                                                     # the hologram
     assert page.locator('#holo').is_visible() and 'EIGHT WORLDS' in page.locator('#holo-data').inner_text()
     page.click('#holo-pin')                                                                       # pin it to the header
-    assert page.locator('#rank-showcase canvas').count() == 1
     page.click('#holo-close')
+    page.click('#tab-profile')
+    assert page.locator('#pane-profile .profile-shelf canvas[data-trophy]').count() == 1
     page.click('#gallery-close')
     page.click('button.chip:has-text("next planets")')
     page.wait_for_timeout(300)
@@ -558,17 +560,16 @@ def test_captains_log_preview(browser, site):
     assert not errors, errors
 
 
-def test_explorer_profile_preview(browser, site):
-    """The profile (behind ?profile): the rank opens it, status first, a bar per group, unfound secrets only as '+ ?'."""
+def test_explorer_profile(browser, site):
+    """The rank opens the explorer profile: status first, a bar per group, unfound secrets only as '+ ?'."""
     errors = []
     page = open_page(browser, site, errors)
-    assert page.locator('#tab-profile').is_hidden()                   # a preview: no tab without the switch
     saved = {'toured': True, 'showcase': ['first-rock'],
              'ach': {'first-light': '2026-09-01', 'dice': '2026-09-02', 'first-rock': '2026-09-05', 'night': '2026-09-10'},
              'systems': ['Kepler-10', 'Kepler-22']}
     page.evaluate("s => localStorage.setItem('starmap.progress.v1', JSON.stringify(s))", saved)
-    page.goto(site + '?profile')
-    assert page.locator('#rank-badges').is_hidden() and '%' in page.locator('#rank-count').inner_text()
+    page.reload()
+    page.wait_for_function("() => document.getElementById('rank-count').textContent.includes('%')")
     page.click('#rank')
     pane = page.locator('#pane-profile')
     pane.wait_for(state='visible')
@@ -581,8 +582,9 @@ def test_explorer_profile_preview(browser, site):
     assert 'TRUE STAR GAZER' not in text and 'HOUSTON' not in text    # no spoilers
     next_title = pane.locator('.dash-tile').nth(2).inner_text()
     assert not any(a in next_title for a in ('PATIENT', 'WARP SPEED', 'GOODNIGHT'))   # never a secret
-    page.click('[data-go="log"]')
-    assert page.locator('#pane-log').is_visible() and page.locator('#tab-log').is_visible()
+    assert page.locator('[data-go="log"]').count() == 0                # the log is still a preview (?log)
+    page.click('[data-go="pred"]')
+    assert page.locator('#pane-pred').is_visible()
     assert not errors, errors
 
 

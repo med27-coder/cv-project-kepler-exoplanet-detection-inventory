@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------- trophies: hologram, constellations, showcase
 // Click a trophy and a projector beams it up as a turning hologram, next to an ARTIFACT SCAN readout. Each
 // achievement group is a constellation whose stars light up as you earn them (complete it and the lines
-// draw in). Up to three trophies can be pinned to the page header (the showcase). Unlocking can play a short
+// draw in). Up to three trophies can be pinned to the explorer profile (the showcase). Unlocking can play a short
 // 8-bit fanfare (off by default). GALACTIC CENSUS has levels; secrets get a riddle once you've earned ten.
 
 // One line of lore per trophy in the readout (the rest show how they were earned).
@@ -125,7 +125,7 @@ function openHologram(id) {
       ${row('STATUS', on ? `ACQUIRED · ${esc(niceDate(on))}` : 'SIGNAL ENCRYPTED')}
       ${row('ORIGIN', hidden ? esc(secretHint(a) || 'Unknown. Keep exploring.') : esc(a.how) + esc(levelText(a)))}
       ${on && ARTIFACT_LOG[id] ? row('LOG', esc(ARTIFACT_LOG[id])) : ''}</dl>
-    ${on && id !== 'star-gazer' ? `<button type="button" class="ghost" id="holo-pin">${progress.showcase.includes(id) ? '★ ON MY HEADER' : '☆ SHOW ON MY HEADER'}</button>` : ''}
+    ${on && id !== 'star-gazer' ? `<button type="button" class="ghost" id="holo-pin">${progress.showcase.includes(id) ? '★ ON MY PROFILE' : '☆ SHOW ON MY PROFILE'}</button>` : ''}
     <button type="button" class="ghost" id="holo-close">CLOSE</button>`;
   holo.hidden = false;
   document.getElementById('holo-close').addEventListener('click', closeHologram);
@@ -134,7 +134,7 @@ function openHologram(id) {
     const list = progress.showcase.filter(x => x !== id);
     progress.showcase = progress.showcase.includes(id) ? list : [...list, id].slice(-3);   // up to three, newest stays
     saveProgress();
-    e.target.textContent = progress.showcase.includes(id) ? '★ ON MY HEADER' : '☆ SHOW ON MY HEADER';
+    e.target.textContent = progress.showcase.includes(id) ? '★ ON MY PROFILE' : '☆ SHOW ON MY PROFILE';
     renderHeaderRank();
   });
   requestAnimationFrame(drawHologram);
