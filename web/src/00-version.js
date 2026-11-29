@@ -6,6 +6,10 @@
 // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
 // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
 const HISTORY = [
+  { v: '1.9.9.2', date: '28 Nov 2026', notes: [
+    "New: the Explorer Update. Your Captain's Log tells your journey day by day, in the LOG tab.",
+    'New: pick a favourite world with the star beside any planet in a system, and add a motto. Both go on your explorer card.',
+  ] },
   { v: '1.9.9.1.4', date: '28 Nov 2026', notes: [
     'New: the explorer card. Your profile shows it, and it downloads bigger, with your rarest and newest finds, your calls and the day you started.',
     'Fixed: badges and trophies on your profile sit side by side.',

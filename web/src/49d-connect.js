@@ -62,7 +62,8 @@ function whatsNew() {
 }
 
 // ---- the explorer card (star card 2, docs/plans/EXPLORER_JOURNEY.md D): a 320 x 180 pixel picture, saved at 4x.
-// The rank, the progress, the rarest and newest finds, the record and the start date, the badges and showcase.
+// The rank, the progress, the rarest and newest finds, the record, the start date, the favourite world, the badges,
+// the showcase and the motto.
 // Only what the player has found: secrets appear only once earned. Card text uses the canvas font's letters only.
 const cardText = t => String(t).toUpperCase().replace(/[^A-Z0-9 .\-/?%:,]/g, '');
 function explorerCard() {
@@ -93,11 +94,14 @@ function explorerCard() {
   line(`STAR SYSTEMS SEEN: ${fmt(gazeCount())} / ${fmt(STARS.length)}`, 93);
   line(`CALLS: ${s.right} RIGHT OF ${s.right + s.wrong} SETTLED${s.waiting ? `, ${s.waiting} WAITING` : ''}`, 102);
   line(`EXPLORING SINCE ${st.since ? niceDate(st.since) : niceDate(localDay())}`, 111);
+  if (progress.favoriteWorld) line(`FAVOURITE WORLD: ${progress.favoriteWorld}`, 120, '#ffd34d');
   const badges = earnedBadges(), shown = progress.showcase.filter(id => progress.ach[id]);
-  if (badges.length) pixelText(ctx, 'BADGES', 8, 124, '#8a96c8');
-  badges.forEach((g, k) => drawArt(ctx, BADGES[g].art, 8 + k * 18, 131, 1, 1));
-  if (shown.length) pixelText(ctx, 'SHOWCASE', W - 8 - textWidth('SHOWCASE'), 124, '#8a96c8');
-  shown.forEach((id, k) => drawArt(ctx, trophyFor(ACH.get(id)), W - 8 - 16 - k * 18, 131, 1, 1));
+  if (badges.length) pixelText(ctx, 'BADGES', 8, 132, '#8a96c8');
+  badges.forEach((g, k) => drawArt(ctx, BADGES[g].art, 8 + k * 18, 139, 1, 1));
+  if (shown.length) pixelText(ctx, 'SHOWCASE', W - 8 - textWidth('SHOWCASE'), 132, '#8a96c8');
+  shown.forEach((id, k) => drawArt(ctx, trophyFor(ACH.get(id)), W - 8 - 16 - k * 18, 139, 1, 1));
+  const motto = cardText(progress.motto);
+  if (motto) pixelText(ctx, motto, Math.round((W - textWidth(motto)) / 2), 159, '#c8d0ff');
   pixelText(ctx, cardText(niceDate(localDay())), W - 8 - textWidth(cardText(niceDate(localDay()))), H - 10, '#5a6a8a');
   pixelText(ctx, 'MED27-CODER.GITHUB.IO', 8, H - 10, '#5a6a8a');
   return c;

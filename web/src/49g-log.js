@@ -1,10 +1,8 @@
-// ---------------------------------------------------------------- Captain's Log (preview: add ?log to the address)
+// ---------------------------------------------------------------- Captain's Log (the LOG tab)
 // The explorer's journal, built only from the dates the game already keeps (docs/plans/EXPLORER_JOURNEY.md B):
 // achievements and easter eggs found, calls made and settled by NASA, the last daily mystery solved. Newest
 // first. Nothing new is saved, and nothing appears for what hasn't been found, so the log can't spoil anything.
 // The DISCOVERY TIMELINE is a view of the same log with the firsts only.
-const LOG_PREVIEW = /[?&]log\b/.test(location.search);
-
 function logEntries() {   // [{ date, kind, title, text, first }], newest first
   const out = [];
   for (const [id, date] of Object.entries(progress.ach)) {
@@ -50,7 +48,7 @@ function renderLog() {
   pane.innerHTML = `
     <p class="gallery-progress"><b>${all.length}</b> ENTRIES · CAPTAIN'S LOG
       <button type="button" class="ghost" id="log-firsts" aria-pressed="${logFirstsOnly}">${logFirstsOnly ? 'SHOW EVERYTHING' : 'DISCOVERY TIMELINE'}</button></p>
-    <p class="note">Your journey, newest first, from what you have found and called. A preview: it may change.</p>
+    <p class="note">Your journey, newest first, from what you have found and called.</p>
     ${shown.length ? `<ol class="log">${shown.map(e => `<li class="log-entry">
         <span class="log-date">${esc(niceDate(e.date))}</span>
         <span class="log-kind">${esc(e.kind)}${e.first ? ` · ★ ${esc(e.first)}` : ''}</span>
@@ -58,8 +56,4 @@ function renderLog() {
         <span class="log-text">${esc(e.text)}</span></li>`).join('')}</ol>`
       : '<p class="status">Nothing logged yet: open a star system to begin.</p>'}`;
   pane.querySelector('#log-firsts').addEventListener('click', () => { logFirstsOnly = !logFirstsOnly; renderLog(); });
-}
-
-if (LOG_PREVIEW) {
-  document.getElementById('tab-log').hidden = false;
 }

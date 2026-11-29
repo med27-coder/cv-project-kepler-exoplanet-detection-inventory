@@ -533,11 +533,10 @@ def test_rulings_settle_only_calls_made_before_them(browser, site):
     assert not errors, errors
 
 
-def test_captains_log_preview(browser, site):
-    """The log (behind ?log) lists what was found and called, newest first; the timeline keeps the firsts only."""
+def test_captains_log(browser, site):
+    """The log lists what was found and called, newest first; the timeline keeps the firsts only."""
     errors = []
     page = open_page(browser, site, errors)
-    assert page.locator('#tab-log').is_hidden()                       # a preview: no tab without the switch
     saved = {'toured': True, 'ach': {'first-light': '2026-10-02', 'star-hopper': '2026-10-05', 'no-such': '2026-10-09'},
              'eggs': {'pluto': '2026-10-03'},
              'calls': {'K03444.01': ['planet', '2026-10-04', 'planet', 'KOI-3444']}}
@@ -545,7 +544,7 @@ def test_captains_log_preview(browser, site):
     ruling = ('window.STARMAP_RESOLUTIONS = {"since": "2026-10-14", '
               '"resolved": {"K03444.01": ["confirmed", "2026-10-12"]}};')
     page.route('**/data/resolutions.js', lambda r: r.fulfill(status=200, content_type='text/javascript', body=ruling))
-    page.goto(site + '?log')
+    page.reload()
     page.click('#open-gallery')
     page.click('#tab-log')
     titles = page.locator('#pane-log .log-title').all_inner_texts()
@@ -570,25 +569,35 @@ def test_explorer_profile(browser, site):
     page.evaluate("s => localStorage.setItem('starmap.progress.v1', JSON.stringify(s))", saved)
     page.reload()
     page.wait_for_function("() => document.getElementById('rank-count').textContent.includes('%')")
+    page.fill('#query', 'Kepler-442')                                  # the favourite world: the star in its table
+    page.press('#query', 'Enter')
+    page.click('#info button.fav[data-fav="Kepler-442 b"]')
+    assert page.locator('#info button.fav[data-fav="Kepler-442 b"]').inner_text() == '★'
     page.click('#rank')
     pane = page.locator('#pane-profile')
     pane.wait_for(state='visible')
     text = pane.inner_text()
+    assert 'FAVOURITE WORLD Kepler-442 b' in ' '.join(text.split())
     assert 'NIGHT SHIFT\nNEWEST' in text and 'RAREST · SECRET' in text   # the newest and the rarest, a secret earned
-    assert 'EXPLORING SINCE' in text and '1 Sep 2026' in text and '2\nSYSTEMS OPENED' in text
+    assert 'EXPLORING SINCE' in text and '1 Sep 2026' in text and '3\nSYSTEMS OPENED' in text
     counts = dict(zip(pane.locator('.profile-group').all_inner_texts(), pane.locator('.profile-count').all_inner_texts(),
                       strict=True))
     assert counts['SECRET'] == '1 / 1 + ?' and counts['EXPLORER'].startswith('2 / ')
     assert 'TRUE STAR GAZER' not in text and 'HOUSTON' not in text    # no spoilers
     next_title = pane.locator('.dash-tile').nth(2).inner_text()
     assert not any(a in next_title for a in ('PATIENT', 'WARP SPEED', 'GOODNIGHT'))   # never a secret
-    assert page.locator('[data-go="log"]').count() == 0                # the log is still a preview (?log)
+    page.fill('#profile-motto', 'Every star has a story.')
+    page.press('#profile-motto', 'Enter')
+    page.wait_for_function("() => JSON.parse(localStorage.getItem('starmap.progress.v1')).motto === 'Every star has a story.'")
+    page.fill('#profile-motto', '<b>no</b>')
+    page.press('#profile-motto', 'Enter')
+    assert 'Not saved' in page.locator('#profile-motto-note').inner_text()
     assert page.locator('.profile-card canvas').evaluate('c => [c.width, c.height]') == [320, 180]   # the card
     with page.expect_download() as dl:
         page.click('#profile-card-dl')
     assert dl.value.suggested_filename.startswith('kepler-explorer-card-')
-    page.click('[data-go="pred"]')
-    assert page.locator('#pane-pred').is_visible()
+    page.click('[data-go="log"]')
+    assert page.locator('#pane-log').is_visible()
     assert not errors, errors
 
 

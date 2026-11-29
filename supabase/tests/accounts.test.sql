@@ -1,7 +1,7 @@
 -- The account rules (docs/plans/ACCOUNTS_AND_ACCESS.md): run with `npx supabase@2.122.1 test db`.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(52);
+select plan(55);
 
 -- helpers: sign up as the auth service would, and act as a signed-in player
 create function pg_temp.sign_up(explorer text, email text default null) returns uuid language plpgsql as $$
@@ -78,6 +78,11 @@ select throws_ok($$ select public.save_progress('{"systems": "not a list"}') $$,
                  'That does not look like saved progress.', 'a wrong type is refused');
 select lives_ok($$ select public.save_progress('{"backdrop": "neon"}') $$, 'a save with an invalid setting is accepted');
 select is(public.load_progress() ->> 'backdrop', 'still', 'an invalid setting value is ignored');
+select lives_ok($$ select public.save_progress('{"favoriteWorld": "Kepler-442 b", "motto": "Every star has a story."}') $$,
+                'a favourite world and a motto are saved');
+select throws_ok($$ select public.save_progress('{"motto": "<b>hi</b>"}') $$, '22023',
+                 'That does not look like saved progress.', 'a motto with characters the card cannot draw is refused');
+select is(public.load_progress() ->> 'favoriteWorld', 'Kepler-442 b', 'the favourite world loads');
 
 -- ---------------------------------------------------------------- the catalog: only real ids are kept
 select lives_ok($$ select public.save_progress('{"eggs": {"no-such-egg": "2026-11-20", "sun": "2026-11-20"}}') $$,

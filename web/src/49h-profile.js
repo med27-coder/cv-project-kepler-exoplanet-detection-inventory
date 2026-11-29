@@ -3,7 +3,8 @@
 // along": the rank emblem, its name, the bar, the count and the percentage; the badges and showcase trophies move
 // here. The profile's status panel says what was earned last, the rarest find (by the game's own tiers: there are
 // no player statistics), the closest achievement that isn't secret (so no spoilers) and the collection focus; then
-// a bar for each group of achievements, where unfound secrets show only as "+ ?". Nothing new is saved.
+// a bar for each group of achievements, where unfound secrets show only as "+ ?". The explorer's identity: a
+// favourite world (the ☆ beside each planet in a system's table) and an optional motto, both on the card.
 
 const TIER_RANK = { common: 0, rare: 1, epic: 2, secret: 3, legend: 4 };
 
@@ -63,6 +64,14 @@ function renderProfile() {
         <span class="note">${esc(STAGES[i].about)}${next ? ` Next: ${esc(next.stage.name)} in ${esc(plural(next.left, 'achievement'))}.` : ''}</span>
       </div>
     </div>
+    <div class="profile-identity">
+      <p><span class="profile-label">FAVOURITE WORLD</span> <b>${progress.favoriteWorld ? esc(progress.favoriteWorld) : 'NONE YET'}</b>
+        <span class="note">${progress.favoriteWorld ? '' : 'Pick one with the ☆ beside any planet in a system\'s table.'}</span></p>
+      <label class="profile-label" for="profile-motto">MOTTO</label>
+      <input id="profile-motto" type="text" maxlength="40" spellcheck="false" autocomplete="off"
+        placeholder="Every star has a story." value="${esc(progress.motto)}">
+      <span class="note" id="profile-motto-note">Optional: letters, digits, spaces and . , - / ? % :</span>
+    </div>
     <div class="dash" aria-label="Your status">
       ${tile(st.newest ? st.newest.title : 'NONE YET', 'NEWEST')}
       ${tile(st.rarest ? st.rarest.title : 'NONE YET', st.rarest ? `RAREST · ${TIERS[st.rarest.tier].name}` : 'RAREST')}
@@ -90,7 +99,7 @@ function renderProfile() {
     <p class="profile-links">
       <button type="button" class="ghost" id="profile-card-dl">DOWNLOAD MY EXPLORER CARD</button>
       <button type="button" class="ghost" data-go="ach">VIEW COLLECTION</button>
-      ${LOG_PREVIEW ? '<button type="button" class="ghost" data-go="log">CAPTAIN\'S LOG</button>' : ''}
+      <button type="button" class="ghost" data-go="log">CAPTAIN'S LOG</button>
       <button type="button" class="ghost" data-go="pred">PREDICTIONS</button></p>
 `;
   pane.querySelector('.profile-head .profile-bar').style.width = `${pct}%`;
@@ -106,5 +115,30 @@ function renderProfile() {
   card.setAttribute('aria-label', 'Your explorer card, as it downloads');
   pane.querySelector('.profile-card').append(card);
   pane.querySelector('#profile-card-dl').addEventListener('click', shareCard);
+  const motto = pane.querySelector('#profile-motto'), mottoNote = pane.querySelector('#profile-motto-note');
+  motto.addEventListener('change', () => {
+    const v = motto.value.trim().replace(/\s+/g, ' ');
+    if (!MOTTO.test(v)) { mottoNote.textContent = 'Not saved: the card can draw only letters, digits, spaces and . , - / ? % :'; return; }
+    progress.motto = v;
+    saveProgress();
+    mottoNote.textContent = v ? 'Saved. It is on your explorer card.' : 'Motto cleared.';
+    const old = pane.querySelector('.profile-card canvas'), card = explorerCard();
+    card.setAttribute('role', 'img');
+    card.setAttribute('aria-label', 'Your explorer card, as it downloads');
+    old.replaceWith(card);
+  });
   paintRankArt(pane);
 }
+
+// The ☆ beside each planet in a system's table (30-info.js): one favourite world; clicking it again clears it.
+document.getElementById('info').addEventListener('click', e => {
+  const b = e.target.closest('button.fav[data-fav]');
+  if (!b || !FAVORITE.test(b.dataset.fav)) return;
+  progress.favoriteWorld = progress.favoriteWorld === b.dataset.fav ? '' : b.dataset.fav;
+  saveProgress();
+  document.querySelectorAll('#info button.fav').forEach(x => {
+    const on = x.dataset.fav === progress.favoriteWorld;
+    x.textContent = on ? '★' : '☆';
+    x.setAttribute('aria-pressed', String(on));
+  });
+});

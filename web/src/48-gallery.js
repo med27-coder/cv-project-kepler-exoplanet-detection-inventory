@@ -257,8 +257,11 @@ const progress = { eggs: {}, ach: {}, systems: [], toasts: true, seen: '', viewe
                    backdrop: 'animated',   // page background (55-backdrop.js)
                    outfit: '', outfits: [], astroVisits: 0, astroLastRoll: 0, astroDry: 0, astroDays: [],   // the lost astronaut's wardrobe (47c-astronaut.js)
                    comets: 0, asteroids: 0, ufos: 0, meteors: 0,   // sky events caught (05-sky-events.js)
-                   model: 'stargazer' };   // the case files' score switch (48d-models.js)
+                   model: 'stargazer',   // the case files' score switch (48d-models.js)
+                   favoriteWorld: '', motto: '' };   // the explorer's identity (49h-profile.js)
 const ID = /^[\w-]{1,40}$/, DATE = /^\d{4}-\d{2}-\d{2}$/;
+// the same limits as the account database (20261128020000_explorer_identity.sql); the motto uses the card's letters
+const FAVORITE = /^[A-Za-z0-9 .+'-]{0,60}$/, MOTTO = /^[A-Za-z0-9 .,/?%:-]{0,40}$/;
 function mergeProgress(saved) {   // from storage or an imported file; keeps the earliest date of each
   if (!saved || typeof saved !== 'object') return false;
   for (const kind of ['eggs', 'ach']) {
@@ -298,6 +301,8 @@ function mergeProgress(saved) {   // from storage or an imported file; keeps the
   // The fanfare is on unless the visitor switched it off themselves (an old saved "off" was only the old default).
   if (saved.soundChoice === true && typeof saved.sound === 'boolean') { progress.sound = saved.sound; progress.soundChoice = true; }
   if (saved.toured === true) progress.toured = true;
+  if (typeof saved.favoriteWorld === 'string' && FAVORITE.test(saved.favoriteWorld)) progress.favoriteWorld = saved.favoriteWorld;
+  if (typeof saved.motto === 'string' && MOTTO.test(saved.motto)) progress.motto = saved.motto;
   if (saved.daily && DATE.test(String(saved.daily.last)) && (!progress.daily.last || saved.daily.last > progress.daily.last)) {
     progress.daily = { last: saved.daily.last, streak: Number.isInteger(saved.daily.streak) ? Math.min(9999, Math.max(0, saved.daily.streak)) : 1 };
   }

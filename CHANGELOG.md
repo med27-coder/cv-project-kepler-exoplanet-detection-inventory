@@ -8,6 +8,19 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.2] - 2026-11-28
+
+The Explorer Update (milestone names, not version numbers: docs/plans/README.md).
+
+### Added
+- **The Captain's Log** is live (the LOG tab; it was a preview behind `?log`), and the profile links to it.
+- **A favourite world:** a star button beside each planet in a system's table (one at a time; click again to clear),
+  shown on the profile and the explorer card. Saved as `favoriteWorld`.
+- **An explorer motto:** an optional line of up to 40 characters on the profile, printed on the explorer card; only
+  the letters the card can draw are accepted. Saved as `motto`.
+- The account database (local only) accepts the two new fields and checks them
+  (`20261128020000_explorer_identity.sql`; pgTAP 55 tests).
+
 ## [1.9.9.1.4] - 2026-11-28
 
 ### Added
@@ -298,6 +311,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.2]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2
 [1.9.9.1.4]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.1.4
 [1.9.9.1.3]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.1.3
 [1.9.9.1.2]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.1.2

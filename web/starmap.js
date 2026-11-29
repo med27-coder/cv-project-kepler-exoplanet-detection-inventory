@@ -122,6 +122,10 @@
   // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
   // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
   const HISTORY = [
+    { v: '1.9.9.2', date: '28 Nov 2026', notes: [
+      "New: the Explorer Update. Your Captain's Log tells your journey day by day, in the LOG tab.",
+      'New: pick a favourite world with the star beside any planet in a system, and add a motto. Both go on your explorer card.',
+    ] },
     { v: '1.9.9.1.4', date: '28 Nov 2026', notes: [
       'New: the explorer card. Your profile shows it, and it downloads bigger, with your rarest and newest finds, your calls and the day you started.',
       'Fixed: badges and trophies on your profile sit side by side.',
@@ -1477,7 +1481,8 @@
       const ecc = p.ecc >= 0.1 ? ` <abbr class="badge" title="Oval orbit: eccentricity ${fmt(p.ecc, 2)}">e ${fmt(p.ecc, 2)}</abbr>` : '';
       return `
       <tr>
-        <td><span class="dot ${cls}"></span>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.name)}</a>` : esc(p.name)}${tess}${ecc}</td>
+        <td><button type="button" class="fav" data-fav="${esc(p.name)}" aria-pressed="${p.name === progress.favoriteWorld}"
+          title="My favourite world" aria-label="Make ${esc(p.name)} my favourite world">${p.name === progress.favoriteWorld ? '★' : '☆'}</button><span class="dot ${cls}"></span>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.name)}</a>` : esc(p.name)}${tess}${ecc}</td>
         <td class="num">${fmt(p.radius, 1)}</td>
         <td class="num">${mass}</td>
         <td class="num">${fmt(p.period, 1)}</td>
@@ -4459,8 +4464,11 @@
                      backdrop: 'animated',   // page background (55-backdrop.js)
                      outfit: '', outfits: [], astroVisits: 0, astroLastRoll: 0, astroDry: 0, astroDays: [],   // the lost astronaut's wardrobe (47c-astronaut.js)
                      comets: 0, asteroids: 0, ufos: 0, meteors: 0,   // sky events caught (05-sky-events.js)
-                     model: 'stargazer' };   // the case files' score switch (48d-models.js)
+                     model: 'stargazer',   // the case files' score switch (48d-models.js)
+                     favoriteWorld: '', motto: '' };   // the explorer's identity (49h-profile.js)
   const ID = /^[\w-]{1,40}$/, DATE = /^\d{4}-\d{2}-\d{2}$/;
+  // the same limits as the account database (20261128020000_explorer_identity.sql); the motto uses the card's letters
+  const FAVORITE = /^[A-Za-z0-9 .+'-]{0,60}$/, MOTTO = /^[A-Za-z0-9 .,/?%:-]{0,40}$/;
   function mergeProgress(saved) {   // from storage or an imported file; keeps the earliest date of each
     if (!saved || typeof saved !== 'object') return false;
     for (const kind of ['eggs', 'ach']) {
@@ -4500,6 +4508,8 @@
     // The fanfare is on unless the visitor switched it off themselves (an old saved "off" was only the old default).
     if (saved.soundChoice === true && typeof saved.sound === 'boolean') { progress.sound = saved.sound; progress.soundChoice = true; }
     if (saved.toured === true) progress.toured = true;
+    if (typeof saved.favoriteWorld === 'string' && FAVORITE.test(saved.favoriteWorld)) progress.favoriteWorld = saved.favoriteWorld;
+    if (typeof saved.motto === 'string' && MOTTO.test(saved.motto)) progress.motto = saved.motto;
     if (saved.daily && DATE.test(String(saved.daily.last)) && (!progress.daily.last || saved.daily.last > progress.daily.last)) {
       progress.daily = { last: saved.daily.last, streak: Number.isInteger(saved.daily.streak) ? Math.min(9999, Math.max(0, saved.daily.streak)) : 1 };
     }
@@ -6559,7 +6569,8 @@
   }
 
   // ---- the explorer card (star card 2, docs/plans/EXPLORER_JOURNEY.md D): a 320 x 180 pixel picture, saved at 4x.
-  // The rank, the progress, the rarest and newest finds, the record and the start date, the badges and showcase.
+  // The rank, the progress, the rarest and newest finds, the record, the start date, the favourite world, the badges,
+  // the showcase and the motto.
   // Only what the player has found: secrets appear only once earned. Card text uses the canvas font's letters only.
   const cardText = t => String(t).toUpperCase().replace(/[^A-Z0-9 .\-/?%:,]/g, '');
   function explorerCard() {
@@ -6590,11 +6601,14 @@
     line(`STAR SYSTEMS SEEN: ${fmt(gazeCount())} / ${fmt(STARS.length)}`, 93);
     line(`CALLS: ${s.right} RIGHT OF ${s.right + s.wrong} SETTLED${s.waiting ? `, ${s.waiting} WAITING` : ''}`, 102);
     line(`EXPLORING SINCE ${st.since ? niceDate(st.since) : niceDate(localDay())}`, 111);
+    if (progress.favoriteWorld) line(`FAVOURITE WORLD: ${progress.favoriteWorld}`, 120, '#ffd34d');
     const badges = earnedBadges(), shown = progress.showcase.filter(id => progress.ach[id]);
-    if (badges.length) pixelText(ctx, 'BADGES', 8, 124, '#8a96c8');
-    badges.forEach((g, k) => drawArt(ctx, BADGES[g].art, 8 + k * 18, 131, 1, 1));
-    if (shown.length) pixelText(ctx, 'SHOWCASE', W - 8 - textWidth('SHOWCASE'), 124, '#8a96c8');
-    shown.forEach((id, k) => drawArt(ctx, trophyFor(ACH.get(id)), W - 8 - 16 - k * 18, 131, 1, 1));
+    if (badges.length) pixelText(ctx, 'BADGES', 8, 132, '#8a96c8');
+    badges.forEach((g, k) => drawArt(ctx, BADGES[g].art, 8 + k * 18, 139, 1, 1));
+    if (shown.length) pixelText(ctx, 'SHOWCASE', W - 8 - textWidth('SHOWCASE'), 132, '#8a96c8');
+    shown.forEach((id, k) => drawArt(ctx, trophyFor(ACH.get(id)), W - 8 - 16 - k * 18, 139, 1, 1));
+    const motto = cardText(progress.motto);
+    if (motto) pixelText(ctx, motto, Math.round((W - textWidth(motto)) / 2), 159, '#c8d0ff');
     pixelText(ctx, cardText(niceDate(localDay())), W - 8 - textWidth(cardText(niceDate(localDay()))), H - 10, '#5a6a8a');
     pixelText(ctx, 'MED27-CODER.GITHUB.IO', 8, H - 10, '#5a6a8a');
     return c;
@@ -6932,13 +6946,11 @@
 
   queueMicrotask(() => { if (/[?&]landing\b/.test(location.search)) showLanding(); });
 
-  // ---------------------------------------------------------------- Captain's Log (preview: add ?log to the address)
+  // ---------------------------------------------------------------- Captain's Log (the LOG tab)
   // The explorer's journal, built only from the dates the game already keeps (docs/plans/EXPLORER_JOURNEY.md B):
   // achievements and easter eggs found, calls made and settled by NASA, the last daily mystery solved. Newest
   // first. Nothing new is saved, and nothing appears for what hasn't been found, so the log can't spoil anything.
   // The DISCOVERY TIMELINE is a view of the same log with the firsts only.
-  const LOG_PREVIEW = /[?&]log\b/.test(location.search);
-
   function logEntries() {   // [{ date, kind, title, text, first }], newest first
     const out = [];
     for (const [id, date] of Object.entries(progress.ach)) {
@@ -6984,7 +6996,7 @@
     pane.innerHTML = `
       <p class="gallery-progress"><b>${all.length}</b> ENTRIES · CAPTAIN'S LOG
         <button type="button" class="ghost" id="log-firsts" aria-pressed="${logFirstsOnly}">${logFirstsOnly ? 'SHOW EVERYTHING' : 'DISCOVERY TIMELINE'}</button></p>
-      <p class="note">Your journey, newest first, from what you have found and called. A preview: it may change.</p>
+      <p class="note">Your journey, newest first, from what you have found and called.</p>
       ${shown.length ? `<ol class="log">${shown.map(e => `<li class="log-entry">
           <span class="log-date">${esc(niceDate(e.date))}</span>
           <span class="log-kind">${esc(e.kind)}${e.first ? ` · ★ ${esc(e.first)}` : ''}</span>
@@ -6994,16 +7006,13 @@
     pane.querySelector('#log-firsts').addEventListener('click', () => { logFirstsOnly = !logFirstsOnly; renderLog(); });
   }
 
-  if (LOG_PREVIEW) {
-    document.getElementById('tab-log').hidden = false;
-  }
-
   // ---------------------------------------------------------------- the explorer profile (the rank in the header opens it)
   // docs/plans/EXPLORER_JOURNEY.md D and D2: progress first, icons second. The header keeps "who am I, how far
   // along": the rank emblem, its name, the bar, the count and the percentage; the badges and showcase trophies move
   // here. The profile's status panel says what was earned last, the rarest find (by the game's own tiers: there are
   // no player statistics), the closest achievement that isn't secret (so no spoilers) and the collection focus; then
-  // a bar for each group of achievements, where unfound secrets show only as "+ ?". Nothing new is saved.
+  // a bar for each group of achievements, where unfound secrets show only as "+ ?". The explorer's identity: a
+  // favourite world (the ☆ beside each planet in a system's table) and an optional motto, both on the card.
 
   const TIER_RANK = { common: 0, rare: 1, epic: 2, secret: 3, legend: 4 };
 
@@ -7063,6 +7072,14 @@
           <span class="note">${esc(STAGES[i].about)}${next ? ` Next: ${esc(next.stage.name)} in ${esc(plural(next.left, 'achievement'))}.` : ''}</span>
         </div>
       </div>
+      <div class="profile-identity">
+        <p><span class="profile-label">FAVOURITE WORLD</span> <b>${progress.favoriteWorld ? esc(progress.favoriteWorld) : 'NONE YET'}</b>
+          <span class="note">${progress.favoriteWorld ? '' : 'Pick one with the ☆ beside any planet in a system\'s table.'}</span></p>
+        <label class="profile-label" for="profile-motto">MOTTO</label>
+        <input id="profile-motto" type="text" maxlength="40" spellcheck="false" autocomplete="off"
+          placeholder="Every star has a story." value="${esc(progress.motto)}">
+        <span class="note" id="profile-motto-note">Optional: letters, digits, spaces and . , - / ? % :</span>
+      </div>
       <div class="dash" aria-label="Your status">
         ${tile(st.newest ? st.newest.title : 'NONE YET', 'NEWEST')}
         ${tile(st.rarest ? st.rarest.title : 'NONE YET', st.rarest ? `RAREST · ${TIERS[st.rarest.tier].name}` : 'RAREST')}
@@ -7090,7 +7107,7 @@
       <p class="profile-links">
         <button type="button" class="ghost" id="profile-card-dl">DOWNLOAD MY EXPLORER CARD</button>
         <button type="button" class="ghost" data-go="ach">VIEW COLLECTION</button>
-        ${LOG_PREVIEW ? '<button type="button" class="ghost" data-go="log">CAPTAIN\'S LOG</button>' : ''}
+        <button type="button" class="ghost" data-go="log">CAPTAIN'S LOG</button>
         <button type="button" class="ghost" data-go="pred">PREDICTIONS</button></p>
   `;
     pane.querySelector('.profile-head .profile-bar').style.width = `${pct}%`;
@@ -7106,8 +7123,33 @@
     card.setAttribute('aria-label', 'Your explorer card, as it downloads');
     pane.querySelector('.profile-card').append(card);
     pane.querySelector('#profile-card-dl').addEventListener('click', shareCard);
+    const motto = pane.querySelector('#profile-motto'), mottoNote = pane.querySelector('#profile-motto-note');
+    motto.addEventListener('change', () => {
+      const v = motto.value.trim().replace(/\s+/g, ' ');
+      if (!MOTTO.test(v)) { mottoNote.textContent = 'Not saved: the card can draw only letters, digits, spaces and . , - / ? % :'; return; }
+      progress.motto = v;
+      saveProgress();
+      mottoNote.textContent = v ? 'Saved. It is on your explorer card.' : 'Motto cleared.';
+      const old = pane.querySelector('.profile-card canvas'), card = explorerCard();
+      card.setAttribute('role', 'img');
+      card.setAttribute('aria-label', 'Your explorer card, as it downloads');
+      old.replaceWith(card);
+    });
     paintRankArt(pane);
   }
+
+  // The ☆ beside each planet in a system's table (30-info.js): one favourite world; clicking it again clears it.
+  document.getElementById('info').addEventListener('click', e => {
+    const b = e.target.closest('button.fav[data-fav]');
+    if (!b || !FAVORITE.test(b.dataset.fav)) return;
+    progress.favoriteWorld = progress.favoriteWorld === b.dataset.fav ? '' : b.dataset.fav;
+    saveProgress();
+    document.querySelectorAll('#info button.fav').forEach(x => {
+      const on = x.dataset.fav === progress.favoriteWorld;
+      x.textContent = on ? '★' : '☆';
+      x.setAttribute('aria-pressed', String(on));
+    });
+  });
 
   // ---------------------------------------------------------------- wiring
   const input = document.getElementById('query');

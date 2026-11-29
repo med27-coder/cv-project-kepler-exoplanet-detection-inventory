@@ -267,6 +267,12 @@ dialog#gallery::backdrop { background: rgba(7, 11, 26, 0.8); }
 .profile-shelf { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .profile-shelf canvas { width: 32px; height: 32px; image-rendering: pixelated; }
 .profile-card canvas { display: block; width: 100%; max-width: 640px; height: auto; image-rendering: pixelated; }
+.profile-identity { display: grid; gap: 6px; margin: 4px 0 10px; }
+.profile-identity p { margin: 0; }
+.profile-label { font-family: var(--pixel); font-size: 9px; color: var(--ink-2); }
+.profile-identity b { font-family: var(--pixel); font-size: 11px; font-weight: normal; color: var(--accent); }
+#profile-motto { max-width: 26em; }
+button.fav { background: none; border: 0; padding: 0 4px 0 0; color: var(--accent); cursor: pointer; font: inherit; }
 .profile-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 @media (max-width: 520px) { .profile-groups li { grid-template-columns: 1fr 5em; } .profile-groups .profile-track { grid-column: 1 / -1; grid-row: 2; } }
 .log-entry { display: grid; grid-template-columns: 8.5em 1fr; gap: 2px 12px; padding: 8px 0; border-bottom: 2px solid var(--edge); }

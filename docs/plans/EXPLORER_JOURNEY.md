@@ -90,7 +90,7 @@ The user rates this a **signature feature**: the predictions game is more unusua
 
 ### D2. Status in the header, the collection in the museum (the user's note, 27 November)
 
-**Built as a preview (28 November 2026), behind `?profile` (`web/src/49h-profile.js`):** the header shows the percentage and drops its badges and showcase; the rank opens the PROFILE tab: the status panel (newest, rarest by tier, suggested next, collection focus), systems opened, stars seen, calls right, exploring since, a bar per group (unfound secrets only as "+ ?"), the badges and showcase, and links to the collection, the log and the predictions. Live for every player in v1.9.9.1.3; star card 2 (the explorer card, on the profile) in v1.9.9.1.4. Not yet: the favourite world (a new saved field, and the account database's list of saved keys: a choice).
+**Built as a preview (28 November 2026), behind `?profile` (`web/src/49h-profile.js`):** the header shows the percentage and drops its badges and showcase; the rank opens the PROFILE tab: the status panel (newest, rarest by tier, suggested next, collection focus), systems opened, stars seen, calls right, exploring since, a bar per group (unfound secrets only as "+ ?"), the badges and showcase, and links to the collection, the log and the predictions. Live for every player in v1.9.9.1.3; star card 2 (the explorer card, on the profile) in v1.9.9.1.4. The favourite world, the motto and the Captain's Log live in v1.9.9.2 (the Explorer Update). Later: `favoriteSystem` and `favoriteDiscovery` (the user's note: in the long-term schema, not shown yet).
 
 Today the header shows the rank (emblem, name, bar, count), the badges and up to three showcase trophies as small
 icons. A new player can't tell what the icons mean, which achievements are close, which categories are complete,
@@ -140,7 +140,7 @@ Database-backed transmissions; public explorer pages and community features; an 
 
 ## 4. Releases
 
-Each step is a normal release in the project's numbering, after the 1.9.9.2 easter eggs already planned:
+Each step is a normal release in the project's numbering (1.9.9.2 became the Explorer Update on 28 November; the planned easter eggs take the next free number):
 A and B together, then C, then D, then E (when the accounts are ready to go online), then F and G.
 
 ## 5. Decisions (taken 27 November 2026)
