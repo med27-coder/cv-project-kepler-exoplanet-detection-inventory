@@ -583,6 +583,10 @@ def test_explorer_profile(browser, site):
     next_title = pane.locator('.dash-tile').nth(2).inner_text()
     assert not any(a in next_title for a in ('PATIENT', 'WARP SPEED', 'GOODNIGHT'))   # never a secret
     assert page.locator('[data-go="log"]').count() == 0                # the log is still a preview (?log)
+    assert page.locator('.profile-card canvas').evaluate('c => [c.width, c.height]') == [320, 180]   # the card
+    with page.expect_download() as dl:
+        page.click('#profile-card-dl')
+    assert dl.value.suggested_filename.startswith('kepler-explorer-card-')
     page.click('[data-go="pred"]')
     assert page.locator('#pane-pred').is_visible()
     assert not errors, errors

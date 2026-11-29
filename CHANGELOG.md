@@ -8,6 +8,17 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.1.4] - 2026-11-28
+
+### Added
+- **The explorer card** (star card 2, docs/plans/EXPLORER_JOURNEY.md D): `explorerCard()` in `49d-connect.js` draws a
+  320 x 180 card (was 240 x 135): the rank and its next stage, the count and percentage with a bar, the rarest and
+  newest achievements, easter eggs, star systems seen, the prediction record, the start date, the badges and the
+  showcase. The profile shows it; DOWNLOAD MY EXPLORER CARD saves it at 4x (`kepler-explorer-card-<date>.png`).
+
+### Fixed
+- The profile's badges and showcase trophies stacked in a column; they sit in a row.
+
 ## [1.9.9.1.3] - 2026-11-28
 
 ### Added
@@ -287,6 +298,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.1.4]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.1.4
 [1.9.9.1.3]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.1.3
 [1.9.9.1.2]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.1.2
 [1.9.9.1.1]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.1.1

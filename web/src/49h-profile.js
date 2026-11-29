@@ -71,7 +71,7 @@ function renderProfile() {
     </div>
     <div class="dash" aria-label="Your journey">
       ${tile(String(progress.systems.length), 'SYSTEMS OPENED')}
-      ${tile(`${seenStars.size} / ${gazeTotal()}`, 'STARS SEEN')}
+      ${tile(`${fmt(gazeCount())} / ${fmt(gazeTotal())}`, 'STARS SEEN')}
       ${tile(ps.calls ? `${ps.right} / ${ps.right + ps.wrong}` : '0', ps.calls ? `CALLS RIGHT · ${ps.waiting} WAITING` : 'CALLS MADE')}
       ${tile(st.since ? niceDate(st.since) : 'TODAY', 'EXPLORING SINCE')}
     </div>
@@ -85,7 +85,10 @@ function renderProfile() {
       ? badges.map(g => `<canvas width="16" height="16" data-badge="${esc(g)}" title="${esc(BADGES[g].name)}"></canvas>`).join('')
         + showcase.map(id => `<canvas width="16" height="16" data-trophy="${esc(id)}" title="${esc(ACH.get(id)?.title || '')}"></canvas>`).join('')
       : '<span class="status">A badge comes with every achievement of a group; pick showcase trophies in the collection.</span>'}</p>
+    <h3 class="profile-h">EXPLORER CARD</h3>
+    <div class="profile-card"></div>
     <p class="profile-links">
+      <button type="button" class="ghost" id="profile-card-dl">DOWNLOAD MY EXPLORER CARD</button>
       <button type="button" class="ghost" data-go="ach">VIEW COLLECTION</button>
       ${LOG_PREVIEW ? '<button type="button" class="ghost" data-go="log">CAPTAIN\'S LOG</button>' : ''}
       <button type="button" class="ghost" data-go="pred">PREDICTIONS</button></p>
@@ -98,5 +101,10 @@ function renderProfile() {
     tab.focus();
     showTab(b.dataset.go);
   }));
+  const card = explorerCard();   // 49d-connect.js
+  card.setAttribute('role', 'img');
+  card.setAttribute('aria-label', 'Your explorer card, as it downloads');
+  pane.querySelector('.profile-card').append(card);
+  pane.querySelector('#profile-card-dl').addEventListener('click', shareCard);
   paintRankArt(pane);
 }

@@ -264,7 +264,9 @@ dialog#gallery::backdrop { background: rgba(7, 11, 26, 0.8); }
 .profile-groups li { display: grid; grid-template-columns: 11em 1fr 6em; gap: 10px; align-items: center; }
 .profile-group, .profile-count { font-family: var(--pixel); font-size: 8px; }
 .profile-count { text-align: right; }
-.profile-shelf canvas { width: 32px; height: 32px; image-rendering: pixelated; margin-right: 6px; }
+.profile-shelf { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.profile-shelf canvas { width: 32px; height: 32px; image-rendering: pixelated; }
+.profile-card canvas { display: block; width: 100%; max-width: 640px; height: auto; image-rendering: pixelated; }
 .profile-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 @media (max-width: 520px) { .profile-groups li { grid-template-columns: 1fr 5em; } .profile-groups .profile-track { grid-column: 1 / -1; grid-row: 2; } }
 .log-entry { display: grid; grid-template-columns: 8.5em 1fr; gap: 2px 12px; padding: 8px 0; border-bottom: 2px solid var(--edge); }

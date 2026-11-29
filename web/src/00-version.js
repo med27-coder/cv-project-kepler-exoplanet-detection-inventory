@@ -6,6 +6,10 @@
 // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
 // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
 const HISTORY = [
+  { v: '1.9.9.1.4', date: '28 Nov 2026', notes: [
+    'New: the explorer card. Your profile shows it, and it downloads bigger, with your rarest and newest finds, your calls and the day you started.',
+    'Fixed: badges and trophies on your profile sit side by side.',
+  ] },
   { v: '1.9.9.1.3', date: '28 Nov 2026', notes: [
     'New: your explorer profile. Click your star at the top of the page to see your newest and rarest finds, what to chase next, and how far along each collection is.',
     'New: your badges and showcase trophies now live on your profile, and the top of the page shows how far along you are.',

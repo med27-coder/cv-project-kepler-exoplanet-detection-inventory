@@ -122,6 +122,10 @@
   // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
   // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
   const HISTORY = [
+    { v: '1.9.9.1.4', date: '28 Nov 2026', notes: [
+      'New: the explorer card. Your profile shows it, and it downloads bigger, with your rarest and newest finds, your calls and the day you started.',
+      'Fixed: badges and trophies on your profile sit side by side.',
+    ] },
     { v: '1.9.9.1.3', date: '28 Nov 2026', notes: [
       'New: your explorer profile. Click your star at the top of the page to see your newest and rarest finds, what to chase next, and how far along each collection is.',
       'New: your badges and showcase trophies now live on your profile, and the top of the page shows how far along you are.',
@@ -4960,7 +4964,7 @@
           <ol class="ladder" aria-label="The life of your star">${STAGES.map((st, k) => `<li title="${esc(st.name)}: ${
             Number.isFinite(st.at) ? `${st.at} achievements` : 'TRUE STAR GAZER'}"><canvas width="16" height="16" data-stage="${k}" data-locked="${k > i ? 1 : 0}"></canvas></li>`).join('')}</ol></div>
       </div>
-      <p><button type="button" class="ghost" id="share-card">DOWNLOAD MY STAR CARD</button></p>
+      <p><button type="button" class="ghost" id="share-card">DOWNLOAD MY EXPLORER CARD</button></p>
       <h3 class="facts-title">BADGES <span class="ach-count">${badges.length} / ${Object.keys(BADGES).length}</span></h3>
       <ul class="badge-shelf">${Object.entries(BADGES).map(([g, b]) => `<li class="${badges.includes(g) ? 'on' : ''}">
         <canvas width="16" height="16" data-badge="${esc(g)}" data-locked="${badges.includes(g) ? 0 : 1}" aria-hidden="true"></canvas>
@@ -6493,7 +6497,7 @@
 
   // ---------------------------------------------------------------- connecting the pieces
   // A daily mystery star (a riddle built from a real system's data, the same for everyone on a given day),
-  // "what's new" after each monthly data refresh, and a share card: your emblem, badges and stats as one
+  // "what's new" after each monthly data refresh, and the explorer card: your emblem, badges and stats as one
   // pixel picture to download. (Calls on the next-planets list: callCell, 48b-predictions.js.)
   const pad2 = n => String(n).padStart(2, '0');
   const localDay = (d = new Date()) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
@@ -6554,37 +6558,56 @@
     }
   }
 
-  // ---- share card: a 240 x 135 pixel picture, saved at 4x
-  function shareCard() {
-    const W = 240, H = 135, c = document.createElement('canvas');
+  // ---- the explorer card (star card 2, docs/plans/EXPLORER_JOURNEY.md D): a 320 x 180 pixel picture, saved at 4x.
+  // The rank, the progress, the rarest and newest finds, the record and the start date, the badges and showcase.
+  // Only what the player has found: secrets appear only once earned. Card text uses the canvas font's letters only.
+  const cardText = t => String(t).toUpperCase().replace(/[^A-Z0-9 .\-/?%:,]/g, '');
+  function explorerCard() {
+    const W = 320, H = 180, c = document.createElement('canvas');
     c.width = W; c.height = H;
-    const ctx = c.getContext('2d'), i = rankIndex();
+    const ctx = c.getContext('2d'), i = rankIndex(), st = profileStatus(), s = predictionStats();
+    const n = st.earned, total = ACHIEVEMENTS.length, pct = Math.round(100 * n / total);
     ctx.fillStyle = '#070b1a';
     ctx.fillRect(0, 0, W, H);
-    for (let k = 0; k < 90; k++) { ctx.fillStyle = k % 7 ? '#1e2550' : '#4a5590'; ctx.fillRect(Math.floor(hash('sc' + k) * W), Math.floor(hash('sd' + k) * H), 1, 1); }
+    for (let k = 0; k < 120; k++) { ctx.fillStyle = k % 7 ? '#1e2550' : '#4a5590'; ctx.fillRect(Math.floor(hash('sc' + k) * W), Math.floor(hash('sd' + k) * H), 1, 1); }
     ctx.fillStyle = '#ffd34d';
     ctx.fillRect(0, 0, W, 1); ctx.fillRect(0, H - 1, W, 1); ctx.fillRect(0, 0, 1, H); ctx.fillRect(W - 1, 0, 1, H);
-    pixelText(ctx, 'KEPLER STAR MAP', 8, 7, '#ffd34d');
-    drawArt(ctx, rankArt(i), 8, 18, 3, 1);   // the emblem, 48 x 48
-    const n = ACHIEVEMENTS.filter(a => progress.ach[a.id]).length, s = predictionStats();
-    const lines = [[`MY STAR: ${rankName(i)}`, '#ffd34d'], [`${n} / ${ACHIEVEMENTS.length} ACHIEVEMENTS`, '#c8d0ff'],
-                   [`${EGGS.filter(e => progress.eggs[e.id]).length} / ${EGGS.length} EASTER EGGS`, '#c8d0ff'],
-                   [`${fmt(gazeCount())} / ${fmt(STARS.length)} STAR SYSTEMS SEEN`, '#c8d0ff'],
-                   [`${s.right} RIGHT CALLS OF ${s.right + s.wrong} SETTLED`, '#c8d0ff']];
-    lines.forEach(([text, col], k) => pixelText(ctx, text, 64, 22 + k * 9, col));
-    const badges = earnedBadges();
-    badges.forEach((g, k) => drawArt(ctx, BADGES[g].art, 8 + k * 18, 74, 1, 1));
-    progress.showcase.filter(id => progress.ach[id]).forEach((id, k) => drawArt(ctx, trophyFor(ACH.get(id)), 8 + k * 18, 96, 1, 1));
-    pixelText(ctx, localDay(), W - 8 - textWidth(localDay()), H - 10, '#5a6a8a');
+    ctx.fillStyle = '#2a3366';
+    ctx.fillRect(1, 16, W - 2, 1);
+    pixelText(ctx, 'KEPLER STAR MAP', 8, 6, '#ffd34d');
+    pixelText(ctx, 'EXPLORER CARD', W - 8 - textWidth('EXPLORER CARD'), 6, '#8a96c8');
+    drawArt(ctx, rankArt(i), 8, 24, 3, 1);   // the emblem, 48 x 48
+    const x = 66, line = (text, y, col = '#c8d0ff') => pixelText(ctx, cardText(text), x, y, col);
+    line(rankName(i) + (progress.ach['star-gazer'] ? ' - STAR GAZER' : ''), 25, '#ffd34d');
+    line(`${n} / ${total} ACHIEVEMENTS - ${pct}%`, 35);
+    ctx.fillStyle = '#2a3366'; ctx.fillRect(x, 43, 160, 3);
+    ctx.fillStyle = '#ffd34d'; ctx.fillRect(x, 43, Math.round(160 * n / total), 3);
+    const next = nextStage();
+    if (next) line(`NEXT: ${next.stage.name} IN ${next.left} MORE`, 51, '#8a96c8');
+    line(`RAREST: ${st.rarest ? st.rarest.title : 'NONE YET'}`, 63);
+    line(`NEWEST: ${st.newest ? st.newest.title : 'NONE YET'}`, 72);
+    line(`EASTER EGGS: ${EGGS.filter(e => progress.eggs[e.id]).length} / ${EGGS.length}`, 84);
+    line(`STAR SYSTEMS SEEN: ${fmt(gazeCount())} / ${fmt(STARS.length)}`, 93);
+    line(`CALLS: ${s.right} RIGHT OF ${s.right + s.wrong} SETTLED${s.waiting ? `, ${s.waiting} WAITING` : ''}`, 102);
+    line(`EXPLORING SINCE ${st.since ? niceDate(st.since) : niceDate(localDay())}`, 111);
+    const badges = earnedBadges(), shown = progress.showcase.filter(id => progress.ach[id]);
+    if (badges.length) pixelText(ctx, 'BADGES', 8, 124, '#8a96c8');
+    badges.forEach((g, k) => drawArt(ctx, BADGES[g].art, 8 + k * 18, 131, 1, 1));
+    if (shown.length) pixelText(ctx, 'SHOWCASE', W - 8 - textWidth('SHOWCASE'), 124, '#8a96c8');
+    shown.forEach((id, k) => drawArt(ctx, trophyFor(ACH.get(id)), W - 8 - 16 - k * 18, 131, 1, 1));
+    pixelText(ctx, cardText(niceDate(localDay())), W - 8 - textWidth(cardText(niceDate(localDay()))), H - 10, '#5a6a8a');
     pixelText(ctx, 'MED27-CODER.GITHUB.IO', 8, H - 10, '#5a6a8a');
-    const big = document.createElement('canvas');
-    big.width = W * 4; big.height = H * 4;
+    return c;
+  }
+  function shareCard() {   // DOWNLOAD MY EXPLORER CARD
+    const c = explorerCard(), big = document.createElement('canvas');
+    big.width = c.width * 4; big.height = c.height * 4;
     const b = big.getContext('2d');
     b.imageSmoothingEnabled = false;
-    b.drawImage(c, 0, 0, W * 4, H * 4);
+    b.drawImage(c, 0, 0, big.width, big.height);
     const a = document.createElement('a');
     a.href = big.toDataURL('image/png');
-    a.download = `kepler-star-map-card-${localDay()}.png`;
+    a.download = `kepler-explorer-card-${localDay()}.png`;
     a.click();
   }
 
@@ -7048,7 +7071,7 @@
       </div>
       <div class="dash" aria-label="Your journey">
         ${tile(String(progress.systems.length), 'SYSTEMS OPENED')}
-        ${tile(`${seenStars.size} / ${gazeTotal()}`, 'STARS SEEN')}
+        ${tile(`${fmt(gazeCount())} / ${fmt(gazeTotal())}`, 'STARS SEEN')}
         ${tile(ps.calls ? `${ps.right} / ${ps.right + ps.wrong}` : '0', ps.calls ? `CALLS RIGHT · ${ps.waiting} WAITING` : 'CALLS MADE')}
         ${tile(st.since ? niceDate(st.since) : 'TODAY', 'EXPLORING SINCE')}
       </div>
@@ -7062,7 +7085,10 @@
         ? badges.map(g => `<canvas width="16" height="16" data-badge="${esc(g)}" title="${esc(BADGES[g].name)}"></canvas>`).join('')
           + showcase.map(id => `<canvas width="16" height="16" data-trophy="${esc(id)}" title="${esc(ACH.get(id)?.title || '')}"></canvas>`).join('')
         : '<span class="status">A badge comes with every achievement of a group; pick showcase trophies in the collection.</span>'}</p>
+      <h3 class="profile-h">EXPLORER CARD</h3>
+      <div class="profile-card"></div>
       <p class="profile-links">
+        <button type="button" class="ghost" id="profile-card-dl">DOWNLOAD MY EXPLORER CARD</button>
         <button type="button" class="ghost" data-go="ach">VIEW COLLECTION</button>
         ${LOG_PREVIEW ? '<button type="button" class="ghost" data-go="log">CAPTAIN\'S LOG</button>' : ''}
         <button type="button" class="ghost" data-go="pred">PREDICTIONS</button></p>
@@ -7075,6 +7101,11 @@
       tab.focus();
       showTab(b.dataset.go);
     }));
+    const card = explorerCard();   // 49d-connect.js
+    card.setAttribute('role', 'img');
+    card.setAttribute('aria-label', 'Your explorer card, as it downloads');
+    pane.querySelector('.profile-card').append(card);
+    pane.querySelector('#profile-card-dl').addEventListener('click', shareCard);
     paintRankArt(pane);
   }
 
