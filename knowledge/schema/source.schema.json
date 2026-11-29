@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source.schema.json",
+  "title": "A knowledge source (KF-002)",
+  "description": "Every fact names one of these. trust_level follows the evidence hierarchy: auto (NASA, Kepler archive, official mission data, values computed from them), review (papers, ESA, JPL: a person reads it before a fact is approved), suggestion (forums, community, players: ideas for the queue, never a fact's source).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "source_name", "source_type", "source_url", "trust_level", "last_reviewed", "status"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "source_name": {"type": "string", "minLength": 1},
+    "source_type": {"enum": ["nasa-archive", "kepler-archive", "mission-data", "computed", "model", "paper", "esa", "jpl",
+                             "forum", "community", "user"]},
+    "source_url": {"type": ["string", "null"], "pattern": "^https://"},
+    "reference": {"type": "string", "description": "a paper's citation, when there is one"},
+    "trust_level": {"enum": ["auto", "review", "suggestion"]},
+    "last_reviewed": {"type": ["string", "null"], "format": "date"},
+    "status": {"enum": ["active", "deprecated", "superseded", "archived"]},
+    "superseded_by": {"type": "string"},
+    "notes": {"type": "string"}
+  }
+}

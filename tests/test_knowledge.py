@@ -51,17 +51,15 @@ def test_the_generated_block(enrich):
     assert '- Other b' in block and 'Sunny c' not in block
 
 
-def test_writing_a_world_keeps_the_reviewed_text(enrich, tmp_path):
+def test_writing_a_world_starts_an_empty_record_and_never_overwrites(enrich, tmp_path):
     every = enrich.worlds({'Sunny': {**SUN_LIKE, 'planets': [planet('Sunny b', 1.0, 1.0, 365.25, sma=1.0)]}})
-    path = enrich.write_world(every[0], every, folder=tmp_path, template=enrich.TEMPLATE)
-    assert path.name == 'sunny-b.md'
-    text = path.read_text(encoding='utf-8')
-    assert text.startswith('# Sunny b') and 'Earth-size' in text and '{{' not in text
-    path.write_text(text.replace('(One or two sentences', 'A reviewed summary. (One or two sentences'), encoding='utf-8')
-    every[0]['radius'] = 1.6                                                 # NASA revises the radius
-    text = enrich.write_world(every[0], every, folder=tmp_path, template=enrich.TEMPLATE).read_text(encoding='utf-8')
-    assert 'A reviewed summary.' in text and 'super-Earth' in text and 'Earth-size (' not in text
-    assert text.count(enrich.START) == 1
+    path = enrich.write_world(every[0], folder=tmp_path)
+    assert path.name == 'sunny-b.json'
+    doc = json.loads(path.read_text(encoding='utf-8'))
+    assert doc['planetId'] == 'Sunny b' and doc['summary'] == [] and doc['reviewStatus'] == 'draft'
+    path.write_text('{"reviewed": "by a person"}', encoding='utf-8')
+    enrich.write_world(every[0], folder=tmp_path)
+    assert path.read_text(encoding='utf-8') == '{"reviewed": "by a person"}'
 
 
 def test_it_reads_the_maps_detail_files(enrich, tmp_path):

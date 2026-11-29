@@ -1,0 +1,74 @@
+[
+  {
+    "id": "nasa-exoplanet-archive",
+    "source_name": "NASA Exoplanet Archive",
+    "source_type": "nasa-archive",
+    "source_url": "https://exoplanetarchive.ipac.caltech.edu/",
+    "trust_level": "auto",
+    "last_reviewed": "2026-11-28",
+    "status": "active",
+    "notes": "The map's planet values, statuses and discovery years (the KOI, pscomppars and keplernames tables), brought by the monthly data refresh."
+  },
+  {
+    "id": "kepler-koi-cumulative",
+    "source_name": "Kepler Objects of Interest, cumulative table (NASA Exoplanet Archive)",
+    "source_type": "kepler-archive",
+    "source_url": "https://exoplanetarchive.ipac.caltech.edu/docs/data.html",
+    "trust_level": "auto",
+    "last_reviewed": "2026-11-28",
+    "status": "active",
+    "notes": "Every Kepler candidate, its disposition and NASA's own vetting score."
+  },
+  {
+    "id": "map-computed",
+    "source_name": "Values the map computes from NASA's (scripts/starmap/export_starmap.py)",
+    "source_type": "computed",
+    "source_url": null,
+    "trust_level": "auto",
+    "last_reviewed": "2026-11-28",
+    "status": "active",
+    "notes": "Arithmetic on tier 1 values only, for example the habitable-zone approximation. Never a claim beyond the numbers."
+  },
+  {
+    "id": "star-gazer-v3",
+    "source_name": "Star Gazer V3, the project's adopted model (docs/star-gazer/AUDIT_V3.md)",
+    "source_type": "model",
+    "source_url": null,
+    "trust_level": "auto",
+    "last_reviewed": "2026-11-28",
+    "status": "active",
+    "notes": "Its score for a candidate is the model's output, recorded as such; it is never a claim about the world itself."
+  },
+  {
+    "id": "colossus",
+    "source_name": "Colossus 2, the giant-planet specialist, not adopted (docs/star-gazer/V4B_RESULTS.md)",
+    "source_type": "model",
+    "source_url": null,
+    "trust_level": "auto",
+    "last_reviewed": "2026-11-28",
+    "status": "active",
+    "notes": "Experimental. Its score is the model's output on giant candidates (threshold 0.5, as registered)."
+  },
+  {
+    "id": "batalha-2013",
+    "source_name": "Batalha et al. 2013, Planetary candidates observed by Kepler III",
+    "source_type": "paper",
+    "source_url": "https://doi.org/10.1088/0067-0049/204/2/24",
+    "reference": "Batalha N. M. et al. 2013, ApJS 204, 24",
+    "trust_level": "review",
+    "last_reviewed": null,
+    "status": "active",
+    "notes": "Kepler's size classes (Earth-size below 1.25, super-Earth below 2, Neptune-size below 6, Jupiter-size below 15 Earth radii)."
+  },
+  {
+    "id": "schulze-makuch-2011",
+    "source_name": "Schulze-Makuch et al. 2011, A two-tiered approach to assessing the habitability of exoplanets",
+    "source_type": "paper",
+    "source_url": "https://doi.org/10.1089/ast.2010.0592",
+    "reference": "Schulze-Makuch D. et al. 2011, Astrobiology 11, 1041",
+    "trust_level": "review",
+    "last_reviewed": null,
+    "status": "active",
+    "notes": "The Earth Similarity Index formula (radius and starlight). A similarity score, not a habitability claim."
+  }
+]

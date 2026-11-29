@@ -12,9 +12,17 @@ still open. (Merged into `main` in October 2026.)
    [EXPLORER_JOURNEY.md](EXPLORER_JOURNEY.md) (13), [PLATFORM_HARDENING.md](PLATFORM_HARDENING.md) (14),
    [ACCOUNTS_AND_ACCESS.md](ACCOUNTS_AND_ACCESS.md) (12); overnight: the Platform queue in
    [LOOP_BACKLOG.md](LOOP_BACKLOG.md).
-3. **Knowledge** (next): knowledge freshness with an evidence hierarchy, the Researcher's Journal, Star Gazer and
+3. **Knowledge** (now): knowledge freshness with an evidence hierarchy, the Researcher's Journal, Star Gazer and
    Colossus as the observatory's researchers, the debates, Universe Enrichment.
-   [KNOWLEDGE_AND_RESEARCHERS.md](KNOWLEDGE_AND_RESEARCHERS.md) (15).
+   [KNOWLEDGE_AND_RESEARCHERS.md](KNOWLEDGE_AND_RESEARCHERS.md) (15), [KNOWLEDGE_FOUNDATIONS.md](KNOWLEDGE_FOUNDATIONS.md) (16).
+
+**Milestone names (28 November 2026; names, not version numbers):** Explorer Identity (done in v1.9.9.2 and
+v1.9.9.2.1) -> **2.9.9.4 Knowledge Foundations** (now) -> 2.9.9.5 Star Gazer Lab (beta) -> 3.0 The Living
+Observatory. **Decision:** Knowledge Foundations precede Star Gazer Lab, because the knowledge schema, the
+Researcher Journal, provenance, the similar-worlds engine, Star Gazer's notes and Colossus's analysis must exist
+before observations can be integrated cleanly. After it: the **Universe Enrichment Campaign**, every world telling
+its story (summary, discovery story, importance, facts, timeline, notes, sources, revision history), one reviewed
+world at a time.
 
 The three layers they build: **the universe** (stars, planets, discoveries), **the explorer** (their journey) and
 **the researchers** (Star Gazer, Colossus, later the Archivist).
@@ -38,7 +46,8 @@ The three layers they build: **the universe** (stars, planets, discoveries), **t
 | 12 | [ACCOUNTS_AND_ACCESS.md](ACCOUNTS_AND_ACCESS.md): accounts and access (IAM): log in with a proxy account and your progress loads in any browser; roles (visitor, player, tester, owner); a landing page with sign up; Supabase chosen | decisions taken (17 Nov: the suggested answers); **step 1 built, local only**: the database (Supabase) with 52 tests, run in CI; the catalog of achievement and easter-egg ids; pilots renamed explorers (28 Nov); the owner's script (tester accounts, backup, restore); the threat model and go-online checklist ([THREAT_MODEL.md](../star-map/THREAT_MODEL.md)) | sign up / sign in / sync in the page: **needs a choice** (the page's security policy must allow the Supabase address) |
 | 13 | [EXPLORER_JOURNEY.md](EXPLORER_JOURNEY.md): the explorer's journey (from the user's roadmap notes): keep the game as it is; add versioned saves, a Captain's Log and a prediction dashboard (no account needed), an explorer profile and card, the Explorer Registry (the accounts), Star Gazer's contextual notes, long-term achievement families | **partly built** (27-28 Nov): versioned saves, the Explorer Archive, the prediction dashboard (live); Captain's Log (preview, `?log`); structured transmissions | the explorer profile (D2) **live** in v1.9.9.1.3, the explorer card (star card 2) in v1.9.9.1.4; the favourite world waits for a choice |
 | 14 | [PLATFORM_HARDENING.md](PLATFORM_HARDENING.md): the platform (from the user's overnight note): landing page second version, Explorer Registry UX, the security checklist against what exists, email vs the no-email decision, architecture, a safe overnight queue (LOOP_BACKLOG.md) | **overnight queue done** (27-28 Nov): landing v2 (preview, `?landing`), the database tests in CI, the threat model | going online: the checklist in THREAT_MODEL.md, when the user decides |
-| 15 | [KNOWLEDGE_AND_RESEARCHERS.md](KNOWLEDGE_AND_RESEARCHERS.md): knowledge freshness with an evidence hierarchy (NASA changes data, papers need review, forums only suggest), a review queue in the repository, a knowledge report in the monthly refresh; Star Gazer and Colossus as the observatory's researchers, speaking only from real data; ASK STAR GAZER as a menu, then guarded conversations; the debates; the Researcher's Journal; Universe Enrichment | frameworks built (28 Nov): `knowledge/` with `scripts/knowledge/enrich.py`, and the knowledge report in the monthly refresh; decisions taken: 1 hybrid (generated, a person merges) and 2 forums later (28 Nov), 4 menu first | **decisions 3, 5** open; then the first reviewed worlds |
+| 15 | [KNOWLEDGE_AND_RESEARCHERS.md](KNOWLEDGE_AND_RESEARCHERS.md): knowledge freshness with an evidence hierarchy (NASA changes data, papers need review, forums only suggest), a review queue in the repository, a knowledge report in the monthly refresh; Star Gazer and Colossus as the observatory's researchers, speaking only from real data; ASK STAR GAZER as a menu, then guarded conversations; the debates; the Researcher's Journal; Universe Enrichment | frameworks built (28 Nov): `knowledge/` (now Knowledge Foundations, 16), and the knowledge report in the monthly refresh; decisions taken: 1 hybrid (generated, a person merges) and 2 forums later (28 Nov), 4 menu first | **decisions 3, 5** open; then the first reviewed worlds |
+| 16 | [KNOWLEDGE_FOUNDATIONS.md](KNOWLEDGE_FOUNDATIONS.md): the knowledge schema, provenance, review queue, Researcher Journal, debates, similar worlds, significance, Star Gazer's notes and Colossus's analysis for every world (KF-001 to KF-014), with a run that validates and rolls back | **Sprints 1 and 2 built** on the branch `knowledge-foundations` (29 Nov): KF-001 to KF-009 | merge when the user approves; then KF-010 to KF-014 and the first reviewed worlds |
 | - | [BADGES_AND_ICONS.md](BADGES_AND_ICONS.md) | done (October 2026) | - |
 | - | [TATOOINE_AND_PROPHET.md](TATOOINE_AND_PROPHET.md) | done (October 2026) | - |
 

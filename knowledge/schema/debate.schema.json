@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "debate.schema.json",
+  "title": "A research debate (KF-005)",
+  "description": "A candidate on which Star Gazer and Colossus make different calls. NASA's ruling settles it; nothing else does.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "entity_id", "star_gazer_position", "colossus_position", "winner", "resolved", "resolved_at",
+               "source_id"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^D-[a-z0-9-]+$"},
+    "entity_id": {"type": "string", "minLength": 1},
+    "star_gazer_position": {"$ref": "#/$defs/position"},
+    "colossus_position": {"$ref": "#/$defs/position"},
+    "winner": {"enum": ["star-gazer", "colossus", null]},
+    "resolved": {"type": "boolean"},
+    "resolved_at": {"type": ["string", "null"], "format": "date"},
+    "ruling": {"enum": ["confirmed", "false positive", null]},
+    "source_id": {"type": "string"}
+  },
+  "$defs": {
+    "position": {"type": "object", "additionalProperties": false, "required": ["call", "score"],
+                 "properties": {"call": {"enum": ["planet", "not a planet"]},
+                                "score": {"type": "number", "minimum": 0, "maximum": 1}}}
+  }
+}

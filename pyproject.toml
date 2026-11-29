@@ -30,7 +30,7 @@ venvPath = "."
 venv = ".venv"
 include = ["src", "scripts", "tests", "app.py"]
 exclude = ["**/__pycache__", "build", "data", "models", "results", "web"]
-extraPaths = ["src", "scripts/starmap", "scripts/pipeline", "scripts/experiments", "scripts/tools", "scripts/data"]
+extraPaths = ["src", "scripts/starmap", "scripts/pipeline", "scripts/experiments", "scripts/tools", "scripts/data", "scripts/knowledge"]
 typeCheckingMode = "basic"
 # Quiet the checks that mostly flag pandas / TensorFlow typing (mypy already accepts this code), keep the rest.
 reportOptionalMemberAccess = false

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "journal.schema.json",
+  "title": "A Researcher Journal entry (KF-004)",
+  "description": "The scientists' history, not the explorer's. Every entry comes from a real change in the data. published is true only when the source is auto-trusted (NASA or computed from it); anything else waits for review.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "entry_type", "researcher", "entity_type", "entity_id", "title", "summary", "source_id",
+               "confidence", "created_at", "published"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^J-[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+$"},
+    "entry_type": {"enum": ["NASA_UPDATE", "DISCOVERY", "RECLASSIFICATION", "PREDICTION_SETTLEMENT", "KNOWLEDGE_REVISION",
+                            "STAR_GAZER_REVIEW", "COLOSSUS_REVIEW", "SCIENTIFIC_AUDIT"]},
+    "researcher": {"enum": ["star-gazer", "colossus", "archivist"]},
+    "entity_type": {"enum": ["planet", "candidate", "system", "star", "knowledge"]},
+    "entity_id": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "summary": {"type": "string", "minLength": 1},
+    "details": {"type": "object"},
+    "source_id": {"type": "string"},
+    "confidence": {"enum": ["high", "medium", "low"]},
+    "created_at": {"type": "string", "format": "date"},
+    "published": {"type": "boolean"},
+    "status": {"enum": ["active", "superseded", "archived"]}
+  }
+}

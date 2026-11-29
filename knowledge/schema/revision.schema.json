@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "revision.schema.json",
+  "title": "A revision (KF-012)",
+  "description": "What changed, when, why and from which source, as before and after. Approved knowledge is never overwritten: a change to it is a proposed revision that a person applies or rejects. NASA's own values (auto-trusted) are recorded as applied.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "entity_id", "field", "before", "after", "date", "why", "source_id", "status"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^R-[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+$"},
+    "entity_id": {"type": "string", "minLength": 1},
+    "field": {"type": "string", "minLength": 1},
+    "before": {},
+    "after": {},
+    "date": {"type": "string", "format": "date"},
+    "why": {"type": "string", "minLength": 1},
+    "source_id": {"type": "string"},
+    "status": {"enum": ["proposed", "applied", "rejected"]}
+  }
+}

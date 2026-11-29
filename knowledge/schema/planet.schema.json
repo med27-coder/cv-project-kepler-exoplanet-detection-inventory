@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "planet.schema.json",
+  "title": "PlanetKnowledge (KF-001)",
+  "description": "One record shape for every world. A file in knowledge/planet-knowledge/ holds the reviewed sections (facts with provenance). The generated parts (similarWorlds, significance, starGazerNotes.generated, colossusNotes.generated) are computed by scripts/knowledge/run_foundations.py into knowledge/generated/ and joined by kb.compose(); they are never written by hand. Facts are never deleted: they move to deprecated, superseded or archived.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["planetId", "system", "summary", "discoveryStory", "scientificImportance", "interestingFacts",
+               "researchTimeline", "starGazerNotes", "colossusNotes", "sources", "confidenceScore", "reviewStatus",
+               "lastReviewed", "revisionCount"],
+  "properties": {
+    "planetId": {"type": "string", "minLength": 1, "description": "the planet's name as the map shows it"},
+    "system": {"type": "string", "minLength": 1},
+    "summary": {"$ref": "#/$defs/facts"},
+    "discoveryStory": {"$ref": "#/$defs/facts"},
+    "scientificImportance": {"$ref": "#/$defs/facts"},
+    "interestingFacts": {"$ref": "#/$defs/facts"},
+    "researchTimeline": {"$ref": "#/$defs/facts"},
+    "starGazerNotes": {"$ref": "#/$defs/facts"},
+    "colossusNotes": {"$ref": "#/$defs/facts"},
+    "similarWorlds": {"type": "object", "description": "generated: {category: [planet names]}",
+                      "additionalProperties": {"type": "array", "items": {"type": "string"}}},
+    "significance": {"type": "object", "description": "generated: {score, classification, reason, all}"},
+    "generatedNotes": {"type": "object", "description": "generated: Star Gazer's and Colossus's computed notes"},
+    "sources": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "confidenceScore": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+    "reviewStatus": {"enum": ["draft", "reviewed"]},
+    "lastReviewed": {"type": ["string", "null"], "format": "date"},
+    "revisionCount": {"type": "integer", "minimum": 0}
+  },
+  "$defs": {
+    "facts": {"type": "array", "items": {"$ref": "#/$defs/fact"}},
+    "fact": {
+      "description": "KF-002: never a fact alone; always its source, confidence and review status.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "fact", "source_id", "confidence", "review_status", "added_date", "last_reviewed"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^F-[a-z0-9-]+-[0-9]+$"},
+        "fact": {"type": "string", "minLength": 1},
+        "source_id": {"type": "string"},
+        "confidence": {"enum": ["high", "medium", "low"]},
+        "review_status": {"enum": ["pending", "approved", "rejected", "needs-research", "deprecated", "superseded",
+                                   "archived"]},
+        "added_date": {"type": "string", "format": "date"},
+        "last_reviewed": {"type": ["string", "null"], "format": "date"},
+        "date": {"type": "string", "format": "date", "description": "for researchTimeline: when it happened"},
+        "tag": {"enum": ["famous", "landmark"]},
+        "superseded_by": {"type": "string"}
+      }
+    }
+  }
+}

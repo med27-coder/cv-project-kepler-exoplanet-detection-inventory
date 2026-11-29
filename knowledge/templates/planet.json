@@ -1,0 +1,26 @@
+{
+  "colossusNotes": [],
+  "confidenceScore": null,
+  "discoveryStory": [],
+  "interestingFacts": [],
+  "lastReviewed": null,
+  "planetId": "{{planetId}}",
+  "researchTimeline": [],
+  "reviewStatus": "draft",
+  "revisionCount": 0,
+  "scientificImportance": [],
+  "sources": [],
+  "starGazerNotes": [],
+  "summary": [
+    {
+      "added_date": "YYYY-MM-DD",
+      "confidence": "high | medium | low",
+      "fact": "(one sentence a curious player reads in ten seconds)",
+      "id": "F-{{slug}}-1",
+      "last_reviewed": null,
+      "review_status": "pending",
+      "source_id": "(an id from sources/registry.json)"
+    }
+  ],
+  "system": "{{system}}"
+}

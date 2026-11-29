@@ -41,10 +41,11 @@
 1. [Overview](#overview): the problem, the solution and how it works
 2. [Results across versions](#results-across-versions): metrics, ablation, cross-validation, explainability, candidates
 3. [The Kepler Star Map](#the-kepler-star-map): the pixel-art site and its game
-4. [Technical details](#technical-approach): approach, dataset, model architecture, data sources
-5. [How to run](#how-to-run-vs-code), [repository structure](#repository-structure)
-6. [Security](#security), [licence and terms of use](#licence-and-terms-of-use)
-7. [Course record](#course-record): plan vs. implementation, weekly log, risks, AI usage
+4. [The next mission](#the-next-mission-from-a-classifier-to-a-living-observatory): knowledge about every world, with its sources
+5. [Technical details](#technical-approach): approach, dataset, model architecture, data sources
+6. [How to run](#how-to-run-vs-code), [repository structure](#repository-structure)
+7. [Security](#security), [licence and terms of use](#licence-and-terms-of-use)
+8. [Course record](#course-record): plan vs. implementation, weekly log, risks, AI usage
 
 
 ---
@@ -244,6 +245,51 @@ Roadmap: [docs/star-map/STARMAP_PLAN.md](docs/star-map/STARMAP_PLAN.md). The gam
 
 ---
 
+## The next mission: from a classifier to a living observatory
+
+Star Gazer started as one question, "is this Kepler signal a planet?", and the star map turned its answers into a
+place to explore. The next mission is for the project to keep **learning about the worlds themselves**, not only
+to improve the models: every world on the map should eventually tell its story, with every fact traceable to
+where it came from. The rule that makes this safe: **NASA changes the data; everything else is reviewed by a
+person; nothing is invented.**
+
+**What already runs:**
+- **NASA freshness.** A monthly workflow (`.github/workflows/data-refresh.yml`) pulls the NASA Exoplanet Archive
+  again and opens a pull request with a knowledge report: new rulings on candidates (and whether Star Gazer had
+  called them right), new confirmations and systems, objects no longer in the data and values that changed by more
+  than 5% (`scripts/knowledge/knowledge_report.py`). A person reviews and merges it.
+- **Knowledge Foundations** (`knowledge/`, `scripts/knowledge/`): one record shape for every world
+  (`knowledge/schema/`), a source registry with trust levels (NASA and values computed from it are trusted;
+  papers need a person's review; forums and player suggestions are only ever ideas), and a validator that refuses
+  any fact without its source, confidence and review status. One run (`run_foundations.py`) computes, for all
+  4,811 planets and candidates on the map, in a few seconds:
+  - the most similar confirmed worlds by radius, orbit, temperature, mass and star type, and overall;
+  - why a world matters, as scored classes with the computed reason (Earth analog by the Earth Similarity Index,
+    historic discovery, rare giant, unusual orbit, interesting candidate): 952 worlds have one today;
+  - Star Gazer's notes (explorer, science, discovery, its own call) and Colossus's reviews of giant worlds and
+    unusual systems (910), written only from the numbers and the models' scores;
+  - the Researcher Journal (NASA's rulings and each model's settled predictions, append only) and the debates
+    where the two models disagree on a candidate (51 open, settled only by NASA's ruling).
+
+  It snapshots the reviewed knowledge first, validates everything, and rolls back with a failure report if
+  anything is wrong; it never commits, publishes or touches player progress. No reviewed facts have been written
+  yet: that is the next step, one world at a time.
+
+**What is planned** ([docs/plans/README.md](docs/plans/README.md), milestone names, not version numbers):
+- **Universe Enrichment:** each world's summary, discovery story, scientific importance, interesting facts and
+  research timeline, written from NASA pages and peer-reviewed papers, each fact with its source, and shown on
+  the world's card in the map.
+- **Knowledge reports, audits and revision history:** a monthly report of what changed in the Kepler universe,
+  an audit of the map's data against NASA's, and the before and after of every change, kept forever.
+- **Star Gazer Lab (beta):** analyse a photo of the night sky in the browser (the photo never leaves your device)
+  and suggest the bright stars and patterns it may show, with confidence scores and never a discovery claim.
+- **The Living Observatory:** the map, the researchers and the players' own journeys growing together as NASA's
+  data grows.
+
+Details: [docs/plans/KNOWLEDGE_FOUNDATIONS.md](docs/plans/KNOWLEDGE_FOUNDATIONS.md) and [knowledge/README.md](knowledge/README.md).
+
+---
+
 ## Technical Approach
 
 | Field | V1 – V2 | V3 Star Gazer |
@@ -434,12 +480,14 @@ cv-project-kepler-exoplanet-detection-inventory/
 │   ├── pipeline/                 ← V3: build views, train, cross-validate, score candidates, scoreboard (run_pipeline.py runs them all)
 │   ├── starmap/                  ← Star map data and art: export (NASA tables), sky backdrop, spacecraft, Earth map, reference photos, pixel-art exports
 │   ├── experiments/              ← Ablations, TESS transfer, error analysis, the cross-version chart
+│   ├── knowledge/                ← Knowledge Foundations: similar worlds, significance, researchers' notes, journal, debates (run_foundations.py)
 │   ├── data/                     ← Extra datasets, NASA schema check, Colab import
 │   └── tools/                    ← Encrypted model (secure_artifacts.py), hash-locked dependencies, Hugging Face demo
 ├── notebooks/
 │   ├── Exoplanet_Detection_V3_StarGazer.ipynb  ← Current notebook (V3)
 │   ├── Exoplanet_Detection_V2.ipynb            ← V2 notebook (VS Code)
 │   └── archive_colab/                          ← Original Colab notebooks (V1, V1.5, V2 draft, exploration), unchanged
+├── knowledge/                    ← What the map knows about each world: schemas, sources, reviewed records, generated comparisons, journal
 ├── web/                          ← Pixel star map (static site, deployed by .github/workflows/pages.yml)
 ├── pixel-art/                    ← The map's sprites enlarged (solar-system/, spacecraft/, icons/), concept art (emblems/, concepts/), official reference photos (references/)
 ├── tests/                        ← pytest suite (run on every push by .github/workflows/tests.yml)
