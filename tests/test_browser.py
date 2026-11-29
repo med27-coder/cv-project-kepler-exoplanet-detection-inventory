@@ -559,6 +559,21 @@ def test_captains_log(browser, site):
     assert not errors, errors
 
 
+def test_captains_log_milestones(browser, site):
+    """The 10th call is a milestone, dated by the call itself."""
+    errors = []
+    page = open_page(browser, site, errors)
+    calls = {f'K{k:05d}.01': ['planet', f'2026-10-{k + 1:02d}', 'planet', ''] for k in range(1, 11)}
+    page.evaluate("s => localStorage.setItem('starmap.progress.v1', JSON.stringify(s))", {'toured': True, 'calls': calls})
+    page.reload()
+    page.click('#open-gallery')
+    page.click('#tab-log')
+    entry = page.locator('#pane-log .log-entry', has_text='10 CALLS MADE')
+    assert entry.count() == 1 and '11 Oct 2026' in entry.inner_text()
+    assert page.locator('#pane-log .log-entry', has_text='50 CALLS MADE').count() == 0
+    assert not errors, errors
+
+
 def test_explorer_profile(browser, site):
     """The rank opens the explorer profile: status first, a bar per group, unfound secrets only as '+ ?'."""
     errors = []

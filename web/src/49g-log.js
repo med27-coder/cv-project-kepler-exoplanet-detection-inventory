@@ -26,6 +26,13 @@ function logEntries() {   // [{ date, kind, title, text, first }], newest first
                  firsts: o.state === 'right' ? ['settled', 'right'] : ['settled'] });
     }
   }
+  // milestones that the saved dates can prove: the 10th, 50th and 100th call (stars seen carry no dates)
+  const callDates = Object.values(progress.calls).filter(c => Array.isArray(c) && CALL_WORD[c[0]] && DATE.test(String(c[1])))
+    .map(c => c[1]).sort();
+  for (const n of CALL_MILESTONES) {
+    if (callDates.length >= n) out.push({ date: callDates[n - 1], kind: 'MILESTONE', title: `${n} CALLS MADE`,
+                                          text: `Your ${n}th call on a candidate.`, firsts: [] });
+  }
   if (DATE.test(progress.daily.last)) {
     out.push({ date: progress.daily.last, kind: 'MYSTERY STAR', title: 'MYSTERY STAR SOLVED',
                text: progress.daily.streak > 1 ? `A streak of ${progress.daily.streak} days.` : 'The star of the day.', firsts: [] });
@@ -38,6 +45,7 @@ function logEntries() {   // [{ date, kind, title, text, first }], newest first
   }
   return out;
 }
+const CALL_MILESTONES = [10, 50, 100];
 const FIRST_WORD = { ach: 'FIRST ACHIEVEMENT', egg: 'FIRST EASTER EGG', call: 'FIRST CALL',
                      settled: 'FIRST CALL SETTLED', right: 'FIRST CORRECT CALL' };
 
@@ -48,12 +56,12 @@ function renderLog() {
   pane.innerHTML = `
     <p class="gallery-progress"><b>${all.length}</b> ENTRIES · CAPTAIN'S LOG
       <button type="button" class="ghost" id="log-firsts" aria-pressed="${logFirstsOnly}">${logFirstsOnly ? 'SHOW EVERYTHING' : 'DISCOVERY TIMELINE'}</button></p>
-    <p class="note">Your journey, newest first, from what you have found and called.</p>
+    <p class="note">A timeline of your discoveries, predictions and milestones, newest first.</p>
     ${shown.length ? `<ol class="log">${shown.map(e => `<li class="log-entry">
         <span class="log-date">${esc(niceDate(e.date))}</span>
         <span class="log-kind">${esc(e.kind)}${e.first ? ` · ★ ${esc(e.first)}` : ''}</span>
         <b class="log-title">${esc(e.title)}</b>
         <span class="log-text">${esc(e.text)}</span></li>`).join('')}</ol>`
-      : '<p class="status">Nothing logged yet: open a star system to begin.</p>'}`;
+      : '<p class="status">Every explorer has a first step. Your discoveries, achievements, predictions and milestones will be recorded here as your journey unfolds. Start exploring to build your log.</p>'}`;
   pane.querySelector('#log-firsts').addEventListener('click', () => { logFirstsOnly = !logFirstsOnly; renderLog(); });
 }

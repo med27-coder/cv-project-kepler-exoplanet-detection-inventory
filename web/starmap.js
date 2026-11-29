@@ -122,6 +122,9 @@
   // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
   // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
   const HISTORY = [
+    { v: '1.9.9.2.1', date: '28 Nov 2026', notes: [
+      "New: milestones in your Captain's Log, starting with your 10th call on a candidate.",
+    ] },
     { v: '1.9.9.2', date: '28 Nov 2026', notes: [
       "New: the Explorer Update. Your Captain's Log tells your journey day by day, in the LOG tab.",
       'New: pick a favourite world with the star beside any planet in a system, and add a motto. Both go on your explorer card.',
@@ -6974,6 +6977,13 @@
                    firsts: o.state === 'right' ? ['settled', 'right'] : ['settled'] });
       }
     }
+    // milestones that the saved dates can prove: the 10th, 50th and 100th call (stars seen carry no dates)
+    const callDates = Object.values(progress.calls).filter(c => Array.isArray(c) && CALL_WORD[c[0]] && DATE.test(String(c[1])))
+      .map(c => c[1]).sort();
+    for (const n of CALL_MILESTONES) {
+      if (callDates.length >= n) out.push({ date: callDates[n - 1], kind: 'MILESTONE', title: `${n} CALLS MADE`,
+                                            text: `Your ${n}th call on a candidate.`, firsts: [] });
+    }
     if (DATE.test(progress.daily.last)) {
       out.push({ date: progress.daily.last, kind: 'MYSTERY STAR', title: 'MYSTERY STAR SOLVED',
                  text: progress.daily.streak > 1 ? `A streak of ${progress.daily.streak} days.` : 'The star of the day.', firsts: [] });
@@ -6986,6 +6996,7 @@
     }
     return out;
   }
+  const CALL_MILESTONES = [10, 50, 100];
   const FIRST_WORD = { ach: 'FIRST ACHIEVEMENT', egg: 'FIRST EASTER EGG', call: 'FIRST CALL',
                        settled: 'FIRST CALL SETTLED', right: 'FIRST CORRECT CALL' };
 
@@ -6996,13 +7007,13 @@
     pane.innerHTML = `
       <p class="gallery-progress"><b>${all.length}</b> ENTRIES · CAPTAIN'S LOG
         <button type="button" class="ghost" id="log-firsts" aria-pressed="${logFirstsOnly}">${logFirstsOnly ? 'SHOW EVERYTHING' : 'DISCOVERY TIMELINE'}</button></p>
-      <p class="note">Your journey, newest first, from what you have found and called.</p>
+      <p class="note">A timeline of your discoveries, predictions and milestones, newest first.</p>
       ${shown.length ? `<ol class="log">${shown.map(e => `<li class="log-entry">
           <span class="log-date">${esc(niceDate(e.date))}</span>
           <span class="log-kind">${esc(e.kind)}${e.first ? ` · ★ ${esc(e.first)}` : ''}</span>
           <b class="log-title">${esc(e.title)}</b>
           <span class="log-text">${esc(e.text)}</span></li>`).join('')}</ol>`
-        : '<p class="status">Nothing logged yet: open a star system to begin.</p>'}`;
+        : '<p class="status">Every explorer has a first step. Your discoveries, achievements, predictions and milestones will be recorded here as your journey unfolds. Start exploring to build your log.</p>'}`;
     pane.querySelector('#log-firsts').addEventListener('click', () => { logFirstsOnly = !logFirstsOnly; renderLog(); });
   }
 
