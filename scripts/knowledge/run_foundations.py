@@ -33,7 +33,7 @@ DATA = ROOT / 'web' / 'data'
 OUTPUTS = ('generated', 'researcher-journal', 'debates')    # the only folders a run writes
 REVIEWED = ('planet-knowledge', 'sources', 'schema')        # never written by a run
 REQUIRED = ('name', 'status', 'radius', 'period')
-TESTS = ('tests/test_knowledge.py', 'tests/test_knowledge_foundations.py')
+TESTS = ('tests/test_knowledge.py', 'tests/test_knowledge_foundations.py', 'tests/test_knowledge_audits.py')
 
 
 def reviewed_hash(store: Path) -> str:
@@ -139,7 +139,8 @@ def git_sha() -> str:
         return 'unknown'
 
 
-def report(store: Path, run_id: str, snap: dict, ok: bool, lines: list[str], counts: dict, review: list[str]) -> Path:
+def report(store: Path, run_id: str, snap: dict, ok: bool, lines: list[str], counts: dict, review: list[str],
+           cover: list[str] | None = None) -> Path:
     path = store / 'reports' / 'runs' / f"{run_id}{'' if ok else '-FAILED'}.md"
     path.parent.mkdir(parents=True, exist_ok=True)
     out = [f'# {run_id}: {"done" if ok else "ROLLED BACK"}', '',
@@ -147,6 +148,8 @@ def report(store: Path, run_id: str, snap: dict, ok: bool, lines: list[str], cou
             f"map data hash {snap['data'][:12]}."), '']
     if counts:
         out += ['## What it computed', '', '| | |', '|---|---|'] + [f'| {k} | {v} |' for k, v in counts.items()] + ['']
+    if cover:
+        out += ['## World coverage', ''] + cover + ['']
     out += ['## Problems' if not ok else '## Checks', ''] + [f'- {x}' for x in lines or ['all passed']] + ['']
     if review:
         out += ['## For a person to review', ''] + [f'- {x}' for x in review] + ['']
@@ -190,7 +193,8 @@ def run(store: Path = kb.KNOWLEDGE, data: Path = DATA, dry_run: bool = False, te
                 if result.returncode != 0:
                     restore(store, backup)
                     problems.append('the knowledge tests failed: the previous files were restored')
-        path = report(store, run_id, snap, not problems, problems, counts, review)
+        cover = kb.coverage_lines(kb.coverage(staging, len(planets))) if counts else None
+        path = report(store, run_id, snap, not problems, problems, counts, review, cover)
     return not problems, path
 
 

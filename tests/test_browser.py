@@ -601,6 +601,10 @@ def test_explorer_profile(browser, site):
     assert 'TRUE STAR GAZER' not in text and 'HOUSTON' not in text    # no spoilers
     next_title = pane.locator('.dash-tile').nth(2).inner_text()
     assert not any(a in next_title for a in ('PATIENT', 'WARP SPEED', 'GOODNIGHT'))   # never a secret
+    assert 'STAR HOPPER' in next_title                     # the next step after FIRST LIGHT (48e-achievement-meta.js)
+    pace = ' '.join(pane.locator('[aria-label="Your pace"]').inner_text().split())   # KF-014, from dated finds only
+    assert re.search(r'\b4 / \d+ ACTIVE DAYS', pace) and '1.0 FINDS PER ACTIVE DAY' in pace, pace
+    assert 'EXPLORER FAVOURITE GROUP' in pace and 'STARS SEEN PER DAY' in pace, pace
     page.fill('#profile-motto', 'Every star has a story.')
     page.press('#profile-motto', 'Enter')
     page.wait_for_function("() => JSON.parse(localStorage.getItem('starmap.progress.v1')).motto === 'Every star has a story.'")

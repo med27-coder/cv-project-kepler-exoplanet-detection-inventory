@@ -224,6 +224,20 @@ def test_progress_ids_are_stable():
     assert SHIPPED_IDS['ach'] <= set(re.findall(r"\bid: '([\w-]+)'", ach))
 
 
+def test_achievement_metadata_names_only_real_open_achievements():
+    """KF-013: the chains and sibling lists name real achievements, never a secret one (no spoilers)."""
+    js = (WEB / 'src' / '48-gallery.js').read_text(encoding='utf-8')
+    ach = js[js.index('const ACHIEVEMENTS = ['):js.index('// Difficulty, shown by the trophy')]
+    ids = set(re.findall(r"\bid: '([\w-]+)'", ach))
+    secret = set(re.findall(r"\bid: '([\w-]+)'[^\n]*secret: true", ach))
+    meta = (WEB / 'src' / '48e-achievement-meta.js').read_text(encoding='utf-8')
+    lists = meta[meta.index('const ACH_CHAINS'):meta.index('// id -> {')]
+    named = set(re.findall(r"'([\w-]+)'", lists))
+    assert named and named <= ids, named - ids
+    assert not named & secret, named & secret
+    assert secret and 'star-gazer' in secret
+
+
 def test_release_dates_read_as_transmission_dates():
     """The antenna turns each release's date ('21 Oct 2026') into a transmission date: keep that exact form."""
     js = (WEB / 'src' / '00-version.js').read_text(encoding='utf-8')

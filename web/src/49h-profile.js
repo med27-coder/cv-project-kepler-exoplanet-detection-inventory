@@ -4,7 +4,8 @@
 // here. The profile's status panel says what was earned last, the rarest find (by the game's own tiers: there are
 // no player statistics), the closest achievement that isn't secret (so no spoilers) and the collection focus; then
 // a bar for each group of achievements, where unfound secrets show only as "+ ?". The explorer's identity: a
-// favourite world (the ☆ beside each planet in a system's table) and an optional motto, both on the card.
+// favourite world (the ☆ beside each planet in a system's table) and an optional motto, both on the card. The
+// pace row (KF-014, explorerStats) counts days and finds from the dated parts of the progress only.
 
 const TIER_RANK = { common: 0, rare: 1, epic: 2, secret: 3, legend: 4 };
 
@@ -22,14 +23,34 @@ function achievementGroups() {   // [{ name, earned, open, hidden }]: open = not
   return [...groups.values()];
 }
 
-function suggestedNext() {   // the unearned, non-secret achievement closest to done (a counted one first)
-  let best = null, bestShare = -1;
+function suggestedNext() {   // the unearned, non-secret achievement to try next: the next step of one already earned
+  // (48e-achievement-meta.js) first, then the one closest to done (a counted one first)
+  const chained = new Set([...ACH_META].filter(([id]) => progress.ach[id]).flatMap(([, m]) => m.next));
+  let best = null, bestScore = -1;
   for (const a of ACHIEVEMENTS) {
     if (progress.ach[a.id] || a.secret) continue;
-    const p = achProgress(a), share = p && p[1] ? p[0] / p[1] : 0;
-    if (share > bestShare) { best = { a, p }; bestShare = share; }
+    const p = achProgress(a), score = (chained.has(a.id) ? 1 : 0) + (p && p[1] ? p[0] / p[1] : 0) / 2;
+    if (score > bestScore) { best = { a, p }; bestScore = score; }
   }
   return best;
+}
+
+// KF-014: the explorer's pace, from the dated parts of the saved progress only (nothing leaves the browser).
+// Systems and stars carry no dates, so "per day" for them is over the days since the first find.
+function explorerStats(now = Date.now()) {
+  const finds = [...Object.values(progress.ach), ...Object.values(progress.eggs)].filter(d => DATE.test(String(d)));
+  const days = new Set([...finds, ...progress.astroDays,
+                        ...Object.values(progress.calls).map(c => (Array.isArray(c) ? c[1] : '')),
+                        progress.daily.last].filter(d => DATE.test(String(d))));
+  const first = [...days].sort()[0];
+  const span = first ? Math.max(1, Math.floor((now - Date.parse(first)) / 86_400_000) + 1) : 0;
+  const tally = {};
+  for (const a of ACHIEVEMENTS) if (progress.ach[a.id] && a.id !== 'star-gazer') tally[a.g] = (tally[a.g] || 0) + 1;
+  const favourite = Object.entries(tally).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0];
+  return { activeDays: days.size, span, finds: finds.length,
+           perActiveDay: days.size ? finds.length / days.size : 0,
+           last30: finds.filter(d => now - Date.parse(d) <= 30 * 86_400_000).length,
+           starsPerDay: span ? gazeCount() / span : 0, favourite: favourite ? favourite[0] : '' };
 }
 
 function profileStatus() {
@@ -50,7 +71,7 @@ function profileStatus() {
 function renderProfile() {
   const pane = document.getElementById('pane-profile');
   const i = rankIndex(), st = profileStatus(), total = ACHIEVEMENTS.length, pct = Math.round(100 * st.earned / total);
-  const next = nextStage(), ps = predictionStats(), badges = earnedBadges();
+  const next = nextStage(), ps = predictionStats(), badges = earnedBadges(), xs = explorerStats();
   const showcase = progress.showcase.filter(id => progress.ach[id]);
   const tile = (value, label) => `<div class="dash-tile"><b>${esc(value)}</b><span>${esc(label)}</span></div>`;
   const nextText = st.next ? st.next.a.title + (st.next.p ? ` · ${st.next.p[0]} / ${st.next.p[1]}` : '') : 'NOTHING LEFT IN SIGHT';
@@ -83,6 +104,13 @@ function renderProfile() {
       ${tile(`${fmt(gazeCount())} / ${fmt(gazeTotal())}`, 'STARS SEEN')}
       ${tile(ps.calls ? `${ps.right} / ${ps.right + ps.wrong}` : '0', ps.calls ? `CALLS RIGHT · ${ps.waiting} WAITING` : 'CALLS MADE')}
       ${tile(st.since ? niceDate(st.since) : 'TODAY', 'EXPLORING SINCE')}
+    </div>
+    <div class="dash" aria-label="Your pace">
+      ${tile(`${xs.activeDays} / ${xs.span}`, 'ACTIVE DAYS / DAYS SINCE THE FIRST')}
+      ${tile(xs.perActiveDay.toFixed(1), 'FINDS PER ACTIVE DAY')}
+      ${tile(String(xs.last30), 'FINDS IN THE LAST 30 DAYS')}
+      ${tile(xs.starsPerDay.toFixed(1), 'STARS SEEN PER DAY')}
+      ${tile(xs.favourite || 'NONE YET', 'FAVOURITE GROUP')}
     </div>
     <h3 class="profile-h">COLLECTION</h3>
     <ul class="profile-groups">${achievementGroups().map(g => `<li>

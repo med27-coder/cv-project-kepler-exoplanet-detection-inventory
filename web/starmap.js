@@ -5633,6 +5633,53 @@
     if (updateHash) history.replaceState(null, '', `#${m.hash}`);
   }
 
+  // ---------------------------------------------------------------- achievement metadata (KF-013)
+  // docs/plans/KNOWLEDGE_FOUNDATIONS.md: each achievement's difficulty (its trophy tier), category (its group), the
+  // worlds it is about, the achievements related to it and the ones that naturally come next. A chain is steps of
+  // the same kind, in order; siblings are the same kind in no order. Secret achievements are never in a chain or a
+  // sibling list, so nothing here names one (tests/test_web_data.py checks). Rarity among explorers would need the
+  // account database's counts, which are not online, so it is not computed here.
+
+  const ACH_CHAINS = [
+    ['first-light', 'star-hopper', 'census'],
+    ['first-call', 'prophet', 'seer'],
+    ['cassandra', 'contrarian'],
+    ['comet-catcher', 'tail-chaser'],
+    ['rock-hound', 'asteroid-catcher'],
+    ['shooting-star', 'meteor-catcher'],
+    ['daily', 'streak'],
+    ['curious', 'mission-control', 'grand-tour'],
+    ['first-outfit', 'visiting-hours'],
+    ['first-outfit', 'rare-threads', 'runway'],
+    ['first-outfit', 'walk-in-closet', 'space-wardrobe'],
+    ['lunar-drivers', 'rover-roster'],
+    ['red-fleet', 'rover-roster'],
+    ['meet-star-gazer', 'meet-colossus'],
+    ['tatooine', 'double-sunset'],
+  ];
+  const ACH_SIBLINGS = [
+    ['first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny'],
+    ['believer', 'skeptic', 'coin'],
+    ['red-fleet', 'jupiter-crew', 'sun-chasers', 'l2', 'interstellar', 'dwarf-king'],
+  ];
+
+  // id -> { difficulty, category, worlds: [system names], related: [ids], next: [ids] }
+  const ACH_META = new Map(ACHIEVEMENTS.map(a => [a.id, { difficulty: a.tier, category: a.g, worlds: [], related: [], next: [] }]));
+  for (const [system, id] of Object.entries(FAMOUS)) ACH_META.get(id).worlds.push(system);
+  ACH_META.get('tatooine').worlds.push('Kepler-16');   // the first planet found circling two stars
+  for (const list of [...ACH_CHAINS, ...ACH_SIBLINGS]) {
+    for (const id of list) {
+      const m = ACH_META.get(id);
+      for (const other of list) if (other !== id && !m.related.includes(other)) m.related.push(other);
+    }
+  }
+  for (const chain of ACH_CHAINS) {
+    chain.forEach((id, i) => {
+      const m = ACH_META.get(id), after = chain[i + 1];
+      if (after && !m.next.includes(after)) m.next.push(after);
+    });
+  }
+
   // ---------------------------------------------------------------- ranks: trophies, badges and a star's life
   // Pixel art for the achievements and the rank shown in the page header (docs/star-map/STAR_GAZER_MISSION.md):
   // a trophy per difficulty (bronze, silver, gold, a galaxy cup for secrets), a space lock for locked ones,
@@ -7023,7 +7070,8 @@
   // here. The profile's status panel says what was earned last, the rarest find (by the game's own tiers: there are
   // no player statistics), the closest achievement that isn't secret (so no spoilers) and the collection focus; then
   // a bar for each group of achievements, where unfound secrets show only as "+ ?". The explorer's identity: a
-  // favourite world (the ☆ beside each planet in a system's table) and an optional motto, both on the card.
+  // favourite world (the ☆ beside each planet in a system's table) and an optional motto, both on the card. The
+  // pace row (KF-014, explorerStats) counts days and finds from the dated parts of the progress only.
 
   const TIER_RANK = { common: 0, rare: 1, epic: 2, secret: 3, legend: 4 };
 
@@ -7041,14 +7089,34 @@
     return [...groups.values()];
   }
 
-  function suggestedNext() {   // the unearned, non-secret achievement closest to done (a counted one first)
-    let best = null, bestShare = -1;
+  function suggestedNext() {   // the unearned, non-secret achievement to try next: the next step of one already earned
+    // (48e-achievement-meta.js) first, then the one closest to done (a counted one first)
+    const chained = new Set([...ACH_META].filter(([id]) => progress.ach[id]).flatMap(([, m]) => m.next));
+    let best = null, bestScore = -1;
     for (const a of ACHIEVEMENTS) {
       if (progress.ach[a.id] || a.secret) continue;
-      const p = achProgress(a), share = p && p[1] ? p[0] / p[1] : 0;
-      if (share > bestShare) { best = { a, p }; bestShare = share; }
+      const p = achProgress(a), score = (chained.has(a.id) ? 1 : 0) + (p && p[1] ? p[0] / p[1] : 0) / 2;
+      if (score > bestScore) { best = { a, p }; bestScore = score; }
     }
     return best;
+  }
+
+  // KF-014: the explorer's pace, from the dated parts of the saved progress only (nothing leaves the browser).
+  // Systems and stars carry no dates, so "per day" for them is over the days since the first find.
+  function explorerStats(now = Date.now()) {
+    const finds = [...Object.values(progress.ach), ...Object.values(progress.eggs)].filter(d => DATE.test(String(d)));
+    const days = new Set([...finds, ...progress.astroDays,
+                          ...Object.values(progress.calls).map(c => (Array.isArray(c) ? c[1] : '')),
+                          progress.daily.last].filter(d => DATE.test(String(d))));
+    const first = [...days].sort()[0];
+    const span = first ? Math.max(1, Math.floor((now - Date.parse(first)) / 86_400_000) + 1) : 0;
+    const tally = {};
+    for (const a of ACHIEVEMENTS) if (progress.ach[a.id] && a.id !== 'star-gazer') tally[a.g] = (tally[a.g] || 0) + 1;
+    const favourite = Object.entries(tally).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0];
+    return { activeDays: days.size, span, finds: finds.length,
+             perActiveDay: days.size ? finds.length / days.size : 0,
+             last30: finds.filter(d => now - Date.parse(d) <= 30 * 86_400_000).length,
+             starsPerDay: span ? gazeCount() / span : 0, favourite: favourite ? favourite[0] : '' };
   }
 
   function profileStatus() {
@@ -7069,7 +7137,7 @@
   function renderProfile() {
     const pane = document.getElementById('pane-profile');
     const i = rankIndex(), st = profileStatus(), total = ACHIEVEMENTS.length, pct = Math.round(100 * st.earned / total);
-    const next = nextStage(), ps = predictionStats(), badges = earnedBadges();
+    const next = nextStage(), ps = predictionStats(), badges = earnedBadges(), xs = explorerStats();
     const showcase = progress.showcase.filter(id => progress.ach[id]);
     const tile = (value, label) => `<div class="dash-tile"><b>${esc(value)}</b><span>${esc(label)}</span></div>`;
     const nextText = st.next ? st.next.a.title + (st.next.p ? ` · ${st.next.p[0]} / ${st.next.p[1]}` : '') : 'NOTHING LEFT IN SIGHT';
@@ -7102,6 +7170,13 @@
         ${tile(`${fmt(gazeCount())} / ${fmt(gazeTotal())}`, 'STARS SEEN')}
         ${tile(ps.calls ? `${ps.right} / ${ps.right + ps.wrong}` : '0', ps.calls ? `CALLS RIGHT · ${ps.waiting} WAITING` : 'CALLS MADE')}
         ${tile(st.since ? niceDate(st.since) : 'TODAY', 'EXPLORING SINCE')}
+      </div>
+      <div class="dash" aria-label="Your pace">
+        ${tile(`${xs.activeDays} / ${xs.span}`, 'ACTIVE DAYS / DAYS SINCE THE FIRST')}
+        ${tile(xs.perActiveDay.toFixed(1), 'FINDS PER ACTIVE DAY')}
+        ${tile(String(xs.last30), 'FINDS IN THE LAST 30 DAYS')}
+        ${tile(xs.starsPerDay.toFixed(1), 'STARS SEEN PER DAY')}
+        ${tile(xs.favourite || 'NONE YET', 'FAVOURITE GROUP')}
       </div>
       <h3 class="profile-h">COLLECTION</h3>
       <ul class="profile-groups">${achievementGroups().map(g => `<li>

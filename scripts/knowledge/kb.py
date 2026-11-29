@@ -247,6 +247,43 @@ def compose(planet_id: str, system: str, root: Path = KNOWLEDGE) -> dict:
     return doc
 
 
+def _approved(doc: dict, section: str) -> bool:
+    return any(f['review_status'] == 'approved' for f in doc.get(section, []))
+
+
+def coverage(root: Path = KNOWLEDGE, worlds: int | None = None) -> list[tuple[str, int, int]]:
+    """The World Coverage Dashboard: (what, how many worlds, out of) for every planet and candidate on the map.
+    Counted from the files only, so the numbers are what is really there."""
+    notes = read_json(root / 'generated' / 'notes.json', {})
+    total = worlds if worlds is not None else len(notes)
+    docs = [read_json(p) for p in planet_files(root)]
+    return [('computed knowledge (similar worlds, significance, notes)', len(notes), total),
+            ("numbers from NASA's archives", total, total),
+            ("Star Gazer's computed notes", sum('starGazer' in n for n in notes.values()), total),
+            ("Colossus's computed reviews", sum('colossus' in n for n in notes.values()), total),
+            ('a knowledge record started', len(docs), total),
+            ('at least one approved, sourced fact', sum(any(_approved(d, s) for s in SECTIONS) for d in docs), total),
+            ('an approved discovery story', sum(_approved(d, 'discoveryStory') for d in docs), total),
+            ("approved Star Gazer's notes", sum(_approved(d, 'starGazerNotes') for d in docs), total),
+            ("approved Colossus's notes", sum(_approved(d, 'colossusNotes') for d in docs), total),
+            ('reviewed by a person', sum(d.get('reviewStatus') == 'reviewed' for d in docs), total)]
+
+
+def coverage_lines(rows: list[tuple[str, int, int]]) -> list[str]:
+    return ['| Worlds with | Count | Share |', '|---|---|---|'] + [
+        f'| {what} | {n:,} / {total:,} | {(n / total if total else 0):.0%} |' for what, n, total in rows]
+
+
+def model_record(root: Path = KNOWLEDGE) -> dict:
+    """{model: {'right': n, 'wrong': n}} from every settled prediction in the Researcher Journal (all months)."""
+    out = {m: {'right': 0, 'wrong': 0} for m in ('star-gazer', 'colossus')}
+    for path in month_files(root / 'researcher-journal'):
+        for e in read_json(path, []):
+            if e.get('entry_type') == 'PREDICTION_SETTLEMENT' and e.get('researcher') in out:
+                out[e['researcher']]['right' if e['details']['right'] else 'wrong'] += 1
+    return out
+
+
 def tree_hash(folder: Path) -> str:
     """One hash over every file under a folder (names and contents): the run's snapshot of reviewed knowledge."""
     h = hashlib.sha256()
@@ -261,6 +298,7 @@ def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest='cmd', required=True)
     sub.add_parser('check', help='validate everything under knowledge/')
+    sub.add_parser('coverage', help='the World Coverage Dashboard: how many worlds have each kind of knowledge')
     show = sub.add_parser('show', help="print one world's composed record")
     show.add_argument('planet')
     show.add_argument('--system', default='')
@@ -269,6 +307,9 @@ def main(argv=None) -> None:
         problems = check()
         print('\n'.join(problems) if problems else 'knowledge/ is sound.')
         sys.exit(1 if problems else 0)
+    if args.cmd == 'coverage':
+        print('\n'.join(coverage_lines(coverage())))
+        return
     print(json.dumps(compose(args.planet, args.system), indent=2, ensure_ascii=False))
 
 

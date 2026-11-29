@@ -29,7 +29,8 @@ engine, Star Gazer's notes and Colossus's analysis come first, because Star Gaze
 
 ## Status
 
-Built on the branch `knowledge-foundations` (28-29 November 2026), not yet merged:
+Sprints 1 and 2 merged into `main` on 29 November 2026 (core infrastructure: see the decision in the planner);
+Sprints 3 and 4 built on the branch `knowledge-sprint-3` the same day, not yet merged:
 
 | Item | Status | Where |
 |---|---|---|
@@ -44,11 +45,12 @@ Built on the branch `knowledge-foundations` (28-29 November 2026), not yet merge
 | KF-009 Colossus analysis | **built** | giant classes (gas giant, hot / warm Jupiter, cold giant, super-Jupiter, puffy world), size against Neptune and Jupiter, comparable giants, two-star and five-planet systems |
 | Question menu | **built** (data) | `engines.questions()`: why it matters, what is unusual, similar worlds, what Colossus thinks |
 | Run with rollback | **built** | `run_foundations.py`: snapshot, staging, validation, swap or roll back, a report per run |
-| KF-010 Monthly knowledge report | partly: `knowledge_report.py` already writes the monthly pull request's report | next: add model accuracy, journal and debates to it |
-| KF-011 Scientific audit | not yet | compare the map's data with a fresh NASA query (TAP), report drift, missing and stale values |
-| KF-012 Revision history | schema only (`revision.schema.json`) | write before/after records from the monthly refresh |
-| KF-013 Achievement metadata | not yet | difficulty, rarity, category, related worlds, suggested next (the profile already computes a suggested next) |
-| KF-014 Explorer statistics | not yet | from the saved progress, in the page (no player data leaves the browser) |
+| KF-010 Monthly knowledge report | **built** | `knowledge_report.py` now runs after `run_foundations.py` in the monthly refresh: NASA's rulings with Star Gazer's and Colossus's calls, each model's record over every settled call (from the journal), debates opened and settled, worlds newly given a significance class, approved facts added, the World Coverage Dashboard |
+| KF-011 Scientific audit | **built** | `audit.py`: the exported data against a fresh query of NASA's confirmed-planet table, matched by host name, then star position, then name or period; changed, missing and dropped values, Kepler planets the map lacks, confirmed planets NASA no longer lists; a report in `knowledge/reports/audits/`, also run monthly. Only what the map takes from that table is judged (the KOI table's radius, period and temperature are counted, not judged). First run (29 Nov): 2,821 planets matched, 5 values changed at NASA since the October export, 1 missing, 13 confirmed planets to check |
+| KF-012 Revision history | **built** | `knowledge_report.py --revisions` (monthly): one applied revision per changed value (status, radius, period, temperature, starlight, mass, discovery year, eccentricity), before, after, source and why, matched by KOI id through renames, append only, in `knowledge/revisions/YYYY-MM.json`; `kb.py check` validates them |
+| KF-013 Achievement metadata | **built** | `web/src/48e-achievement-meta.js`: difficulty (the trophy tier), category (the group), related worlds, related achievements, next steps (chains and siblings, never a secret one); the profile's SUGGESTED NEXT now prefers the next step of one already earned. Not built: rarity among explorers, which needs the account database's counts (not online) |
+| KF-014 Explorer statistics | **built** | `explorerStats()` in `49h-profile.js`, a pace row on the profile: active days over days since the first find, finds per active day, finds in the last 30 days, favourite group, stars seen per day. From the dated parts of the saved progress only; nothing leaves the browser. Sessions are not stored, so there is no per-session figure |
+| World Coverage Dashboard | **built** | `kb.coverage()`, `kb.py coverage`, in the run report and the monthly report |
 | Showing it on the map | not yet | the export reads approved facts and the generated parts for each world's card |
 
 ## One change from the notes

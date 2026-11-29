@@ -48,10 +48,14 @@ jobs:
       - name: Check the prediction scoreboard
         run: |
           if ls results/scoreboard/scores_*.csv >/dev/null 2>&1; then python scripts/pipeline/scoreboard.py check; fi
-      - name: Write the knowledge report (what NASA's new data changed) into the pull request's text
-        run: python scripts/knowledge/knowledge_report.py --out "$RUNNER_TEMP/pr-body.md"
       - name: Recompute the world knowledge (similar worlds, significance, notes, journal, debates; rolls back on failure)
         run: python scripts/knowledge/run_foundations.py   # validates, rolls back and fails the job on a problem
+      - name: Write the knowledge report (NASA's changes, the models' record, debates, coverage) and record the revisions
+        run: python scripts/knowledge/knowledge_report.py --out "$RUNNER_TEMP/pr-body.md" --revisions
+      - name: Check the recorded revisions
+        run: python scripts/knowledge/kb.py check
+      - name: Audit the exported data against a fresh query of NASA's table (a report only)
+        run: python scripts/knowledge/audit.py
       - name: Open a pull request with the changes
         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1  # v8.1.1
         with:
@@ -67,4 +71,5 @@ jobs:
             knowledge/generated/**
             knowledge/researcher-journal/**
             knowledge/debates/**
+            knowledge/revisions/**
             knowledge/reports/**
