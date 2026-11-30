@@ -122,6 +122,11 @@
   // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
   // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
   const HISTORY = [
+    { v: '1.9.9.2.5', date: '30 Nov 2026', notes: [
+      'New: the night sky now has two views. REAL SKY shows the real constellations, and LEGENDS shows figures of our own drawn from the same stars.',
+      'New: light three stars of a legend to reveal its figure, and see which legend each star belongs to.',
+      'New: the final mission is now visible from your first day, with your progress toward it.',
+    ] },
     { v: '1.9.9.2.4', date: '29 Nov 2026', notes: [
       'New: your night sky. Every achievement is now a star in a real constellation, and it lights up when you earn it. Find it in the NIGHT SKY tab.',
       'New: pick any star to see its achievement, how far along you are and what comes next, and export your achievements as a spreadsheet.',
