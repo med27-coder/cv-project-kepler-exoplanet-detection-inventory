@@ -1,6 +1,6 @@
 # Plan: achievements v2: chapters, real constellations, new easter eggs and sky events
 
-**Status: plan only (local branch `plan/constellations`).** Builds on CONSTELLATIONS.md (the data) and replaces
+**Status: plan only (local branch `plan/constellations`); section 7, the achievement sky, decided 29 November 2026.** Builds on CONSTELLATIONS.md (the data) and replaces
 its pairing table: the achievement list is reorganised first, then every chapter gets a real constellation with
 exactly as many stars as it has achievements. Concept art: `pixel-art/concepts/` (`scripts/starmap/draft_concepts.py`);
 references: `pixel-art/references/concepts/`.
@@ -111,3 +111,35 @@ The questions as first asked:
 3. Hail Mary: spoiler warning on, and is the Erid egg secret (as planned)?
 4. Sky events: how often? (Plan: a comet or asteroid every 3 to 6 minutes of active use; the UFO about once an hour.)
 5. Rewards: which unlocks matter most to you (palettes, titles, orrery, Kepler fly-bys)?
+
+## 7. The achievement sky: real chapters, original legends (decided 29 November 2026)
+
+The user weighed the October plan (13 chapters as real constellations) against new notes (Kepler's own families
+and a grand figure) and chose **both, layered**:
+
+1. **Chapters stay real constellations** (sections 3 and 6). Every achievement is a star in its chapter's real
+   figure, dim until earned; lines join earned stars; a finished chapter glows. The player's sky is the real sky,
+   built one find at a time (it teaches where Cygnus, Lyra and Leo are).
+2. **Legends are original figures drawn across the same sky**, the way real asterisms are (the Summer Triangle
+   takes stars from three constellations). Each legend joins chosen stars from several chapters and appears once
+   enough of them are lit:
+   - **Star Gazer**, the guide, drawn from the user's concept art for its body (a figure at a telescope);
+   - **Colossus**, the skeptic, from its concept art, mostly from the prediction chapter's stars;
+   - **The Explorer**, the final legend: a person beneath the stars, looking up. It completes with TRUE STAR GAZER
+     (open every system), whose id and title stay: the player is the star gazer. Star Gazer helps, Colossus
+     questions, NASA confirms; the explorer makes the journey.
+3. **Badges:** each keeps its unique art, inside one shared hexagon frame (a hexagon still reads at 16 pixels;
+   an octagon looks round). Difficulty stays on the trophy (bronze, silver, gold, the galaxy cup), so the frame
+   does not repeat it. Before any badge art is redrawn, the current one goes to `pixel-art/archive/`.
+
+**What counts as an achievement:** something the player chose to do (discover, observe, predict, learn), that the
+saved progress can verify, secret only when curiosity can find it, never a grind or a purchase. Ids never change;
+new ones are added to `SHIPPED_IDS` and the account catalogue (`scripts/accounts/build_catalog.py`).
+
+**Where it shows:** the Achievements tab becomes the sky (chapters, then legends as they appear), with the current
+list a click away; the profile gets "My night sky", a small copy of it.
+
+**Open for the user before building:** the legend figures' star choices and outlines (drafts in
+`pixel-art/concepts/` from the concept art), how many lit stars reveal each legend, and whether the remaining
+career ideas from the notes (an Archivist chapter for knowledge achievements, Colossus's prediction achievements
+such as DEBATE CLUB) join the 35 new achievements.
