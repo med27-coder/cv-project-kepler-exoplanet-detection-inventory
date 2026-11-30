@@ -218,3 +218,11 @@ conditions never change, so names that clash with shipped ones are renamed here)
   HERE? or LOST IN SPACE as written: rewarding hours of open tab rewards idling, not exploring (section 7's rule).
 - The legendary chain: TRUE STAR GAZER's riddle gains steps ("The field grows smaller.", "Few stars remain unseen.")
   between the opening and the final line.
+
+**Waves and visibility (the user's notes, 29 November 2026).** Design the whole sky up to the limit, release it
+in waves, so it reveals itself like a night sky rather than a sheet of empty boxes. Three levels of visibility:
+visible (most; they guide exploration), hidden (shown as `???` once their chapter has begun, with a hint that gives
+atmosphere, never the solution: "Not every message reaches its destination."), and legendary (no hint, no sign
+they exist). TRUE STAR GAZER stays visible from day 1 (section 7), the one exception the notes' list overlooks.
+Where the notes regroup achievements into six career constellations, rename the final one or change a shipped
+condition (STAR HOPPER is 10 systems), the decisions of sections 7 and 9 stand.
