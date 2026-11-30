@@ -305,3 +305,8 @@ constellations of their own as achievements are added. Until their achievements 
 **The count on 30 November 2026:** REAL SKY has 81 achievements: 80 across the 12 chapters' 109 stars (29 spare
 stars still dim, waiting for later waves) and TRUE STAR GAZER for the whole sky. LEGENDS reuse 35 of them
 (Star Gazer 12, Colossus 12, the Explorer 11), complete today; new legend figures need new achievements.
+
+**To build (the user, 30 November 2026): the North Star first.** Whatever a player's first achievement is, the first
+star to appear in their sky is Polaris (Ursa Minor, the EXPLORER chapter): the star explorers steer by. Today the
+page gives a chapter's brightest stars to its hardest achievements, so Polaris waits for a hard EXPLORER achievement;
+the change: the first achievement earned (by date) also lights Polaris, and that star's dialog says why.
