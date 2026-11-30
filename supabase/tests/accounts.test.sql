@@ -1,7 +1,7 @@
 -- The account rules (docs/plans/ACCOUNTS_AND_ACCESS.md): run with `npx supabase@2.122.1 test db`.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(55);
+select plan(58);
 
 -- helpers: sign up as the auth service would, and act as a signed-in player
 create function pg_temp.sign_up(explorer text, email text default null) returns uuid language plpgsql as $$
@@ -28,10 +28,12 @@ select throws_ok($$ select pg_temp.sign_up('X') $$, 'P0001', 'Explorer names are
                  'too short a name is refused');
 select throws_ok($$ select pg_temp.sign_up('-BAD-') $$, 'P0001', 'Explorer names are 3 to 20 letters, digits or dashes.',
                  'a name starting with a dash is refused');
-select throws_ok($$ select pg_temp.sign_up('NOVA-0002', 'someone@example.com') $$, 'P0001',
-                 'Sign up with an explorer name only.', 'a real email is refused');
-select throws_ok($$ select pg_temp.sign_up('NOVA-0003', 'nova-0003@pilots.invalid') $$, 'P0001',
-                 'Sign up with an explorer name only.', 'the old pilot address is refused');
+select lives_ok($$ select pg_temp.sign_up('NOVA-0002', 'someone@example.com') $$,
+                'an email with an explorer name signs up (cloud prototype)');
+select throws_ok($$ select pg_temp.sign_up('NOVA-0003', 'not-an-email') $$, 'P0001',
+                 'Sign up with an email address.', 'something that is not an email is refused');
+select throws_ok($$ select pg_temp.sign_up('NOVA-0004', repeat('x', 70) || '@example.com') $$, 'P0001',
+                 'Sign up with an email address.', 'an email whose name part is over 64 characters is refused');
 select throws_ok($$ select pg_temp.sign_up('nova-0001', 'nova-0001@explorers.invalid') $$, '23505', null,
                  'a taken name is refused, whatever its case');
 
@@ -71,6 +73,9 @@ select is((public.load_progress() -> 'comets')::int, 3, 'counters are kept');
 select ok(not public.load_progress() ? 'junk', 'unknown keys are dropped');
 select is(public.load_progress() ->> 'backdrop', 'still', 'preferences are saved');
 select is(public.load_progress() ->> 'explorer', 'NOVA-0001', 'the load names the explorer');
+select ok(not (public.load_progress() ? 'email'), 'the load never carries the email');
+select lives_ok($$ select public.save_progress('{"ach": {"star-hopper": "2099-01-01"}}') $$, 'a save with a future find is accepted');
+select ok(not (public.load_progress() -> 'ach' ? 'star-hopper'), 'a find dated in the future is skipped');
 
 select throws_ok($$ select public.save_progress(jsonb_build_object('seen', repeat('a,', 45000))) $$, '22023',
                  'That does not look like saved progress.', 'an oversized stars-seen list is refused');
@@ -107,12 +112,10 @@ select ok((select count(*) from public.catalog where kind = 'ach') >= 81, 'the c
 select ok((select count(*) from public.catalog where kind = 'egg') >= 38, 'the catalog holds the easter eggs');
 select fk_ok('public', 'finds', array['kind', 'item_id'], 'public', 'catalog', array['kind', 'item_id'],
              'a find must name a catalog id');
-select throws_ok($$ update auth.users set email = 'real.person@example.com' where id = (select orbiter from ids) $$,
-                 'P0001', 'Explorer accounts have no email or phone.', 'an explorer cannot change to a real email');
-select throws_ok($$ update auth.users set email_change = 'real.person@example.com' where id = (select orbiter from ids) $$,
-                 'P0001', 'Explorer accounts have no email or phone.', 'an explorer cannot start an email change');
+select lives_ok($$ update auth.users set email_change = 'new.address@example.com' where id = (select orbiter from ids) $$,
+                'an email change can start (Supabase confirms it at both addresses)');
 select throws_ok($$ update auth.users set phone = '15550100' where id = (select orbiter from ids) $$,
-                 'P0001', 'Explorer accounts have no email or phone.', 'an explorer cannot add a phone');
+                 'P0001', 'Explorer accounts have no phone.', 'an explorer cannot add a phone');
 select lives_ok($$ update auth.users set last_sign_in_at = now() where id = (select orbiter from ids) $$,
                 'normal sign-ins still update the account');
 insert into public.catalog (kind, item_id, added_on)   -- 301 test ids, so the cap can be reached

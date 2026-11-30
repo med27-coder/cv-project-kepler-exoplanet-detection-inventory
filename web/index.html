@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Security: GitHub Pages can't send headers, so the policy is set here. Only this site's own
        scripts, styles and fonts run; images may also come from the CDS sky-survey service. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://alasky.cds.unistra.fr; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://alasky.cds.unistra.fr; font-src 'self'; connect-src http://127.0.0.1:54321 http://localhost:54321; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Kepler Star Map</title>
   <meta name="description" content="A pixel map of the Kepler field: search a star system and watch its planets orbit.">
@@ -33,6 +33,7 @@
   <script src="loading.js?v=1.9.9.2.4"></script>
   <header>
     <div class="header-right">
+      <button type="button" id="cloud-btn" class="ghost cloud-btn" aria-haspopup="dialog" hidden>SIGN IN</button>
       <button type="button" id="rank" class="ghost rank" aria-haspopup="dialog">
         <canvas id="rank-emblem" width="16" height="16" aria-hidden="true"></canvas>
         <span class="rank-text"><span id="rank-name">STARDUST</span><span class="rank-track"><span id="rank-bar"></span></span></span>
@@ -212,6 +213,7 @@
     <span class="visually-hidden">A note from the maker</span>
   </button>
   <dialog id="star-detail" aria-labelledby="star-detail-title" aria-describedby="star-detail-how"></dialog>
+  <dialog id="cloud-dialog" aria-labelledby="cloud-title"></dialog>
   <dialog id="thanks" aria-labelledby="thanks-title">
     <div class="gallery-head">
       <h2 id="thanks-title">INCOMING TRANSMISSION</h2>

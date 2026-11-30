@@ -399,3 +399,24 @@ database will be a managed Supabase project: outside our Docker altogether, with
    shared computers)?
 9. **On SIGN OUT:** keep the progress in that browser (suggested), or clear it?
 10. **Account cap:** 200 accounts with up to 5 testers (suggested), or other numbers?
+
+## 11. Cloud prototype (29 November 2026; branch `cloud-prototype`, local only, never pushed or merged)
+
+The user's decisions: accounts sign in with an **email** (private: sign-in, verification and password reset only;
+never shown in the game or exported) and show an **explorer name**; SIGN IN sits at the top right of the page and
+the landing page's buttons will open the same dialog. Guest play is unchanged. Built and tested on this branch:
+- `supabase/migrations/20261129000000_email_accounts.sql`: sign-up with an email and an explorer name (cap, name
+  rules, unique names kept), email changes confirmed by Supabase, no phones, finds dated in the future skipped;
+  pgTAP 58 tests.
+- `supabase/config.toml`: email confirmations on, Mailpit (http://127.0.0.1:54324) catches every email, redirects
+  only to local pages.
+- `scripts/accounts/cloud_config.py` writes `web/cloud.local.js` (git-ignored: the local address and anon key,
+  never printed); the page refuses any non-local backend.
+- `web/src/49j-cloud.js` (only with `?cloud`): sign up, verify by email, sign in (remember me or this tab only),
+  forgot and reset password, the merge question (asked only when this browser has finds the account lacks), SYNC
+  NOW and a sync every two minutes, sign out keeping the browser's progress. The page's security policy allows
+  only the local backend.
+- `tests/test_cloud_prototype.py`: the whole flow end to end with the real emails from Mailpit (skipped unless the
+  local backend runs).
+The server cannot see play (the game runs in the browser): it refuses the implausible (unknown ids, future dates,
+oversized saves, saves too often), it cannot verify an achievement.

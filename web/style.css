@@ -621,3 +621,21 @@ dialog#star-detail::backdrop { background: rgba(3, 5, 14, 0.7); }
 #star-detail button { min-width: 48px; min-height: 48px; }
 .star-where, .star-status, .star-progress { font: 8px var(--pixel); line-height: 1.7; color: var(--ink-2); }
 .star-status.lit { color: #ffc93c; }
+
+/* cloud accounts, prototype (49j-cloud.js, ?cloud only) */
+#cloud-btn { font: 9px var(--pixel); min-height: 32px; padding: 4px 10px; }
+#cloud-btn[hidden] { display: none; }
+dialog#cloud-dialog { width: min(420px, calc(100vw - 32px)); background: var(--panel); color: inherit; border: 2px solid var(--edge); padding: 14px; }
+dialog#cloud-dialog::backdrop { background: rgba(3, 5, 14, 0.7); }
+#cloud-dialog .dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+#cloud-dialog h2 { font: 13px var(--pixel); margin: 0; }
+#cloud-dialog form, #cloud-dialog .cloud-account, #cloud-dialog .cloud-merge { display: flex; flex-direction: column; gap: 8px; }
+#cloud-dialog label { display: flex; flex-direction: column; gap: 4px; }
+#cloud-dialog label.setting { flex-direction: row; align-items: center; }
+#cloud-dialog input[type="email"], #cloud-dialog input[type="password"], #cloud-dialog input[type="text"] { min-height: 40px; padding: 6px 8px; }
+#cloud-dialog button { min-height: 48px; }
+#cloud-dialog button:focus-visible, #cloud-dialog input:focus-visible { outline: 3px solid #ffc93c; outline-offset: 2px; }
+.cloud-tabs { display: flex; gap: 6px; margin: 8px 0; }
+.cloud-tabs button[aria-selected="true"] { border-color: var(--accent); color: var(--accent); }
+.cloud-local { color: #ffc93c; }
+.cloud-msg { min-height: 1.4em; color: var(--accent); }

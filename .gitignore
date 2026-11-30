@@ -54,3 +54,6 @@ coverage.xml
 
 # Serena (code-navigation tool) settings: personal tooling, kept local
 .serena/
+
+# cloud prototype: the local backend address and anon key (scripts/accounts/cloud_config.py)
+web/cloud.local.js
