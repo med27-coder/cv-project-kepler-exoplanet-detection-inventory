@@ -154,3 +154,67 @@ scales the player has learned (Kepler's field, the neighbourhood, the Milky Way,
 observable universe), the earned stars connecting, and the Explorer legend appearing for the first time; then the
 reward screen and the existing rewards (the black-hole emblem, the certificate). To build: the `secret` flag comes
 off, and the profile, the suggested-next rule and the no-spoiler tests change with it.
+
+## 8. TRUE STAR GAZER: the ending sequence and its checklist (the user's storyboard, 29 November 2026)
+
+A long-term project: most achievement systems end with a badge; this one ends with a moment of perspective.
+The unlock line is now "Only those who look upon every star discover the field was only the beginning." (v1.9.9.2.3).
+
+| Scene | What the player sees |
+|---|---|
+| 1. The last system | `3630 / 3631`; the last unseen system opens; a soft sound; `3631 / 3631` |
+| 2. Silence | the interface fades (buttons, pop-ups); only the stars; "FINAL SYSTEM RECORDED" |
+| 3. The field | Kepler's field, where the journey began: "THE FIELD"; a pause |
+| 4. Perspective | a slow pull back through the scales, each lingering: the field, DEPTH, the neighbourhood, the Milky Way, the Local Group, Laniakea, the observable universe |
+| 5. The quote | "Only those who look upon every star…"; several seconds; then "…discover the field was only the beginning." |
+| 6. Constellations | the earned achievement stars brighten (unearned stay dim) and each chapter's lines draw themselves: the 13 real-constellation chapters (section 3), not six career families (section 7) |
+| 7. The Explorer | still pulling back, the chapters become parts of one figure: the Explorer, a lone person beneath the stars, looking up |
+| 8. Unlock | the TRUE STAR GAZER card: its line, "The final mission is complete.", `3631 / 3631 systems visited`, and the existing rewards (the black-hole emblem, the certificate) |
+| 9. Return | the map comes back, with a new **MY NIGHT SKY** view to revisit the sky and the Explorer at any time |
+
+**Checklist** (the total is read from the map, `gazeTotal()`, never fixed at 3,631; it grows with NASA's data):
+- Phase 0, requirements: visible from day one; progress from systems seen; on the profile and in MY NIGHT SKY.
+- Phase 1, detection: the last unseen system completes it; it never triggers twice (the saved achievement date
+  is the completion flag); a Captain's Log entry.
+- Phase 2, the sequence: input paused (Escape skips, for accessibility), the interface faded, the completion panel.
+- Phase 3, the scale journey: the existing scale drawings, in order (`56-universe.js`), DEPTH included.
+- Phase 4, the quote: the opening, a pause, the final line, a reveal effect.
+- Phase 5, the sky: earned stars lit, chapter lines, the Explorer revealed, the unlock card.
+- Phase 6, permanent: the log entry, the profile badge, MY NIGHT SKY, saved.
+- Reduced motion: the same scenes as a short series of still frames. A player who already holds it can replay
+  the ending from MY NIGHT SKY.
+
+**Legend mythology (the user's notes):** **Star Gazer** is a legend, not an AI on the sky: standing, telescope
+raised skyward, a star chart at its side, bright blue stars; it stands for curiosity, discovery and wonder (first
+draft kept locally, `pixel-art/concepts/local/`, not committed). **Colossus** is no villain or rival but an
+ancient observer: a massive seated figure looking across the sky, a planet in one hand, larger stars; it
+stands for analysis, patience, scale and understanding. **The Explorer** stays the final figure.
+
+## 9. How many, and which kinds (29 November 2026, the user's notes; for review)
+
+**Kinds:** milestones (expected progression: FIRST LIGHT ... TRUE STAR GAZER), discoveries (tied to real worlds:
+EARTH'S COUSIN), behaviours (how someone explores: NIGHT SHIFT, WEEK OF WONDERS), legends (rare, unexpected, tied
+to mysteries and easter eggs). Suggested balance: about 40% exploration, 20% science, 15% observation, 15%
+secrets, 10% knowledge.
+
+**How many:** 81 today (11 secret); the October list (section 2) adds 35, 4 already built, so about 112 when done.
+**120 is the limit for the game as it stands, not forever:** each chapter is a real constellation whose star
+count equals its achievements, and 13 chapters of 7 to 12 stars keep the sky readable. A new part of the game
+(Star Gazer Lab, the Archivist and knowledge) brings its own chapter of 10 to 15 and raises the limit on purpose;
+new ideas compete for a place in a chapter instead of piling up.
+
+**Candidates from the notes**, to choose from when a chapter has room (ids new; existing ids, titles and
+conditions never change, so names that clash with shipped ones are renamed here):
+- Exploration ladder: 100 / 500 / 1,000 / 2,000 systems (STAR HOPPER is 10 and GALACTIC CENSUS 50 today;
+  CARTOGRAPHER is already 25 arrow-key hops, so the 500 step needs another name).
+- Science: RIGHT ONCE (exists as PROPHET), THE LONG WATCH (exists as PATIENCE OF A STAR), 25 / 100 calls,
+  COLOSSUS WAS RIGHT, FRIENDLY RIVALRY (open a debated candidate), INDEPENDENT THINKER (right against both models).
+- Observation: GOOD MORNING, KEPLER; STARRY ROUTINE (30 days in a row, like the October MONTH OF MYSTERIES);
+  YEAR OF WONDERS; THE QUIET HOURS.
+- Atlas: COSMIC ADDRESS and one per scale (COSMIC ZOOM already covers every scale: at most one new one).
+- Knowledge (the Archivist chapter, once world knowledge is on the map): SCIENCE HISTORIAN, ARCHIVE KEEPER,
+  KNOWLEDGE SEEKER, FOLLOW THE EVIDENCE, CHRONICLER.
+- Quirky: JUST ONE MORE SYSTEM, I SHOULD GO TO BED, RABBIT HOLE, WAIT, WHAT WAS I LOOKING FOR? Not ARE YOU STILL
+  HERE? or LOST IN SPACE as written: rewarding hours of open tab rewards idling, not exploring (section 7's rule).
+- The legendary chain: TRUE STAR GAZER's riddle gains steps ("The field grows smaller.", "Few stars remain unseen.")
+  between the opening and the final line.
