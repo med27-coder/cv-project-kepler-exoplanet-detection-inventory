@@ -8,6 +8,23 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.2.4] - 2026-11-29
+
+Achievement Sky Foundations (AS-001 to AS-005, `docs/plans/ACHIEVEMENTS_V2.md` sections 7 and 10).
+
+### Added
+- **The NIGHT SKY tab** in the Galleria: every achievement is a star in a real IAU constellation, one per group
+  (Ursa Minor for EXPLORER, Cygnus for FAMOUS WORLDS, Lyra for STAR GAZER'S GUESSES, Pegasus for EASTER EGGS...),
+  its brightest stars held by its hardest achievements; earned stars light up, a finished figure shows its lines.
+  A whole-sky chart (Hammer projection) places every chapter where it really is. Unfound secrets look like any other
+  star, so nothing is spoiled.
+- **Star details:** each star of a chapter is a button (48-pixel target; arrow keys move between stars) opening a
+  dialog with the achievement, its real star, tier, date or progress, next and related stars and worlds; Escape
+  closes it and focus returns to the star.
+- **EXPORT CSV:** the visible achievements with chapter, constellation, star, tier, status, date and progress.
+- `scripts/starmap/make_constellations.py` builds `web/data/sky.js` (30 KB, loaded when the tab opens) from
+  d3-celestial (Olaf Frohn, BSD 3-Clause; credited in the footer and SOURCES.md).
+
 ## [1.9.9.2.3] - 2026-11-29
 
 Universe Navigation, phase 1 (`docs/plans/UNIVERSE_SECTORS.md` section 8).
@@ -349,6 +366,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.2.4]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.4
 [1.9.9.2.3]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.3
 [1.9.9.2.2]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.2
 [1.9.9.2.1]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.1

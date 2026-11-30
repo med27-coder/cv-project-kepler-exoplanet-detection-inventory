@@ -1172,3 +1172,50 @@ def test_newer_save_is_never_overwritten(browser, site):
     page.click('#tab-set')
     assert 'newer version' in page.locator('#set-storage').inner_text()
     assert not errors, errors
+
+
+def test_night_sky(browser, site, tmp_path):
+    """The NIGHT SKY tab (49i-night-sky.js): achievements as stars in real constellations; a chapter's stars are
+    buttons (arrow keys move between them) opening a dialog that hands focus back; EXPORT CSV; no spoilers."""
+    errors = []
+    page = open_page(browser, site, errors)
+    saved = {'toured': True, 'toasts': False,
+             'ach': {'first-light': '2026-09-01', 'star-hopper': '2026-09-03', 'houston': '2026-09-04'}}
+    page.evaluate("s => localStorage.setItem('starmap.progress.v1', JSON.stringify(s))", saved)
+    page.reload()
+    page.wait_for_function("() => document.getElementById('rank-count').textContent.includes('%')")
+    page.click('#rank')
+    page.click('#tab-sky')
+    page.wait_for_selector('#sky-canvas')
+    pane = page.locator('#pane-sky')
+    assert re.search(r'\b3 / \d+\s+STARS LIT', pane.inner_text()), pane.inner_text()
+    page.click('[data-chapter="EXPLORER"]')                              # Ursa Minor: 7 stars, 7 achievements
+    stars = page.locator('.sky-stars button.sky-star')
+    assert stars.count() == 7 and 'URSA MINOR' in page.locator('[data-chapter="EXPLORER"]').inner_text()
+    first = page.evaluate('document.activeElement.dataset.ach')               # focus moved to the brightest star
+    assert first
+    page.keyboard.press('Enter')
+    dialog = page.locator('#star-detail')
+    assert dialog.is_visible() and dialog.locator('h2').inner_text()
+    page.keyboard.press('Escape')
+    assert dialog.is_hidden() and page.evaluate('document.activeElement.dataset.ach') == first   # focus returns
+    page.focus(f'.sky-star[data-ach="{first}"]')
+    page.keyboard.press('ArrowRight')
+    page.keyboard.press('ArrowDown')
+    assert page.evaluate('document.activeElement.classList.contains("sky-star")')
+    page.click('.sky-star[data-ach="first-light"]')
+    assert 'EARNED' in dialog.inner_text() and 'Ursa Minor' in dialog.inner_text()   # its chapter's real figure
+    page.click('#star-detail-close')
+    with page.expect_download() as dl:
+        page.click('#sky-csv')
+    assert dl.value.suggested_filename.startswith('kepler-night-sky-')
+    path = tmp_path / 'sky.csv'
+    dl.value.save_as(path)
+    csv = path.read_text(encoding='utf-8')
+    assert csv.startswith('id,title,chapter,constellation,star,tier,status,earned_on')
+    assert 'first-light,FIRST LIGHT,EXPLORER,Ursa Minor' in csv and 'houston' in csv    # an earned secret is listed
+    assert 'NIGHT SHIFT' not in csv and 'WARP SPEED' not in csv                          # unfound secrets are not
+    page.click('[data-chapter="SECRET"]')
+    assert page.locator('.sky-stars button').count() == 0                              # none found: no star buttons
+    assert 'NIGHT SHIFT' not in pane.inner_text()
+    assert not errors, errors

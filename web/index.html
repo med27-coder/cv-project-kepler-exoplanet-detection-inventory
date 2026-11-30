@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://med27-coder.github.io/cv-project-kepler-exoplanet-detection-inventory/og.png">
   <meta property="og:url" content="https://med27-coder.github.io/cv-project-kepler-exoplanet-detection-inventory/">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=1.9.9.2.3">
+  <link rel="stylesheet" href="style.css?v=1.9.9.2.4">
 </head>
 <body>
   <canvas id="backdrop" aria-hidden="true"></canvas>
@@ -30,7 +30,7 @@
     <p class="loading-fact">Kepler itself launched on a Delta II rocket from Cape Canaveral on 7 March 2009, and spent
        the next nine years hunting planets.</p>
   </div>
-  <script src="loading.js?v=1.9.9.2.3"></script>
+  <script src="loading.js?v=1.9.9.2.4"></script>
   <header>
     <div class="header-right">
       <button type="button" id="rank" class="ghost rank" aria-haspopup="dialog">
@@ -132,7 +132,8 @@
   <footer>
     <p>Data: <a href="https://exoplanetarchive.ipac.caltech.edu">NASA Exoplanet Archive</a> (KOI cumulative and
        confirmed-planet and TESS TOI tables) · Kepler mission, NASA · Star ages and distances:
-       Berger et al. 2020 (Gaia) · Map background: ESA Gaia DR3 · Sky photos: DSS2 (STScI), Pan-STARRS1, 2MASS, via
+       Berger et al. 2020 (Gaia) · Map background: ESA Gaia DR3 · Constellations: <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a> (Olaf Frohn, BSD) ·
+       Sky photos: DSS2 (STScI), Pan-STARRS1, 2MASS, via
        <a href="https://aladin.cds.unistra.fr/">CDS</a>. Orbits are to scale within each system (log scale), not
        between systems; the habitable zone is approximate. <span id="exported"></span></p>
     <p class="disclaimer"><b>Disclaimer:</b> an independent, educational project, not affiliated with or endorsed by
@@ -160,6 +161,7 @@
     </div>
     <div class="tabs" role="tablist" aria-label="Galleria sections">
       <button type="button" role="tab" id="tab-profile" aria-controls="pane-profile" aria-selected="false" tabindex="-1">PROFILE</button>
+      <button type="button" role="tab" id="tab-sky" aria-controls="pane-sky" aria-selected="false" tabindex="-1">NIGHT SKY</button>
       <button type="button" role="tab" id="tab-eggs" aria-controls="pane-eggs" aria-selected="true">EASTER EGGS</button>
       <button type="button" role="tab" id="tab-ach" aria-controls="pane-ach" aria-selected="false" tabindex="-1">ACHIEVEMENTS</button>
       <button type="button" role="tab" id="tab-pred" aria-controls="pane-pred" aria-selected="false" tabindex="-1">PREDICTIONS</button>
@@ -171,6 +173,7 @@
       <div id="holo-data" aria-live="polite"></div>
     </div>
     <section id="pane-profile" role="tabpanel" aria-labelledby="tab-profile" hidden></section>
+    <section id="pane-sky" role="tabpanel" aria-labelledby="tab-sky" hidden></section>
     <section id="pane-eggs" role="tabpanel" aria-labelledby="tab-eggs"></section>
     <section id="pane-ach" role="tabpanel" aria-labelledby="tab-ach" hidden></section>
     <section id="pane-pred" role="tabpanel" aria-labelledby="tab-pred" hidden></section>
@@ -208,6 +211,7 @@
     <canvas class="icon signal" width="16" height="16" data-icon="signal" aria-hidden="true"></canvas>
     <span class="visually-hidden">A note from the maker</span>
   </button>
+  <dialog id="star-detail" aria-labelledby="star-detail-title" aria-describedby="star-detail-how"></dialog>
   <dialog id="thanks" aria-labelledby="thanks-title">
     <div class="gallery-head">
       <h2 id="thanks-title">INCOMING TRANSMISSION</h2>
@@ -242,6 +246,6 @@
   <script src="data/earth.js"></script>
   <script src="data/gallery.js"></script>
   <script src="data/resolutions.js"></script>
-  <script src="starmap.js?v=1.9.9.2.3"></script>
+  <script src="starmap.js?v=1.9.9.2.4"></script>
 </body>
 </html>

@@ -596,3 +596,28 @@ body.landing-open { overflow: hidden; }
   .landing-guide button { flex: 1 1 100%; }
   .landing-tagline { font-size: 24px; }
 }
+
+/* the night sky (49i-night-sky.js) */
+.sky-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; flex-wrap: wrap; }
+.sky-count { font: 10px var(--pixel); margin: 4px 0; }
+.sky-count b { font-size: 13px; font-weight: normal; color: var(--accent); }
+.sky-stage { position: relative; width: 100%; max-width: 640px; margin: 8px auto; }
+.sky-stage canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; border: 2px solid var(--edge); }
+.sky-stars { position: absolute; inset: 0; pointer-events: none; }
+#gallery .sky-stars button.sky-star { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; box-shadow: none; pointer-events: auto; cursor: pointer; }
+#gallery .sky-stars button.sky-star:focus-visible { outline: 3px solid #ffc93c; outline-offset: -12px; }
+#gallery .sky-stars button.sky-star:hover { box-shadow: inset 0 0 0 2px var(--edge); }
+.sky-caption { text-align: center; margin: 4px 0 8px; }
+.sky-chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+#gallery .sky-chapters button { min-height: 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; font: 9px var(--pixel); }
+.sky-chapters button small { font: 8px var(--pixel); color: var(--ink-2); }
+.sky-chapters button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.sky-credit { margin-top: 8px; }
+dialog#star-detail { max-width: min(420px, calc(100vw - 32px)); background: var(--panel, #0d1326); color: inherit; border: 2px solid var(--edge); padding: 14px; }
+dialog#star-detail::backdrop { background: rgba(3, 5, 14, 0.7); }
+#star-detail .dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+#star-detail h2 { font: 13px var(--pixel); margin: 0; }
+#star-detail button { min-width: 48px; min-height: 48px; }
+.star-where, .star-status, .star-progress { font: 8px var(--pixel); line-height: 1.7; color: var(--ink-2); }
+.star-status.lit { color: #ffc93c; }

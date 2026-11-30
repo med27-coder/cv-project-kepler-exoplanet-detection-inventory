@@ -3,6 +3,7 @@
 A bad export would otherwise only show up as a broken page after deployment.
 """
 
+import collections
 import json
 import re
 from pathlib import Path
@@ -300,3 +301,24 @@ def test_every_easter_egg_has_fun_facts():
     have = set(re.findall(r"^  (?:'([\w-]+)'|(\w+)): \{$", facts, re.MULTILINE))
     have = {a or b for a, b in have}
     assert eggs and eggs == have, (eggs - have, have - eggs)
+
+
+def test_the_night_sky_has_a_real_constellation_for_every_chapter():
+    """AS-002 (web/data/sky.js, make_constellations.py): every achievement group except the final mission is a real
+    constellation with at least as many stars of its own as the group has achievements; no star holds two."""
+    text = (WEB / 'data' / 'sky.js').read_text(encoding='utf-8')
+    sky = json.loads(text[text.index('=') + 1:text.rindex(';')])
+    js = (WEB / 'src' / '48-gallery.js').read_text(encoding='utf-8')
+    ach = js[js.index('const ACHIEVEMENTS = ['):js.index('// Difficulty, shown by the trophy')]
+    groups = collections.Counter(re.findall(r"""\bg: (?:'([^']+)'|"([^"]+)")""", ach))
+    groups = collections.Counter({a or b: n for (a, b), n in groups.items()})
+    assert set(groups) - set(sky['figures']) == {'THE FINAL MISSION'}
+    owned = collections.Counter()
+    for group, fig in sky['figures'].items():
+        own = [s for s in fig['stars'] if not s.get('shared')]
+        assert len(own) >= groups[group], (group, len(own), groups[group])
+        assert all(0 <= s['x'] <= 1 and 0 <= s['y'] <= 1 for s in fig['stars'])
+        assert all(0 <= i < len(fig['stars']) and 0 <= j < len(fig['stars']) for i, j in fig['lines'])
+        owned.update(s['hip'] for s in own)
+    assert max(owned.values()) == 1
+    assert 'd3-celestial' in sky['credit'] and 'd3-celestial' in (WEB / 'index.html').read_text(encoding='utf-8')

@@ -6,6 +6,10 @@
 // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
 // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
 const HISTORY = [
+  { v: '1.9.9.2.4', date: '29 Nov 2026', notes: [
+    'New: your night sky. Every achievement is now a star in a real constellation, and it lights up when you earn it. Find it in the NIGHT SKY tab.',
+    'New: pick any star to see its achievement, how far along you are and what comes next, and export your achievements as a spreadsheet.',
+  ] },
   { v: '1.9.9.2.3', date: '29 Nov 2026', notes: [
     'New: universe navigation has been improved. Scales now show where you are in the universe, from the Sun to the observable universe.',
     "New: Kepler's field remains the map you explore, while the larger scales serve as a cosmic atlas.",
