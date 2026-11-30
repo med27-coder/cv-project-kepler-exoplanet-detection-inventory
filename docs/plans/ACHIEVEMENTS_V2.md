@@ -276,10 +276,24 @@ First drafts, chosen by Claude for the user to change (these were open in sectio
 - **Star Gazer** (12 stars, blue): standing, telescope raised to the upper right, a star chart at its side. Head
   MEET STAR GAZER, telescope tip COSMIC ZOOM, eyepiece SKY PHOTOGRAPHER, chart CARTOGRAPHER, feet FIRST LIGHT and
   STAR HOPPER, and others from EXPLORER, SCIENCE, FAMOUS WORLDS and MAP AND TOOLS.
-- **Colossus** (12 stars, amber, drawn larger): seated on a throne, a planet of three stars in its hand. Mostly
+- **Colossus** (12 stars, amber, drawn larger): the hunter of giants (redrawn, see 11.1). Mostly
   the PREDICTIONS chapter (FIRST CALL, PROPHET, ORACLE, CASSANDRA, CONTRARIAN, PATIENCE OF A STAR) with THE
   EXPERIMENT as its head, SKEPTIC, COIN FLIP, DOUBLE TROUBLE, LAVA WORLD, MIND THE GAP.
 - **The Explorer** (11 stars, gold): a person on the ground, pointing up at one bright star, TRUE STAR GAZER. Its
   stars are everyday achievements (DAILY SKY, WARDROBE, TWO SUNS, SKY WATCH, EASTER EGGS): the journey itself.
 - Reveal: 3 lit stars (`LEGEND_REVEAL`). The stick-figure outlines are placeholders until legend art is drawn from
   the concept art; the full ending sequence (section 8) is still to build.
+
+### 11.1 Colossus's pose (the user's choice, 30 November 2026)
+
+The user sees Colossus as the brute of the two: he hunts the biggest planets, while Star Gazer seeks every planet
+across the observable universe and studies the stars themselves. The first-draft seated pose read poorly.
+
+**Chosen: the Hunter's Reach.** Leaning forward, striding, one arm stretched out to grab a giant planet, the other
+hand holding one already caught. Wider than Star Gazer (broad shoulders, two stars per leg); his biggest stars
+(Scale, Prophet) become the planets. Redrawn 30 November 2026 with the same 12 stars (the reaching hand is not joined to the giant world: the gap is the reach); for review before release.
+
+**Kept for later** (other legends, art, or Colossus's other moods):
+1. The Titan Lifting a World: feet wide, both arms overhead holding a giant planet.
+2. The Weigher of Worlds: standing broad, a planet in each fist held out as if weighing them (judging predictions).
+3. The Seated Giant: on a throne with a clear back, knees bent, a planet resting on one knee; calm power.
