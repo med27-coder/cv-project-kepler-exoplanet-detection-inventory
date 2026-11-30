@@ -78,12 +78,14 @@
       <canvas id="map" width="192" height="192" tabindex="0"
               aria-label="Pixel map of the Kepler field. Click a pixel, or focus the map and use the arrow keys to move between stars and plus or minus to zoom."></canvas>
       <div class="uni-nav" id="uni-nav" hidden>
-        <button type="button" id="uni-in" aria-label="Zoom in: the previous sector">◀</button>
+        <button type="button" id="uni-in" aria-label="Zoom in: the previous scale">◀</button>
         <span id="uni-title" aria-live="polite"></span>
-        <button type="button" id="uni-out" aria-label="Zoom out: the next sector">▶</button>
+        <button type="button" id="uni-out" aria-label="Zoom out: the next scale">▶</button>
       </div>
+      <p id="uni-purpose" class="uni-purpose" hidden></p>
       <canvas id="universe-view" width="192" height="192" tabindex="0" hidden></canvas>
       <p id="uni-facts" class="status uni-facts" hidden></p>
+      <ol id="uni-address" class="uni-address" aria-label="Our cosmic address" hidden></ol>
       <p id="hover" class="status">Click a pixel · arrows move · scroll or +/− zooms · drag pans</p>
       <ul class="legend">
         <li><span class="dot lg-spot"></span>spotlight</li>

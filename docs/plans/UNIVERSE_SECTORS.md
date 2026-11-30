@@ -77,3 +77,29 @@ the sector says so in one line.
 2. 12 sky sectors.
 3. The secret: a flare drifts across the universe view now and then; catch it and it's the "lost in orbit"
    astronaut (LOST IN ORBIT, a secret achievement). Concept: `pixel-art/concepts/draft_universe_lost_in_orbit.png`.
+
+## 8. Universe Navigation 2.0: scales, a purpose on every screen, a cosmic address (29 November 2026)
+
+The user's review of the six screens together: the art and the astronomy are strong; the confusion is the mental
+model. KEPLER'S FIELD (the CCDs) works because its purpose is obvious (every pixel is a star to click). From
+OUR NEIGHBOURHOOD on, the screens are different scales of reality, not equivalent sectors, and the page does not
+say whether a screen is a game map or an atlas. Keep every screen and its art; reframe them.
+
+- **Scales, not sectors:** the title "SECTOR 2 / 6" becomes a scale or region (13 light-years, 100,000, 6 million,
+  520 million and 93 billion are layers, not neighbours). Name to choose (decision 8a).
+- **Two kinds of screen:** places to explore (Kepler's field, with DEPTH; the solar neighbourhood) and places to
+  learn (the Milky Way, the Local Group, Laniakea, the observable universe: a cosmic atlas). Group words to
+  choose (decision 8b): OBSERVATORY / ATLAS, or DISCOVER / EXPLORE / UNDERSTAND.
+- **A purpose line on every screen** ("what can I do here?"): explore systems; visit nearby stars; see where the
+  Sun and Kepler's field sit in the galaxy; meet our galactic family; find our cosmic address; see the oldest
+  light we can see.
+- **What each screen contains**, counted from its own data where the map has it (the neighbourhood's stars and
+  planet hosts) and from cited sources otherwise (the atlas facts, e.g. Laniakea's roughly 100,000 galaxies, Tully
+  et al. 2014, Nature 513, 71); every atlas fact gets a source, as in `knowledge/`.
+- **The cosmic address** ("you are here"): Sun, Orion Spur, Milky Way, Local Group, Laniakea, the observable
+  universe, as a strip that lights up the current scale.
+
+Phases (the user's): 1. scale labels, purpose lines, a progress strip (text only, no new art); 2. clickable nearby
+stars, recommended destinations, favourite worlds in the neighbourhood; 3. Star Gazer guided tours, Milky Way
+overlays (the Sun, Kepler's field, the galactic centre, the arms; toggled), atlas facts with sources; 4. the
+cosmic address. The achievement `cosmic-zoom` keeps its id and its condition (every screen seen).

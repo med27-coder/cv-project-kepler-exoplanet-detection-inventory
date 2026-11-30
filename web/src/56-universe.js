@@ -1,4 +1,4 @@
-// ---------------------------------------------------------------- the universe, in sectors (docs/plans/UNIVERSE_SECTORS.md)
+// ---------------------------------------------------------------- the universe, in scales (docs/plans/UNIVERSE_SECTORS.md)
 // The UNIVERSE button swaps the map for a zoom-out ladder: Kepler's field (the map itself) -> the Sun's
 // neighbourhood -> the Milky Way -> the Local Group -> Laniakea -> the observable universe. ◀ ▶ (or the arrow
 // keys) step through it. Positions and distances are real where the text says so (sources in each sector's
@@ -34,24 +34,29 @@ const LOCAL_GROUP = [
 ];
 
 const SECTORS = [
-  { name: "KEPLER'S FIELD", size: 'the map: stars out to a few thousand light-years',
+  { name: "KEPLER'S FIELD", kind: 'EXPLORE', purpose: 'Explore the systems Kepler watched: click any star on the map.', size: 'the map: stars out to a few thousand light-years',
     facts: 'Every pixel is a star Kepler watched, in Cygnus and Lyra. Half of them are within about 2,800 light-years (NASA, Gaia). Step out with ▶.' },
-  { name: 'OUR NEIGHBOURHOOD', size: 'about 13 light-years around the Sun', draw: drawNeighbourhood,
+  { name: 'OUR NEIGHBOURHOOD', kind: 'ATLAS', purpose: 'Meet the nearest stars and the closest known planets.', size: 'about 13 light-years around the Sun', draw: drawNeighbourhood,
     facts: 'The nearest stars, seen from above the sky\'s north pole, distances to scale. Ringed stars have confirmed planets (NASA Exoplanet Archive): Proxima Centauri b, 4.2 light-years away, is the closest known exoplanet. Even Voyager 1 would need about 75,000 years to get there. The dashed line points toward Kepler\'s field, hundreds of times farther away.' },
-  { name: 'THE MILKY WAY', size: 'about 100,000 light-years across', draw: drawMilkyWay,
+  { name: 'THE MILKY WAY', kind: 'ATLAS', purpose: "See where the Sun and Kepler's field sit in our galaxy.", size: 'about 100,000 light-years across', draw: drawMilkyWay,
     facts: 'Our galaxy holds a few hundred billion stars. The Sun is about 26,700 light-years from the centre (GRAVITY 2019), in a small arm, the Orion Spur. Kepler\'s field is the tiny wedge: it looked a few thousand light-years along our arm. Illustration of the galaxy\'s shape (after NASA/JPL-Caltech): nobody has seen it from outside.' },
-  { name: 'THE LOCAL GROUP', size: 'about 6 million light-years shown', draw: drawLocalGroup,
+  { name: 'THE LOCAL GROUP', kind: 'ATLAS', purpose: "Meet our galaxy's family, the nearest galaxies.", size: 'about 6 million light-years shown', draw: drawLocalGroup,
     facts: 'Our galaxy\'s family: the Milky Way and Andromeda, the two giants, with Triangulum and dozens of small galaxies. Distances to scale (McConnachie 2012); the galaxies are drawn far bigger than life. Andromeda, 2.5 million light-years away, is the farthest thing most people can see with their own eyes. It is falling toward us; recent studies give about even odds that the two galaxies merge in the next 10 billion years.' },
-  { name: 'LANIAKEA', size: 'about 520 million light-years across', draw: drawLaniakea,
+  { name: 'LANIAKEA', kind: 'ATLAS', purpose: 'Find our cosmic address: the supercluster our galaxy belongs to.', size: 'about 520 million light-years across', draw: drawLaniakea,
     facts: 'Our supercluster, mapped in 2014 by how galaxies move (Tully et al., Nature): about 100,000 galaxies flowing toward a region called the Great Attractor. Laniakea is Hawaiian for "immeasurable heaven". The Virgo Cluster, about 54 million light-years away, is the nearest large cluster. Illustration of the flows.' },
-  { name: 'THE OBSERVABLE UNIVERSE', size: 'about 93 billion light-years across', draw: drawObservable,
+  { name: 'THE OBSERVABLE UNIVERSE', kind: 'ATLAS', purpose: 'See the edge of what we can observe: the oldest light.', size: 'about 93 billion light-years across', draw: drawObservable,
     facts: 'Everything whose light has had time to reach us. The universe is 13.8 billion years old, but space has stretched while that light travelled, so the edge is now about 46 billion light-years away in every direction (Planck 2018). Galaxies gather along a cosmic web of filaments. At the edge glows the oldest light, the cosmic microwave background, from when the universe was 380,000 years old. Illustration.' },
 ];
 
+// The cosmic address strip (docs/plans/UNIVERSE_SECTORS.md section 8): where we are, smallest first; each step opens
+// its scale. Kepler's field looks a few thousand light-years along our arm, the Orion Spur.
+const ADDRESS = [['THE SUN', 1], ['ORION SPUR', 0], ['MILKY WAY', 2], ['LOCAL GROUP', 3], ['LANIAKEA', 4], ['OBSERVABLE UNIVERSE', 5]];
 let universeOn = false, sector = 1, lastUni = 0;
 const sectorLayers = new Map();   // the parts of each sector that never change, drawn once
 const uniButton = document.getElementById('universe'), uniNav = document.getElementById('uni-nav');
 const uniTitle = document.getElementById('uni-title'), uniFacts = document.getElementById('uni-facts');
+const uniPurpose = document.getElementById('uni-purpose'), uniAddress = document.getElementById('uni-address');
+uniAddress.innerHTML = ADDRESS.map(([name, i]) => `<li><button type="button" data-scale="${i}">${esc(name)}</button></li>`).join('');
 const uniPrev = document.getElementById('uni-in'), uniNext = document.getElementById('uni-out');
 const mapLegend = map.closest('.panel').querySelector('.legend');
 
@@ -305,7 +310,13 @@ function showSector(i) {
   if (sectorsSeen.size === SECTORS.length) achieve('cosmic-zoom');
   map.hidden = !inMap; uniCanvas.hidden = inMap;
   hoverLine.hidden = !inMap; mapLegend.hidden = !inMap;
-  uniTitle.textContent = `SECTOR ${sector + 1} / ${SECTORS.length} · ${s.name}`;
+  uniTitle.textContent = `SCALE ${sector + 1} / ${SECTORS.length} · ${s.name}`;
+  uniPurpose.textContent = `${s.kind} · ${s.purpose}`;
+  uniAddress.querySelectorAll('button').forEach(b => {
+    const here = Number(b.dataset.scale) === sector;
+    b.classList.toggle('here', here);
+    if (here) b.setAttribute('aria-current', 'location'); else b.removeAttribute('aria-current');
+  });
   uniFacts.textContent = `${s.size}. ${s.facts}`;
   uniPrev.disabled = sector === 0; uniNext.disabled = sector === SECTORS.length - 1;
   uniCanvas.setAttribute('aria-label', `${s.name}, ${s.size}. ${s.facts}`);
@@ -315,7 +326,7 @@ function showSector(i) {
 function setUniverse(on) {
   universeOn = on;
   uniButton.setAttribute('aria-pressed', String(on));
-  uniNav.hidden = !on; uniFacts.hidden = !on;
+  uniNav.hidden = !on; uniFacts.hidden = !on; uniPurpose.hidden = !on; uniAddress.hidden = !on;
   for (const id of ['zoom-in', 'zoom-out', 'depth', 'ccd']) document.getElementById(id).disabled = on;
   if (on) {
     if (!nextFlare) planFlare(performance.now());
@@ -329,6 +340,10 @@ function setUniverse(on) {
 }
 uniButton.addEventListener('click', () => setUniverse(!universeOn));
 uniPrev.addEventListener('click', () => showSector(sector - 1));
+uniAddress.addEventListener('click', e => {
+  const b = e.target.closest('button[data-scale]');
+  if (b) showSector(Number(b.dataset.scale));
+});
 uniNext.addEventListener('click', () => showSector(sector + 1));
 uniCanvas.addEventListener('keydown', e => {
   const step = { ArrowRight: 1, ArrowUp: 1, '+': 1, '=': 1, ArrowLeft: -1, ArrowDown: -1, '-': -1, _: -1 }[e.key];

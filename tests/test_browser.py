@@ -97,7 +97,13 @@ def test_universe_sectors_and_lost_astronaut(browser, site):
     errors = []
     page = open_page(browser, site + '?astronaut', errors)
     page.click('#universe')
-    assert page.locator('#uni-title').inner_text().startswith('SECTOR 2 / 6')
+    assert page.locator('#uni-title').inner_text().startswith('SCALE 2 / 6')
+    assert page.locator('#uni-purpose').inner_text().startswith('ATLAS · ')          # what the screen is for
+    assert page.locator('#uni-address [aria-current]').inner_text() == 'THE SUN'      # the cosmic address
+    page.click('#uni-address button[data-scale="2"]')
+    assert 'THE MILKY WAY' in page.locator('#uni-title').inner_text()
+    page.click('#uni-address button[data-scale="1"]')
+    page.focus('#universe-view')                                      # the keys below step from the view
     assert page.locator('#map').is_hidden() and page.locator('#universe-view').is_visible()
     lit = "() => { const c = document.getElementById('universe-view'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] > 200) n++; return n; }"
     page.wait_for_function(f"({lit})() > 100")
