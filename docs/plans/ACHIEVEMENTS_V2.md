@@ -297,3 +297,11 @@ hand holding one already caught. Wider than Star Gazer (broad shoulders, two sta
 1. The Titan Lifting a World: feet wide, both arms overhead holding a giant planet.
 2. The Weigher of Worlds: standing broad, a planet in each fist held out as if weighing them (judging predictions).
 3. The Seated Giant: on a throne with a clear back, knees bent, a planet resting on one knee; calm power.
+
+**Next idea (the user, 30 November 2026):** the two giant worlds Colossus holds (Scale and Prophet) become small
+constellations of their own as achievements are added. Until their achievements exist they stay rough drafts
+(planned shapes, not shown to players); a draft is filled and shown only once its achievements are saved.
+
+**The count on 30 November 2026:** REAL SKY has 81 achievements: 80 across the 12 chapters' 109 stars (29 spare
+stars still dim, waiting for later waves) and TRUE STAR GAZER for the whole sky. LEGENDS reuse 35 of them
+(Star Gazer 12, Colossus 12, the Explorer 11), complete today; new legend figures need new achievements.
