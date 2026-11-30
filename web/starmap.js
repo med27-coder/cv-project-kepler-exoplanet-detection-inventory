@@ -6132,7 +6132,7 @@
     achieve('star-gazer');
     gazeWave = performance.now();
     fanfare('legend');
-    toast('legend', 'TRUE STAR GAZER', 'Only those who dare look beyond the stars may call themselves true Star Gazers.', null, starGazerTrophy);
+    toast('legend', 'TRUE STAR GAZER', 'Only those who look upon every star discover the field was only the beginning.', null, starGazerTrophy);
     wake();
   }
   function drawGazeWave(t) {   // the whole map flashes violet, from the centre out (from drawMap)
@@ -6166,7 +6166,7 @@
     return `<div class="gaze-card${done ? ' on' : ''}">
       <canvas width="24" height="24" data-trophy="${done ? 'legend' : 'lock'}" aria-hidden="true"></canvas>
       <div><b>${done ? 'TRUE STAR GAZER' : shown ? 'THE FINAL MISSION' : '???'}</b>
-        <span>${done ? 'Only those who dare look beyond the stars may call themselves true Star Gazers.' : esc(riddle)}</span>
+        <span>${done ? 'Only those who look upon every star discover the field was only the beginning.' : esc(riddle)}</span>
         ${shown ? `<span class="ach-bar"><span data-w="${Math.round(100 * n / total)}"></span></span>
           <span class="ach-progress">${fmt(n)} / ${fmt(total)} star systems${n >= GAZE_UNSEEN && !done ? ' · try the UNSEEN highlight under the map' : ''}</span>` : ''}
         ${done ? `<span class="ach-date">earned ${esc(niceDate(progress.ach['star-gazer']))}</span>` : ''}</div></div>`;

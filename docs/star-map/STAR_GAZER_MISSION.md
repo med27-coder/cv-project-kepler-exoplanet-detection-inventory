@@ -34,7 +34,7 @@ It reveals itself in steps, so it feels like a mystery rather than a chore list:
 emblem collapses into the black hole, and the pop-up (violet, longer than usual) says:
 
 > **TRUE STAR GAZER**
-> *Only those who dare look beyond the stars may call themselves true Star Gazers.*
+> *Only those who look upon every star discover the field was only the beginning.*
 
 **Rewards** (pick one or more):
 - the **BLACK HOLE** emblem, the last stage of the ladder (section 2);
