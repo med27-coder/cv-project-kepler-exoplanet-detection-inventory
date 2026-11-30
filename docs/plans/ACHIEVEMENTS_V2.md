@@ -143,3 +143,14 @@ list a click away; the profile gets "My night sky", a small copy of it.
 `pixel-art/concepts/` from the concept art), how many lit stars reveal each legend, and whether the remaining
 career ideas from the notes (an Archivist chapter for knowledge achievements, Colossus's prediction achievements
 such as DEBATE CLUB) join the 35 new achievements.
+
+**The final achievement (decided 29 November 2026).** It keeps its id `star-gazer` and its title **TRUE STAR GAZER**
+(every one of the map's systems opened: 3,631 today); "The field is known: every system in Kepler's field has
+entered your log" becomes the line of its ending screen. It becomes **visible from day 1** as the mountain to
+climb ("0 / 3,631 systems"), with the riddle lines kept as flavour (this replaces the step reveal in
+`docs/star-map/STAR_GAZER_MISSION.md` section 1). The requirement stays simple: every system seen, nothing else.
+The ending: the last system recorded, the map going dark but for that star, then a slow zoom out through the
+scales the player has learned (Kepler's field, the neighbourhood, the Milky Way, the Local Group, Laniakea, the
+observable universe), the earned stars connecting, and the Explorer legend appearing for the first time; then the
+reward screen and the existing rewards (the black-hole emblem, the certificate). To build: the `secret` flag comes
+off, and the profile, the suggested-next rule and the no-spoiler tests change with it.
