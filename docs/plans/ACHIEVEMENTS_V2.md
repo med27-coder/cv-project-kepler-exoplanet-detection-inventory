@@ -226,3 +226,35 @@ atmosphere, never the solution: "Not every message reaches its destination."), a
 they exist). TRUE STAR GAZER stays visible from day 1 (section 7), the one exception the notes' list overlooks.
 Where the notes regroup achievements into six career constellations, rename the final one or change a shipped
 condition (STAR HOPPER is 10 systems), the decisions of sections 7 and 9 stand.
+
+## 10. Build the sky first, fill it in batches (the user's notes, 29 November 2026)
+
+Not 120 achievements written now: the game keeps adding systems (Star Gazer Lab, the Researcher Journal,
+Universe Enrichment), each bringing its own achievements, so a fixed list would be rewritten. Build the
+architecture first; then add achievements in batches, as waves (section 9).
+
+**Order:** 1. the metadata (extends `ACH_META`, `web/src/48e-achievement-meta.js`); 2. the chapter-to-constellation
+mapping (`make_constellations.py`, section 5); 3. the Night Sky screen and star rendering (earned, dim, hinted,
+legendary); 4. the star detail panel; 5. the CSV export; 6. the sky as a PNG; 7. the timeline export; 8. the legends.
+
+**The metadata, per achievement** (the shipped ids, lowercase with hyphens, never renamed): id, title, chapter
+(constellation), tier (today's trophy tiers: common, rare, epic, secret, legend), visibility (visible, hidden with
+a hint, legendary), the unlock rule as data where it is a count (systems seen, calls made, calls right, days
+visited, eggs found), its progress, hint (atmosphere, never the solution), flavour text, related achievements and
+worlds (KF-013 has these).
+
+**The screens** (mobile first; touch, keyboard and mouse; nothing by hover alone; 48-pixel targets; reduced
+motion turns the twinkle and the line drawing into still states; every star a button whose name a screen reader
+reads, earned or locked with its hint):
+- MY NIGHT SKY: the sky, the count of stars lit, a bar per chapter, the suggested next star;
+- CONSTELLATIONS: chapter by chapter, its stars (earned, locked, hinted);
+- MUSEUM: the list players expect (newest, rarest, hidden, recently earned); today's collection tab;
+- LEGENDS: Star Gazer, Colossus, the Explorer, the secret chains.
+- The star detail: a side panel on desktop, a bottom sheet on a phone. Earned: chapter, tier, date, flavour, the
+  rule, related stars. Locked: the hint and the progress ("372 / 500 systems"), the next reward.
+
+**Exports** (all made in the browser; nothing leaves it): the achievements as CSV (id, title, chapter, tier,
+status, date; an advanced version adds progress, required, hint and flavour), headed by the profile's rank,
+completion, favourite world and motto (the saves hold no name); the sky as a PNG poster (stars, lines, rank,
+completion, favourite world, motto), like the explorer card; a timeline CSV (date, event) from the same dated
+progress the Captain's Log reads. The Explorer Archive already exports the whole save.
