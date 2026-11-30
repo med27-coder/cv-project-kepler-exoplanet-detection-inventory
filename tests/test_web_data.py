@@ -236,7 +236,27 @@ def test_achievement_metadata_names_only_real_open_achievements():
     named = set(re.findall(r"'([\w-]+)'", lists))
     assert named and named <= ids, named - ids
     assert not named & secret, named & secret
-    assert secret and 'star-gazer' in secret
+    assert secret and 'star-gazer' not in secret   # TRUE STAR GAZER is visible from day 1
+
+
+def test_legends_use_real_open_achievements_once():
+    """LS-001: every legend star is a real achievement, never a secret one, in one legend only; lines join real stars."""
+    js = (WEB / 'src' / '48-gallery.js').read_text(encoding='utf-8')
+    ach = js[js.index('const ACHIEVEMENTS = ['):js.index('// Difficulty, shown by the trophy')]
+    ids = set(re.findall(r"\bid: '([\w-]+)'", ach))
+    secret = set(re.findall(r"\bid: '([\w-]+)'[^\n]*secret: true", ach))
+    legends = (WEB / 'src' / '49k-legends.js').read_text(encoding='utf-8')
+    blocks = legends.split("{ id: '")[1:]
+    assert len(blocks) == 3
+    used = []
+    for block in blocks:
+        stars = re.findall(r"\['([\w-]+)', [\d.]+, [\d.]+, -?[\d.]+, '", block)
+        lines = [tuple(map(int, m)) for m in re.findall(r'\[(\d+), (\d+)\]', block.split('lines:')[1])]
+        assert stars and lines and all(i < len(stars) and j < len(stars) for i, j in lines)
+        used += stars
+    assert set(used) <= ids and not set(used) & secret, (set(used) - ids, set(used) & secret)
+    assert len(used) == len(set(used))
+    assert 'star-gazer' in used   # the Explorer's star
 
 
 def test_release_dates_read_as_transmission_dates():

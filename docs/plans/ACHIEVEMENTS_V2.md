@@ -258,3 +258,42 @@ status, date; an advanced version adds progress, required, hint and flavour), he
 completion, favourite world and motto (the saves hold no name); the sky as a PNG poster (stars, lines, rank,
 completion, favourite world, motto), like the explorer card; a timeline CSV (date, event) from the same dated
 progress the Captain's Log reads. The Explorer Archive already exports the whole save.
+
+## 11. The Legends sky (LS-001 to LS-005, built 29 November 2026 for 1.9.9.2.5; for the user's review)
+
+The user chose the Legends sky next ("two skies": the sky we inherited, the sky we created). NIGHT SKY now has two
+views: **REAL SKY** (the chapters in their real constellations, as in 1.9.9.2.4) and **LEGENDS** (`web/src/49k-legends.js`).
+
+| Id | What | State |
+|---|---|---|
+| LS-001 | The legend registry: three figures, each star an achievement from several chapters, never a secret one, each achievement in one legend at most | built, tested |
+| LS-002 | The REAL SKY / LEGENDS switch | built, tested |
+| LS-003 | The legends view: each star a button opening the same details (which now say which legend it belongs to); a legend's lines appear once 3 of its stars are lit; the Explorer's name and lines only with TRUE STAR GAZER | built, tested |
+| LS-004 | TRUE STAR GAZER visible from day 1 (`secret` off; the card shows `0 / 3,631`; its star shows progress; never the "suggested next") | built, tested |
+| LS-005 | The CSV gains a `legend` column (the final legend keeps its name until it appears); docs | built |
+
+First drafts, chosen by Claude for the user to change (these were open in section 7):
+- **Star Gazer** (12 stars, blue): standing, telescope raised to the upper right, a star chart at its side. Head
+  MEET STAR GAZER, telescope tip COSMIC ZOOM, eyepiece SKY PHOTOGRAPHER, chart CARTOGRAPHER, feet FIRST LIGHT and
+  STAR HOPPER, and others from EXPLORER, SCIENCE, FAMOUS WORLDS and MAP AND TOOLS.
+- **Colossus** (12 stars, amber, drawn larger): the hunter of giants (redrawn, see 11.1). Mostly
+  the PREDICTIONS chapter (FIRST CALL, PROPHET, ORACLE, CASSANDRA, CONTRARIAN, PATIENCE OF A STAR) with THE
+  EXPERIMENT as its head, SKEPTIC, COIN FLIP, DOUBLE TROUBLE, LAVA WORLD, MIND THE GAP.
+- **The Explorer** (11 stars, gold): a person on the ground, pointing up at one bright star, TRUE STAR GAZER. Its
+  stars are everyday achievements (DAILY SKY, WARDROBE, TWO SUNS, SKY WATCH, EASTER EGGS): the journey itself.
+- Reveal: 3 lit stars (`LEGEND_REVEAL`). The stick-figure outlines are placeholders until legend art is drawn from
+  the concept art; the full ending sequence (section 8) is still to build.
+
+### 11.1 Colossus's pose (the user's choice, 30 November 2026)
+
+The user sees Colossus as the brute of the two: he hunts the biggest planets, while Star Gazer seeks every planet
+across the observable universe and studies the stars themselves. The first-draft seated pose read poorly.
+
+**Chosen: the Hunter's Reach.** Leaning forward, striding, one arm stretched out to grab a giant planet, the other
+hand holding one already caught. Wider than Star Gazer (broad shoulders, two stars per leg); his biggest stars
+(Scale, Prophet) become the planets. Redrawn 30 November 2026 with the same 12 stars (the reaching hand is not joined to the giant world: the gap is the reach); for review before release.
+
+**Kept for later** (other legends, art, or Colossus's other moods):
+1. The Titan Lifting a World: feet wide, both arms overhead holding a giant planet.
+2. The Weigher of Worlds: standing broad, a planet in each fist held out as if weighing them (judging predictions).
+3. The Seated Giant: on a throne with a clear back, knees bent, a planet resting on one knee; calm power.

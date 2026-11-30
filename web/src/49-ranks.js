@@ -473,16 +473,15 @@ function ensureUnseenChip() {   // the map's UNSEEN highlight, once the mission 
   });
   box.appendChild(b);
 }
-function gazeCard() {   // the final mission's card in the Achievements tab, revealed in steps
+function gazeCard() {   // the final mission's card in the Achievements tab: visible from day 1, the riddle grows
   const n = gazeCount(), total = gazeTotal(), done = Boolean(progress.ach['star-gazer']);
-  const shown = done || n >= GAZE_REVEAL;
   const riddle = n >= total / 2 || done ? 'Only those who look upon every star… and leave none unseen.' : 'Only those who look upon every star…';
   return `<div class="gaze-card${done ? ' on' : ''}">
     <canvas width="24" height="24" data-trophy="${done ? 'legend' : 'lock'}" aria-hidden="true"></canvas>
-    <div><b>${done ? 'TRUE STAR GAZER' : shown ? 'THE FINAL MISSION' : '???'}</b>
+    <div><b>${done ? 'TRUE STAR GAZER' : 'THE FINAL MISSION · TRUE STAR GAZER'}</b>
       <span>${done ? 'Only those who look upon every star discover the field was only the beginning.' : esc(riddle)}</span>
-      ${shown ? `<span class="ach-bar"><span data-w="${Math.round(100 * n / total)}"></span></span>
-        <span class="ach-progress">${fmt(n)} / ${fmt(total)} star systems${n >= GAZE_UNSEEN && !done ? ' · try the UNSEEN highlight under the map' : ''}</span>` : ''}
+      <span class="ach-bar"><span data-w="${Math.round(100 * n / total)}"></span></span>
+      <span class="ach-progress">${fmt(n)} / ${fmt(total)} star systems${n >= GAZE_UNSEEN && !done ? ' · try the UNSEEN highlight under the map' : ''}</span>
       ${done ? `<span class="ach-date">earned ${esc(niceDate(progress.ach['star-gazer']))}</span>` : ''}</div></div>`;
 }
 const niceDate = iso => {

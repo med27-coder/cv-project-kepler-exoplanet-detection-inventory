@@ -1218,4 +1218,20 @@ def test_night_sky(browser, site, tmp_path):
     page.click('[data-chapter="SECRET"]')
     assert page.locator('.sky-stars button').count() == 0                              # none found: no star buttons
     assert 'NIGHT SHIFT' not in pane.inner_text()
+    assert csv.splitlines()[0].endswith(',legend') and 'first-light,FIRST LIGHT' in csv and ',star gazer' in csv
+    page.click('[data-mode="legends"]')                                    # LS-002: Kepler's own figures
+    assert page.get_attribute('[data-mode="legends"]', 'aria-pressed') == 'true'
+    assert 'STAR GAZER' in pane.inner_text() and 'THE FINAL LEGEND' in pane.inner_text()
+    assert 'THE EXPLORER' not in pane.inner_text()                         # the final legend keeps its name
+    assert 'Light 1 more' in pane.inner_text()                             # two of Star Gazer's stars lit, three reveal it
+    assert page.locator('.sky-stars button.sky-star').count() == 12
+    page.click('.sky-star[data-ach="first-light"]')
+    assert 'PART OF A LEGEND NOT YET SEEN' in dialog.inner_text() and 'Ursa Minor' in dialog.inner_text()
+    page.click('#star-detail-close')
+    page.click('[data-legend="explorer"]')
+    assert 'appears when the field is known' in pane.inner_text()
+    page.click('.sky-star[data-ach="star-gazer"]')                          # LS-004: TRUE STAR GAZER, visible from day 1
+    assert 'TRUE STAR GAZER' in dialog.inner_text() and 'PART OF THE FINAL LEGEND' in dialog.inner_text()
+    assert re.search(r'PROGRESS · 0 / [\d,]+', dialog.inner_text())
+    page.click('#star-detail-close')
     assert not errors, errors

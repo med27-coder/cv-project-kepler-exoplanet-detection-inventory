@@ -34,19 +34,39 @@ function renderNightSky() {
   loadSky().then(sky => drawNightSky(pane, sky), () => { pane.innerHTML = '<p class="status">The sky could not load (offline?).</p>'; });
 }
 
+let skyMode = 'real';   // 'real': the chapters in their real constellations; 'legends': Kepler's own figures (49k)
 function drawNightSky(pane, sky) {
   const reg = achievementRegistry(sky), lit = reg.filter(r => r.date).length;
-  const chapters = Object.entries(sky.figures).map(([name, fig]) => {
-    const rows = reg.filter(r => r.chapter === name);
-    return { name, fig, earned: rows.filter(r => r.date).length, open: rows.filter(r => r.open).length, hidden: rows.filter(r => !r.open).length };
-  });
-  const fig = skyChapter ? sky.figures[skyChapter] : null;
   pane.innerHTML = `
     <div class="sky-head">
       <div><h3 class="profile-h">MY NIGHT SKY</h3>
         <p class="sky-count"><b>${lit} / ${ACHIEVEMENTS.length}</b> STARS LIT</p></div>
       <button type="button" class="ghost" id="sky-csv">EXPORT CSV</button>
     </div>
+    <div class="sky-modes" role="group" aria-label="Which sky">
+      <button type="button" class="ghost" data-mode="real" aria-pressed="${skyMode === 'real'}">REAL SKY</button>
+      <button type="button" class="ghost" data-mode="legends" aria-pressed="${skyMode === 'legends'}">LEGENDS</button>
+    </div>
+    <div class="sky-body"></div>
+    <p class="sky-credit note">${esc(sky.credit)}.</p>`;
+  const body = pane.querySelector('.sky-body'), redraw = () => drawNightSky(pane, sky);
+  if (skyMode === 'legends') drawLegends(body, reg, redraw);
+  else drawRealSky(body, sky, reg, redraw);
+  pane.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+    skyMode = b.dataset.mode;
+    redraw();
+    pane.querySelector(`[data-mode="${skyMode}"]`).focus();
+  }));
+  pane.querySelector('#sky-csv').addEventListener('click', () => exportSkyCsv(reg));
+}
+
+function drawRealSky(pane, sky, reg, redraw) {
+  const chapters = Object.entries(sky.figures).map(([name, fig]) => {
+    const rows = reg.filter(r => r.chapter === name);
+    return { name, fig, earned: rows.filter(r => r.date).length, open: rows.filter(r => r.open).length, hidden: rows.filter(r => !r.open).length };
+  });
+  const fig = skyChapter ? sky.figures[skyChapter] : null;
+  pane.innerHTML = `
     <p class="note">Every achievement is a star in a real constellation, at its real place in the sky. Earn it and it lights up; light a whole figure and its lines appear.</p>
     <div class="sky-stage">
       <canvas id="sky-canvas" width="${SKY_W}" height="${SKY_H}" role="img"
@@ -58,18 +78,20 @@ function drawNightSky(pane, sky) {
       <button type="button" class="ghost" data-chapter=""${skyChapter ? '' : ' aria-pressed="true"'}>THE WHOLE SKY</button>
       ${chapters.map(c => `<button type="button" class="ghost" data-chapter="${esc(c.name)}"${c.name === skyChapter ? ' aria-pressed="true"' : ''}>
         <span>${esc(c.name)}</span><small>${esc(c.fig.name.toUpperCase())} · ${c.earned} / ${c.open}${c.hidden ? ' + ?' : ''}</small></button>`).join('')}
-    </div>
-    <p class="sky-credit note">${esc(sky.credit)}.</p>`;
+    </div>`;
   const canvas = pane.querySelector('#sky-canvas');
-  if (fig) drawChapter(canvas, pane.querySelector('.sky-stars'), sky, fig, reg.filter(r => r.chapter === skyChapter));
+  if (fig) drawChapter(canvas, pane.querySelector('.sky-stars'), fig, reg.filter(r => r.chapter === skyChapter));
   else drawWholeSky(canvas, sky, reg);
   pane.querySelectorAll('[data-chapter]').forEach(b => b.addEventListener('click', () => {
     skyChapter = b.dataset.chapter;
-    drawNightSky(pane, sky);
-    const first = pane.querySelector('.sky-stars button[tabindex="0"]');
-    (first || pane.querySelector(`[data-chapter="${CSS.escape(skyChapter)}"]`))?.focus();
+    redraw();
+    focusFirstStar('chapter', skyChapter);
   }));
-  pane.querySelector('#sky-csv').addEventListener('click', () => exportSkyCsv(reg));
+}
+function focusFirstStar(kind, value) {   // after a redraw: the brightest star, or else the button just pressed
+  const pane = document.getElementById('pane-sky');
+  const first = pane.querySelector('.sky-stars button[tabindex="0"]');
+  (first || pane.querySelector(`[data-${kind}="${CSS.escape(value)}"]`))?.focus();
 }
 
 const skyInk = { lit: '#fff1b0', glow: '#e89a1c', dim: '#5d6878', spare: '#2e3650', line: '#ffc93c', faint: '#232b44', bg: '#070b1a' };
@@ -110,38 +132,42 @@ function drawWholeSky(canvas, sky, reg) {
   }
 }
 
-function drawChapter(canvas, layer, sky, fig, rows) {
+// A chapter's figure, or a legend's (49k): opt.starOf picks the star a row holds in this figure, opt.lines false
+// hides the lines (a legend not yet revealed), opt.ink and opt.grow colour and size its lit stars, opt.label names
+// the star for screen readers.
+function drawChapter(canvas, layer, fig, rows, opt = {}) {
+  const { starOf = r => r.star, lines = true, ink = skyInk.lit, grow = 0, label = r => starLabel(r.star) } = opt;
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = skyInk.bg; ctx.fillRect(0, 0, SKY_W, SKY_H);
   const box = Math.min(SKY_W, SKY_H) - 36, ox = (SKY_W - box) / 2, oy = (SKY_H - box) / 2;
   const at = s => [ox + s.x * box, oy + s.y * box];
-  const byHip = new Map(rows.filter(r => r.star).map(r => [r.star.hip, r]));
+  const byHip = new Map(rows.filter(starOf).map(r => [starOf(r).hip, r]));
   const complete = rows.every(r => r.date);
   const isLit = s => complete || Boolean(byHip.get(s.hip)?.date);
-  for (const [i, j] of fig.lines) {
+  for (const [i, j] of lines ? fig.lines : []) {
     const a = fig.stars[i], b = fig.stars[j];
     ctx.strokeStyle = isLit(a) && isLit(b) ? skyInk.line : skyInk.faint;
     ctx.lineWidth = complete ? 1.5 : 1;
     ctx.beginPath(); ctx.moveTo(...at(a)); ctx.lineTo(...at(b)); ctx.stroke();
   }
   for (const s of fig.stars) {
-    const [x, y] = at(s), r = magSize(s.mag) + 1, row = byHip.get(s.hip);
+    const [x, y] = at(s), row = byHip.get(s.hip), r = magSize(s.mag) + 1 + (row?.date ? grow : 0);
     const shown = row && row.open;   // an unfound secret looks like any spare star
     if (shown && row.date) { ctx.fillStyle = skyInk.glow; ctx.fillRect(Math.round(x - r), Math.round(y - r), r * 2, r * 2); }
-    ctx.fillStyle = shown ? (row.date ? skyInk.lit : skyInk.dim) : skyInk.spare;
+    ctx.fillStyle = shown ? (row.date ? ink : skyInk.dim) : skyInk.spare;
     ctx.fillRect(Math.round(x - r / 2), Math.round(y - r / 2), Math.ceil(r), Math.ceil(r));
   }
   // AS-004: one button per star that holds a visible achievement
-  const stars = rows.filter(r => r.open && r.star);
+  const stars = rows.filter(r => r.open && starOf(r));
   layer.innerHTML = stars.map((r, k) => `<button type="button" class="sky-star${r.date ? ' lit' : ''}" data-ach="${esc(r.a.id)}"
-      tabindex="${k === 0 ? 0 : -1}" aria-label="${esc(`${r.a.title}. ${starLabel(r.star)}. ${r.date ? `Earned ${niceDate(r.date)}` : 'Not yet earned'}. Press Enter for details.`)}"></button>`).join('');
+      tabindex="${k === 0 ? 0 : -1}" aria-label="${esc(`${r.a.title}. ${label(r)}. ${r.date ? `Earned ${niceDate(r.date)}` : 'Not yet earned'}. Press Enter for details.`)}"></button>`).join('');
   const buttons = [...layer.querySelectorAll('button')];
   buttons.forEach((b, k) => {
-    const [x, y] = at(stars[k].star);
+    const [x, y] = at(starOf(stars[k]));
     b.style.left = `${(100 * x) / SKY_W}%`;
     b.style.top = `${(100 * y) / SKY_H}%`;
     b.addEventListener('click', () => showStarDetail(stars[k], b));
-    b.addEventListener('keydown', e => moveBetweenStars(e, buttons, k, stars.map(r => at(r.star))));
+    b.addEventListener('keydown', e => moveBetweenStars(e, buttons, k, stars.map(r => at(starOf(r)))));
   });
 }
 
@@ -171,7 +197,8 @@ function showStarDetail(r, from) {
   skyDialog.innerHTML = `
     <div class="dialog-head"><h2 id="star-detail-title">${esc(a.title)}</h2>
       <button type="button" class="ghost" id="star-detail-close" aria-label="Close">✕</button></div>
-    <p class="star-where">${esc(r.chapter)} · ${esc(r.fig.name)} · ${esc(starLabel(r.star))} · ${esc(TIERS[a.tier].name)}</p>
+    <p class="star-where">${esc(r.chapter)} · ${esc(r.fig ? `${r.fig.name} · ${starLabel(r.star)}` : 'the whole sky')} · ${esc(TIERS[a.tier].name)}</p>
+    ${legendLine(a.id) ? `<p class="star-legend">${esc(legendLine(a.id))}</p>` : ''}
     <p class="star-status ${r.date ? 'lit' : ''}">${r.date ? `EARNED ${esc(niceDate(r.date))}` : 'NOT YET EARNED'}</p>
     <p id="star-detail-how">${esc(a.how)}</p>
     ${p && !r.date ? `<p class="star-progress">PROGRESS · ${p[0]} / ${p[1]}</p>` : ''}
@@ -192,11 +219,12 @@ const csvCell = v => {
   return /[",\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 };
 function skyCsv(reg) {
-  const head = ['id', 'title', 'chapter', 'constellation', 'star', 'tier', 'status', 'earned_on', 'progress', 'required'];
+  const head = ['id', 'title', 'chapter', 'constellation', 'star', 'tier', 'status', 'earned_on', 'progress', 'required', 'legend'];
   const rows = reg.filter(r => r.open).map(r => {
     const p = achProgress(r.a);
     return [r.a.id, r.a.title, r.chapter, r.fig ? r.fig.name : 'the whole sky', r.star ? starLabel(r.star) : '',
-            TIERS[r.a.tier].name.toLowerCase(), r.date ? 'earned' : 'not yet', r.date, p ? p[0] : '', p ? p[1] : ''];
+            TIERS[r.a.tier].name.toLowerCase(), r.date ? 'earned' : 'not yet', r.date, p ? p[0] : '', p ? p[1] : '',
+            legendName(r.a.id)];
   });
   return [head, ...rows].map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
 }
