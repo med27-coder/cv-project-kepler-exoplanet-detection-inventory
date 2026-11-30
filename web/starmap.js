@@ -122,6 +122,10 @@
   // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
   // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
   const HISTORY = [
+    { v: '1.9.9.2.3', date: '29 Nov 2026', notes: [
+      'New: universe navigation has been improved. Scales now show where you are in the universe, from the Sun to the observable universe.',
+      "New: Kepler's field remains the map you explore, while the larger scales serve as a cosmic atlas.",
+    ] },
     { v: '1.9.9.2.2', date: '29 Nov 2026', notes: [
       'New: your explorer profile now tracks your exploring pace: active days, finds per day, recent finds, your favourite group and more.',
       "New: the profile's suggested next achievement now follows on from the ones you have already earned.",

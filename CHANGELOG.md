@@ -8,6 +8,21 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.2.3] - 2026-11-29
+
+Universe Navigation, phase 1 (`docs/plans/UNIVERSE_SECTORS.md` section 8).
+
+### Changed
+- The UNIVERSE view's titles read **SCALE n / 6** instead of SECTOR: the screens are layers of scale, not
+  neighbouring regions.
+- Each scale has a purpose line, marked **EXPLORE** (Kepler's field, the clickable map) or **ATLAS** (the
+  other five), saying what the screen is for.
+- TRUE STAR GAZER's unlock line is new.
+
+### Added
+- **The cosmic address:** a strip under the view (the Sun, the Orion Spur, the Milky Way, the Local Group,
+  Laniakea, the observable universe) that lights the current scale; each step opens its scale.
+
 ## [1.9.9.2.2] - 2026-11-29
 
 Explorer Intelligence, with Knowledge Foundations (milestone names, not version numbers: docs/plans/README.md).
@@ -334,6 +349,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.2.3]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.3
 [1.9.9.2.2]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.2
 [1.9.9.2.1]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.1
 [1.9.9.2]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2

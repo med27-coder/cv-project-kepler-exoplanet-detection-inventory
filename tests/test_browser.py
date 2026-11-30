@@ -443,7 +443,7 @@ def test_final_mission(browser, site):
     page.fill('#query', 'Kepler-90')
     page.press('#query', 'Enter')
     page.wait_for_selector('.toast.legend')
-    assert 'true Star Gazers' in page.locator('.toast.legend').inner_text()
+    assert 'the field was only the beginning' in page.locator('.toast.legend').inner_text()
     assert page.locator('#highlights .chip.unseen').inner_text() == 'unseen (0)'                 # updates as you go
     page.wait_for_function("() => document.getElementById('rank-name').textContent.startsWith('BLACK HOLE')")
     page.click('#open-gallery')
