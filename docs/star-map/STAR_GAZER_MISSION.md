@@ -11,6 +11,8 @@ pictures each stage is based on are in [`pixel-art/references/stars/`](../../pix
 
 ## 1. The final mission: TRUE STAR GAZER
 
+**Changing (29 November 2026):** visible from day 1, with a new ending; see `docs/plans/ACHIEVEMENTS_V2.md` section 7.
+
 The project is called Star Gazer, so the last title should go to people who really did gaze at the stars:
 not just stay on the page, but **open every star system on the map**: all 3,611 today (drawn systems,
 unconfirmed ones and the "soon to cross the stars" ones all count).

@@ -1,6 +1,6 @@
 # Plan: achievements v2: chapters, real constellations, new easter eggs and sky events
 
-**Status: plan only (local branch `plan/constellations`).** Builds on CONSTELLATIONS.md (the data) and replaces
+**Status: plan only (local branch `plan/constellations`); section 7, the achievement sky, decided 29 November 2026.** Builds on CONSTELLATIONS.md (the data) and replaces
 its pairing table: the achievement list is reorganised first, then every chapter gets a real constellation with
 exactly as many stars as it has achievements. Concept art: `pixel-art/concepts/` (`scripts/starmap/draft_concepts.py`);
 references: `pixel-art/references/concepts/`.
@@ -111,3 +111,150 @@ The questions as first asked:
 3. Hail Mary: spoiler warning on, and is the Erid egg secret (as planned)?
 4. Sky events: how often? (Plan: a comet or asteroid every 3 to 6 minutes of active use; the UFO about once an hour.)
 5. Rewards: which unlocks matter most to you (palettes, titles, orrery, Kepler fly-bys)?
+
+## 7. The achievement sky: real chapters, original legends (decided 29 November 2026)
+
+The user weighed the October plan (13 chapters as real constellations) against new notes (Kepler's own families
+and a grand figure) and chose **both, layered**:
+
+1. **Chapters stay real constellations** (sections 3 and 6). Every achievement is a star in its chapter's real
+   figure, dim until earned; lines join earned stars; a finished chapter glows. The player's sky is the real sky,
+   built one find at a time (it teaches where Cygnus, Lyra and Leo are).
+2. **Legends are original figures drawn across the same sky**, the way real asterisms are (the Summer Triangle
+   takes stars from three constellations). Each legend joins chosen stars from several chapters and appears once
+   enough of them are lit:
+   - **Star Gazer**, the guide, drawn from the user's concept art for its body (a figure at a telescope);
+   - **Colossus**, the skeptic, from its concept art, mostly from the prediction chapter's stars;
+   - **The Explorer**, the final legend: a person beneath the stars, looking up. It completes with TRUE STAR GAZER
+     (open every system), whose id and title stay: the player is the star gazer. Star Gazer helps, Colossus
+     questions, NASA confirms; the explorer makes the journey.
+3. **Badges:** each keeps its unique art, inside one shared hexagon frame (a hexagon still reads at 16 pixels;
+   an octagon looks round). Difficulty stays on the trophy (bronze, silver, gold, the galaxy cup), so the frame
+   does not repeat it. Before any badge art is redrawn, the current one goes to `pixel-art/archive/`.
+
+**What counts as an achievement:** something the player chose to do (discover, observe, predict, learn), that the
+saved progress can verify, secret only when curiosity can find it, never a grind or a purchase. Ids never change;
+new ones are added to `SHIPPED_IDS` and the account catalogue (`scripts/accounts/build_catalog.py`).
+
+**Where it shows:** the Achievements tab becomes the sky (chapters, then legends as they appear), with the current
+list a click away; the profile gets "My night sky", a small copy of it.
+
+**Open for the user before building:** the legend figures' star choices and outlines (drafts in
+`pixel-art/concepts/` from the concept art), how many lit stars reveal each legend, and whether the remaining
+career ideas from the notes (an Archivist chapter for knowledge achievements, Colossus's prediction achievements
+such as DEBATE CLUB) join the 35 new achievements.
+
+**The final achievement (decided 29 November 2026).** It keeps its id `star-gazer` and its title **TRUE STAR GAZER**
+(every one of the map's systems opened: 3,631 today); "The field is known: every system in Kepler's field has
+entered your log" becomes the line of its ending screen. It becomes **visible from day 1** as the mountain to
+climb ("0 / 3,631 systems"), with the riddle lines kept as flavour (this replaces the step reveal in
+`docs/star-map/STAR_GAZER_MISSION.md` section 1). The requirement stays simple: every system seen, nothing else.
+The ending: the last system recorded, the map going dark but for that star, then a slow zoom out through the
+scales the player has learned (Kepler's field, the neighbourhood, the Milky Way, the Local Group, Laniakea, the
+observable universe), the earned stars connecting, and the Explorer legend appearing for the first time; then the
+reward screen and the existing rewards (the black-hole emblem, the certificate). To build: the `secret` flag comes
+off, and the profile, the suggested-next rule and the no-spoiler tests change with it.
+
+## 8. TRUE STAR GAZER: the ending sequence and its checklist (the user's storyboard, 29 November 2026)
+
+A long-term project: most achievement systems end with a badge; this one ends with a moment of perspective.
+The unlock line is now "Only those who look upon every star discover the field was only the beginning." (v1.9.9.2.3).
+
+| Scene | What the player sees |
+|---|---|
+| 1. The last system | `3630 / 3631`; the last unseen system opens; a soft sound; `3631 / 3631` |
+| 2. Silence | the interface fades (buttons, pop-ups); only the stars; "FINAL SYSTEM RECORDED" |
+| 3. The field | Kepler's field, where the journey began: "THE FIELD"; a pause |
+| 4. Perspective | a slow pull back through the scales, each lingering: the field, DEPTH, the neighbourhood, the Milky Way, the Local Group, Laniakea, the observable universe |
+| 5. The quote | "Only those who look upon every star…"; several seconds; then "…discover the field was only the beginning." |
+| 6. Constellations | the earned achievement stars brighten (unearned stay dim) and each chapter's lines draw themselves: the 13 real-constellation chapters (section 3), not six career families (section 7) |
+| 7. The Explorer | still pulling back, the chapters become parts of one figure: the Explorer, a lone person beneath the stars, looking up |
+| 8. Unlock | the TRUE STAR GAZER card: its line, "The final mission is complete.", `3631 / 3631 systems visited`, and the existing rewards (the black-hole emblem, the certificate) |
+| 9. Return | the map comes back, with a new **MY NIGHT SKY** view to revisit the sky and the Explorer at any time |
+
+**Checklist** (the total is read from the map, `gazeTotal()`, never fixed at 3,631; it grows with NASA's data):
+- Phase 0, requirements: visible from day one; progress from systems seen; on the profile and in MY NIGHT SKY.
+- Phase 1, detection: the last unseen system completes it; it never triggers twice (the saved achievement date
+  is the completion flag); a Captain's Log entry.
+- Phase 2, the sequence: input paused (Escape skips, for accessibility), the interface faded, the completion panel.
+- Phase 3, the scale journey: the existing scale drawings, in order (`56-universe.js`), DEPTH included.
+- Phase 4, the quote: the opening, a pause, the final line, a reveal effect.
+- Phase 5, the sky: earned stars lit, chapter lines, the Explorer revealed, the unlock card.
+- Phase 6, permanent: the log entry, the profile badge, MY NIGHT SKY, saved.
+- Reduced motion: the same scenes as a short series of still frames. A player who already holds it can replay
+  the ending from MY NIGHT SKY.
+
+**Legend mythology (the user's notes):** **Star Gazer** is a legend, not an AI on the sky: standing, telescope
+raised skyward, a star chart at its side, bright blue stars; it stands for curiosity, discovery and wonder (first
+draft kept locally, `pixel-art/concepts/local/`, not committed). **Colossus** is no villain or rival but an
+ancient observer: a massive seated figure looking across the sky, a planet in one hand, larger stars; it
+stands for analysis, patience, scale and understanding. **The Explorer** stays the final figure.
+
+## 9. How many, and which kinds (29 November 2026, the user's notes; for review)
+
+**Kinds:** milestones (expected progression: FIRST LIGHT ... TRUE STAR GAZER), discoveries (tied to real worlds:
+EARTH'S COUSIN), behaviours (how someone explores: NIGHT SHIFT, WEEK OF WONDERS), legends (rare, unexpected, tied
+to mysteries and easter eggs). Suggested balance: about 40% exploration, 20% science, 15% observation, 15%
+secrets, 10% knowledge.
+
+**How many:** 81 today (11 secret); the October list (section 2) adds 35, 4 already built, so about 112 when done.
+**120 is the limit for the game as it stands, not forever:** each chapter is a real constellation whose star
+count equals its achievements, and 13 chapters of 7 to 12 stars keep the sky readable. A new part of the game
+(Star Gazer Lab, the Archivist and knowledge) brings its own chapter of 10 to 15 and raises the limit on purpose;
+new ideas compete for a place in a chapter instead of piling up.
+
+**Candidates from the notes**, to choose from when a chapter has room (ids new; existing ids, titles and
+conditions never change, so names that clash with shipped ones are renamed here):
+- Exploration ladder: 100 / 500 / 1,000 / 2,000 systems (STAR HOPPER is 10 and GALACTIC CENSUS 50 today;
+  CARTOGRAPHER is already 25 arrow-key hops, so the 500 step needs another name).
+- Science: RIGHT ONCE (exists as PROPHET), THE LONG WATCH (exists as PATIENCE OF A STAR), 25 / 100 calls,
+  COLOSSUS WAS RIGHT, FRIENDLY RIVALRY (open a debated candidate), INDEPENDENT THINKER (right against both models).
+- Observation: GOOD MORNING, KEPLER; STARRY ROUTINE (30 days in a row, like the October MONTH OF MYSTERIES);
+  YEAR OF WONDERS; THE QUIET HOURS.
+- Atlas: COSMIC ADDRESS and one per scale (COSMIC ZOOM already covers every scale: at most one new one).
+- Knowledge (the Archivist chapter, once world knowledge is on the map): SCIENCE HISTORIAN, ARCHIVE KEEPER,
+  KNOWLEDGE SEEKER, FOLLOW THE EVIDENCE, CHRONICLER.
+- Quirky: JUST ONE MORE SYSTEM, I SHOULD GO TO BED, RABBIT HOLE, WAIT, WHAT WAS I LOOKING FOR? Not ARE YOU STILL
+  HERE? or LOST IN SPACE as written: rewarding hours of open tab rewards idling, not exploring (section 7's rule).
+- The legendary chain: TRUE STAR GAZER's riddle gains steps ("The field grows smaller.", "Few stars remain unseen.")
+  between the opening and the final line.
+
+**Waves and visibility (the user's notes, 29 November 2026).** Design the whole sky up to the limit, release it
+in waves, so it reveals itself like a night sky rather than a sheet of empty boxes. Three levels of visibility:
+visible (most; they guide exploration), hidden (shown as `???` once their chapter has begun, with a hint that gives
+atmosphere, never the solution: "Not every message reaches its destination."), and legendary (no hint, no sign
+they exist). TRUE STAR GAZER stays visible from day 1 (section 7), the one exception the notes' list overlooks.
+Where the notes regroup achievements into six career constellations, rename the final one or change a shipped
+condition (STAR HOPPER is 10 systems), the decisions of sections 7 and 9 stand.
+
+## 10. Build the sky first, fill it in batches (the user's notes, 29 November 2026)
+
+Not 120 achievements written now: the game keeps adding systems (Star Gazer Lab, the Researcher Journal,
+Universe Enrichment), each bringing its own achievements, so a fixed list would be rewritten. Build the
+architecture first; then add achievements in batches, as waves (section 9).
+
+**Order:** 1. the metadata (extends `ACH_META`, `web/src/48e-achievement-meta.js`); 2. the chapter-to-constellation
+mapping (`make_constellations.py`, section 5); 3. the Night Sky screen and star rendering (earned, dim, hinted,
+legendary); 4. the star detail panel; 5. the CSV export; 6. the sky as a PNG; 7. the timeline export; 8. the legends.
+
+**The metadata, per achievement** (the shipped ids, lowercase with hyphens, never renamed): id, title, chapter
+(constellation), tier (today's trophy tiers: common, rare, epic, secret, legend), visibility (visible, hidden with
+a hint, legendary), the unlock rule as data where it is a count (systems seen, calls made, calls right, days
+visited, eggs found), its progress, hint (atmosphere, never the solution), flavour text, related achievements and
+worlds (KF-013 has these).
+
+**The screens** (mobile first; touch, keyboard and mouse; nothing by hover alone; 48-pixel targets; reduced
+motion turns the twinkle and the line drawing into still states; every star a button whose name a screen reader
+reads, earned or locked with its hint):
+- MY NIGHT SKY: the sky, the count of stars lit, a bar per chapter, the suggested next star;
+- CONSTELLATIONS: chapter by chapter, its stars (earned, locked, hinted);
+- MUSEUM: the list players expect (newest, rarest, hidden, recently earned); today's collection tab;
+- LEGENDS: Star Gazer, Colossus, the Explorer, the secret chains.
+- The star detail: a side panel on desktop, a bottom sheet on a phone. Earned: chapter, tier, date, flavour, the
+  rule, related stars. Locked: the hint and the progress ("372 / 500 systems"), the next reward.
+
+**Exports** (all made in the browser; nothing leaves it): the achievements as CSV (id, title, chapter, tier,
+status, date; an advanced version adds progress, required, hint and flavour), headed by the profile's rank,
+completion, favourite world and motto (the saves hold no name); the sky as a PNG poster (stars, lines, rank,
+completion, favourite world, motto), like the explorer card; a timeline CSV (date, event) from the same dated
+progress the Captain's Log reads. The Explorer Archive already exports the whole save.

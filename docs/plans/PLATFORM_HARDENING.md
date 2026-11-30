@@ -89,3 +89,16 @@ between the open decisions, merging someone else's branch.
    ask for updates", and the Terms say so. Not part of the overnight work.
 2. **Landing page:** the second version, with the visitor's own stats.
 3. **Overnight:** the queue in LOOP_BACKLOG.md, in the user's 10-step order.
+
+## Landing page, third version (the user's notes, 29 November 2026)
+
+The page behind `?landing` (`web/src/49f-landing.js`) answers, within ten seconds: what Kepler is, what to do,
+why care, what happens if you keep going. It should read as the first page of an observatory logbook, not an app
+advert. Sections: the title, "A Living Observatory", "Explore 3,631 star systems, discover 4,811 worlds, build
+your own night sky", START EXPLORING, CONTINUE AS GUEST, EXPLORER PROFILE, "Based on discoveries from NASA's Kepler
+Mission"; THE OBSERVATORY TODAY (systems, worlds and significant worlds, counted from the data at build time, never
+typed in); the journey (DISCOVER, PREDICT, LEARN, BUILD, each expanding on tap); YOUR NIGHT SKY (a dim preview,
+once the sky exists); the final mission (TRUE STAR GAZER, its opening line, "0 / 3,631 systems"). Mobile first, a
+slow pixel starfield (off with reduced motion), WCAG 2.2 AA (landmarks, headings, real buttons, visible focus,
+4.5:1 contrast, 48-pixel targets, progress as text as well as bars). The strict content security policy still
+holds: no inline styles or scripts.
