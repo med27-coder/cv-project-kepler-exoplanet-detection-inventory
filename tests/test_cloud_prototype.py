@@ -74,7 +74,7 @@ def test_sign_up_verify_merge_sync_reset(browser, site):  # noqa: F811 (the fixt
     dialog.locator('[name=email]').fill(email)                                # not verified yet: refused
     dialog.locator('[name=password]').fill(password)
     dialog.locator('button[type=submit]').click()
-    page.wait_for_function("() => document.querySelector('.cloud-msg').textContent.includes('verify your email')")
+    page.wait_for_function("() => document.querySelector('.cloud-msg').textContent.includes('verified account')")   # the same words as a wrong password
 
     page.goto(link_in_mail(email, 'signup'))                                  # the email's link brings us back
     page.wait_for_selector('#cloud-merge')                                    # this browser's progress: merge it?
@@ -117,3 +117,134 @@ def test_sign_up_verify_merge_sync_reset(browser, site):  # noqa: F811 (the fixt
     other.wait_for_function("() => document.querySelector('.cloud-msg').textContent.includes('new password is saved')")
     refused = [e for e in errors if 'status of 400' in e]   # the browser logs the deliberate unverified sign-in
     assert len(refused) == 1 and not [e for e in errors if e not in refused], errors
+
+
+def sign_up_and_verify(chromium, url, errors, tag):
+    email, explorer, password = f'rights.{tag.lower()}@example.com', f'RIGHTS-{tag}', 'a long enough passphrase 3'
+    page = open_page(chromium, url + "?cloud", errors)
+    page.wait_for_selector('#cloud-btn:not([hidden])')
+    page.click('#cloud-btn')
+    dialog = page.locator('#cloud-dialog')
+    dialog.locator('[data-view="signup"]').click()
+    assert dialog.locator('a[href="legal/privacy.html"]').count() == 1               # the Privacy Notice is linked
+    assert dialog.locator('a[href="legal/account-terms.html"]').count() == 1         # and the Terms
+    dialog.locator('[name=email]').fill(email)
+    dialog.locator('[name=explorer]').fill(explorer)
+    dialog.locator('[name=password]').fill(password)
+    dialog.locator('[name=again]').fill(password)
+    dialog.locator('button[type=submit]').click()                                     # the box is not ticked: refused
+    page.wait_for_function("() => document.querySelector('.cloud-msg').textContent.includes('Privacy Notice')")
+    dialog.locator('[name=terms]').check()
+    dialog.locator('button[type=submit]').click()
+    page.wait_for_function("() => document.querySelector('.cloud-msg').textContent.includes('Almost there')")
+    page.goto(link_in_mail(email, 'signup'))
+    page.wait_for_selector('#cloud-explorer')
+    return page, email, explorer, password
+
+
+def test_download_sign_out_everywhere_and_delete(browser, site, tmp_path):  # noqa: F811 (the fixtures imported above)
+    """The player's rights (docs/legal/PRIVACY.md): download everything, sign out everywhere, delete the account."""
+    errors: list[str] = []
+    page, email, explorer, password = sign_up_and_verify(browser, site, errors, secrets.token_hex(3).upper())
+    dialog = page.locator('#cloud-dialog')
+    dialog.locator('.cloud-rights summary').click()
+    with page.expect_download() as dl:
+        page.click('#cloud-download')
+    assert dl.value.suggested_filename.startswith('kepler-account-data-')
+    path = tmp_path / 'mine.json'
+    dl.value.save_as(path)
+    mine = json.loads(path.read_text(encoding='utf-8'))
+    assert mine['account']['email'] == email and mine['profile']['explorer_name'] == explorer
+    assert mine['profile']['terms_version'] == '1.2' and 'user_id' not in mine['profile']
+
+    other = open_page(browser, site + '?cloud', errors)                             # a second device, signed in
+    other.wait_for_selector('#cloud-btn:not([hidden])')
+    other.click('#cloud-btn')
+    other.locator('#cloud-dialog [name=email]').fill(email)
+    other.locator('#cloud-dialog [name=password]').fill(password)
+    other.locator('#cloud-dialog button[type=submit]').click()
+    other.wait_for_selector('#cloud-explorer')
+    other.locator('#cloud-dialog .cloud-rights summary').click()
+    other.click('#cloud-everywhere')
+    other.wait_for_function("() => document.querySelector('.cloud-msg').textContent.includes('Signed out everywhere')")
+    page.reload()                                                                    # the first device lost its session
+    page.wait_for_selector('#cloud-btn:not([hidden])')
+    page.wait_for_function("() => document.getElementById('cloud-btn').textContent === 'SIGN IN'")
+
+    page.click('#cloud-btn')                                                         # sign in again, then delete
+    dialog.locator('[name=email]').fill(email)
+    dialog.locator('[name=password]').fill(password)
+    dialog.locator('button[type=submit]').click()
+    page.wait_for_selector('#cloud-explorer')
+    dialog.locator('.cloud-rights summary').click()
+    dialog.locator('[data-view="delete"]').click()
+    dialog.locator('[name=confirm]').fill('SOMEONE-ELSE')
+    dialog.locator('button[type=submit]').click()
+    page.wait_for_function("() => document.querySelector('.cloud-msg').textContent.includes('Type your explorer name')")
+    dialog.locator('[name=confirm]').fill(explorer.lower())
+    dialog.locator('button[type=submit]').click()
+    page.wait_for_function("() => document.querySelector('.cloud-msg').textContent.includes('account is deleted')")
+    dialog.locator('[name=email]').fill(email)                                       # gone: the sign-in is refused
+    dialog.locator('[name=password]').fill(password)
+    dialog.locator('button[type=submit]').click()
+    page.wait_for_function("() => document.querySelector('.cloud-msg').textContent.includes('verified account')")
+    refused = [e for e in errors if 'status of 400' in e or 'status of 401' in e or 'status of 403' in e]
+    assert not [e for e in errors if e not in refused], errors
+
+
+def _add_find(page, kind, item, day):   # play happened: the find is in this browser's save (then the page reloads)
+    page.evaluate("""([kind, item, day]) => { const p = JSON.parse(localStorage.getItem('starmap.progress.v1') || '{}');
+        p[kind] = Object.assign(p[kind] || {}, { [item]: day }); localStorage.setItem('starmap.progress.v1', JSON.stringify(p)); }""",
+                  [kind, item, day])
+    page.reload()
+    page.wait_for_function("() => document.getElementById('cloud-btn').textContent.startsWith('RIGHTS-')")
+
+
+def _sync_now(page):
+    page.wait_for_timeout(5500)   # the server refuses saves closer than limits.save_gap (5 s) apart
+    page.click('#cloud-btn')
+    page.click('#cloud-sync')
+    page.wait_for_function("() => /Synced/.test(document.querySelector('.cloud-msg').textContent)")
+    page.click('#cloud-close')
+
+
+def test_two_devices_and_offline_play_keep_every_find(browser, site):  # noqa: F811 (the fixtures imported above)
+    """CS-004: two devices saving different finds, and a device that played offline, all end with every find."""
+    errors: list[str] = []
+    one, email, _explorer, password = sign_up_and_verify(browser, site, errors, secrets.token_hex(3).upper())
+    one.click('#cloud-close')
+    two = open_page(browser, site + '?cloud', errors)
+    two.wait_for_selector('#cloud-btn:not([hidden])')
+    two.click('#cloud-btn')
+    two.locator('#cloud-dialog [name=email]').fill(email)
+    two.locator('#cloud-dialog [name=password]').fill(password)
+    two.locator('#cloud-dialog button[type=submit]').click()
+    two.wait_for_selector('#cloud-explorer')
+    two.click('#cloud-close')
+
+    _add_find(one, 'ach', 'first-light', '2026-11-01')                                # each device finds something
+    _add_find(two, 'eggs', 'pluto', '2026-11-02')
+    _sync_now(one)
+    _sync_now(two)
+
+    _add_find(one, 'ach', 'star-hopper', '2026-11-03')                               # device one plays, then loses the network
+    one.context.set_offline(True)
+    one.click('#cloud-btn')
+    one.click('#cloud-sync')
+    one.wait_for_function("() => document.querySelector('.cloud-msg').textContent.length > 0")
+    assert 'Synced' not in one.locator('.cloud-msg').inner_text()                     # it says so, and keeps the find
+    one.click('#cloud-close')
+    one.context.set_offline(False)                                                   # back online: the next sync sends it
+    _sync_now(one)
+
+    three = open_page(browser, site + '?cloud', errors)                               # a third device sees all three
+    three.wait_for_selector('#cloud-btn:not([hidden])')
+    three.click('#cloud-btn')
+    three.locator('#cloud-dialog [name=email]').fill(email)
+    three.locator('#cloud-dialog [name=password]').fill(password)
+    three.locator('#cloud-dialog button[type=submit]').click()
+    three.wait_for_selector('#cloud-explorer')
+    saved = three.evaluate("JSON.parse(localStorage.getItem('starmap.progress.v1'))")
+    assert saved['ach'].get('first-light') == '2026-11-01' and saved['ach'].get('star-hopper') == '2026-11-03'
+    assert saved['eggs'].get('pluto') == '2026-11-02'
+    assert not [e for e in errors if 'ERR_INTERNET_DISCONNECTED' not in e and 'Failed to fetch' not in e], errors

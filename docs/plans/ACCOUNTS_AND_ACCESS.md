@@ -434,6 +434,8 @@ Every piece of data the cloud prototype touches, by how much harm a leak would d
 | Secret (owner) | The service-role key, the database password, backups | `.secrets/` only | never in the page, git or any output |
 
 Rules: high data never appears in logs or exports; tokens always expire; nothing high is written to our own tables.
+One exception, by law: DOWNLOAD MY DATA (`my_data()`) gives the signed-in player their own email, since it is their
+data (the right of access); it is never in the game's own exports (the Explorer Archive, the CSVs).
 
 Audit checklist, as the prototype stands on 29 November 2026 (done = built and tested here; open = before production):
 
@@ -451,11 +453,48 @@ Audit checklist, as the prototype stands on 29 November 2026 (done = built and t
 | Browser | The refresh token is in localStorage with "remember me", sessionStorage without | decided trade-off; open: an HttpOnly cookie would need a server, review before production |
 | Browser | Sign out ends the session on the server and clears it here, keeping the progress | done (test) |
 | Browser | The page talks only to the local backend (security policy and `cloud_config.py`) | done |
-| Enumeration | Sign-up with a used email and "forgot password" answer the same either way (Supabase) | done (Supabase); open: our "verify your email first" message on sign-in tells that an unverified account exists, so word it like a wrong password before production |
+| Enumeration | Sign-up with a used email and "forgot password" answer the same either way (Supabase) | done (Supabase) |
+| Enumeration | The dialog says the same words for a wrong password and an unverified account (CS-001) | done (test); left: Supabase's API itself still answers differently ("Email not confirmed"), so someone calling it directly can tell; accepted for now, review before production |
 | Limits | Sign-ins and sign-ups, verifications and emails rate-limited; account cap | done (settings) |
 | Sync | Merging never duplicates a find (one row per player and id; the earliest date wins) | done (pgTAP) |
 | Sync | Unknown ids, future dates, oversized and too-frequent saves refused | done (pgTAP) |
-| Sync | Two browsers saving at once; offline play then sync | open: conflict and offline recovery tests |
+| Sync | Two devices saving different finds; a device that played offline syncing later (CS-004) | done (e2e) |
 | Recovery | `manage.py backup` and `restore` | done (used 29 November) |
-| Recovery | A player deletes their own account (rows cascade) | open: the path exists in the database, no button or test yet |
+| Recovery | A player deletes their own account: type the explorer name, rows cascade, the browser keeps its copy (CS-002) | done (e2e) |
+| Rights | DOWNLOAD MY DATA (everything held, as JSON); SIGN OUT EVERYWHERE | done (e2e) |
+| Agreement | The Terms and Privacy Notice version accepted, and when, recorded at sign-up; a new version asked for before syncing again (CS-003) | done (pgTAP; the re-ask screen has no e2e yet) |
 | Secrets | `web/cloud.local.js` git-ignored; the key never printed; leak scan before every push | done |
+
+## 13. Overnight, 29 to 30 November 2026: the player's rights and the legal drafts (for the user's review)
+
+The user asked for overnight work on storing player data safely and on the documents players agree to, using
+templates professionals recommend rather than inventing our own. Built on this branch, local only:
+
+| Id | What | State |
+|---|---|---|
+| CS-001 | One message for a wrong password and an unverified account | done |
+| CS-002 | DELETE MY ACCOUNT (typed explorer name; the existing `delete_my_account()`) | done, e2e |
+| CS-003 | The agreement record: `profiles.terms_version` and `terms_at`, `current_terms()`, `accept_terms()`, `termsOk` in `load_progress`; sign-up refused without the current version; the page asks again and stops syncing until accepted | done, pgTAP (69) |
+| CS-004 | Two devices and offline play keep every find | done, e2e |
+| CS-005 | SIGN OUT EVERYWHERE (`logout?scope=global`); DOWNLOAD MY DATA (`my_data()`) | done, e2e |
+| LG-001 | `docs/legal/PRIVACY.md`: the Privacy Notice draft | draft |
+| LG-002 | `docs/legal/ACCOUNT_TERMS.md`: the accounts section for Terms of Use 1.2 (the player agreement) | draft |
+| LG-003 | `scripts/accounts/build_legal.py` makes `web/legal/privacy.html` and `account-terms.html` (escaped, no scripts, a strict policy); the sign-up box reads "I am 13 or older and accept the Terms of Use and the Privacy Notice" with both linked | done, tested |
+
+**Sources for the drafts.** The structure and some wording come from the Basecamp open-source policies
+(github.com/basecamp/policies, CC BY 4.0, credited at the foot of each draft as the licence requires). The Privacy
+Notice covers the information GDPR articles 13 and 14 require (who, what, why and on what legal basis, who else,
+transfers, how long, the rights, complaints) and follows the UK ICO's guidance for games and children's services
+(the Children's code, standard 4: clear, prominent, plain language). Not legal advice: a short review by someone
+qualified is recommended before accounts go online.
+
+**Decisions for the user** (marked [DECISION] in the drafts; nothing was invented for them):
+1. Who is named as responsible for the data, and the contact email for privacy questions.
+2. The minimum age for an account: the drafts and the sign-up box say 13 (US COPPA's line; parts of the EU set up
+   to 16, where a parent's agreement would be needed). Under that age, play without an account stays open to all.
+3. The hosting provider and region (Supabase, and the EU or the US), and the email sender.
+4. How long things are kept: deleted accounts in backups (suggested 30 days), inactive accounts (suggested 2 years,
+   after a warning), security records (suggested 90 days).
+5. The notice period if the account service ever closes (suggested 30 days, with a download first).
+6. Whether to pay for a short legal review before going online (recommended once there are real players).
+7. Self-service email and explorer-name changes (today: "write to us").

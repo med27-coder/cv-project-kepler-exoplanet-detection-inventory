@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Privacy Notice - Kepler Star Map</title>
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+<main>
+<h1>Privacy Notice</h1>
+<p><b>The Kepler Star Map: explorer accounts</b> Draft 0.1 for review, 30 November 2026. Not yet in force: accounts exist only in a local test copy.</p>
+<p>Items marked <b>[DECISION]</b> need the owner&#x27;s answer before this notice can be published. This draft is not legal advice; a short review by someone qualified is recommended before accounts go online.</p>
+<hr>
+<h2>The short version</h2>
+<ul><li><b>You can play without an account.</b> Your progress then stays in your own browser, and we never see it.</li><li><b>An account is optional.</b> It keeps your progress safe and lets you continue on another device.</li><li><b>We keep as little as we can:</b> your email (to sign in), an explorer name (what the game shows), a password we cannot read, and your game progress. No real name, no address, no phone, no payment details, no advertising, no tracking, no selling.</li><li><b>You are in charge.</b> You can download what we hold, change it, or delete your account at any time.</li></ul>
+<h2>1. Who we are</h2>
+<p>The Kepler Star Map is a free, non-commercial student project. The person responsible for your data (the &quot;data controller&quot;) is <b>[DECISION: the owner&#x27;s name or project name, and a contact email for privacy questions]</b>.</p>
+<h2>2. What we collect, and why</h2>
+<table><thead><tr><th>What</th><th>Why we need it</th><th>Legal basis (GDPR art. 6)</th></tr></thead><tbody><tr><td>Your <b>email address</b></td><td>To sign you in, to confirm the account is yours, and to send a password reset when you ask. Never shown in the game, never used for news or marketing.</td><td>Contract: running the account you asked for</td></tr><tr><td>Your <b>password</b></td><td>To sign you in. We store only a one-way scrambled version (a bcrypt hash): nobody, including us, can read it.</td><td>Contract</td></tr><tr><td>Your <b>explorer name</b></td><td>What the game shows, chosen by you (3 to 20 letters, digits or dashes). Do not use your real name.</td><td>Contract</td></tr><tr><td>Your <b>game progress</b>: achievements and easter eggs found and when, systems opened, your predictions, favourite world, motto, outfits and settings</td><td>To keep your progress and bring it to your other devices.</td><td>Contract</td></tr><tr><td><b>Sign-in records</b>: when you signed in or saved, and your account&#x27;s technical identifier</td><td>To keep accounts secure (spotting abuse, limiting repeated attempts).</td><td>Legitimate interests: security</td></tr><tr><td><b>Agreement record</b>: which version of the Terms and this notice you accepted, and when</td><td>To show what you agreed to.</td><td>Legal obligation and legitimate interests</td></tr></tbody></table>
+<p>We do <b>not</b> collect your location, contacts, camera, microphone, device identifiers for advertising, or anything about you from other companies. There is no analytics or advertising code on the site.</p>
+<h2>3. Where it is kept, and who helps us</h2>
+<ul><li>Accounts are run on <b>[DECISION: the hosting provider, e.g. Supabase, and the region, e.g. the EU or the US]</b>, which stores the data for us under a data processing agreement and may not use it for anything else.</li><li>Emails (verification and password resets) are sent through <b>[DECISION: the email provider]</b>.</li><li>We share your data with <b>no one else</b>, and never sell it. We would only disclose it if the law required us to.</li><li>If the hosting region is outside your country, the transfer is protected by the provider&#x27;s standard contractual clauses. <b>[DECISION: confirm once the provider and region are chosen]</b></li></ul>
+<h2>4. How long we keep it</h2>
+<ul><li>While your account exists.</li><li>When you delete your account, your email, password hash, explorer name and progress are deleted at once from the live database, and from backups within <b>[DECISION: e.g. 30] days</b>.</li><li>An account nobody has signed in to for <b>[DECISION: e.g. 2 years]</b> may be deleted after a warning email.</li><li>Security records are kept for <b>[DECISION: e.g. 90 days]</b>.</li></ul>
+<h2>5. Your rights</h2>
+<p>You can, at any time and for free:</p>
+<ul><li><b>see</b> what we hold about you (YOUR ACCOUNT, then DOWNLOAD MY DATA; or ask us);</li><li><b>correct</b> it (a new password from FORGOT PASSWORD; for a new email or explorer name, write to us: these are not self-service in the prototype yet);</li><li><b>delete</b> it (YOUR ACCOUNT, then DELETE MY ACCOUNT: immediate, and your browser keeps its own copy of your progress);</li><li><b>take it with you</b> (the download is a plain JSON file);</li><li><b>object</b> to or ask us to <b>limit</b> how we use it;</li><li><b>complain</b> to your data protection authority (in the UK, the ICO at ico.org.uk; in the EU, your country&#x27;s authority). We would like the chance to fix it first, so please write to us.</li></ul>
+<p>Some places give you extra rights (for example California, under the CCPA). We give everyone the same rights, wherever they live.</p>
+<h2>6. Children</h2>
+<p>Accounts are for people aged <b>[DECISION: 13]</b> and over. Younger explorers are welcome to play without an account: nothing about them reaches us. If you believe a child under that age has made an account, tell us and we will delete it. (In the US, COPPA covers children under 13; in parts of the EU the age of consent for online services is up to 16, so a parent&#x27;s agreement may be needed below that age there.)</p>
+<h2>7. Security</h2>
+<p>Passwords are stored only as bcrypt hashes. The connection to the server is always encrypted (HTTPS). Every player can read and change only their own records, which the database itself enforces (row-level security). Sign-in links expire after an hour and work once. Sign-in sessions expire and renew. If something ever went wrong with your data, we would tell you and the authorities as the law requires (within 72 hours in the UK and EU).</p>
+<h2>8. Your browser</h2>
+<p>Playing stores your progress in your browser&#x27;s local storage (<code>starmap.progress.v1</code>). If you choose <b>Remember me</b>, a sign-in renewal token is kept there too; otherwise it is forgotten when you close the tab. We use no cookies for tracking. Clearing your browser&#x27;s site data removes all of this from your device.</p>
+<h2>9. Changes</h2>
+<p>If this notice changes in a way that matters, we will show the change when you next sign in and ask you to accept it again. Older versions stay available in the project&#x27;s history.</p>
+<h2>10. Contact</h2>
+<p><b>[DECISION: the privacy contact email]</b></p>
+<hr>
+<p><i>This notice is adapted from the <a href="https://github.com/basecamp/policies" target="_blank" rel="noopener noreferrer">Basecamp open-source policies</a> (CC BY 4.0), and follows the information list of GDPR articles 13 and 14 and the UK ICO&#x27;s guidance on clear privacy information for games and children&#x27;s services (the Children&#x27;s code, standard 4: transparency).</i></p>
+<p class="back"><a href="../index.html?cloud">Back to the star map</a></p>
+</main>
+</body>
+</html>

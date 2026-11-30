@@ -9,13 +9,19 @@
 // - The access token lives in memory; the refresh token in localStorage ("remember me") or sessionStorage.
 // - After sign-in, progress in this browser and in the account are merged (earliest date of every find wins),
 //   if the explorer agrees. SYNC NOW, and every two minutes while something changed, saves to the account.
+// - The player's rights (docs/legal/PRIVACY.md): DOWNLOAD MY DATA (everything the server holds, as JSON), DELETE MY
+//   ACCOUNT (type the explorer name), SIGN OUT EVERYWHERE; the Terms and Privacy Notice version accepted is
+//   recorded, and a new version is asked for before anything syncs again.
 // Every message is set as text, never as HTML.
 
 const CLOUD_ON = new URLSearchParams(location.search).has('cloud');
 const CLOUD_SESSION_KEY = 'kepler.cloud.session';
 const CLOUD_DONE_KEY = 'kepler.cloud.merged';   // per account: the explorer already answered the merge question
 const EXPLORER_NAME = /^[A-Z0-9][A-Z0-9-]{1,18}[A-Z0-9]$/;
-const cloud = { url: '', key: '', access: '', refresh: '', expires: 0, user: null, explorer: '', lastSync: '', lastSent: '', remember: true };
+const CLOUD_TERMS = '1.2';   // the Terms of Use and Privacy Notice version (public.current_terms() in the database)
+const LEGAL_LINKS = `the <a href="legal/account-terms.html" target="_blank" rel="noopener">Terms of Use</a> and the
+  <a href="legal/privacy.html" target="_blank" rel="noopener">Privacy Notice</a>`;
+const cloud = { url: '', key: '', access: '', refresh: '', expires: 0, user: null, explorer: '', lastSync: '', lastSent: '', remember: true, needsTerms: false };
 
 function cloudStorage(remember = cloud.remember) {
   try { return remember ? localStorage : sessionStorage; } catch { return null; }
@@ -91,8 +97,7 @@ function cloudRender(view = cloudView, note = '') {
         <span class="note">What the game shows: 3 to 20 letters, digits or dashes, e.g. NOVA-9.</span>
         <label>Password <input name="password" type="password" autocomplete="new-password" required minlength="12"></label>
         <label>Password again <input name="again" type="password" autocomplete="new-password" required minlength="12"></label>
-        <label class="setting"><input name="terms" type="checkbox" required> I accept the
-          <a href="https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/blob/main/TERMS_OF_USE.md" target="_blank" rel="noopener">Terms of Use</a></label>
+        <label class="setting"><input name="terms" type="checkbox" required> <span>I am 13 or older and accept ${LEGAL_LINKS}</span></label>
         <button type="submit">CREATE ACCOUNT</button>
       </form>`,
     forgot: `<form id="cloud-form" novalidate>
@@ -113,7 +118,26 @@ function cloudRender(view = cloudView, note = '') {
         <button type="button" id="cloud-sync">SYNC NOW</button>
         <button type="button" class="ghost" id="cloud-signout">SIGN OUT</button>
         <p class="note">Signing out keeps your progress in this browser.</p>
+        <details class="cloud-rights"><summary>YOUR DATA</summary>
+          <button type="button" class="ghost" id="cloud-download">DOWNLOAD MY DATA</button>
+          <button type="button" class="ghost" id="cloud-everywhere">SIGN OUT EVERYWHERE</button>
+          <button type="button" class="ghost danger" data-view="delete">DELETE MY ACCOUNT</button>
+          <p class="note">See ${LEGAL_LINKS}.</p>
+        </details>
       </div>`,
+    terms: `<div class="cloud-account">
+        <p>The Terms of Use or the Privacy Notice changed. Please read and accept ${LEGAL_LINKS} to keep syncing.</p>
+        <button type="button" id="cloud-accept">I ACCEPT</button>
+        <button type="button" class="ghost" id="cloud-decline">NOT NOW (SIGN OUT)</button>
+        <p class="note">Until then nothing syncs; your progress stays in this browser.</p>
+      </div>`,
+    delete: `<form id="cloud-form" novalidate>
+        <p>Delete your account? Your email, explorer name and cloud progress are erased at once. This cannot be undone.
+          This browser keeps its own copy of your progress.</p>
+        <label>Type your explorer name to confirm <input name="confirm" type="text" autocomplete="off" required maxlength="20" spellcheck="false"></label>
+        <button type="submit" class="danger">DELETE MY ACCOUNT</button>
+        <button type="button" class="ghost" data-view="account">KEEP MY ACCOUNT</button>
+      </form>`,
     merge: `<div class="cloud-merge">
         <p>This browser has progress of its own: <b id="cloud-local-count"></b>.</p>
         <p>Your account has: <b id="cloud-remote-count"></b>.</p>
@@ -126,17 +150,23 @@ function cloudRender(view = cloudView, note = '') {
     <div class="dialog-head"><h2 id="cloud-title">${signedIn ? 'YOUR ACCOUNT' : 'EXPLORER ACCOUNT'}</h2>
       <button type="button" class="ghost" id="cloud-close" aria-label="Close">✕</button></div>
     <p class="cloud-local note">LOCAL TEST: this account lives on this computer only. Emails are caught by Mailpit.</p>
-    ${tabs}${forms[signedIn && view !== 'merge' && view !== 'reset' ? 'account' : view]}
+    ${tabs}${forms[signedIn && !['merge', 'reset', 'terms', 'delete'].includes(view) ? 'account' : view]}
     <p class="cloud-msg" role="status" aria-live="polite"></p>`;
   cloudDialog.querySelector('.cloud-msg').textContent = note;
   cloudDialog.querySelector('#cloud-close').addEventListener('click', () => cloudDialog.close());
   cloudDialog.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => cloudRender(b.dataset.view)));
-  if (signedIn && view !== 'merge' && view !== 'reset') {
+  if (signedIn && !['merge', 'reset', 'terms', 'delete'].includes(view)) {
     cloudDialog.querySelector('#cloud-explorer').textContent = cloud.explorer || '…';
     cloudDialog.querySelector('#cloud-email').textContent = cloud.user?.email || '';
     cloudDialog.querySelector('#cloud-synced').textContent = cloud.lastSync ? `last synced ${cloud.lastSync}` : 'not synced yet';
     cloudDialog.querySelector('#cloud-sync').addEventListener('click', () => cloudSync(true));
-    cloudDialog.querySelector('#cloud-signout').addEventListener('click', cloudSignOut);
+    cloudDialog.querySelector('#cloud-signout').addEventListener('click', () => cloudSignOut());
+    cloudDialog.querySelector('#cloud-download').addEventListener('click', cloudDownload);
+    cloudDialog.querySelector('#cloud-everywhere').addEventListener('click', () => cloudSignOut(true));
+  }
+  if (view === 'terms') {
+    cloudDialog.querySelector('#cloud-accept').addEventListener('click', cloudAcceptTerms);
+    cloudDialog.querySelector('#cloud-decline').addEventListener('click', () => cloudSignOut());
   }
   const form = cloudDialog.querySelector('#cloud-form');
   if (form) form.addEventListener('submit', e => { e.preventDefault(); cloudSubmit(view, form); });
@@ -159,9 +189,9 @@ async function cloudSubmit(view, form) {
       if (!EXPLORER_NAME.test(explorer)) throw new Error('Explorer names are 3 to 20 letters, digits or dashes.');
       if (String(f.password).length < 12) throw new Error('Passwords are 12 characters or more.');
       if (f.password !== f.again) throw new Error('The two passwords are different.');
-      if (f.terms !== 'on') throw new Error('Please accept the Terms of Use.');
+      if (f.terms !== 'on') throw new Error('Please accept the Terms of Use and the Privacy Notice.');
       await cloudFetch(`/auth/v1/signup?redirect_to=${encodeURIComponent(cloudBack())}`,
-        { body: { email, password: f.password, data: { explorer_name: explorer } } });
+        { body: { email, password: f.password, data: { explorer_name: explorer, terms_version: CLOUD_TERMS } } });
       cloudRender('signin', `Almost there: we sent a link to ${email}. Open it to verify your account, then sign in.`);
       return;
     } else if (view === 'forgot') {
@@ -172,10 +202,17 @@ async function cloudSubmit(view, form) {
       if (f.password !== f.again) throw new Error('The two passwords are different.');
       await cloudFetch('/auth/v1/user', { method: 'PUT', body: { password: f.password }, auth: true });
       await cloudAfterSignIn('Your new password is saved.');
+    } else if (view === 'delete') {
+      if (String(f.confirm || '').trim().toUpperCase() !== cloud.explorer) throw new Error('Type your explorer name to confirm.');
+      await cloudFetch('/rest/v1/rpc/delete_my_account', { body: {}, auth: true });
+      cloudForget();
+      cloudButton.textContent = 'SIGN IN';
+      cloudRender('signin', 'Your account is deleted. Your progress stays in this browser.');
     }
   } catch (err) {
-    cloudSay(/email not confirmed/i.test(err.message) ? 'Please verify your email first: open the link we sent you.'
-      : /invalid login/i.test(err.message) ? 'That email and password do not match an account.' : err.message);
+    cloudSay(/email not confirmed|invalid login/i.test(err.message)
+      ? 'That email and password do not match a verified account. New here? Open the link in the email we sent you first.'
+      : err.message);
   } finally {
     button.disabled = false;
   }
@@ -189,6 +226,8 @@ async function cloudAfterSignIn(note = '') {
   const remote = await cloudFetch('/rest/v1/rpc/load_progress', { body: {}, auth: true }) || {};
   cloud.explorer = remote.explorer || '';
   cloudButton.textContent = cloud.explorer || 'ACCOUNT';
+  cloud.needsTerms = remote.termsOk === false;
+  if (cloud.needsTerms) { cloudRender('terms', note); return; }
   let asked = false;
   try { asked = (localStorage.getItem(CLOUD_DONE_KEY) || '').split(',').includes(cloud.user?.id || ''); } catch { /* storage off */ }
   if (hasProgress(progress, remote) && !asked) {
@@ -215,7 +254,7 @@ async function cloudMerge(remote) {
 
 // ---- syncing: the browser copy goes to the account (the server keeps the earliest date of every find)
 async function cloudSync(say = false) {
-  if (!cloud.access) return;
+  if (!cloud.access || cloud.needsTerms) return;
   const payload = JSON.stringify(progress);
   if (!say && payload === cloud.lastSent) return;
   try {
@@ -227,11 +266,29 @@ async function cloudSync(say = false) {
     if (say && cloudDialog.open) cloudSay(/too often/i.test(err.message) ? 'Synced a moment ago: try again in a minute.' : err.message);
   }
 }
-async function cloudSignOut() {
-  try { await cloudFetch('/auth/v1/logout', { auth: true }); } catch { /* signed out here either way */ }
+async function cloudSignOut(everywhere = false) {   // everywhere: every browser and device signed in to this account
+  try { await cloudFetch(`/auth/v1/logout?scope=${everywhere ? 'global' : 'local'}`, { auth: true }); } catch { /* signed out here either way */ }
   cloudForget();
   cloudButton.textContent = 'SIGN IN';
-  cloudRender('signin', 'Signed out. Your progress stays in this browser.');
+  cloudRender('signin', `Signed out${everywhere ? ' everywhere' : ''}. Your progress stays in this browser.`);
+}
+async function cloudAcceptTerms() {
+  try {
+    await cloudFetch('/rest/v1/rpc/accept_terms', { body: { version: CLOUD_TERMS }, auth: true });
+    cloud.needsTerms = false;
+    await cloudAfterSignIn('Thank you. Syncing is back on.');
+  } catch (err) { cloudSay(err.message); }
+}
+async function cloudDownload() {   // the right of access: everything the server holds about this account, as a file
+  try {
+    const data = await cloudFetch('/rest/v1/rpc/my_data', { body: {}, auth: true });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    a.download = `kepler-account-data-${today()}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    cloudSay('Downloaded: everything your account holds.');
+  } catch (err) { cloudSay(err.message); }
 }
 
 // ---- start: only with ?cloud, only against a local backend
@@ -270,6 +327,8 @@ async function cloudStart() {
         const remote = await cloudFetch('/rest/v1/rpc/load_progress', { body: {}, auth: true }) || {};
         cloud.explorer = remote.explorer || '';
         cloudButton.textContent = cloud.explorer || 'ACCOUNT';
+        cloud.needsTerms = remote.termsOk === false;
+        if (cloud.needsTerms) { cloudRender('terms'); cloudDialog.showModal(); }
       } catch { cloudForget(); }
     }
   }

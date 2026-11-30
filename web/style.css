@@ -639,3 +639,7 @@ dialog#cloud-dialog::backdrop { background: rgba(3, 5, 14, 0.7); }
 .cloud-tabs button[aria-selected="true"] { border-color: var(--accent); color: var(--accent); }
 .cloud-local { color: #ffc93c; }
 .cloud-msg { min-height: 1.4em; color: var(--accent); }
+#cloud-dialog .cloud-rights { display: flex; flex-direction: column; gap: 8px; }
+#cloud-dialog .cloud-rights summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font: 9px var(--pixel); }
+#cloud-dialog .cloud-rights[open] { display: flex; }
+#cloud-dialog button.danger { border-color: #ff6b6b; color: #ff9b9b; }

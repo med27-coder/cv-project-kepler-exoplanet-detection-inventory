@@ -1,14 +1,15 @@
 -- The account rules (docs/plans/ACCOUNTS_AND_ACCESS.md): run with `npx supabase@2.122.1 test db`.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(58);
+select plan(69);
 
 -- helpers: sign up as the auth service would, and act as a signed-in player
-create function pg_temp.sign_up(explorer text, email text default null) returns uuid language plpgsql as $$
+create function pg_temp.sign_up(explorer text, email text default null, terms text default '1.2') returns uuid
+language plpgsql as $$
 declare id uuid := gen_random_uuid();
 begin
   insert into auth.users (id, email, raw_user_meta_data, aud, role)
-    values (id, coalesce(email, lower(explorer) || '@explorers.invalid'), jsonb_build_object('explorer_name', explorer),
+    values (id, coalesce(email, lower(explorer) || '@explorers.invalid'), jsonb_build_object('explorer_name', explorer, 'terms_version', terms),
             'authenticated', 'authenticated');
   return id;
 end $$;
@@ -143,6 +144,31 @@ select throws_ok($$ select public.set_role('NOBODY', 'tester') $$, 'P0001', 'No 
                  'an unknown explorer is reported');
 select pg_temp.act_as((select explorer from ids));
 select is(public.load_progress() ->> 'role', 'tester', 'a tester sees its role on load');
+
+-- ---------------------------------------------------------------- the player's rights (20261130000000_player_rights.sql)
+reset role;
+select throws_ok($$ select pg_temp.sign_up('NO-TERMS', null, null) $$, 'P0001',
+                 'Please accept the Terms of Use and the Privacy Notice.', 'sign-up without accepting the Terms is refused');
+select throws_ok($$ select pg_temp.sign_up('OLD-TERMS', null, '1.1') $$, 'P0001',
+                 'Please accept the Terms of Use and the Privacy Notice.', 'an older version of the Terms is refused');
+select is((select terms_version from public.profiles where explorer_name = 'NOVA-0001'), '1.2',
+          'sign-up records which Terms were accepted');
+select isnt((select terms_at from public.profiles where explorer_name = 'NOVA-0001'), null, 'and when');
+select pg_temp.act_as((select explorer from ids));
+select is((public.load_progress() ->> 'termsOk')::boolean, true, 'the current Terms: nothing to ask');
+reset role;
+update public.profiles set terms_version = '1.1' where explorer_name = 'NOVA-0001';
+select pg_temp.act_as((select explorer from ids));
+select is((public.load_progress() ->> 'termsOk')::boolean, false, 'new Terms: the page asks again');
+select throws_ok($$ select public.accept_terms('1.1') $$, 'P0001', 'Those are not the current Terms.',
+                 'only the current version can be accepted');
+select lives_ok($$ select public.accept_terms('1.2') $$, 'accepting the new Terms');
+select is((public.load_progress() ->> 'termsOk')::boolean, true, 'and then nothing to ask');
+select is(public.my_data() #>> '{account,email}', 'nova-0001@explorers.invalid',
+          'DOWNLOAD MY DATA includes the account email (the player''s own data)');
+select ok(public.my_data() -> 'profile' ? 'explorer_name' and not (public.my_data() -> 'profile' ? 'user_id'),
+          'and the profile, without internal ids');
+reset role;
 
 -- ---------------------------------------------------------------- reset and delete
 reset role;
