@@ -420,3 +420,42 @@ the landing page's buttons will open the same dialog. Guest play is unchanged. B
   local backend runs).
 The server cannot see play (the game runs in the browser): it refuses the implausible (unknown ids, future dates,
 oversized saves, saves too often), it cannot verify an achievement.
+
+## 12. Cloud sensitivity matrix and the audit before anything leaves this machine
+
+Every piece of data the cloud prototype touches, by how much harm a leak would do, and where it lives today.
+
+| Level | Data | Where it lives | Rule |
+|---|---|---|---|
+| Public | Systems, planets, reports, the knowledge base, the catalog of achievement and egg ids | the static site, `catalog` table | anyone may read it |
+| Low | Explorer name, favourite world, motto, achievements and eggs found, outfits, settings | `profiles`, `preferences`, `finds`, `progress` | only the player reads their own rows (row-level security); the explorer name may be shown to others later |
+| Medium | Predictions (`calls`) and the Captain's Log built from them, explorer statistics, sign-in times | `progress`, `audit_log` | only the player; exported only by the player's own Explorer Archive |
+| High | Email, password hash, verification, reset and refresh tokens | Supabase's `auth` schema (bcrypt hashes; tokens hashed), the refresh token in the player's browser | never in our tables, logs, exports, CSVs, the archive or `load_progress`; never printed by our scripts |
+| Secret (owner) | The service-role key, the database password, backups | `.secrets/` only | never in the page, git or any output |
+
+Rules: high data never appears in logs or exports; tokens always expire; nothing high is written to our own tables.
+
+Audit checklist, as the prototype stands on 29 November 2026 (done = built and tested here; open = before production):
+
+| Area | Item | State |
+|---|---|---|
+| Passwords | Never stored in plain text; bcrypt by Supabase Auth; at least 12 characters | done |
+| Passwords | Changing the password asks for the current one or a recent sign-in (`secure_password_change`) | open (off locally) |
+| Email | Verification required before the first sign-in | done (test) |
+| Email | Changes confirmed at both addresses (`double_confirm_changes`) | done (setting); open: tested end to end |
+| Tokens | Access token lasts an hour and lives in memory only | done |
+| Tokens | Verification and reset links expire (`otp_expiry` one hour) and work once | done (setting) |
+| Tokens | Refresh tokens rotate, and a reused one is refused after 10 seconds | done (setting) |
+| Tokens | The tokens in an email link are read once and wiped from the address bar | done (test) |
+| Browser | No password or email in browser storage | done (test) |
+| Browser | The refresh token is in localStorage with "remember me", sessionStorage without | decided trade-off; open: an HttpOnly cookie would need a server, review before production |
+| Browser | Sign out ends the session on the server and clears it here, keeping the progress | done (test) |
+| Browser | The page talks only to the local backend (security policy and `cloud_config.py`) | done |
+| Enumeration | Sign-up with a used email and "forgot password" answer the same either way (Supabase) | done (Supabase); open: our "verify your email first" message on sign-in tells that an unverified account exists, so word it like a wrong password before production |
+| Limits | Sign-ins and sign-ups, verifications and emails rate-limited; account cap | done (settings) |
+| Sync | Merging never duplicates a find (one row per player and id; the earliest date wins) | done (pgTAP) |
+| Sync | Unknown ids, future dates, oversized and too-frequent saves refused | done (pgTAP) |
+| Sync | Two browsers saving at once; offline play then sync | open: conflict and offline recovery tests |
+| Recovery | `manage.py backup` and `restore` | done (used 29 November) |
+| Recovery | A player deletes their own account (rows cascade) | open: the path exists in the database, no button or test yet |
+| Secrets | `web/cloud.local.js` git-ignored; the key never printed; leak scan before every push | done |
