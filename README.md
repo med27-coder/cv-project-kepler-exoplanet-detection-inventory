@@ -274,13 +274,18 @@ person; nothing is invented.**
   It snapshots the reviewed knowledge first, validates everything, and rolls back with a failure report if
   anything is wrong; it never commits, publishes or touches player progress. No reviewed facts have been written
   yet: that is the next step, one world at a time.
+- **Audits and revision history.** Every month the map's data is audited against a fresh query of NASA's
+  confirmed-planet table (`audit.py`: the first audit, on 29 November 2026, matched 2,821 planets and found 5
+  values NASA had updated since the October export and 13 confirmed planets to check), and every changed value is
+  recorded with its before, after, source and why (`knowledge/revisions/`). The monthly report also gives each
+  model's record on NASA's rulings and the debates settled.
+- **The World Coverage Dashboard** (`kb.py coverage`), the measure of the mission: on 29 November 2026, 4,811 of
+  4,811 worlds have computed knowledge and numbers from NASA's archives; 0 have been reviewed by a person yet.
 
 **What is planned** ([docs/plans/README.md](docs/plans/README.md), milestone names, not version numbers):
 - **Universe Enrichment:** each world's summary, discovery story, scientific importance, interesting facts and
   research timeline, written from NASA pages and peer-reviewed papers, each fact with its source, and shown on
   the world's card in the map.
-- **Knowledge reports, audits and revision history:** a monthly report of what changed in the Kepler universe,
-  an audit of the map's data against NASA's, and the before and after of every change, kept forever.
 - **Star Gazer Lab (beta):** analyse a photo of the night sky in the browser (the photo never leaves your device)
   and suggest the bright stars and patterns it may show, with confidence scores and never a discovery claim.
 - **The Living Observatory:** the map, the researchers and the players' own journeys growing together as NASA's

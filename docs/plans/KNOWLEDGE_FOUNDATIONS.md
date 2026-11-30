@@ -13,9 +13,25 @@ engine, Star Gazer's notes and Colossus's analysis come first, because Star Gaze
 | Milestone name | What |
 |---|---|
 | Explorer Identity (done, v1.9.9.2 and v1.9.9.2.1) | profile, explorer card, favourite world, motto, Captain's Log, prediction dashboard, Explorer Archive |
-| **2.9.9.4 Knowledge Foundations** (now) | this plan |
-| 2.9.9.5 Star Gazer Lab (beta) | analyse a sky photo in the browser (the photo never leaves the device): possible bright stars and patterns with confidence scores, observation history, journal entries; never a discovery claim. The id `first-light` is taken, so its achievements need new ids (suggested in the notes: Sky Watcher, Pattern Hunter, Amateur Astronomer, Through the Telescope) |
-| 3.0 The Living Observatory | the map, the researchers and the explorers growing with NASA's data |
+| **2.9.9.4 Knowledge Foundations** (done, 29 Nov: on `main`, released to players as v1.9.9.2.2 "Explorer Intelligence") | this plan |
+| 2.9.9.5 Star Gazer Lab (beta) (next) | analyse a sky photo in the browser (the photo never leaves the device): possible bright stars and patterns with confidence scores, observation history, journal entries; never a discovery claim. The id `first-light` is taken, so its achievements need new ids (suggested in the notes: Sky Watcher, Pattern Hunter, Amateur Astronomer, Through the Telescope) |
+| 2.9.9.6 Researcher Journal UI | the journal on the map: NASA's updates, debates, settled predictions, knowledge changes |
+| 2.9.9.7 Universe Enrichment, wave 1 | the first reviewed worlds, shown on their cards |
+| 2.9.9.8 Knowledge Freshness Dashboard | the World Coverage Dashboard and the audits, for explorers to see |
+| 3.0 The Living Observatory | Star Gazer interactions, Colossus reviews, the Researcher Journal, Universe Enrichment, knowledge freshness, the observation archive, a living scientific history |
+
+The user's roadmap, locked 29 November 2026. The aim it states: not more planets, but making the 4,811 worlds
+already on the map feel alive, understandable and memorable.
+
+## What runs on its own, what is drafted, what needs a person (29 November 2026)
+
+| Category | What | Status |
+|---|---|---|
+| A: safe, unattended (a run writes files and a report; a person merges) | recompute similar worlds, significance, Star Gazer's notes, Colossus's reviews; validate sources, schemas, orphans, references, consistency; the knowledge tests; the World Coverage Dashboard, debate counts, knowledge growth; the audit and revisions; README numbers | built: `run_foundations.py --tests`, `kb.py check`, `kb.py coverage`, `audit.py`, `knowledge_report.py --revisions`, in the monthly refresh |
+| A, in the browser only | the explorer's pace, achievement distribution, prediction performance | built: the profile's pace row, collection bars, prediction dashboard; nothing leaves the browser |
+| B: drafts only, never merged automatically | discovery story drafts, Star Gazer and Colossus content drafts, the monthly Observatory Report | not built: drafts would go to `knowledge/queue/` as `pending` facts, each with its source; a draft without a source is not written |
+| C: the long-term mission | the Universe Enrichment Campaign, measured by the coverage dashboard | started: computed 4,811 / 4,811, reviewed 0 / 4,811 |
+| Never automatic | publishing, approving a scientific fact, renaming a planet, changing achievements or easter eggs, lore, player data | enforced: runs never commit; `kb.check` refuses unsourced or suggestion-only approved facts; runs never touch `web/src/` or saves |
 
 ## The rules (the user's safety rules)
 

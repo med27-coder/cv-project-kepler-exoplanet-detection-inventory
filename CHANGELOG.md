@@ -8,6 +8,23 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.2.2] - 2026-11-29
+
+Explorer Intelligence, with Knowledge Foundations (milestone names, not version numbers: docs/plans/README.md).
+
+### Added
+- **Your pace** on the explorer profile (KF-014): active days over days since the first find, finds per active
+  day, finds in the last 30 days, favourite group, stars seen per day; from the dated parts of the saved progress
+  only, in the browser.
+- **Achievement metadata** (KF-013, `web/src/48e-achievement-meta.js`): difficulty, category, related worlds,
+  related achievements and next steps, never naming a secret one; SUGGESTED NEXT prefers the next step of an
+  achievement already earned.
+- **Knowledge Foundations** (`knowledge/`, `scripts/knowledge/`, not shown on the map yet): the knowledge schema
+  with provenance, similar worlds, significance, Star Gazer's notes and Colossus's reviews for all 4,811 worlds, the
+  Researcher Journal and debates, a run that validates and rolls back; the monthly knowledge report with each
+  model's record, debates and significance changes; the scientific audit against NASA's table; the revision
+  history; the World Coverage Dashboard.
+
 ## [1.9.9.2.1] - 2026-11-28
 
 ### Added
@@ -317,6 +334,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.2.2]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.2
 [1.9.9.2.1]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.1
 [1.9.9.2]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2
 [1.9.9.1.4]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.1.4

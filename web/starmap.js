@@ -122,6 +122,10 @@
   // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
   // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
   const HISTORY = [
+    { v: '1.9.9.2.2', date: '29 Nov 2026', notes: [
+      'New: your explorer profile now tracks your exploring pace: active days, finds per day, recent finds, your favourite group and more.',
+      "New: the profile's suggested next achievement now follows on from the ones you have already earned.",
+    ] },
     { v: '1.9.9.2.1', date: '28 Nov 2026', notes: [
       "New: milestones in your Captain's Log, starting with your 10th call on a candidate.",
     ] },

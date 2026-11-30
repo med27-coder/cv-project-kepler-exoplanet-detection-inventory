@@ -85,6 +85,7 @@ def test_the_report_lists_settled_debates(mods):
     _, report, _ = mods
     know = {'opened': ['K00010.01'], 'settled': [('K00011.01', 'colossus', 'confirmed')], 'still_open': 3,
             'significant': [('Kepler-9 b', 'Rare Giant')], 'facts': (0, 2),
+            'reclassified': [('Kepler-8 b', 'Rare Giant', 'Unusual Orbit')], 'unclassified': [('K00012.01', 'Interesting Candidate')],
             'record': {'star-gazer': {'right': 0, 'wrong': 0}, 'colossus': {'right': 0, 'wrong': 0}},
             'coverage': [('reviewed by a person', 0, 10)]}
     text = '\n'.join(report.render_knowledge(know))
@@ -92,6 +93,7 @@ def test_the_report_lists_settled_debates(mods):
     assert 'K00011.01: NASA ruled it confirmed; Colossus was right' in text
     assert 'Kepler-9 b: Rare Giant' in text and '+2 approved facts (2 in all)' in text
     assert 'Star Gazer no settled calls yet' in text
+    assert 'Kepler-8 b: Rare Giant -> Unusual Orbit' in text and 'K00012.01: was Interesting Candidate' in text
 
 
 # ------------------------------------------------------------------ KF-012: the revision history

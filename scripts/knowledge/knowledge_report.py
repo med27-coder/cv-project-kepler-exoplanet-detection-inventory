@@ -169,8 +169,10 @@ def knowledge(ref: str, root: Path = kb.KNOWLEDGE) -> dict:
     return {'opened': sorted(d['entity_id'] for d in d1 if d['id'] not in ids0),
             'settled': [(d['entity_id'], d['winner'], d['ruling']) for d in d1 if d['resolved'] and d['id'] in open0],
             'still_open': sum(not d['resolved'] for d in d1),
-            'significant': sorted((n, v['classification']) for n, v in s1.items()
-                                  if n not in s0 or s0[n]['classification'] != v['classification']),
+            'significant': sorted((n, v['classification']) for n, v in s1.items() if n not in s0),
+            'reclassified': sorted((n, s0[n]['classification'], v['classification']) for n, v in s1.items()
+                                   if n in s0 and s0[n]['classification'] != v['classification']),
+            'unclassified': sorted((n, v['classification']) for n, v in s0.items() if n not in s1),
             'facts': (_approved_facts([_json_at(ref, f'knowledge/planet-knowledge/{n}', {}) for n in names]),
                       _approved_facts([kb.read_json(p) for p in kb.planet_files(root)])),
             'record': kb.model_record(root), 'coverage': kb.coverage(root)}
@@ -193,6 +195,12 @@ def render_knowledge(k: dict) -> list[str]:
     if k['significant']:
         out += [f"**Worlds newly given a significance class: {len(k['significant'])}**", '']
         out += _list([f'{n}: {c}' for n, c in k['significant']]) + ['']
+    if k.get('reclassified'):
+        out += [f"**Worlds whose significance class changed: {len(k['reclassified'])}**", '']
+        out += _list([f'{n}: {a} -> {b}' for n, a, b in k['reclassified']]) + ['']
+    if k.get('unclassified'):
+        out += [f"**Worlds no longer given a significance class: {len(k['unclassified'])}**", '']
+        out += _list([f'{n}: was {c}' for n, c in k['unclassified']]) + ['']
     before, after = k['facts']
     if after != before:
         out += [f'**Reviewed knowledge:** {after - before:+d} approved facts ({after} in all).', '']
