@@ -7480,6 +7480,7 @@
   const CLOUD_SESSION_KEY = 'kepler.cloud.session';
   const CLOUD_DONE_KEY = 'kepler.cloud.merged';   // per account: the explorer already answered the merge question
   const EXPLORER_NAME = /^[A-Z0-9][A-Z0-9-]{1,18}[A-Z0-9]$/;
+  const CLOUD_URL = /^(http:\/\/(127\.0\.0\.1|localhost):\d+|https:\/\/[a-z0-9]{20}\.supabase\.co)$/;   // local, or one Supabase project
   const CLOUD_TERMS = '1.2';   // the Terms of Use and Privacy Notice version (public.current_terms() in the database)
   const LEGAL_LINKS = `the <a href="legal/account-terms.html" target="_blank" rel="noopener">Terms of Use</a> and the
     <a href="legal/privacy.html" target="_blank" rel="noopener">Privacy Notice</a>`;
@@ -7755,9 +7756,11 @@
 
   // ---- start: only with ?cloud, only against a local backend
   async function cloudStart() {
-    try { await loadScript('cloud.local.js'); } catch { return; }
+    try { await loadScript('cloud.local.js'); } catch {   // a local backend first, else the one cloud project (CF-001b)
+      try { await loadScript('cloud.js'); } catch { return; }
+    }
     const cfg = window.KEPLER_CLOUD || {};
-    if (!/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(cfg.url || '') || !cfg.anonKey) return;
+    if (!CLOUD_URL.test(cfg.url || '') || !cfg.anonKey) return;
     cloud.url = cfg.url; cloud.key = cfg.anonKey;
     cloudButton.hidden = false;
     cloudButton.addEventListener('click', () => { cloudRender(cloud.access ? 'account' : 'signin'); cloudDialog.showModal(); });

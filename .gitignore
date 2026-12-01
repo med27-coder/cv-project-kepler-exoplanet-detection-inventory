@@ -57,3 +57,5 @@ coverage.xml
 
 # cloud prototype: the local backend address and anon key (scripts/accounts/cloud_config.py)
 web/cloud.local.js
+# a cloud project's public config: published only at CF-006, with the user's go
+web/cloud.js
