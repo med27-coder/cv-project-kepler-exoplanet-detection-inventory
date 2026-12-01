@@ -1,16 +1,16 @@
 -- The account rules (docs/plans/ACCOUNTS_AND_ACCESS.md): run with `npx supabase@2.122.1 test db`.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(85);
+select plan(91);
 
 -- helpers: sign up as the auth service would, and act as a signed-in player
 create function pg_temp.sign_up(explorer text, email text default null, terms text default '1.2') returns uuid
 language plpgsql as $$
 declare id uuid := gen_random_uuid();
 begin
-  insert into auth.users (id, email, raw_user_meta_data, aud, role)
+  insert into auth.users (id, email, raw_user_meta_data, aud, role, created_at)   -- created_at: as the auth service sets it
     values (id, coalesce(email, lower(explorer) || '@explorers.invalid'), jsonb_build_object('explorer_name', explorer, 'terms_version', terms),
-            'authenticated', 'authenticated');
+            'authenticated', 'authenticated', now());
   return id;
 end $$;
 create function pg_temp.act_as(id uuid) returns void language plpgsql as $$
@@ -53,16 +53,26 @@ select throws_ok($$ select pg_temp.sign_up('LATECOMER') $$, 'P0001', 'The star m
 update public.limits set max_accounts = pg_temp.verified() + 1;
 select lives_ok($$ select pg_temp.sign_up('WAITING-1'); select pg_temp.sign_up('WAITING-2') $$,
                 'A-02: accounts waiting for their email link do not count toward the cap');
-update public.limits set max_accounts = 200, max_unverified = pg_temp.unverified();
+update public.limits set max_accounts = 200, max_unverified_per_hour = (select count(*) from public.profiles p
+  join auth.users u on u.id = p.user_id where u.email_confirmed_at is null and u.created_at > now() - interval '1 hour');
 select throws_ok($$ select pg_temp.sign_up('ONE-TOO-MANY') $$, 'P0001',
                  'Too many sign-ups are waiting for their email link. Please try again later.',
-                 'A-02: unverified sign-ups have a cap of their own');
-update public.limits set max_unverified = 100;
+                 'A-02: unverified sign-ups are limited per hour');
+update public.limits set max_unverified_per_hour = 30;
+update public.limits set max_accounts = pg_temp.verified();
+select throws_ok($$ update auth.users set email_confirmed_at = now()
+                    where id = (select user_id from public.profiles where explorer_name = 'WAITING-2') $$,
+                 'P0001', 'The star map is full for now: no new accounts.',
+                 'A-02: confirming an email past the cap is refused, so the cap is hard');
+update public.limits set max_accounts = 200;
+update auth.users set created_at = now() - interval '3 days' where id = (select user_id from public.profiles where explorer_name = 'WAITING-2');
+select lives_ok($$ select pg_temp.sign_up('MAKES-ROOM') $$, 'a sign-up first clears accounts unverified for 48 hours');
+select is((select count(*)::int from public.profiles where explorer_name = 'WAITING-2'), 0, 'so the old one is gone');
 update auth.users set created_at = now() - interval '3 days' where id = (select user_id from public.profiles where explorer_name = 'WAITING-1');
 update auth.users set created_at = now() - interval '3 days', email_confirmed_at = now() - interval '3 days'
-  where id = (select user_id from public.profiles where explorer_name = 'WAITING-2');
+  where id = (select user_id from public.profiles where explorer_name = 'MAKES-ROOM');
 select ok(public.purge_unverified() >= 1, 'A-02: old unverified accounts are purged');
-select is((select count(*)::int from public.profiles where explorer_name in ('WAITING-1', 'WAITING-2')), 1,
+select is((select count(*)::int from public.profiles where explorer_name in ('WAITING-1', 'MAKES-ROOM')), 1,
           'only the unverified one: a verified account of the same age stays');
 select pg_temp.act_as((select explorer from ids));
 select throws_ok($$ select public.purge_unverified() $$, '42501', null, 'players cannot purge');
@@ -177,9 +187,15 @@ select isnt((select terms_at from public.profiles where explorer_name = 'NOVA-00
 select pg_temp.act_as((select explorer from ids));
 select is((public.load_progress() ->> 'termsOk')::boolean, true, 'the current Terms: nothing to ask');
 reset role;
+update public.progress set updated_at = now() - interval '1 hour' where user_id = (select explorer from ids);   -- no save gap
 update public.profiles set terms_version = '1.1' where explorer_name = 'NOVA-0001';
 select pg_temp.act_as((select explorer from ids));
 select is((public.load_progress() ->> 'termsOk')::boolean, false, 'new Terms: the page asks again');
+select throws_ok($$ select public.save_progress('{"motto": "NOT YET"}') $$, 'P0001',
+                 'Please accept the new Terms of Use and Privacy Notice first.', 'A-08: no save before accepting the new Terms');
+select throws_ok($$ select public.record_predictions('{"K00042.01": ["planet"]}') $$, 'P0001',
+                 'Please accept the new Terms of Use and Privacy Notice first.', 'A-08: no call recorded either');
+select ok((public.my_data() -> 'profile') is not null, 'but the player can still read their own data');
 select throws_ok($$ select public.accept_terms('1.1') $$, 'P0001', 'Those are not the current Terms.',
                  'only the current version can be accepted');
 select lives_ok($$ select public.accept_terms('1.2') $$, 'accepting the new Terms');
