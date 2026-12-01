@@ -1,7 +1,7 @@
 -- The account rules (docs/plans/ACCOUNTS_AND_ACCESS.md): run with `npx supabase@2.122.1 test db`.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(80);
+select plan(85);
 
 -- helpers: sign up as the auth service would, and act as a signed-in player
 create function pg_temp.sign_up(explorer text, email text default null, terms text default '1.2') returns uuid
@@ -43,10 +43,30 @@ create temp table ids as select pg_temp.sign_up('ORBITER-7') as orbiter,
 grant select on ids to authenticated;
 
 -- ---------------------------------------------------------------- the account cap
-update public.limits set max_accounts = (select count(*) from public.profiles);
+create function pg_temp.verified() returns bigint language sql as $$
+  select count(*) from public.profiles p join auth.users u on u.id = p.user_id where u.email_confirmed_at is not null $$;
+create function pg_temp.unverified() returns bigint language sql as $$
+  select count(*) from public.profiles p join auth.users u on u.id = p.user_id where u.email_confirmed_at is null $$;
+update public.limits set max_accounts = pg_temp.verified();
 select throws_ok($$ select pg_temp.sign_up('LATECOMER') $$, 'P0001', 'The star map is full for now: no new accounts.',
                  'sign-ups past the cap are refused');
-update public.limits set max_accounts = 200;
+update public.limits set max_accounts = pg_temp.verified() + 1;
+select lives_ok($$ select pg_temp.sign_up('WAITING-1'); select pg_temp.sign_up('WAITING-2') $$,
+                'A-02: accounts waiting for their email link do not count toward the cap');
+update public.limits set max_accounts = 200, max_unverified = pg_temp.unverified();
+select throws_ok($$ select pg_temp.sign_up('ONE-TOO-MANY') $$, 'P0001',
+                 'Too many sign-ups are waiting for their email link. Please try again later.',
+                 'A-02: unverified sign-ups have a cap of their own');
+update public.limits set max_unverified = 100;
+update auth.users set created_at = now() - interval '3 days' where id = (select user_id from public.profiles where explorer_name = 'WAITING-1');
+update auth.users set created_at = now() - interval '3 days', email_confirmed_at = now() - interval '3 days'
+  where id = (select user_id from public.profiles where explorer_name = 'WAITING-2');
+select ok(public.purge_unverified() >= 1, 'A-02: old unverified accounts are purged');
+select is((select count(*)::int from public.profiles where explorer_name in ('WAITING-1', 'WAITING-2')), 1,
+          'only the unverified one: a verified account of the same age stays');
+select pg_temp.act_as((select explorer from ids));
+select throws_ok($$ select public.purge_unverified() $$, '42501', null, 'players cannot purge');
+reset role;
 
 -- ---------------------------------------------------------------- testers (only the owner, at most max_testers)
 update public.limits set max_testers = (select count(*) from public.profiles where role = 'tester') + 1;   -- room for one more

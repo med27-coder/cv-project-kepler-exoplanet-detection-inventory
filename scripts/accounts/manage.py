@@ -203,6 +203,8 @@ def main(argv=None) -> None:
     p = sub.add_parser('backup', help='save every account and its progress to .secrets/db-backups/')
     p.add_argument('--linked', action='store_true', help='back up the linked cloud project instead of the local one')
     sub.add_parser('rulings', help="load NASA's rulings (web/data/resolutions.js) that score the players' calls")
+    p = sub.add_parser('purge-unverified', help='remove accounts never verified (A-02)')
+    p.add_argument('--hours', type=int, default=48, help='older than this many hours (default 48)')
     p = sub.add_parser('restore', help='replace the database with a backup (needs --yes)')
     p.add_argument('file', type=Path)
     p.add_argument('--yes', action='store_true', help='yes, replace everything with the backup')
@@ -215,6 +217,10 @@ def main(argv=None) -> None:
         print(f'{args.name.upper()} is now a {args.new_role} (from its next sign-in).')
     elif args.command == 'backup':
         backup(linked=args.linked)
+    elif args.command == 'purge-unverified':
+        url, key = connection()
+        removed = call(url, key, '/rest/v1/rpc/purge_unverified', {'older_than': f'{max(1, args.hours)} hours'})
+        print(f'Removed {removed} account(s) never verified after {max(1, args.hours)} hours.')
     elif args.command == 'rulings':
         load_rulings()
     elif args.command == 'restore':

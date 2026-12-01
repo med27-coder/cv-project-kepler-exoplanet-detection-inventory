@@ -209,6 +209,8 @@ token_verifications = 30
 # Number of Web3 logins that can be made in a 5 minute interval per IP address.
 web3 = 30
 
+# A-02: off locally (no provider keys here). On the cloud project turn CAPTCHA on in the dashboard
+# (Authentication > Attack Protection: Turnstile or hCaptcha); the secret goes there, never in this file.
 # Configure one of the supported captcha providers: `hcaptcha`, `turnstile`.
 # [auth.captcha]
 # enabled = true
