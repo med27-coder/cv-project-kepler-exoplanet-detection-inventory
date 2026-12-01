@@ -579,16 +579,8 @@ body.landing-open { overflow: hidden; }
 .landing-lists li::before { display: inline-block; width: 1.4em; font-family: var(--pixel); font-size: 12px; }
 .landing-saved li::before { content: "+"; color: #4fd17a; }
 .landing-not li::before { content: "x"; color: var(--alert); }
-.landing-forms { display: flex; justify-content: center; }
-.landing-form { width: min(420px, 100%); display: flex; flex-direction: column; gap: 10px; padding: 16px;
-                background: var(--panel); border: 2px solid var(--accent); }
-.landing-form label { display: flex; flex-direction: column; gap: 4px; }
-.landing-form small { color: var(--ink-2); font-size: 17px; }
-.landing-form .landing-check { flex-direction: row; align-items: center; gap: 8px; }
-.landing-form .landing-check input { flex: none; width: 18px; height: 18px; margin: 0; padding: 0; }
-.landing-form .landing-check { justify-content: flex-start; }
-.landing-form button { min-height: 42px; margin-top: 4px; }
-.landing-warn { margin: 0; color: var(--alert); font-size: 19px; }
+.landing-top { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.landing-top button { min-height: 44px; }
 .landing-msg { margin: 0; min-height: 1.2em; color: var(--accent); }
 .landing-preview { text-align: center; font: 9px/1.8 var(--pixel); color: var(--ink-2); margin: 0; }
 @media (max-width: 600px) {

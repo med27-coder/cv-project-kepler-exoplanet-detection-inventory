@@ -6770,7 +6770,9 @@
   // The first screen planned in docs/plans/ACCOUNTS_AND_ACCESS.md (section 9), second version
   // (docs/plans/PLATFORM_HARDENING.md section 1): the journey in four steps, START EXPLORING beside JOIN THE EXPLORER
   // REGISTRY, the visitor's own numbers, what an account saves and how it is protected. A preview for now: it opens only with
-  // index.html?landing, and its forms send nothing yet (the accounts are being built on a local test server).
+  // index.html?landing. CF-003 (docs/plans/CLOUD_FOUNDATIONS.md): guest first; GUEST / SIGN IN / CREATE ACCOUNT at the
+  // top right; SIGN IN and JOIN open the real account dialog (49j-cloud.js) when an account service is configured,
+  // and otherwise say accounts are not open yet. The landing itself holds no form and sends nothing.
   // Every claim on it must stay literally true of what is built.
 
   Object.assign(ICONS, {
@@ -6843,9 +6845,10 @@
   const LANDING_SAVED = ['Achievements, and the day you earned each', 'Easter eggs found', 'Systems saved and visited',
     'Stars you have looked at', 'Your planet-or-not calls', 'Trophies and your showcase', 'The daily mystery streak',
     'The astronaut\'s outfits', 'Sky events caught', 'Settings: sound, pop-ups, background, the score switch',
-    'Your explorer name, and an emblem as your picture if you pick one'];
-  const LANDING_NOT_SAVED = ['No email', 'No real name', 'No location', 'No analytics or tracking', 'No ads',
-    'Nothing is ever sold'];
+    'Your explorer name, and an emblem as your picture if you pick one',
+    'Your email, only to sign in, verify the account and reset a forgotten password'];
+  const LANDING_NOT_SAVED = ['No real name', 'No location', 'No analytics or tracking', 'No ads', 'Nothing is ever sold',
+    'Your email is never shown to other explorers'];
   const LANDING_FEATURES = [   // the journey in four steps
     ['planet', 'EXPLORE WORLDS', 'Every star Kepler watched for planets, 3,600+ systems, each with its planets in pixel art.'],
     ['crystal', 'MAKE PREDICTIONS', 'Call a candidate PLANET or NOT A PLANET before NASA rules on it, and see who was right.'],
@@ -6887,6 +6890,11 @@
 
   function landingMarkup() {
     return `<div class="landing-inner">
+      <nav class="landing-top" aria-label="Account">
+        <button type="button" class="ghost" data-landing="play">GUEST</button>
+        <button type="button" class="ghost" data-landing="signin">SIGN IN</button>
+        <button type="button" data-landing="signup">CREATE ACCOUNT</button>
+      </nav>
       <section class="landing-hero">
         <p class="landing-kicker">NASA KEPLER MISSION · 3,600+ STARS</p>
         <h1 id="landing-title">KEPLER STAR MAP</h1>
@@ -6899,36 +6907,13 @@
         </div>
         <p class="landing-note">No account is needed to play: your progress is kept in this browser.
           <button type="button" class="linkish" data-landing="signin">Already registered? Sign in</button></p>
+        <p class="landing-msg" role="status"></p>
       </section>
       <aside class="landing-guide" aria-label="Star Gazer, your guide">
         ${iconCanvas('guide', 16)}
         <p><b>STAR GAZER</b><span>New here? I can show you around the map in three quick steps.</span></p>
         <button type="button" class="ghost" data-landing="tour">QUICK TOUR</button>
       </aside>
-      <section class="landing-forms" hidden>
-        <form class="landing-form" data-form="signin" hidden>
-          <h2>SIGN IN</h2>
-          <label>Explorer name <input name="explorer" autocomplete="username" required maxlength="20" spellcheck="false"></label>
-          <label>Password <input name="password" type="password" autocomplete="current-password" required minlength="12"></label>
-          <div class="landing-actions"><button type="submit">SIGN IN</button>
-            <button type="button" class="ghost" data-landing="play">CONTINUE AS GUEST</button></div>
-          <p class="landing-msg" role="status"></p>
-        </form>
-        <form class="landing-form" data-form="signup" hidden>
-          <h2>JOIN THE EXPLORER REGISTRY</h2>
-          <label>Explorer name <small>3 to 20 letters, digits or dashes</small>
-            <input name="explorer" autocomplete="username" required minlength="3" maxlength="20" spellcheck="false"
-                   pattern="[A-Za-z0-9][A-Za-z0-9\\-]{1,18}[A-Za-z0-9]"></label>
-          <label>Password <small>12 characters or more</small>
-            <input name="password" type="password" autocomplete="new-password" required minlength="12"></label>
-          <label>Password again <input name="again" type="password" autocomplete="new-password" required minlength="12"></label>
-          <label class="landing-check"><input name="terms" type="checkbox" required> I agree to the Terms of Use</label>
-          <p class="landing-warn">There is no email, so there is no reset link: write your password down.</p>
-          <div class="landing-actions"><button type="submit">JOIN</button>
-            <button type="button" class="ghost" data-landing="play">CONTINUE AS GUEST</button></div>
-          <p class="landing-msg" role="status"></p>
-        </form>
-      </section>
       <section>
         <h2>YOUR JOURNEY</h2>
         <div class="landing-cards landing-four">${landingCards(LANDING_FEATURES)}</div>
@@ -6972,31 +6957,26 @@
     document.body.classList.add('landing-open');
     paintIcons(box);
     paintRankArt(box);
-    const forms = box.querySelector('.landing-forms');
-    const openForm = name => {
-      forms.hidden = false;
-      box.querySelectorAll('.landing-form').forEach(f => { f.hidden = f.dataset.form !== name; });
-      const form = box.querySelector(`[data-form="${name}"]`);
-      form.scrollIntoView({ block: 'center', behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
-      form.querySelector('input').focus({ preventScroll: true });
-    };
     box.addEventListener('click', e => {
       const act = e.target.closest('[data-landing]')?.dataset.landing;
       if (act === 'play') closeLanding();
       else if (act === 'tour') { closeLanding(); showTourStep(0); }
-      else if (act === 'signin' || act === 'signup') openForm(act);
+      else if (act === 'signin' || act === 'signup') landingAccount(box, act);
     });
-    box.querySelectorAll('.landing-form').forEach(form => form.addEventListener('submit', e => {
-      e.preventDefault();
-      const msg = form.querySelector('.landing-msg');
-      if (form.dataset.form === 'signup' && form.elements.password.value !== form.elements.again.value) {
-        msg.textContent = 'The two passwords differ.';
-        return;
-      }
-      msg.textContent = 'The Explorer Registry is not open yet: this is a preview. Your progress is still kept in this browser.';
-    }));
     box.addEventListener('keydown', e => { if (e.key === 'Escape') closeLanding(); });
     box.querySelector('.landing-hero [data-landing="play"]').focus({ preventScroll: true });
+  }
+
+  // SIGN IN and CREATE ACCOUNT: the real account dialog when an account service is configured, else a plain note.
+  function landingAccount(box, view) {
+    if (cloud.url) {
+      closeLanding();
+      cloudRender(view);
+      cloudDialog.showModal();
+      return;
+    }
+    const msg = box.querySelector('.landing-hero .landing-msg');
+    msg.textContent = 'Accounts are not open yet. Play as a guest: your progress is kept in this browser.';
   }
 
   function closeLanding() {

@@ -248,3 +248,16 @@ def test_two_devices_and_offline_play_keep_every_find(browser, site):  # noqa: F
     assert saved['ach'].get('first-light') == '2026-11-01' and saved['ach'].get('star-hopper') == '2026-11-03'
     assert saved['eggs'].get('pluto') == '2026-11-02'
     assert not [e for e in errors if 'ERR_INTERNET_DISCONNECTED' not in e and 'Failed to fetch' not in e], errors
+
+
+def test_landing_opens_the_real_account_dialog(browser, site):  # noqa: F811 (the fixtures imported above)
+    """CF-003: with an account service, the landing's SIGN IN and CREATE ACCOUNT open the account dialog; GUEST plays."""
+    errors: list[str] = []
+    page = open_page(browser, site + '?landing&cloud', errors)
+    page.wait_for_selector('#landing')
+    page.wait_for_selector('#cloud-btn:not([hidden])')
+    page.click('.landing-top [data-landing="signup"]')
+    page.wait_for_selector('#cloud-dialog[open] [name=again]')                     # the sign-up form, for real
+    assert page.locator('#landing').count() == 0
+    assert page.locator('#cloud-dialog a[href="legal/privacy.html"]').count() == 1
+    assert not errors, errors
