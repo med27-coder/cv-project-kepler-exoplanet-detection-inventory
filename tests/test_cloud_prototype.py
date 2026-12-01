@@ -302,3 +302,25 @@ def test_keep_separate_and_use_the_accounts(browser, site, tmp_path):  # noqa: F
     saved = two.evaluate("JSON.parse(localStorage.getItem('starmap.progress.v1'))")
     assert saved['ach'].get('first-light') == '2026-11-01' and 'pluto' not in saved.get('eggs', {})
     assert not errors, errors
+
+
+def test_a_synced_call_is_recorded_on_the_server(browser, site, tmp_path):  # noqa: F811 (the fixtures imported above)
+    """CF-005: syncing sends the calls; the server keeps its own dated record, shown in DOWNLOAD MY DATA."""
+    errors: list[str] = []
+    page, _email, _explorer, _password = sign_up_and_verify(browser, site, errors, secrets.token_hex(3).upper())
+    page.click('#cloud-close')
+    page.evaluate("""() => { const p = JSON.parse(localStorage.getItem('starmap.progress.v1') || '{}');
+        p.calls = { 'K00752.01': ['planet', '2026-11-30', 'planet', 'Kepler-227', ''] };
+        localStorage.setItem('starmap.progress.v1', JSON.stringify(p)); }""")
+    page.reload()
+    page.wait_for_function("() => document.getElementById('cloud-btn').textContent.startsWith('RIGHTS-')")
+    _sync_now(page)
+    page.click('#cloud-btn')
+    page.locator('#cloud-dialog .cloud-rights summary').click()
+    with page.expect_download() as dl:
+        page.click('#cloud-download')
+    path = tmp_path / 'mine.json'
+    dl.value.save_as(path)
+    calls = json.loads(path.read_text(encoding='utf-8'))['predictions']
+    assert [(c['koi'], c['call']) for c in calls] == [('K00752.01', 'planet')]
+    assert not errors, errors

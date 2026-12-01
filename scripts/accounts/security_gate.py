@@ -4,7 +4,7 @@
     .venv\\Scripts\\python scripts\\accounts\\security_gate.py --cloud    # the project in web/cloud.js
 
 Checks, as an outsider holding only the page's public key:
-  1. no player table gives up a single row (profiles, preferences, finds, progress, audit_log);
+  1. no player table gives up a single row (profiles, preferences, finds, progress, audit_log, predictions);
   2. no table can be written directly (writes go only through the database's own functions);
   3. sign-up needs a verified email (the auth server does not auto-confirm);
   4. no service key, secret key or database password sits anywhere in web/;
@@ -26,8 +26,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import manage  # the local database helpers
 
 ROOT = Path(__file__).resolve().parents[2]
-PLAYER_TABLES = ['profiles', 'preferences', 'finds', 'progress', 'audit_log']
-ALL_TABLES = [*PLAYER_TABLES, 'limits', 'catalog']
+PLAYER_TABLES = ['profiles', 'preferences', 'finds', 'progress', 'audit_log', 'predictions']
+ALL_TABLES = [*PLAYER_TABLES, 'limits', 'catalog', 'rulings']
 TEXT = {'.js', '.html', '.css', '.json', '.md', '.txt', '.svg', '.map', '.webmanifest'}
 
 

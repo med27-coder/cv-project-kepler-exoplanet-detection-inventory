@@ -498,3 +498,5 @@ qualified is recommended before accounts go online.
 5. The notice period if the account service ever closes (suggested 30 days, with a download first).
 6. Whether to pay for a short legal review before going online (recommended once there are real players).
 7. Self-service email and explorer-name changes (today: "write to us").
+8. (CF-005, 30 November) Should RESET MY PROGRESS also erase the server's prediction records? Today it does not: the record keeps each first call with the server's time (so a reset cannot be used to call again after peeking). DELETE MY ACCOUNT erases them at once either way.
+9. (CF-004) USE MY ACCOUNT'S downloads this browser's progress as a file before replacing it. Is a file enough, or should the browser also keep a hidden copy to undo with one button?

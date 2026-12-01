@@ -152,6 +152,28 @@ def restore(path: Path, yes: bool) -> None:
     print(f'Restored {path.name}. The state before it is in {safety.relative_to(ROOT)}.')
 
 
+def rulings_from_export() -> list[dict]:
+    """NASA's rulings from the map's own export (web/data/resolutions.js), as rows for public.rulings."""
+    text = (ROOT / 'web' / 'data' / 'resolutions.js').read_text(encoding='utf-8')
+    data = json.loads(text[text.index('{'):text.rindex('}') + 1])
+    kinds = {'confirmed': 'planet', 'false positive': 'not'}
+    return [{'koi': koi, 'ruling': kinds[kind], 'ruled_on': day}
+            for koi, (kind, day) in sorted(data.get('resolved', {}).items()) if kind in kinds]
+
+
+def load_rulings() -> None:
+    """CF-005: upsert the rulings (only the owner's key can write them; players' calls are scored from them)."""
+    url, key = connection()
+    rows = rulings_from_export()
+    if rows:
+        req = urllib.request.Request(f'{url}/rest/v1/rulings?on_conflict=koi', data=json.dumps(rows).encode(), method='POST',
+                                     headers={'apikey': key, 'Authorization': f'Bearer {key}', 'Content-Type': 'application/json',
+                                              'Prefer': 'resolution=merge-duplicates,return=minimal'})
+        with urllib.request.urlopen(req, timeout=60):   # our own Supabase, from status or env
+            pass
+    print(f'{len(rows)} rulings loaded from web/data/resolutions.js.')
+
+
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest='command', required=True)
@@ -161,6 +183,7 @@ def main(argv=None) -> None:
     p.add_argument('name')
     p.add_argument('new_role', choices=['player', 'tester'])
     sub.add_parser('backup', help='save every account and its progress to .secrets/db-backups/')
+    sub.add_parser('rulings', help="load NASA's rulings (web/data/resolutions.js) that score the players' calls")
     p = sub.add_parser('restore', help='replace the database with a backup (needs --yes)')
     p.add_argument('file', type=Path)
     p.add_argument('--yes', action='store_true', help='yes, replace everything with the backup')
@@ -173,6 +196,8 @@ def main(argv=None) -> None:
         print(f'{args.name.upper()} is now a {args.new_role} (from its next sign-in).')
     elif args.command == 'backup':
         backup()
+    elif args.command == 'rulings':
+        load_rulings()
     elif args.command == 'restore':
         restore(args.file, args.yes)
 

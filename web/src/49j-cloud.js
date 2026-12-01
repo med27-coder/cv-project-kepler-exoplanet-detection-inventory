@@ -284,6 +284,9 @@ async function cloudSync(say = false) {
   if (!say && payload === cloud.lastSent) return;
   try {
     await cloudFetch('/rest/v1/rpc/save_progress', { body: { payload: progress }, auth: true });
+    if (Object.keys(progress.calls).length) {   // CF-005: the server keeps its own dated record of each first call
+      await cloudFetch('/rest/v1/rpc/record_predictions', { body: { calls: progress.calls }, auth: true });
+    }
     cloud.lastSent = payload;
     cloud.lastSync = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     if (say && cloudDialog.open) cloudRender('account', 'Synced.');

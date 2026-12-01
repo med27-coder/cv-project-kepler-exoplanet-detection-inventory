@@ -1,7 +1,7 @@
 -- The account rules (docs/plans/ACCOUNTS_AND_ACCESS.md): run with `npx supabase@2.122.1 test db`.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(69);
+select plan(80);
 
 -- helpers: sign up as the auth service would, and act as a signed-in player
 create function pg_temp.sign_up(explorer text, email text default null, terms text default '1.2') returns uuid
@@ -168,6 +168,35 @@ select is(public.my_data() #>> '{account,email}', 'nova-0001@explorers.invalid',
           'DOWNLOAD MY DATA includes the account email (the player''s own data)');
 select ok(public.my_data() -> 'profile' ? 'explorer_name' and not (public.my_data() -> 'profile' ? 'user_id'),
           'and the profile, without internal ids');
+reset role;
+
+-- ---------------------------------------------------------------- predictions (20261201000000_predictions.sql)
+reset role;
+insert into public.rulings (koi, ruling, ruled_on) values ('K00003.01', 'planet', current_date - 30);
+set local role anon;
+select is((select count(*)::int from public.rulings), 1, 'NASA''s rulings are public');
+select throws_ok($$ insert into public.rulings values ('K00009.01', 'planet', current_date) $$, '42501', null,
+                 'nobody but the owner writes a ruling');
+reset role;
+select pg_temp.act_as((select explorer from ids));
+select is(public.record_predictions('{"K00001.01": ["planet"], "K00002.01": ["not"], "K00003.01": ["planet"], "bad": ["x"], "K00004.01": ["maybe"]}'),
+          2, 'new calls are recorded; a candidate already ruled on, a bad id and a bad call are skipped');
+select is(public.record_predictions('{"K00001.01": ["not"]}'), 0, 'a call cannot be changed later');
+select is((select call from public.predictions where koi = 'K00001.01'), 'planet', 'the first call stands');
+select throws_ok($$ insert into public.predictions (user_id, koi, call) values (auth.uid(), 'K00005.01', 'planet') $$,
+                 '42501', null, 'calls are never written directly');
+select throws_ok($$ select public.record_predictions('[1, 2]') $$, 'P0001', 'That is not a list of calls.',
+                 'only a list of calls is accepted');
+reset role;
+insert into public.rulings (koi, ruling, ruled_on) values ('K00001.01', 'planet', current_date + 1),
+                                                          ('K00002.01', 'planet', current_date + 1);
+select pg_temp.act_as((select explorer from ids));
+select is(public.my_prediction_record(), '{"right": 1, "wrong": 1, "waiting": 0, "calls": 2}'::jsonb,
+          'right and wrong come only from NASA''s rulings');
+select is(jsonb_array_length(public.my_data() -> 'predictions'), 2, 'DOWNLOAD MY DATA includes the calls');
+select pg_temp.act_as((select orbiter from ids));
+select is((select count(*)::int from public.predictions), 0, 'nobody sees another explorer''s calls');
+select is(public.my_prediction_record() ->> 'calls', '0', 'and their record is their own');
 reset role;
 
 -- ---------------------------------------------------------------- reset and delete
