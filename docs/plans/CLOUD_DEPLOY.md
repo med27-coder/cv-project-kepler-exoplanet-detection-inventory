@@ -84,8 +84,12 @@ the dashboard only, and use our own templates (plain words; the verify and reset
 
 ## 5. Backups and rollback
 
-- **Our own backups:** a `manage.py backup --linked` (CF-001b) using `supabase db dump --linked` for the schema and
-  `--data-only` for the rows, saved to `.secrets/db-backups/` like the local ones. Before every migration push.
+- **Our own backups (built, A-04):** `.venv\Scripts\python scriptsccounts\manage.py backup --linked` dumps the linked
+  project's accounts and progress (the `public` and `auth` data, never sessions, tokens or logs) to
+  `.secrets/db-backups/kepler-cloud-<ref>-<date>-<time>.sql`; the CLI asks for the database password (or reads
+  `SUPABASE_DB_PASSWORD`). Run it before every `db push` and on a schedule. To restore into a cloud project: a fresh
+  project, `db push` (the migrations), then load the file with `psql` using the project's connection string, with
+  `session_replication_role = replica` as the file sets it. Rehearse this on staging before production.
 - **Supabase's:** paid plans keep daily backups and offer point-in-time restore as an add-on; check the plan
   chosen. A free project pauses after a week without use: fine for staging, not for production.
 - **Rolling back a migration:** never edit a pushed migration; write a new one that undoes it, test it locally,

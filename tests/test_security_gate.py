@@ -46,3 +46,17 @@ def test_rulings_come_from_the_maps_own_export(tmp_path, monkeypatch):
     monkeypatch.setattr(manage, 'ROOT', tmp_path)
     assert manage.rulings_from_export() == [{'koi': 'K00001.01', 'ruling': 'planet', 'ruled_on': '2026-11-21'},
                                             {'koi': 'K00002.01', 'ruling': 'not', 'ruled_on': '2026-11-20'}]
+
+
+def test_cloud_backup_dumps_the_linked_project(tmp_path, monkeypatch):
+    """A-04: `backup --linked` dumps the linked project's data (accounts and progress), never sessions or tokens."""
+    from scripts.accounts import manage
+    cmd = manage.backup_command(tmp_path / 'x.sql', linked=True)
+    assert cmd[:4] == ['db', 'dump', '--linked', '--data-only'] and 'public,auth' in cmd
+    assert 'auth.sessions' in cmd[cmd.index('--exclude') + 1] and 'auth.refresh_tokens' in cmd[cmd.index('--exclude') + 1]
+    assert manage.backup_command(tmp_path / 'x.sql', linked=False)[2] == '--local'
+    monkeypatch.setattr(manage, 'ROOT', tmp_path)
+    assert manage.linked_ref() == ''                                        # not linked: backup --linked refuses
+    (tmp_path / 'supabase' / '.temp').mkdir(parents=True)
+    (tmp_path / 'supabase' / '.temp' / 'project-ref').write_text('abcdefghijklmnopqrst\n', encoding='utf-8')
+    assert manage.linked_ref() == 'abcdefghijklmnopqrst'

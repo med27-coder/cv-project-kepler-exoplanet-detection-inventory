@@ -103,17 +103,35 @@ def supabase(*args: str) -> None:
         sys.exit(f'supabase {args[0]} failed: {(out.stderr or out.stdout).strip()[-500:]}')
 
 
-def backup(label: str = '') -> Path:
-    connection()   # stops with a clear message if the local Supabase isn't running
+def linked_ref() -> str:
+    """The cloud project `supabase link` connected this folder to, or '' (supabase/.temp/project-ref)."""
+    ref = ROOT / 'supabase' / '.temp' / 'project-ref'
+    return ref.read_text(encoding='utf-8').strip() if ref.exists() else ''
+
+
+def backup_command(out: Path, linked: bool) -> list[str]:
+    """The dump: every account and its progress (public and auth data), never sessions, tokens or logs."""
+    return ['db', 'dump', '--linked' if linked else '--local', '--data-only', '--schema', 'public,auth',
+            '--exclude', ','.join(NOT_BACKED_UP), '-f', str(out)]
+
+
+def backup(label: str = '', linked: bool = False) -> Path:
+    """Local Docker database, or (linked) the cloud project this folder is linked to (A-04)."""
+    if linked:
+        ref = linked_ref()
+        if not ref:
+            sys.exit('No linked project: run `npx supabase@2.122.1 link --project-ref <ref>` first.')
+    else:
+        connection()   # stops with a clear message if the local Supabase isn't running
     BACKUPS.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime('%Y%m%d-%H%M%S')
-    out = BACKUPS / f'kepler-{stamp}{"-" + label if label else ""}.sql'
-    supabase('db', 'dump', '--local', '--data-only', '--schema', 'public,auth', '--exclude', ','.join(NOT_BACKED_UP),
-             '-f', str(out))
+    name = f'kepler-{"cloud-" + ref + "-" if linked else ""}{stamp}{"-" + label if label else ""}.sql'
+    out = BACKUPS / name
+    supabase(*backup_command(out, linked))   # linked: the CLI asks for the database password (or SUPABASE_DB_PASSWORD)
     text = out.read_text(encoding='utf-8')
     if 'session_replication_role = replica' not in text or '"public"."profiles"' not in text:
         sys.exit(f'{out.relative_to(ROOT)} does not look like a full backup; check it before relying on it.')
-    accounts = psql('select count(*) from public.profiles').stdout.strip()
+    accounts = text.count('INSERT INTO "public"."profiles"') if linked else psql('select count(*) from public.profiles').stdout.strip()
     print(f'Backup saved: {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB, {accounts} accounts).')
     return out
 
@@ -182,7 +200,8 @@ def main(argv=None) -> None:
     p = sub.add_parser('role', help="change an explorer's role")
     p.add_argument('name')
     p.add_argument('new_role', choices=['player', 'tester'])
-    sub.add_parser('backup', help='save every account and its progress to .secrets/db-backups/')
+    p = sub.add_parser('backup', help='save every account and its progress to .secrets/db-backups/')
+    p.add_argument('--linked', action='store_true', help='back up the linked cloud project instead of the local one')
     sub.add_parser('rulings', help="load NASA's rulings (web/data/resolutions.js) that score the players' calls")
     p = sub.add_parser('restore', help='replace the database with a backup (needs --yes)')
     p.add_argument('file', type=Path)
@@ -195,7 +214,7 @@ def main(argv=None) -> None:
         call(url, key, '/rest/v1/rpc/set_role', {'explorer': args.name, 'new_role': args.new_role})
         print(f'{args.name.upper()} is now a {args.new_role} (from its next sign-in).')
     elif args.command == 'backup':
-        backup()
+        backup(linked=args.linked)
     elif args.command == 'rulings':
         load_rulings()
     elif args.command == 'restore':
