@@ -7497,7 +7497,8 @@
   //   tables). Verification and reset links come back here (#access_token=...), are read once and wiped from the URL.
   // - The access token lives in memory; the refresh token in localStorage ("remember me") or sessionStorage.
   // - After sign-in, progress in this browser and in the account are merged (earliest date of every find wins),
-  //   if the explorer agrees. SYNC NOW, and every two minutes while something changed, saves to the account.
+  //   if the explorer agrees. Every sync (SYNC NOW, every two minutes while the tab is visible, a return visit) first
+  //   pulls the account and merges it in, then sends this browser's progress: two-way (A-01).
   // - The player's rights (docs/legal/PRIVACY.md): DOWNLOAD MY DATA (everything the server holds, as JSON), DELETE MY
   //   ACCOUNT (type the explorer name), SIGN OUT EVERYWHERE; the Terms and Privacy Notice version accepted is
   //   recorded, and a new version is asked for before anything syncs again.
@@ -7518,6 +7519,7 @@
   }
   function cloudForget() {
     for (const s of [cloudStorage(true), cloudStorage(false)]) { try { s?.removeItem(CLOUD_SESSION_KEY); } catch { /* storage off */ } }
+    try { localStorage.removeItem('kepler.cloud.base'); } catch { /* storage off */ }
     Object.assign(cloud, { access: '', refresh: '', expires: 0, user: null, explorer: '', lastSync: '' });
   }
   function cloudKeep(session) {
@@ -7715,12 +7717,12 @@
   const countOf = p => `${Object.keys(p.ach || {}).length} achievements, ${Object.keys(p.eggs || {}).length} easter eggs`;
   // finds this browser has that the account does not: only then is there anything to ask about
   const hasProgress = (p, remote) => ['ach', 'eggs'].some(k => Object.keys(p[k] || {}).some(id => !(remote[k] || {})[id]));
-  async function cloudAfterSignIn(note = '') {
+  async function cloudAfterSignIn(note = '', quiet = false) {   // quiet: a remembered session on a return visit
     const remote = await cloudFetch('/rest/v1/rpc/load_progress', { body: {}, auth: true }) || {};
     cloud.explorer = remote.explorer || '';
     cloudButton.textContent = cloud.explorer || 'ACCOUNT';
     cloud.needsTerms = remote.termsOk === false;
-    if (cloud.needsTerms) { cloudRender('terms', note); return; }
+    if (cloud.needsTerms) { cloudRender('terms', note); if (quiet) cloudDialog.showModal(); return; }
     let asked = false;
     try { asked = (localStorage.getItem(CLOUD_DONE_KEY) || '').split(',').includes(cloud.user?.id || ''); } catch { /* storage off */ }
     if (hasProgress(progress, remote) && !asked) {
@@ -7730,11 +7732,13 @@
       cloudDialog.querySelector('#cloud-merge').addEventListener('click', () => cloudMerge(remote));
       cloudDialog.querySelector('#cloud-separate').addEventListener('click', cloudKeepSeparate);
       cloudDialog.querySelector('#cloud-only').addEventListener('click', () => cloudUseAccount(remote));
+      if (quiet) cloudDialog.showModal();
       return;
     }
-    mergeProgress(remote);
+    cloudMergeRemote(remote);
     saveProgress();
     renderHeaderRank();
+    cloudAnswered();   // merged: this browser and this account go together from now on
     cloudRender('account', note || `Welcome back, ${cloud.explorer}.`);
   }
   async function cloudMerge(remote) {
@@ -7746,9 +7750,12 @@
     await cloudSync(true);
   }
 
-  const cloudAnswered = () => {   // this account's merge question is answered in this browser
-    try { localStorage.setItem(CLOUD_DONE_KEY, [localStorage.getItem(CLOUD_DONE_KEY), cloud.user?.id].filter(Boolean).join(',')); } catch { /* storage off */ }
-  };
+  function cloudAnswered() {   // this account's merge question is answered in this browser
+    try {
+      const done = (localStorage.getItem(CLOUD_DONE_KEY) || '').split(',').filter(Boolean);
+      if (cloud.user?.id && !done.includes(cloud.user.id)) localStorage.setItem(CLOUD_DONE_KEY, [...done, cloud.user.id].join(','));
+    } catch { /* storage off */ }
+  }
   function cloudKeepSeparate() {   // CF-004: nothing from this browser reaches the account; it plays on as a guest
     cloudForget();
     cloudButton.textContent = 'SIGN IN';
@@ -7767,12 +7774,45 @@
   }
 
   // ---- syncing: the browser copy goes to the account (the server keeps the earliest date of every find)
-  async function cloudSync(say = false) {
-    if (!cloud.access || cloud.needsTerms) return;
-    const payload = JSON.stringify(progress);
-    if (!say && payload === cloud.lastSent) return;
+  // Settings that a merge replaces with the incoming value: one changed here since the last sync keeps this
+  // browser's value, so pulling never undoes a change that has not been sent yet.
+  // "The base" is what those settings were when this browser and the account last agreed, kept per account in
+  // localStorage so it survives reloads; a setting that differs from it was changed here.
+  const CLOUD_SCALARS = ['favoriteWorld', 'motto', 'showcase', 'backdrop', 'toasts', 'sound', 'soundChoice', 'model', 'outfit', 'finalEmblem'];
+  const CLOUD_BASE_KEY = 'kepler.cloud.base';
+  const scalarsOf = p => Object.fromEntries(CLOUD_SCALARS.map(k => [k, p[k] === undefined ? null : p[k]]));
+  function cloudBase() {
     try {
+      const b = JSON.parse(localStorage.getItem(CLOUD_BASE_KEY) || 'null');
+      return b && b.user === cloud.user?.id ? b.values : null;
+    } catch { return null; }
+  }
+  function cloudSetBase(values) {
+    try { localStorage.setItem(CLOUD_BASE_KEY, JSON.stringify({ user: cloud.user?.id, values })); } catch { /* storage off */ }
+  }
+  function cloudMergeRemote(remote) {   // the account merged in; settings changed here since the base keep this browser's value
+    const base = cloudBase(), now = scalarsOf(progress), mine = {};
+    if (base) for (const k of CLOUD_SCALARS) if (JSON.stringify(now[k]) !== JSON.stringify(base[k])) mine[k] = progress[k];
+    const before = JSON.stringify(progress);
+    mergeProgress(remote);
+    cloudSetBase(scalarsOf(progress));   // what the account holds
+    Object.assign(progress, mine);
+    if (JSON.stringify(progress) !== before) { saveProgress(); renderHeaderRank(); }
+  }
+  async function cloudPull() {   // the account's progress merged into this browser (A-01: two-way sync); false if the Terms changed
+    const remote = await cloudFetch('/rest/v1/rpc/load_progress', { body: {}, auth: true }) || {};
+    if (remote.termsOk === false) { cloud.needsTerms = true; return false; }
+    cloudMergeRemote(remote);
+    return true;
+  }
+  async function cloudSync(say = false, pull = true) {   // pull false: the tab is closing, just send
+    if (!cloud.access || cloud.needsTerms) return;
+    try {
+      if (pull && !(await cloudPull())) { if (say && cloudDialog.open) cloudRender('terms'); return; }
+      const payload = JSON.stringify(progress);
+      if (!say && payload === cloud.lastSent) return;
       await cloudFetch('/rest/v1/rpc/save_progress', { body: { payload: progress }, auth: true });
+      cloudSetBase(scalarsOf(progress));   // the account now holds these
       if (Object.keys(progress.calls).length) {   // CF-005: the server keeps its own dated record of each first call
         await cloudFetch('/rest/v1/rpc/record_predictions', { body: { calls: progress.calls }, auth: true });
       }
@@ -7843,16 +7883,12 @@
         try {
           await cloudRefresh();
           cloud.user = await cloudFetch('/auth/v1/user', { method: 'GET', auth: true });
-          const remote = await cloudFetch('/rest/v1/rpc/load_progress', { body: {}, auth: true }) || {};
-          cloud.explorer = remote.explorer || '';
-          cloudButton.textContent = cloud.explorer || 'ACCOUNT';
-          cloud.needsTerms = remote.termsOk === false;
-          if (cloud.needsTerms) { cloudRender('terms'); cloudDialog.showModal(); }
+          await cloudAfterSignIn('', true);   // A-01: a return visit gets the account's progress too
         } catch { cloudForget(); }
       }
     }
-    setInterval(() => cloudSync(false), 120_000);
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') cloudSync(false); });
+    setInterval(() => { if (document.visibilityState !== 'hidden') cloudSync(false); }, 120_000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') cloudSync(false, false); });
   }
   if (CLOUD_ON) queueMicrotask(cloudStart);
 

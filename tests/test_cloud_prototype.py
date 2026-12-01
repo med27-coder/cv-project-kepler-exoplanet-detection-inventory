@@ -324,3 +324,30 @@ def test_a_synced_call_is_recorded_on_the_server(browser, site, tmp_path):  # no
     calls = json.loads(path.read_text(encoding='utf-8'))['predictions']
     assert [(c['koi'], c['call']) for c in calls] == [('K00752.01', 'planet')]
     assert not errors, errors
+
+
+def test_two_remembered_devices_stay_in_step(browser, site):  # noqa: F811 (the fixtures imported above)
+    """A-01: two devices that both stay signed in receive each other's finds and settings without signing in again."""
+    errors: list[str] = []
+    one, email, _explorer, password = sign_up_and_verify(browser, site, errors, secrets.token_hex(3).upper())
+    one.click('#cloud-close')
+    two = open_page(browser, site + '?cloud', errors)
+    two.wait_for_selector('#cloud-btn:not([hidden])')
+    _sign_in(two, email, password)
+    two.wait_for_selector('#cloud-explorer')
+    two.click('#cloud-close')
+
+    _add_find(two, 'eggs', 'pluto', '2026-11-02')                                  # device two finds something
+    _sync_now(two)
+    one.reload()                                                                    # device one comes back, still signed in
+    one.wait_for_function("() => (JSON.parse(localStorage.getItem('starmap.progress.v1') || '{}').eggs || {}).pluto === '2026-11-02'")
+
+    one.evaluate("""() => { const p = JSON.parse(localStorage.getItem('starmap.progress.v1'));
+        p.motto = 'HELLO FROM ONE'; localStorage.setItem('starmap.progress.v1', JSON.stringify(p)); }""")
+    one.reload()
+    one.wait_for_function("() => document.getElementById('cloud-btn').textContent.startsWith('RIGHTS-')")
+    _sync_now(one)                                                                  # one sends its motto
+    _sync_now(two)                                                                  # two pulls it, without signing in
+    saved = two.evaluate("JSON.parse(localStorage.getItem('starmap.progress.v1'))")
+    assert saved.get('motto') == 'HELLO FROM ONE' and saved['eggs'].get('pluto') == '2026-11-02'
+    assert not errors, errors
