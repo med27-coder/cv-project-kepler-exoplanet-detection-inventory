@@ -1,0 +1,50 @@
+# The campsite landing: becoming the observer (plan, 1 December 2026)
+
+The user's direction for the production landing page. The landing behind `?landing` (CF-003, `49f-landing.js`) works
+for testing, but production Kepler must not feel like a login-driven web app: it stays exploration-first.
+
+## Intent
+
+Kepler has mostly lived in space. The campsite gives the observatory a home on Earth and ties together what is
+already built:
+
+```
+Camp site -> Observer -> Telescope -> Star Gazer -> Night Sky -> Kepler field
+```
+
+The player should feel they are becoming the observer: **explorer -> telescope -> sky -> Kepler**, never
+**website -> login -> dashboard**.
+
+## Rules
+
+- The primary action is START EXPLORING (guest, local save). SIGN IN and CREATE ACCOUNT stay available but small.
+- A returning local player who presses START EXPLORING lands straight back in their own progress.
+- Cloud accounts are an enhancement, never a requirement (CLOUD_FOUNDATIONS rule 1).
+- Pixel art in the game's own style; the forest matches the forest background already used in the game. Original
+  art only; references follow the usual rules (ESA linked, no film stills); replaced art archived first.
+- The strict security policy holds (no inline scripts or styles); reduced motion gets a still scene and a cut.
+
+## The scene
+
+A forest clearing at night, at ground level: a small camp, a campfire, a lawn chair beside a telescope pointing at
+the sky, the explorer taking notes, a van parked nearby with its interior lights on. Ambient life: the fire flickers,
+light moves in the trees, a star twinkles now and then.
+
+## The transition (on START EXPLORING)
+
+1. The camera tilts slowly upward; the camp stays in view for a moment.
+2. The sky takes over the frame.
+3. It blends into the existing Kepler starfield, and the game begins.
+
+## Layers (each tested before the next; player-visible first)
+
+| Id | What | Done when |
+|---|---|---|
+| LC-001 | Concept art: the campsite as a pixel-art draft (`pixel-art/concepts/`), reviewed by the user | the user approves the scene |
+| LC-002 | The still scene as the landing's first screen, START EXPLORING first; SIGN IN / CREATE ACCOUNT small at the top right | browser test; reduced-motion test |
+| LC-003 | Ambient animation (fire, trees, twinkle) through the one animation loop (`60-loop.js`), stopping when idle or hidden | no extra loop; performance check |
+| LC-004 | The tilt-up transition into the starfield; returning players resume their own progress | browser test of both paths |
+| LC-005 | Production switch: the campsite replaces `?landing` as the first visit's screen, with the first-visit tour after it | user review, then a release |
+
+Open for the user: the explorer's look (the profile's outfit, or a fixed figure), the van, and whether the scene
+changes with time of day or the seasons.
