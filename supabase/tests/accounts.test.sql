@@ -47,6 +47,8 @@ create function pg_temp.verified() returns bigint language sql as $$
   select count(*) from public.profiles p join auth.users u on u.id = p.user_id where u.email_confirmed_at is not null $$;
 create function pg_temp.unverified() returns bigint language sql as $$
   select count(*) from public.profiles p join auth.users u on u.id = p.user_id where u.email_confirmed_at is null $$;
+update auth.users set email_confirmed_at = now() where id = (select orbiter from ids);   -- at least one verified account,
+                                                                                   -- also on a fresh database (CI)
 update public.limits set max_accounts = pg_temp.verified();
 select throws_ok($$ select pg_temp.sign_up('LATECOMER') $$, 'P0001', 'The star map is full for now: no new accounts.',
                  'sign-ups past the cap are refused');
