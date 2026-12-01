@@ -8,6 +8,14 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.2.6] - 2026-12-01
+
+### Changed
+- **The North Star:** FIRST LIGHT (open your first star system) now holds Polaris in Ursa Minor, whatever its tier,
+  so nearly every explorer's first star is the North Star. Its details add how to find it in the real sky, by the
+  Big Dipper's pointer stars, Dubhe and Merak (`docs/plans/ACHIEVEMENTS_V2.md` 11.1). The other EXPLORER stars move
+  down one place in brightness.
+
 ## [1.9.9.2.5] - 2026-11-30
 
 The Legends sky (LS-001 to LS-005, `docs/plans/ACHIEVEMENTS_V2.md` section 11).
@@ -381,6 +389,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.2.6]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.6
 [1.9.9.2.5]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.5
 [1.9.9.2.4]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.4
 [1.9.9.2.3]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.3

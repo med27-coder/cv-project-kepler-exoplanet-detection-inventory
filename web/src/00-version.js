@@ -6,6 +6,9 @@
 // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
 // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
 const HISTORY = [
+  { v: '1.9.9.2.6', date: '1 Dec 2026', notes: [
+    'New: your first star system now lights the North Star in your night sky, with a tip on finding it in the real sky.',
+  ] },
   { v: '1.9.9.2.5', date: '30 Nov 2026', notes: [
     'New: the night sky now has two views. REAL SKY shows the real constellations, and LEGENDS shows figures of our own drawn from the same stars.',
     'New: light three stars of a legend to reveal its figure, and see which legend each star belongs to.',

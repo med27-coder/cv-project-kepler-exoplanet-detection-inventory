@@ -309,7 +309,7 @@ stars still dim, waiting for later waves) and TRUE STAR GAZER for the whole sky.
 **To build (the user, 30 November 2026): the North Star first.** Whatever a player's first achievement is, the first
 star to appear in their sky is Polaris (Ursa Minor, the EXPLORER chapter): the star explorers steer by. Today the
 page gives a chapter's brightest stars to its hardest achievements, so Polaris waits for a hard EXPLORER achievement;
-the change: the first achievement earned (by date) also lights Polaris, and that star's dialog says why.
+decided 1 December 2026 (option B of four): FIRST LIGHT holds Polaris, which keeps one star per achievement and is nearly always the first earned; built in 1.9.9.2.6.
 Polaris's dialog also teaches how to find it for real: "Find it in the real sky by following the Big Dipper's pointer
 stars, Dubhe and Merak." (Polaris ends the Little Dipper's handle, Ursa Minor; the Big Dipper is in Ursa Major, the
 MAP AND TOOLS chapter, so the line joins the two chapters.)

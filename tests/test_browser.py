@@ -1205,6 +1205,7 @@ def test_night_sky(browser, site, tmp_path):
     assert page.evaluate('document.activeElement.classList.contains("sky-star")')
     page.click('.sky-star[data-ach="first-light"]')
     assert 'EARNED' in dialog.inner_text() and 'Ursa Minor' in dialog.inner_text()   # its chapter's real figure
+    assert 'Polaris' in dialog.inner_text() and 'pointer stars' in dialog.inner_text()   # FIRST LIGHT holds the North Star
     page.click('#star-detail-close')
     with page.expect_download() as dl:
         page.click('#sky-csv')

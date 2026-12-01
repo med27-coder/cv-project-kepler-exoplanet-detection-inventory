@@ -122,6 +122,9 @@
   // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
   // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
   const HISTORY = [
+    { v: '1.9.9.2.6', date: '1 Dec 2026', notes: [
+      'New: your first star system now lights the North Star in your night sky, with a tip on finding it in the real sky.',
+    ] },
     { v: '1.9.9.2.5', date: '30 Nov 2026', notes: [
       'New: the night sky now has two views. REAL SKY shows the real constellations, and LEGENDS shows figures of our own drawn from the same stars.',
       'New: light three stars of a legend to reveal its figure, and see which legend each star belongs to.',
@@ -7270,14 +7273,24 @@
   const skyDialog = document.getElementById('star-detail');
   let skyReturn = null;   // the star button to give focus back to when the dialog closes
 
+  // A star kept for one achievement whatever its tier (docs/plans/ACHIEVEMENTS_V2.md 11.1): FIRST LIGHT, nearly
+  // everyone's first, holds Polaris, the North Star, so a journey starts with the star explorers steer by.
+  const PINNED_STARS = {
+    'first-light': { hip: 11767, note: 'THE NORTH STAR: the star explorers steer by. Find it in the real sky by following '
+      + "the Big Dipper's pointer stars, Dubhe and Merak." },
+  };
+
   // AS-001: the registry, one record per achievement, joining its rule (48-gallery.js), its metadata
   // (48e-achievement-meta.js) and its place in the sky.
   function achievementRegistry(sky) {
     const order = (x, y) => TIER_RANK[y.tier] - TIER_RANK[x.tier] || ACHIEVEMENTS.indexOf(x) - ACHIEVEMENTS.indexOf(y);
     const out = [];
     for (const [chapter, fig] of Object.entries(sky.figures)) {
-      const own = fig.stars.filter(s => !s.shared);
-      ACHIEVEMENTS.filter(a => a.g === chapter).sort(order).forEach((a, i) => out.push({ a, chapter, fig, star: own[i] || null }));
+      const mine = ACHIEVEMENTS.filter(a => a.g === chapter).sort(order);
+      const pinned = new Map(mine.filter(a => PINNED_STARS[a.id]).map(a => [a.id, fig.stars.find(s => s.hip === PINNED_STARS[a.id].hip)]));
+      const own = fig.stars.filter(s => !s.shared && ![...pinned.values()].includes(s));
+      let i = 0;
+      for (const a of mine) out.push({ a, chapter, fig, star: pinned.get(a.id) || own[i++] || null });
     }
     for (const a of ACHIEVEMENTS) if (!sky.figures[a.g]) out.push({ a, chapter: a.g, fig: null, star: null });   // the final mission: the whole sky
     return out.map(r => ({ ...r, date: progress.ach[r.a.id] || '', open: !r.a.secret || Boolean(progress.ach[r.a.id]) }));
@@ -7455,6 +7468,7 @@
       <div class="dialog-head"><h2 id="star-detail-title">${esc(a.title)}</h2>
         <button type="button" class="ghost" id="star-detail-close" aria-label="Close">✕</button></div>
       <p class="star-where">${esc(r.chapter)} · ${esc(r.fig ? `${r.fig.name} · ${starLabel(r.star)}` : 'the whole sky')} · ${esc(TIERS[a.tier].name)}</p>
+      ${PINNED_STARS[a.id] && r.star?.hip === PINNED_STARS[a.id].hip ? `<p class="star-legend">${esc(PINNED_STARS[a.id].note)}</p>` : ''}
       ${legendLine(a.id) ? `<p class="star-legend">${esc(legendLine(a.id))}</p>` : ''}
       <p class="star-status ${r.date ? 'lit' : ''}">${r.date ? `EARNED ${esc(niceDate(r.date))}` : 'NOT YET EARNED'}</p>
       <p id="star-detail-how">${esc(a.how)}</p>
