@@ -77,23 +77,30 @@ def call(url: str, key: str, path: str, body: dict) -> dict:
     return json.loads(text) if text.strip() else {}
 
 
+def shown(path: Path) -> str:
+    """A path as the owner reads it: relative to the project when it is inside it."""
+    return str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
+
+
 def create_tester(name: str) -> None:
     name = name.upper()
     if not EXPLORER.match(name):
         sys.exit('Explorer names are 3 to 20 letters, digits or dashes.')
     out = SECRETS / f'{name.lower()}.tester.txt'
     if out.exists():
-        sys.exit(f'{out.relative_to(ROOT)} already exists: that tester was made already.')
+        sys.exit(f'{shown(out)} already exists: that tester was made already.')
     url, key = connection()
     password = secrets.token_urlsafe(24)   # 32 characters
+    terms = call(url, key, '/rest/v1/rpc/current_terms', {})   # A-22: sign-up needs the Terms version in force
     call(url, key, '/auth/v1/admin/users', {'email': f'{name.lower()}@explorers.invalid', 'password': password,
-                                            'email_confirm': True, 'user_metadata': {'explorer_name': name}})
+                                            'email_confirm': True,
+                                            'user_metadata': {'explorer_name': name, 'terms_version': terms}})
     call(url, key, '/rest/v1/rpc/set_role', {'explorer': name, 'new_role': 'tester'})
     SECRETS.mkdir(exist_ok=True)
     out.write_text(f'Kepler Star Map tester account ({url})\nexplorer name: {name}\npassword: {password}\n', encoding='utf-8')
     if os.name != 'nt':
         out.chmod(0o600)
-    print(f'Tester {name} created. Its password is in {out.relative_to(ROOT)}: move it to a password manager.')
+    print(f'Tester {name} created. Its password is in {shown(out)}: move it to a password manager.')
 
 
 def supabase(*args: str) -> None:

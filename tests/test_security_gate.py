@@ -60,3 +60,25 @@ def test_cloud_backup_dumps_the_linked_project(tmp_path, monkeypatch):
     (tmp_path / 'supabase' / '.temp').mkdir(parents=True)
     (tmp_path / 'supabase' / '.temp' / 'project-ref').write_text('abcdefghijklmnopqrst\n', encoding='utf-8')
     assert manage.linked_ref() == 'abcdefghijklmnopqrst'
+
+
+def test_create_tester_works_with_the_terms_rule(tmp_path, monkeypatch):
+    """A-22: the owner's create-tester sends the Terms version sign-up requires (against the local stack)."""
+    import secrets as pysecrets
+
+    from scripts.accounts import manage
+    if not (ROOT / 'web' / 'cloud.local.js').exists():
+        pytest.skip('needs the local cloud prototype running')
+    try:
+        manage.connection()
+    except SystemExit:
+        pytest.skip('the local Supabase is not running')
+    name = f'TESTER-{pysecrets.token_hex(3).upper()}'
+    monkeypatch.setattr(manage, 'SECRETS', tmp_path)                        # the password file goes to a temp folder
+    try:
+        manage.create_tester(name)
+        assert (tmp_path / f'{name.lower()}.tester.txt').exists()
+        role = manage.psql(f"select role from public.profiles where explorer_name = '{name}'").stdout.strip()
+        assert role == 'tester'
+    finally:
+        manage.psql(f"delete from auth.users where email = '{name.lower()}@explorers.invalid'")
