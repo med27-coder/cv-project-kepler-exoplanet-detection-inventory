@@ -261,3 +261,44 @@ def test_landing_opens_the_real_account_dialog(browser, site):  # noqa: F811 (th
     assert page.locator('#landing').count() == 0
     assert page.locator('#cloud-dialog a[href="legal/privacy.html"]').count() == 1
     assert not errors, errors
+
+
+def _sign_in(page, email, password):
+    page.click('#cloud-btn')
+    page.locator('#cloud-dialog [name=email]').fill(email)
+    page.locator('#cloud-dialog [name=password]').fill(password)
+    page.locator('#cloud-dialog button[type=submit]').click()
+
+
+def test_keep_separate_and_use_the_accounts(browser, site, tmp_path):  # noqa: F811 (the fixtures imported above)
+    """CF-004: KEEP SEPARATE sends nothing and signs out; USE MY ACCOUNT'S saves this browser's progress as a file first."""
+    errors: list[str] = []
+    one, email, _explorer, password = sign_up_and_verify(browser, site, errors, secrets.token_hex(3).upper())
+    one.click('#cloud-close')
+    _add_find(one, 'ach', 'first-light', '2026-11-01')
+    _sync_now(one)                                                                  # the account holds first-light
+
+    two = open_page(browser, site + '?cloud', errors)                                # a browser with its own guest find
+    two.wait_for_selector('#cloud-btn:not([hidden])')
+    two.evaluate("localStorage.setItem('starmap.progress.v1', JSON.stringify({ toured: true, eggs: { pluto: '2026-11-05' } }))")
+    two.reload()
+    two.wait_for_selector('#cloud-btn:not([hidden])')
+    _sign_in(two, email, password)
+    two.wait_for_selector('#cloud-separate')
+    two.click('#cloud-separate')
+    two.wait_for_function("() => /Kept separate/.test(document.querySelector('.cloud-msg').textContent)")
+    assert two.locator('#cloud-btn').inner_text() == 'SIGN IN'
+    two.locator('#cloud-dialog [name=email]').fill(email)                          # the dialog is still open: sign in again
+    two.locator('#cloud-dialog [name=password]').fill(password)
+    two.locator('#cloud-dialog button[type=submit]').click()                        # the account never got pluto
+    two.wait_for_selector('#cloud-only')
+    with two.expect_download() as dl:
+        two.click('#cloud-only')
+    assert dl.value.suggested_filename.startswith('kepler-browser-progress-')
+    path = tmp_path / 'browser.json'
+    dl.value.save_as(path)
+    assert json.loads(path.read_text(encoding='utf-8'))['eggs'] == {'pluto': '2026-11-05'}   # the guest find, kept
+    two.wait_for_function("() => document.getElementById('cloud-btn').textContent.startsWith('RIGHTS-')")
+    saved = two.evaluate("JSON.parse(localStorage.getItem('starmap.progress.v1'))")
+    assert saved['ach'].get('first-light') == '2026-11-01' and 'pluto' not in saved.get('eggs', {})
+    assert not errors, errors

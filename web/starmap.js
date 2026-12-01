@@ -7585,8 +7585,11 @@
           <p>This browser has progress of its own: <b id="cloud-local-count"></b>.</p>
           <p>Your account has: <b id="cloud-remote-count"></b>.</p>
           <button type="button" id="cloud-merge">MERGE THEM (KEEP EVERYTHING)</button>
-          <button type="button" class="ghost" id="cloud-later">NOT NOW</button>
-          <p class="note">Merging keeps every find from both, with its earliest date. Nothing is lost.</p>
+          <button type="button" class="ghost" id="cloud-separate">KEEP SEPARATE</button>
+          <button type="button" class="ghost" id="cloud-only">USE MY ACCOUNT'S</button>
+          <p class="note">MERGE keeps every find from both, with its earliest date. KEEP SEPARATE signs out here: this
+            browser stays a guest and nothing is sent. USE MY ACCOUNT'S downloads this browser's progress as a file
+            first (load it back any time from the Galleria), then shows the account's.</p>
         </div>`,
     };
     cloudDialog.innerHTML = `
@@ -7678,7 +7681,8 @@
       cloudDialog.querySelector('#cloud-local-count').textContent = countOf(progress);
       cloudDialog.querySelector('#cloud-remote-count').textContent = countOf(remote);
       cloudDialog.querySelector('#cloud-merge').addEventListener('click', () => cloudMerge(remote));
-      cloudDialog.querySelector('#cloud-later').addEventListener('click', () => cloudRender('account', 'Not merged: this browser keeps its own progress for now.'));
+      cloudDialog.querySelector('#cloud-separate').addEventListener('click', cloudKeepSeparate);
+      cloudDialog.querySelector('#cloud-only').addEventListener('click', () => cloudUseAccount(remote));
       return;
     }
     mergeProgress(remote);
@@ -7690,9 +7694,29 @@
     mergeProgress(remote);   // the same rule as loading an Explorer Archive: earliest dates win, nothing is dropped
     saveProgress();
     renderHeaderRank();
-    try { localStorage.setItem(CLOUD_DONE_KEY, [localStorage.getItem(CLOUD_DONE_KEY), cloud.user?.id].filter(Boolean).join(',')); } catch { /* storage off */ }
+    cloudAnswered();
     cloudRender('account');
     await cloudSync(true);
+  }
+
+  const cloudAnswered = () => {   // this account's merge question is answered in this browser
+    try { localStorage.setItem(CLOUD_DONE_KEY, [localStorage.getItem(CLOUD_DONE_KEY), cloud.user?.id].filter(Boolean).join(',')); } catch { /* storage off */ }
+  };
+  function cloudKeepSeparate() {   // CF-004: nothing from this browser reaches the account; it plays on as a guest
+    cloudForget();
+    cloudButton.textContent = 'SIGN IN';
+    cloudRender('signin', 'Kept separate: you are signed out here and this browser plays on as a guest. Your account is unchanged.');
+  }
+  function cloudUseAccount(remote) {   // CF-004: the account's progress only, after saving this browser's as a file
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ saveFormat: SAVE_FORMAT, gameVersion: VERSION, ...progress }, null, 2)],
+      { type: 'application/json' }));
+    a.download = `kepler-browser-progress-${today()}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    cloudAnswered();
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(remote)); } catch { cloudSay('This browser cannot save: nothing was changed.'); return; }
+    location.reload();   // starts again from the account's progress (still signed in)
   }
 
   // ---- syncing: the browser copy goes to the account (the server keeps the earliest date of every find)
