@@ -613,6 +613,10 @@ dialog#star-detail::backdrop { background: rgba(3, 5, 14, 0.7); }
 #star-detail button { min-width: 48px; min-height: 48px; }
 .star-where, .star-status, .star-progress { font: 8px var(--pixel); line-height: 1.7; color: var(--ink-2); }
 .star-status.lit { color: #ffc93c; }
+.sky-modes { display: flex; gap: 6px; margin: 6px 0; }
+#gallery .sky-modes button { min-height: 48px; min-width: 120px; font: 9px var(--pixel); }
+.sky-modes button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+#star-detail .star-legend { font: 9px var(--pixel); color: #9fd0ff; }
 
 /* cloud accounts, prototype (49j-cloud.js, ?cloud only) */
 #cloud-btn { font: 9px var(--pixel); min-height: 32px; padding: 4px 10px; }

@@ -32,7 +32,7 @@
 
 | Star Gazer accuracy | Area under ROC | Kepler systems mapped | The star map's game |
 |:---:|:---:|:---:|:---:|
-| **97.1% ± 0.4**<br><sub>5-fold cross-validation, held-out stars</sub> | **0.994**<br><sub>test split; ensemble accuracy 97.23%</sub> | **3,600+**<br><sub>every star with a planet or candidate</sub> | **29 easter eggs, 69 achievements**<br><sub>progress saved in your browser</sub> |
+| **97.1% ± 0.4**<br><sub>5-fold cross-validation, held-out stars</sub> | **0.994**<br><sub>test split; ensemble accuracy 97.23%</sub> | **3,600+**<br><sub>every star with a planet or candidate</sub> | **38 easter eggs, 81 achievements**<br><sub>progress saved in your browser</sub> |
 
 > **V3 "Star Gazer" (October 2026):** every Kepler quarter of every labelled star (~7,586 KOIs), AstroNet / ExoMiner-style views, and NASA catalog parameters in one hybrid network: **97.23% test accuracy, AUC 0.994**, up from 73.3% / 0.830 in V2. See [Results across versions](#results-across-versions) and [How to Run](#how-to-run-vs-code). Use is subject to the [Terms of Use](TERMS_OF_USE.md).
 
@@ -218,11 +218,13 @@ The **UNIVERSE** button zooms out in six sectors (◀ ▶ or the arrow keys): Ke
 
 **It's also a game.** The gear button opens the **Galleria**: 38 hidden easter eggs to find by name (each shows its
 pixel art next to the real NASA photo, with a slider that turns one into the other, plus fun facts and why it was
-hidden), 81 achievements with trophies by difficulty, set badges and a constellation per group, and a hologram
-close-up of every trophy. Some eggs open their own animated scenes (the rovers at work on Mars and the Moon, a farm on Mars, the
+hidden), 81 achievements with trophies by difficulty, set badges and a hologram close-up of every trophy. The
+**NIGHT SKY** tab turns them into stars: REAL SKY places each group in a real constellation (Ursa Minor, Cygnus,
+Lyra...) whose stars light up as you earn them, and LEGENDS draws three figures of our own from the same stars:
+Star Gazer, Colossus, the hunter of giants, and a final legend. Some eggs open their own animated scenes (the rovers at work on Mars and the Moon, a farm on Mars, the
 dwarf planets), comets and asteroids cross the map to be caught, and a lost astronaut collects a wardrobe of rare
 outfits. Your achievements grow **your star** in the page header, from stardust to a black hole for the final
-mission (open every system on the map). Visitors can **make their own predictions** on candidates (planet or
+mission (open every system on the map, its progress shown from day one). Visitors can **make their own predictions** on candidates (planet or
 not?), scored when NASA rules, and there's a **daily mystery star**. Progress stays in your own browser (no
 accounts, no tracking) and can be backed up to a file. A first-visit tour shows the way around, and the antenna
 on the page's edge holds a note from the maker and every update, version by version

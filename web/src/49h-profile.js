@@ -28,7 +28,7 @@ function suggestedNext() {   // the unearned, non-secret achievement to try next
   const chained = new Set([...ACH_META].filter(([id]) => progress.ach[id]).flatMap(([, m]) => m.next));
   let best = null, bestScore = -1;
   for (const a of ACHIEVEMENTS) {
-    if (progress.ach[a.id] || a.secret) continue;
+    if (progress.ach[a.id] || a.secret || a.id === 'star-gazer') continue;   // the final mission is the mountain, not a next step
     const p = achProgress(a), score = (chained.has(a.id) ? 1 : 0) + (p && p[1] ? p[0] / p[1] : 0) / 2;
     if (score > bestScore) { best = { a, p }; bestScore = score; }
   }

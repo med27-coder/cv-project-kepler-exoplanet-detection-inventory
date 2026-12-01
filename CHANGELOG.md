@@ -8,6 +8,29 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.2.6] - 2026-12-01
+
+### Changed
+- **The North Star:** FIRST LIGHT (open your first star system) now holds Polaris in Ursa Minor, whatever its tier,
+  so nearly every explorer's first star is the North Star. Its details add how to find it in the real sky, by the
+  Big Dipper's pointer stars, Dubhe and Merak (`docs/plans/ACHIEVEMENTS_V2.md` 11.1). The other EXPLORER stars move
+  down one place in brightness.
+
+## [1.9.9.2.5] - 2026-11-30
+
+The Legends sky (LS-001 to LS-005, `docs/plans/ACHIEVEMENTS_V2.md` section 11).
+
+### Added
+- **REAL SKY and LEGENDS** views in the NIGHT SKY tab. LEGENDS draws three original figures from achievement stars
+  that also shine in their real chapters: Star Gazer (12 stars), Colossus, the hunter of giants (12), and the
+  Explorer (11, shown once TRUE STAR GAZER is earned). A legend's lines appear once 3 of its stars are lit; no
+  secret achievement is used.
+- Star details name the legend a star belongs to; the CSV export gains a `legend` column.
+
+### Changed
+- TRUE STAR GAZER is visible from day 1 with its progress (systems opened out of all of them), and is no longer
+  suggested as a next step.
+
 ## [1.9.9.2.4] - 2026-11-29
 
 Achievement Sky Foundations (AS-001 to AS-005, `docs/plans/ACHIEVEMENTS_V2.md` sections 7 and 10).
@@ -366,6 +389,8 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.2.6]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.6
+[1.9.9.2.5]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.5
 [1.9.9.2.4]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.4
 [1.9.9.2.3]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.3
 [1.9.9.2.2]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.2

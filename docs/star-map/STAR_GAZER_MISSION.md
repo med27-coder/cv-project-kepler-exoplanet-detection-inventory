@@ -22,7 +22,9 @@ apart from the regular achievements. Before it is earned it shows a single clue:
 
 > *Only those who look upon every star…*
 
-It reveals itself in steps, so it feels like a mystery rather than a chore list:
+Since 1.9.9.2.5 it is **visible from day 1** (ACHIEVEMENTS_V2.md section 7): the mission card reads THE FINAL
+MISSION · TRUE STAR GAZER with `0 / 3,631 star systems`, and its star is the one the Explorer legend looks upon.
+The riddle still grows. The original steps, kept for the record:
 
 | Systems opened | What the mission card shows |
 |---|---|
