@@ -50,6 +50,7 @@ and Privacy Notice version accepted is recorded; pgTAP and end-to-end tests cove
 | CF-004 | **Sign-up flow**: explorer name, email, password; check your email; verify; then "Local progress found: merge or keep separate?" | end-to-end test |
 | CF-005 | **Prediction records on the server**, scored only from NASA's rulings | pgTAP and end-to-end tests |
 | CF-006 | **Staging first**: a staging project, then production only after the gate passes and the legal decisions are made | the user's go |
+| CF-007 | **The last step: a full copy saved to the user's Downloads.** Once this version (the accounts and cloud data system) is complete and approved, copy every file of the project (all branches' work, with its git history) into a dated folder in `C:\Users\franc\Downloads\`. The keys and passwords (`.secrets/`) are left out unless the user asks for them, since Downloads is not a safe place for keys | the copy opens, its tests pass, and the user has checked it |
 
 Later: sign-in with Google, GitHub or Microsoft (OAuth).
 
