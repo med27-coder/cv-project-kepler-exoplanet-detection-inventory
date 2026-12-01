@@ -84,7 +84,7 @@ the dashboard only, and use our own templates (plain words; the verify and reset
 
 ## 5. Backups and rollback
 
-- **Our own backups (built, A-04):** `.venv\Scripts\python scriptsccounts\manage.py backup --linked` dumps the linked
+- **Our own backups (built, A-04):** `.venv\Scripts\python scripts\accounts\manage.py backup --linked` dumps the linked
   project's accounts and progress (the `public` and `auth` data, never sessions, tokens or logs) to
   `.secrets/db-backups/kepler-cloud-<ref>-<date>-<time>.sql`; the CLI asks for the database password (or reads
   `SUPABASE_DB_PASSWORD`). Run it before every `db push` and on a schedule. To restore into a cloud project: a fresh
