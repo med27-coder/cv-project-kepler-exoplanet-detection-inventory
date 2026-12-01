@@ -1,0 +1,23 @@
+# CF-006a: local staging in Docker, a dress rehearsal for a real deployment (docs/plans/CLOUD_FOUNDATIONS.md).
+# The game's page, served by nginx the way a host would serve it, next to Supabase's own local containers
+# (`npx supabase@2.122.1 start`). Start both with: .venv\Scripts\python scripts\accounts\staging_local.py up
+# Bound to 127.0.0.1 only: nothing here is reachable from another computer.
+name: kepler-staging
+
+services:
+  web:
+    image: nginx:1.27.5-alpine
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ../../web:/usr/share/nginx/html:ro              # the page, read-only (web/cloud.local.js included, never baked in)
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID]                    # nginx starts as root only to drop to its own user
+    security_opt: ["no-new-privileges:true"]
+    restart: "no"

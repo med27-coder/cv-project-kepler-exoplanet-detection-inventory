@@ -9,6 +9,7 @@ Skipped when Playwright or its Chromium isn't installed:
 import functools
 import http.server
 import json
+import os
 import re
 import threading
 from pathlib import Path
@@ -27,6 +28,9 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 @pytest.fixture(scope='module')
 def site():
+    if os.environ.get('KEPLER_SITE'):   # CF-006a: the same tests against the page in Docker (staging_local.py up)
+        yield os.environ['KEPLER_SITE'].rstrip('/') + '/index.html'
+        return
     handler = functools.partial(QuietHandler, directory=str(WEB))
     server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()

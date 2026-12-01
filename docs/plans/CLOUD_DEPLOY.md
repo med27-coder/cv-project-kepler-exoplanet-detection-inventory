@@ -26,6 +26,17 @@ into chat, git or logs.
 accepts `cloud.js` with one `https://` address; the policy line gains that address; tests that a service key or any
 other address is refused. The page keeps working with no config at all (guest play).
 
+## 0b. Rehearse locally in Docker (CF-006a)
+
+```powershell
+.venv\Scripts\python scripts\accounts\staging_local.py up     # Supabase + the page in nginx, this computer only
+$env:KEPLER_SITE = "http://127.0.0.1:8080"; .venv\Scripts\python -m pytest -q tests/test_cloud_prototype.py
+.venv\Scripts\python scripts\accounts\security_gate.py
+.venv\Scripts\python scripts\accounts\staging_local.py down
+```
+
+The same page, database and sign-in as the cloud will run, with emails caught by Mailpit. A real host adds HTTPS and the headers in `docker/staging/nginx.conf`.
+
 ## 1. Create the projects [USER]
 
 1. Sign up at supabase.com with a strong password and two-factor sign-in on the Supabase account itself.
