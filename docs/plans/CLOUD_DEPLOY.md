@@ -84,7 +84,7 @@ the dashboard only, and use our own templates (plain words; the verify and reset
 
 1. `.venv\Scripts\python scripts\accounts\cloud_config.py --project <staging-ref>` writes `web/cloud.js` (CF-001b).
 2. Serve the page locally against staging; run the end-to-end tests pointed at staging with test emails only.
-3. Run the security gate (CF-002). Only when it passes, and the user says go, repeat 2 to 6 for production and
+3. Run the security gate (CF-002): `.venvScriptspython scriptsccountssecurity_gate.py --cloud`, then the dashboard checks it lists. Only when it passes, and the user says go, repeat 2 to 6 for production and
    publish `web/cloud.js` with the site.
 
 ## 7. Never
