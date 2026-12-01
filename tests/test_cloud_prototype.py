@@ -260,6 +260,7 @@ def test_landing_opens_the_real_account_dialog(browser, site):  # noqa: F811 (th
     page.wait_for_selector('#cloud-dialog[open] [name=again]')                     # the sign-up form, for real
     assert page.locator('#landing').count() == 0
     assert page.locator('#cloud-dialog a[href="legal/privacy.html"]').count() == 1
+    assert 'LOCAL TEST' in page.locator('#cloud-dialog .cloud-local').inner_text()   # A-03: the local mode says so
     assert not errors, errors
 
 

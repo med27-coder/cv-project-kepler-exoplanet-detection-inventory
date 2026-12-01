@@ -27,7 +27,15 @@ def test_the_policy_gains_the_address_once():
     assert cc.with_connect(once, url) == once
 
 
+def test_the_meta_tag_is_added_once():
+    html = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'">\n<title>x</title>'
+    once = cc.with_meta(html)
+    assert once.count(cc.META) == 1 and cc.with_meta(once) == once
+    assert once.index('Content-Security-Policy') < once.index(cc.META)
+
+
 def test_refs_and_page_check_match():
     assert cc.REF.match('abcdefghijklmnopqrst') and not cc.REF.match('evil.example.com/x')
     js = (cc.ROOT / 'web' / 'src' / '49j-cloud.js').read_text(encoding='utf-8')
     assert "https:\\/\\/[a-z0-9]{20}\\.supabase\\.co" in js            # the page accepts only that shape
+    assert "production: /^https" in js and "local: /^http:" in js and "STAGING" in js

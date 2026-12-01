@@ -7488,9 +7488,10 @@
   }
 
   // ---------------------------------------------------------------- cloud accounts (prototype, branch cloud-prototype)
-  // docs/plans/ACCOUNTS_AND_ACCESS.md section 11. Off unless the page is opened with ?cloud, and then it only ever talks
-  // to a LOCAL backend (cloud.local.js, written by scripts/accounts/cloud_config.py, git-ignored). Guest play is
-  // unchanged: the browser save stays the main copy, and an account keeps a copy in the cloud.
+  // docs/plans/ACCOUNTS_AND_ACCESS.md section 11, docs/plans/CLOUD_FOUNDATIONS.md. On for every visitor when the page
+  // carries <meta name="kepler-cloud"> (a cloud project: web/cloud.js, mode staging or production); otherwise only with
+  // ?cloud, for a local backend (web/cloud.local.js, mode local). Both files are written by
+  // scripts/accounts/cloud_config.py. Guest play is unchanged: the browser save stays the main copy.
   // - SIGN IN at the top right opens one dialog: sign in, create an account (email, explorer name, password),
   //   forgot password. The email is private: used to sign in, verify the account and reset the password, never shown
   //   in the game or exported. Passwords and tokens are handled by Supabase Auth (bcrypt hashes; tokens never in our
@@ -7504,15 +7505,24 @@
   //   recorded, and a new version is asked for before anything syncs again.
   // Every message is set as text, never as HTML.
 
-  const CLOUD_ON = new URLSearchParams(location.search).has('cloud');
+  const CLOUD_PROJECT = Boolean(document.querySelector('meta[name="kepler-cloud"]'));   // A-03: a deployed site
+  const CLOUD_ON = CLOUD_PROJECT || new URLSearchParams(location.search).has('cloud');
   const CLOUD_SESSION_KEY = 'kepler.cloud.session';
   const CLOUD_DONE_KEY = 'kepler.cloud.merged';   // per account: the explorer already answered the merge question
   const EXPLORER_NAME = /^[A-Z0-9][A-Z0-9-]{1,18}[A-Z0-9]$/;
-  const CLOUD_URL = /^(http:\/\/(127\.0\.0\.1|localhost):\d+|https:\/\/[a-z0-9]{20}\.supabase\.co)$/;   // local, or one Supabase project
+  const CLOUD_URL = {   // each mode accepts only its own kind of address
+    local: /^http:\/\/(127\.0\.0\.1|localhost):\d+$/,
+    staging: /^https:\/\/[a-z0-9]{20}\.supabase\.co$/,
+    production: /^https:\/\/[a-z0-9]{20}\.supabase\.co$/,
+  };
+  const CLOUD_NOTES = {   // the line at the top of the dialog; none in production
+    local: 'LOCAL TEST: this account lives on this computer only. Emails are caught by Mailpit.',
+    staging: 'STAGING: a test copy. Accounts here may be erased at any time.',
+  };
   const CLOUD_TERMS = '1.2';   // the Terms of Use and Privacy Notice version (public.current_terms() in the database)
   const LEGAL_LINKS = `the <a href="legal/account-terms.html" target="_blank" rel="noopener">Terms of Use</a> and the
     <a href="legal/privacy.html" target="_blank" rel="noopener">Privacy Notice</a>`;
-  const cloud = { url: '', key: '', access: '', refresh: '', expires: 0, user: null, explorer: '', lastSync: '', lastSent: '', remember: true, needsTerms: false };
+  const cloud = { url: '', key: '', mode: '', access: '', refresh: '', expires: 0, user: null, explorer: '', lastSync: '', lastSent: '', remember: true, needsTerms: false };
 
   function cloudStorage(remember = cloud.remember) {
     try { return remember ? localStorage : sessionStorage; } catch { return null; }
@@ -7644,10 +7654,12 @@
     cloudDialog.innerHTML = `
       <div class="dialog-head"><h2 id="cloud-title">${signedIn ? 'YOUR ACCOUNT' : 'EXPLORER ACCOUNT'}</h2>
         <button type="button" class="ghost" id="cloud-close" aria-label="Close">✕</button></div>
-      <p class="cloud-local note">LOCAL TEST: this account lives on this computer only. Emails are caught by Mailpit.</p>
+      ${CLOUD_NOTES[cloud.mode] ? '<p class="cloud-local note"></p>' : ''}
       ${tabs}${forms[signedIn && !['merge', 'reset', 'terms', 'delete'].includes(view) ? 'account' : view]}
       <p class="cloud-msg" role="status" aria-live="polite"></p>`;
     cloudDialog.querySelector('.cloud-msg').textContent = note;
+    const banner = cloudDialog.querySelector('.cloud-local');
+    if (banner) banner.textContent = CLOUD_NOTES[cloud.mode];
     cloudDialog.querySelector('#cloud-close').addEventListener('click', () => cloudDialog.close());
     cloudDialog.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => cloudRender(b.dataset.view)));
     if (signedIn && !['merge', 'reset', 'terms', 'delete'].includes(view)) {
@@ -7848,14 +7860,16 @@
     } catch (err) { cloudSay(err.message); }
   }
 
-  // ---- start: only with ?cloud, only against a local backend
+  // ---- start: a deployed site (the meta tag) loads cloud.js; ?cloud tries the local backend first
   async function cloudStart() {
-    try { await loadScript('cloud.local.js'); } catch {   // a local backend first, else the one cloud project (CF-001b)
+    try { await loadScript(CLOUD_PROJECT ? 'cloud.js' : 'cloud.local.js'); } catch {
+      if (CLOUD_PROJECT) return;
       try { await loadScript('cloud.js'); } catch { return; }
     }
     const cfg = window.KEPLER_CLOUD || {};
-    if (!CLOUD_URL.test(cfg.url || '') || !cfg.anonKey) return;
-    cloud.url = cfg.url; cloud.key = cfg.anonKey;
+    const mode = cfg.mode || 'local';
+    if (!CLOUD_URL[mode]?.test(cfg.url || '') || !cfg.anonKey) return;
+    cloud.url = cfg.url; cloud.key = cfg.anonKey; cloud.mode = mode;
     cloudButton.hidden = false;
     cloudButton.addEventListener('click', () => { cloudRender(cloud.access ? 'account' : 'signin'); cloudDialog.showModal(); });
     // a verification or reset link: read its tokens once, then wipe them from the address bar
