@@ -16,19 +16,21 @@ const onScreen = new Map([[map, true], [sys, true], [uniCanvas, false]]);
 let lastMap = 0, lastSys = 0, lastUniverse = 0, lastActive = performance.now(), running = false;
 
 function frame(now) {
-  const visible = onScreen.get(map) || onScreen.get(sys) || onScreen.get(uniCanvas);
+  const visible = onScreen.get(map) || onScreen.get(sys) || onScreen.get(uniCanvas) || landingOpen();
   if (!visible || now - lastActive > IDLE_MS) { running = false; return; }
   if (SYSTEM_MS === Infinity) {   // animation off: draw the current state once, then sleep until something changes
     drawMap(now);
     drawUniverse(now);
     drawSystem(0);
     drawBackdrop(now, true);
+    drawLandingCamp(now, true);
     running = false;
     return;
   }
   if (onScreen.get(map) && now - lastMap >= MAP_MS) { drawMap(now); drawHeaderEmblem(now); lastMap = now; }
   if (onScreen.get(uniCanvas) && now - lastUniverse >= MAP_MS) { drawUniverse(now); lastUniverse = now; }   // 56-universe.js
   drawBackdrop(now);   // the night sky behind the page (55-backdrop.js; ~8 fps, still with reduced motion)
+  drawLandingCamp(now);   // the landing's camp while it is open (49l-campsite.js; ~9 fps, still with reduced motion)
   if (onScreen.get(sys) && now - lastSys >= SYSTEM_MS) {
     drawSystem(now / 1000);
     lastSys = now;

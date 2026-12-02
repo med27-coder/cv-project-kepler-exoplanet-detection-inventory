@@ -186,7 +186,8 @@ function showLanding() {
   box.innerHTML = landingMarkup();
   document.body.appendChild(box);
   document.body.classList.add('landing-open');
-  drawCampsite(box.querySelector('.landing-scene'));   // a still for now (LC-002); the animation comes with LC-003
+  drawCampsite(box.querySelector('.landing-scene'));   // the first frame at once; the loop animates it (LC-003)
+  wake();
   paintIcons(box);
   paintRankArt(box);
   box.addEventListener('click', e => {

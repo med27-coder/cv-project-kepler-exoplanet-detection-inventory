@@ -2,11 +2,15 @@
 // docs/plans/LANDING_CAMPSITE.md, LC-002: the observer's camp at night, the scene the user approved as concept art
 // (pixel-art/concepts/draft_campsite.png, drawn by scripts/starmap/draft_campsite.py: the same drawing in Python).
 // Drawn once into a 320 x 180 canvas, in the page background's palette (55-backdrop.js), and scaled up crisp by CSS.
-// drawCampsite(canvas, t) takes a time so the ambient animation (LC-003) can redraw it; for now t stays 0, a still.
+// LC-003: drawLandingCamp() redraws it from the one animation loop (60-loop.js) while the landing is open: the fire
+// flickers, its light moves on the ground and the trees, sparks rise, the stars twinkle. It follows the Animation
+// menu, stops with the loop when the page is idle or hidden, and stays a still picture with reduced motion.
 // Left to right: two pines, the tent, the fire, the explorer in a lawn chair writing by a red head torch, the
 // telescope pointing at Deneb (the bright blue star by the Kepler field), the van with its door open and lit.
-const CAMP_W = 320, CAMP_H = 180, CAMP_HORIZON = 128, CAMP_FIRE = [118, 162], CAMP_DOOR = [229, 150];
+const CAMP_W = 320, CAMP_H = 180, CAMP_HORIZON = 128, CAMP_FIRE = [118, 162], CAMP_DOOR = [229, 150], CAMP_DENEB = [268, 46];
 const CAMP_WARM = '#ff9a3c', CAMP_LAMP = '#ffd98a';
+const CAMP_LOOP = 2.64, CAMP_MS = 110;   // one loop of the approved concept GIF (24 frames of 110 ms)
+let lastCamp = 0;
 const CAMP_STARS = ['#ffffff', '#fff1b0', '#9fd8ff', '#ffd34d', '#ff9a3c', '#7ff0e0'];
 const CAMP_GROUND = ['#123440', '#10303a', '#0e2a32', '#0c242a', '#0b1f24', '#0a1a1e'];
 const CAMP_EXPLORER = [
@@ -39,9 +43,14 @@ const campRGB = c => (typeof c === 'string'
   ? (campRGBs[c] ||= [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16))) : c);
 const campMix = (a, b, k) => { a = campRGB(a); b = campRGB(b); return [0, 1, 2].map(i => Math.round(a[i] + (b[i] - a[i]) * k)); };
 
-function drawCampsite(canvas, t = 0) {
+// The scene in layers, built once: the sky, the land (trees and ground, with the van's steady door light already on
+// it), and the things in the camp. Each frame copies them and adds only what moves: the stars, the firelight on the
+// pixels it can reach (precomputed for the fire's three positions), the flames and the sparks.
+let campLayers = null;
+
+function campBuild() {
   const W = CAMP_W, H = CAMP_H, HZ = CAMP_HORIZON, TAU = Math.PI * 2;
-  const img = new ImageData(W, H), px = img.data;
+  let px = null;
   const lit = new Map();   // pixel -> how strongly the fire reaches it (the ground 1, trees less)
   const put = (x, y, c) => {
     x = Math.round(x); y = Math.round(y);
@@ -70,8 +79,10 @@ function drawCampsite(canvas, t = 0) {
     }
     for (let y = base - 3; y <= base; y++) { put(cx, y, '#1a1410'); mark(cx, y, k); }
   };
+  const layer = () => (px = new Uint8ClampedArray(W * H * 4));
 
-  // the sky: the page background's dithered bands, a faint Milky Way, twinkling stars, Deneb
+  // the sky: the page background's dithered bands and a faint Milky Way (the stars are drawn per frame)
+  const sky = layer();
   for (let y = 0; y < H; y++) {
     const pos = Math.min(1, y / HZ) * (SKY_BANDS.length - 1), lo = Math.floor(pos);
     for (let x = 0; x < W; x++) put(x, y, SKY_BANDS[Math.min(SKY_BANDS.length - 1, lo + ((pos - lo) * 16 > BAYER[y & 3][x & 3] ? 1 : 0))]);
@@ -80,18 +91,9 @@ function drawCampsite(canvas, t = 0) {
     const d = Math.abs((x - 30) * 0.33 - (y + 10)) / 1.05;
     if (d < 16 && campNoise(x * 31 + y * 7, 3) > 0.35 + d / 24) put(x, y, campMix(get(x, y), '#5a6aa8', 0.35 * (1 - d / 16)));
   }
-  for (let k = 0; k < 260; k++) {
-    if (Math.sin(t * TAU * (1 + k % 3) + k) < -0.6) continue;
-    const x = Math.floor(campNoise(k, 1) * W), y = Math.floor(campNoise(k, 2) ** 1.6 * HZ), c = CAMP_STARS[k % CAMP_STARS.length];
-    put(x, y, c);
-    if (k % 17 === 0) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) put(x + dx, y + dy, c);
-  }
-  const bx = 268, by = 46;
-  disc(bx, by, 2.2, q => (q < 0.5 ? '#e8f4ff' : '#4a8fd6'));
-  const pulse = 1 + Math.round((Math.sin(t * TAU) + 1) / 2);
-  for (const s of [3 + pulse, -3 - pulse]) { put(bx + s, by, '#9fd8ff'); put(bx, by + s, '#9fd8ff'); }
 
-  // two rows of small pines on the far side of the clearing, then the clearing itself
+  // the land: two rows of small pines on the far side of the clearing, the clearing, the tall pines
+  const land = layer();
   [[HZ + 4, '#0f2a3f', 5, 14], [HZ + 7, '#0c2236', 6, 11]].forEach(([base, col, gap, tall], row) => {
     for (let j = -1; j <= Math.floor(W / gap) + 1; j++) {
       pine(j * gap + Math.round(campNoise(j, 30 + row) * 3), base, 6 + Math.round(campNoise(j, 40 + row) * tall),
@@ -114,25 +116,20 @@ function drawCampsite(canvas, t = 0) {
     [14, 178, 150, 46, '#081626', 0.8], [36, 172, 112, 34, '#081626', 0.8], [306, 178, 140, 40, '#081626', 0.6]]) {
     pine(cx, base, hgt, wid, col, k);
   }
-
-  // firelight on the ground and the trees (it flickers and wanders with t), and the van's steady door light
-  const flick = 0.82 + 0.12 * Math.sin(t * TAU * 3) + 0.08 * campNoise(Math.floor(t * 24), 6);
-  const fx = CAMP_FIRE[0] + Math.round(Math.sin(t * TAU * 2)), steps = [0.1, 0.19, 0.28, 0.36, 0.42];
+  // the van's door light is steady, so it goes on the land now; the fire's reach, for each of its three positions
+  const glowAt = [], glowK = [[], [], []], steps = [0.1, 0.19, 0.28, 0.36, 0.42];
   for (const [key, k] of lit) {
     const x = key % W, y = Math.floor(key / W);
-    let cur = get(x, y);
-    const d = Math.hypot(x - fx, (y - CAMP_FIRE[1]) * (k === 1 ? 2.2 : 0.9));
-    const glow = Math.max(0, 1 - d / 95) ** 1.6 * flick * k;
     const dd = Math.hypot(x - CAMP_DOOR[0], (y - CAMP_DOOR[1]) * 2.6);
     const lamp = y >= CAMP_DOOR[1] - 2 ? Math.max(0, 1 - dd / 34) ** 1.4 * 0.8 : 0;
-    for (const [amount, col] of [[glow, CAMP_WARM], [lamp, CAMP_LAMP]]) {
-      const level = Math.floor(amount * 4 + BAYER[y & 3][x & 3] / 16);
-      if (level) cur = campMix(cur, col, steps[Math.min(level, 4) - 1]);
-    }
-    put(x, y, cur);
+    const level = Math.floor(lamp * 4 + BAYER[y & 3][x & 3] / 16);
+    if (level) put(x, y, campMix(get(x, y), CAMP_LAMP, steps[Math.min(level, 4) - 1]));
+    const g = [-1, 0, 1].map(s => Math.max(0, 1 - Math.hypot(x - CAMP_FIRE[0] - s, (y - CAMP_FIRE[1]) * (k === 1 ? 2.2 : 0.9)) / 95) ** 1.6 * k);
+    if (g.some(v => v > 0)) { glowAt.push(key); g.forEach((v, s) => glowK[s].push(v)); }
   }
 
-  // the tent, its right side lit by the fire
+  // the camp: the tent, its right side lit by the fire
+  const camp = layer();
   for (let r = 0; r < 22; r++) {
     const hw = r * 0.85;
     for (let x = Math.trunc(60 - hw); x <= Math.trunc(60 + hw); x++) {
@@ -161,7 +158,7 @@ function drawCampsite(canvas, t = 0) {
   for (const wx of [226, 280]) disc(wx, 150, 4.6, q => (q < 0.35 ? '#777b80' : '#121416'));
 
   // the telescope on its tripod, pointing at Deneb
-  const mx = 194, my = 145;
+  const mx = 194, my = 145, [bx, by] = CAMP_DENEB;
   for (const [lx, ly] of [[178, 162], [194, 162], [187, 164]]) {
     for (let s = 0; s < 20; s++) put(mx + (lx - mx) * s / 19, my + (ly - my) * s / 19, lx < mx ? '#9aa4ae' : '#5a646e');
   }
@@ -178,14 +175,54 @@ function drawCampsite(canvas, t = 0) {
 
   CAMP_EXPLORER.forEach((row, r) => [...row].forEach((ch, c) => { if (ch !== '.') put(158 + c, 144 + r, CAMP_INK[ch]); }));
 
-  // the fire: a ring of stones, crossed logs, flames, sparks
-  const [fx0, fy0] = CAMP_FIRE;
+  const [fx0, fy0] = CAMP_FIRE;   // the ring of stones and the crossed logs
   for (let k = 0; k < 10; k++) {
     const a = k / 10 * TAU, sx = fx0 + Math.cos(a) * 9, sy = fy0 + 1 + Math.sin(a) * 2.6;
     put(sx, sy, Math.cos(a) < 0.3 ? '#9a7a5a' : '#5a5a5a'); put(sx + 1, sy, '#6a5a4a');
   }
   for (let k = 0; k < 11; k++) { put(fx0 - 5 + k, fy0 - 1 + Math.abs(k - 5) * 0.2, '#5a3a22'); put(fx0 - 5 + k, fy0 - 2 + (5 - k) * 0.3, '#3a2414'); }
-  const step = Math.floor(t * 24);
+  return { sky, land, camp, glowAt: Int32Array.from(glowAt), glowK: glowK.map(g => Float32Array.from(g)), steps };
+}
+
+function drawCampsite(canvas, t = 0) {
+  const W = CAMP_W, H = CAMP_H, TAU = Math.PI * 2, L = (campLayers ||= campBuild());
+  const img = new ImageData(W, H), px = img.data;
+  const put = (x, y, c) => {
+    x = Math.round(x); y = Math.round(y);
+    if (x < 0 || y < 0 || x >= W || y >= H) return;
+    const [r, g, b] = campRGB(c), i = (y * W + x) * 4;
+    px[i] = r; px[i + 1] = g; px[i + 2] = b; px[i + 3] = 255;
+  };
+  const over = src => {
+    for (let i = 3; i < src.length; i += 4) if (src[i]) { px[i - 3] = src[i - 3]; px[i - 2] = src[i - 2]; px[i - 1] = src[i - 1]; px[i] = 255; }
+  };
+  px.set(L.sky);
+  for (let k = 0; k < 260; k++) {   // stars, twinkling
+    if (Math.sin(t * TAU * (1 + k % 3) + k) < -0.6) continue;
+    const x = Math.floor(campNoise(k, 1) * W), y = Math.floor(campNoise(k, 2) ** 1.6 * CAMP_HORIZON), c = CAMP_STARS[k % CAMP_STARS.length];
+    put(x, y, c);
+    if (k % 17 === 0) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) put(x + dx, y + dy, c);
+  }
+  const [bx, by] = CAMP_DENEB;   // Deneb, pulsing
+  for (let y = by - 3; y <= by + 3; y++) for (let x = bx - 3; x <= bx + 3; x++) {
+    const q = Math.hypot(x + 0.5 - bx, y + 0.5 - by) / 2.2;
+    if (q <= 1) put(x, y, q < 0.5 ? '#e8f4ff' : '#4a8fd6');
+  }
+  const pulse = 1 + Math.round((Math.sin(t * TAU) + 1) / 2);
+  for (const s of [3 + pulse, -3 - pulse]) { put(bx + s, by, '#9fd8ff'); put(bx, by + s, '#9fd8ff'); }
+  over(L.land);
+  // the firelight: it flickers, and its centre wanders a little, so the light moves on the ground and the trees
+  const flick = 0.82 + 0.12 * Math.sin(t * TAU * 3) + 0.08 * campNoise(Math.floor(t * 24), 6);
+  const g = L.glowK[1 + Math.round(Math.sin(t * TAU * 2))], [wr, wg, wb] = campRGB(CAMP_WARM);
+  for (let n = 0; n < L.glowAt.length; n++) {
+    const key = L.glowAt[n], x = key % W, y = (key - x) / W;
+    const level = Math.floor(g[n] * flick * 4 + BAYER[y & 3][x & 3] / 16);
+    if (!level) continue;
+    const k = L.steps[Math.min(level, 4) - 1], i = key * 4;
+    px[i] += Math.round((wr - px[i]) * k); px[i + 1] += Math.round((wg - px[i + 1]) * k); px[i + 2] += Math.round((wb - px[i + 2]) * k);
+  }
+  over(L.camp);
+  const [fx0, fy0] = CAMP_FIRE, step = Math.floor(t * 24);   // the flames and the sparks
   for (let dx = -5; dx <= 5; dx++) {
     const hh = (10 - 1.5 * Math.abs(dx)) * (0.7 + 0.4 * campNoise(dx * 13 + step, 4));
     for (let y = 0; y < Math.trunc(hh); y++) {
@@ -199,4 +236,13 @@ function drawCampsite(canvas, t = 0) {
     if (p < 0.8) put(fx0 + Math.sin(p * 6 + k) * 3 + (k - 2) * 2, fy0 - 14 - p * 40, p < 0.4 ? '#ffd34d' : CAMP_WARM);
   }
   canvas.getContext('2d').putImageData(img, 0, 0);
+}
+
+function drawLandingCamp(now, force = false) {   // from the animation loop
+  const canvas = document.querySelector('#landing .landing-scene');
+  if (!canvas) return;
+  const still = REDUCED_MOTION || SYSTEM_MS === Infinity;
+  if (!force && (still || now - lastCamp < CAMP_MS)) return;
+  lastCamp = now;
+  drawCampsite(canvas, still ? 0 : (now / 1000 / CAMP_LOOP) % 1);
 }

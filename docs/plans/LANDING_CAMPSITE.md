@@ -42,7 +42,7 @@ light moves in the trees, a star twinkles now and then.
 |---|---|---|
 | LC-001 | Concept art: the campsite as a pixel-art draft (`pixel-art/concepts/`), reviewed by the user | the user approves the scene (**approved 1 December 2026**: `draft_campsite.png`, `.gif`, `draft_campsite_tiltup.gif`, from `scripts/starmap/draft_campsite.py`) |
 | LC-002 | The still scene as the landing's first screen, START EXPLORING first; SIGN IN / CREATE ACCOUNT small at the top right | browser test; reduced-motion test (**built 1 December 2026**: `49l-campsite.js` draws the approved scene; `test_landing_preview`, `test_landing_camp_reduced_motion`) |
-| LC-003 | Ambient animation (fire, trees, twinkle) through the one animation loop (`60-loop.js`), stopping when idle or hidden | no extra loop; performance check |
+| LC-003 | Ambient animation (fire, trees, twinkle) through the one animation loop (`60-loop.js`), stopping when idle or hidden | no extra loop; performance check (**built 1 December 2026**: `drawLandingCamp` in the one loop; cached layers, about 3 ms a frame at ~9 fps; `test_landing_camp_animates`, reduced motion stays still) |
 | LC-004 | The tilt-up transition into the starfield; returning players resume their own progress | browser test of both paths |
 | LC-005 | Production switch: the campsite replaces `?landing` as the first visit's screen, with the first-visit tour after it | user review, then a release |
 
@@ -70,3 +70,14 @@ outfit; the van stays as drawn (the retro camper); the scene is always night (no
 - Tall phones show the middle of the camp (fire, explorer, telescope) at the foot of the screen, its top edge faded
   into the sky.
 - Still behind `?landing`; nothing changes for players until LC-005.
+
+## LC-003, built (1 December 2026)
+
+- `drawLandingCamp()` runs from the one animation loop (`60-loop.js`) while the landing is open: the fire flickers,
+  its light moves on the ground and the trees, sparks rise, the stars twinkle, Deneb pulses. One loop lasts 2.64 s,
+  the approved concept GIF's.
+- It follows the Animation menu (off draws one still frame), stops with the loop when the page is idle or hidden,
+  and stays a still picture with reduced motion.
+- Performance: the sky, the land (with the van's steady door light) and the camp are built once as layers; each
+  frame adds only what moves, and the firelight touches only the pixels it can reach. About 3 ms a frame (it was
+  19 ms drawn whole), at about 9 frames a second.

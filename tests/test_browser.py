@@ -664,6 +664,27 @@ def assert_camp_drawn(page):
     assert sky[3] == 255 and sky[2] > sky[0], sky
 
 
+def camp_pixels(page):
+    """A fingerprint of the camp canvas: the fire and the ground around it."""
+    return page.evaluate("""() => Array.from(document.querySelector('.landing-scene').getContext('2d')
+        .getImageData(90, 130, 70, 40).data).join(',')""")
+
+
+def test_landing_camp_animates(browser, site):
+    """LC-003: the camp moves (the fire, its light, the sparks) through the animation loop, and stops when it closes."""
+    errors = []
+    page = open_page(browser, site + '?landing', errors)
+    page.wait_for_selector('#landing')
+    first = camp_pixels(page)
+    page.mouse.move(100, 100)
+    page.wait_for_function('(first) => Array.from(document.querySelector(".landing-scene").getContext("2d")'
+                           '.getImageData(90, 130, 70, 40).data).join(",") !== first', arg=first, timeout=3000)
+    page.click('.landing-hero [data-landing="play"]')                     # closing removes the canvas: nothing to draw
+    page.wait_for_timeout(300)
+    assert page.locator('.landing-scene').count() == 0
+    assert not errors, errors
+
+
 def test_landing_camp_reduced_motion(browser, site):
     """LC-002: with reduced motion, and on a phone, the camp is the same still scene and START EXPLORING leads."""
     errors: list[str] = []
@@ -674,6 +695,10 @@ def test_landing_camp_reduced_motion(browser, site):
     page.wait_for_selector('#landing')
     assert page.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches")
     assert_camp_drawn(page)
+    first = camp_pixels(page)
+    page.mouse.move(100, 100)                                               # keeps the loop awake
+    page.wait_for_timeout(600)
+    assert camp_pixels(page) == first                                       # LC-003: no animation, a still picture
     box = page.locator('.landing-hero [data-landing="play"]').bounding_box()
     assert box and box['y'] + box['height'] < 844 and box['width'] < 390   # in view on a phone
     assert page.evaluate('document.documentElement.scrollWidth') <= 390   # no sideways scroll
