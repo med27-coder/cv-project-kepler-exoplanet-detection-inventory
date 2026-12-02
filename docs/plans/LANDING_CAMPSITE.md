@@ -40,14 +40,14 @@ light moves in the trees, a star twinkles now and then.
 
 | Id | What | Done when |
 |---|---|---|
-| LC-001 | Concept art: the campsite as a pixel-art draft (`pixel-art/concepts/`), reviewed by the user | the user approves the scene (**draft ready for review**: `draft_campsite.png`, `.gif`, `draft_campsite_tiltup.gif`, from `scripts/starmap/draft_campsite.py`) |
+| LC-001 | Concept art: the campsite as a pixel-art draft (`pixel-art/concepts/`), reviewed by the user | the user approves the scene (**approved 1 December 2026**: `draft_campsite.png`, `.gif`, `draft_campsite_tiltup.gif`, from `scripts/starmap/draft_campsite.py`) |
 | LC-002 | The still scene as the landing's first screen, START EXPLORING first; SIGN IN / CREATE ACCOUNT small at the top right | browser test; reduced-motion test |
 | LC-003 | Ambient animation (fire, trees, twinkle) through the one animation loop (`60-loop.js`), stopping when idle or hidden | no extra loop; performance check |
 | LC-004 | The tilt-up transition into the starfield; returning players resume their own progress | browser test of both paths |
 | LC-005 | Production switch: the campsite replaces `?landing` as the first visit's screen, with the first-visit tour after it | user review, then a release |
 
-Open for the user: the explorer's look (the profile's outfit, or a fixed figure), the van, and whether the scene
-changes with time of day or the seasons.
+Decided by the user (1 December 2026): the explorer is a fixed figure (red beanie, blue jacket), not the profile's
+outfit; the van stays as drawn (the retro camper); the scene is always night (no time of day, no seasons).
 
 ## The first draft (LC-001, 1 December 2026)
 
@@ -58,4 +58,4 @@ changes with time of day or the seasons.
   door open and lit, a pine. A faint Milky Way crosses the sky.
 - The tilt-up: the camp holds a moment, the camera tilts up, the sky dissolves into the game's starfield (dithered,
   so it stays pixel art), and the Kepler field's 21 squares draw in around the centre.
-- The explorer is a fixed figure here (beanie, blue jacket); dressing it in the profile's outfit is still open.
+- The explorer stays this fixed figure (the user's decision).
