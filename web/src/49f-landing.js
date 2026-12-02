@@ -5,6 +5,8 @@
 // index.html?landing. CF-003 (docs/plans/CLOUD_FOUNDATIONS.md): guest first; GUEST / SIGN IN / CREATE ACCOUNT at the
 // top right; SIGN IN and JOIN open the real account dialog (49j-cloud.js) when an account service is configured,
 // and otherwise say accounts are not open yet. The landing itself holds no form and sends nothing.
+// LC-002 (docs/plans/LANDING_CAMPSITE.md): the first screen is the observer's camp (49l-campsite.js), with START
+// EXPLORING as the one main action and SIGN IN / CREATE ACCOUNT small at the top right; the rest follows below.
 // Every claim on it must stay literally true of what is built.
 
 Object.assign(ICONS, {
@@ -121,26 +123,24 @@ function landingStats() {
 }
 
 function landingMarkup() {
-  return `<div class="landing-inner">
+  return `<div class="landing-camp">
+    <canvas class="landing-scene" width="${CAMP_W}" height="${CAMP_H}" aria-hidden="true"></canvas>
     <nav class="landing-top" aria-label="Account">
-      <button type="button" class="ghost" data-landing="play">GUEST</button>
       <button type="button" class="ghost" data-landing="signin">SIGN IN</button>
-      <button type="button" data-landing="signup">CREATE ACCOUNT</button>
+      <button type="button" class="ghost" data-landing="signup">CREATE ACCOUNT</button>
     </nav>
     <section class="landing-hero">
       <p class="landing-kicker">NASA KEPLER MISSION · 3,600+ STARS</p>
       <h1 id="landing-title">KEPLER STAR MAP</h1>
       <p class="landing-tagline">Explore 3,600+ worlds from NASA's Kepler mission.</p>
-      <p>Discover planets, earn achievements, call candidates before NASA confirms them, and build your explorer
-        journey.</p>
       <div class="landing-actions">
         <button type="button" data-landing="play">START EXPLORING</button>
-        <button type="button" class="ghost" data-landing="signup">JOIN THE EXPLORER REGISTRY</button>
       </div>
-      <p class="landing-note">No account is needed to play: your progress is kept in this browser.
-        <button type="button" class="linkish" data-landing="signin">Already registered? Sign in</button></p>
+      <p class="landing-note">No account needed: your progress is kept in this browser.</p>
       <p class="landing-msg" role="status"></p>
     </section>
+  </div>
+  <div class="landing-inner">
     <aside class="landing-guide" aria-label="Star Gazer, your guide">
       ${iconCanvas('guide', 16)}
       <p><b>STAR GAZER</b><span>New here? I can show you around the map in three quick steps.</span></p>
@@ -187,6 +187,7 @@ function showLanding() {
   box.innerHTML = landingMarkup();
   document.body.appendChild(box);
   document.body.classList.add('landing-open');
+  drawCampsite(box.querySelector('.landing-scene'));   // a still for now (LC-002); the animation comes with LC-003
   paintIcons(box);
   paintRankArt(box);
   box.addEventListener('click', e => {

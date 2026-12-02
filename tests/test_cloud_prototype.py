@@ -251,7 +251,7 @@ def test_two_devices_and_offline_play_keep_every_find(browser, site):  # noqa: F
 
 
 def test_landing_opens_the_real_account_dialog(browser, site):  # noqa: F811 (the fixtures imported above)
-    """CF-003: with an account service, the landing's SIGN IN and CREATE ACCOUNT open the account dialog; GUEST plays."""
+    """CF-003: with an account service, the landing's SIGN IN and CREATE ACCOUNT open the account dialog."""
     errors: list[str] = []
     page = open_page(browser, site + '?landing&cloud', errors)
     page.wait_for_selector('#landing')

@@ -631,7 +631,7 @@ def test_explorer_profile(browser, site):
 
 
 def test_landing_preview(browser, site):
-    """The landing page (behind ?landing): the journey, the visitor's own numbers, guest first (CF-003)."""
+    """The landing page (behind ?landing): the camp first (LC-002), the journey, the visitor's own numbers, guest first."""
     errors = []
     page = open_page(browser, site, errors)
     page.evaluate("localStorage.setItem('starmap.progress.v1', JSON.stringify({ toured: true, toasts: false,"
@@ -639,16 +639,49 @@ def test_landing_preview(browser, site):
     page.goto(site + '?landing')
     page.wait_for_selector('#landing')
     text = page.locator('#landing').inner_text()
-    for words in ('START EXPLORING', 'JOIN THE EXPLORER REGISTRY', 'YOUR CAPTAIN\'S LOG', 'CLOUD SYNC · COMING'):
+    for words in ('START EXPLORING', 'YOUR CAPTAIN\'S LOG', 'CLOUD SYNC · COMING'):
         assert words in text, words
+    assert page.evaluate('document.activeElement.textContent') == 'START EXPLORING'   # the one main action
+    assert page.locator('.landing-camp button:not(.ghost)').count() == 1
+    assert_camp_drawn(page)
     stats = page.locator('.landing-stats').inner_text()                   # this browser's own numbers
     assert re.search(r'\b1 / \d+\s+EASTER EGGS', stats) and re.search(r'\b2\s+SYSTEMS EXPLORED', stats), stats
-    assert page.locator('.landing-top').inner_text().split() == ['GUEST', 'SIGN', 'IN', 'CREATE', 'ACCOUNT']
+    assert page.locator('.landing-top').inner_text().split() == ['SIGN', 'IN', 'CREATE', 'ACCOUNT']   # small, top right
+    top, hero = page.locator('.landing-top button').first.bounding_box(), page.locator('.landing-hero').bounding_box()
+    assert top and hero and top['y'] < hero['y'] and top['x'] > 640
     page.click('.landing-top [data-landing="signup"]')                 # no account service here: a plain note
     assert 'not open yet' in page.locator('.landing-hero .landing-msg').inner_text()
     assert page.locator('#landing input').count() == 0                  # the landing holds no form, sends nothing
     assert 'No email' not in text and 'Your email, only to sign in' in text
-    page.click('.landing-top [data-landing="play"]')                     # GUEST
+    page.click('.landing-hero [data-landing="play"]')                   # START EXPLORING: play as a guest
+    assert page.locator('#landing').count() == 0
+    assert not errors, errors
+
+
+def assert_camp_drawn(page):
+    """The camp scene is painted: the fire glows warm on the ground, the sky stays night blue."""
+    fire, sky = page.evaluate("""() => {
+        const c = document.querySelector('.landing-scene'), x = c.getContext('2d');
+        return [Array.from(x.getImageData(118, 156, 1, 1).data), Array.from(x.getImageData(20, 5, 1, 1).data)];
+    }""")
+    assert fire[3] == 255 and fire[0] > 200 and fire[0] > fire[2], fire
+    assert sky[3] == 255 and sky[2] > sky[0], sky
+
+
+def test_landing_camp_reduced_motion(browser, site):
+    """LC-002: with reduced motion, and on a phone, the camp is the same still scene and START EXPLORING leads."""
+    errors: list[str] = []
+    page = browser.new_page(viewport={'width': 390, 'height': 844}, reduced_motion='reduce')
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.route('**/alasky.cds.unistra.fr/**', blank_image)
+    page.goto(site + '?landing')
+    page.wait_for_selector('#landing')
+    assert page.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches")
+    assert_camp_drawn(page)
+    box = page.locator('.landing-hero [data-landing="play"]').bounding_box()
+    assert box and box['y'] + box['height'] < 844 and box['width'] < 390   # in view on a phone
+    assert page.evaluate('document.documentElement.scrollWidth') <= 390   # no sideways scroll
+    page.click('.landing-hero [data-landing="play"]')
     assert page.locator('#landing').count() == 0
     assert not errors, errors
 

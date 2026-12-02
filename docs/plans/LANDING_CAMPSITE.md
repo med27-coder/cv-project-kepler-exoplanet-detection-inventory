@@ -41,7 +41,7 @@ light moves in the trees, a star twinkles now and then.
 | Id | What | Done when |
 |---|---|---|
 | LC-001 | Concept art: the campsite as a pixel-art draft (`pixel-art/concepts/`), reviewed by the user | the user approves the scene (**approved 1 December 2026**: `draft_campsite.png`, `.gif`, `draft_campsite_tiltup.gif`, from `scripts/starmap/draft_campsite.py`) |
-| LC-002 | The still scene as the landing's first screen, START EXPLORING first; SIGN IN / CREATE ACCOUNT small at the top right | browser test; reduced-motion test |
+| LC-002 | The still scene as the landing's first screen, START EXPLORING first; SIGN IN / CREATE ACCOUNT small at the top right | browser test; reduced-motion test (**built 1 December 2026**: `49l-campsite.js` draws the approved scene; `test_landing_preview`, `test_landing_camp_reduced_motion`) |
 | LC-003 | Ambient animation (fire, trees, twinkle) through the one animation loop (`60-loop.js`), stopping when idle or hidden | no extra loop; performance check |
 | LC-004 | The tilt-up transition into the starfield; returning players resume their own progress | browser test of both paths |
 | LC-005 | Production switch: the campsite replaces `?landing` as the first visit's screen, with the first-visit tour after it | user review, then a release |
@@ -59,3 +59,14 @@ outfit; the van stays as drawn (the retro camper); the scene is always night (no
 - The tilt-up: the camp holds a moment, the camera tilts up, the sky dissolves into the game's starfield (dithered,
   so it stays pixel art), and the Kepler field's 21 squares draw in around the centre.
 - The explorer stays this fixed figure (the user's decision).
+
+## LC-002, built (1 December 2026)
+
+- `web/src/49l-campsite.js` draws the approved scene into a 320 x 180 canvas (a port of `draft_campsite.py`), once,
+  when the landing opens; `drawCampsite(canvas, t)` takes a time for LC-003.
+- The landing's first screen is the camp, full screen; the title and START EXPLORING sit in its sky. SIGN IN and
+  CREATE ACCOUNT are small at the top right; the GUEST and JOIN THE EXPLORER REGISTRY buttons are gone (START
+  EXPLORING is the guest path). The rest of the landing follows below the camp.
+- Tall phones show the middle of the camp (fire, explorer, telescope) at the foot of the screen, its top edge faded
+  into the sky.
+- Still behind `?landing`; nothing changes for players until LC-005.
