@@ -650,7 +650,9 @@ def test_landing_preview(browser, site):
     assert page.locator('#landing input').count() == 0                  # the landing holds no form, sends nothing
     assert 'No email' not in text and 'Your email, only to sign in' in text
     page.click('.landing-hero [data-landing="play"]')                   # START EXPLORING: play as a guest
-    assert page.locator('#landing').count() == 0
+    page.wait_for_selector('#landing', state='detached', timeout=5000)  # after the tilt up (LC-004)
+    assert page.evaluate("JSON.parse(localStorage.getItem('starmap.progress.v1')).eggs.pluto") == '2026-10-01'
+    assert page.evaluate('document.activeElement.id') == 'query'         # a returning explorer is back in their map
     assert not errors, errors
 
 
@@ -679,9 +681,16 @@ def test_landing_camp_animates(browser, site):
     page.mouse.move(100, 100)
     page.wait_for_function('(first) => Array.from(document.querySelector(".landing-scene").getContext("2d")'
                            '.getImageData(90, 130, 70, 40).data).join(",") !== first', arg=first, timeout=3000)
-    page.click('.landing-hero [data-landing="play"]')                     # closing removes the canvas: nothing to draw
-    page.wait_for_timeout(300)
+    page.click('.landing-hero [data-landing="play"]')                     # LC-004: the tilt up, then the map
+    page.wait_for_selector('#landing.landing-tilting')                    # the words fade, the camera tilts
+    page.wait_for_timeout(900)                                            # halfway: the sky above the camp comes in
+    top = page.evaluate("Array.from(document.querySelector('.landing-scene').getContext('2d')"
+                        ".getImageData(0, 0, 320, 40).data)")
+    assert max(top[i] + top[i + 1] + top[i + 2] for i in range(0, len(top), 4)) > 300   # stars up there
+    page.wait_for_selector('#landing.landing-leaving', timeout=3000)       # then it fades out onto the map
+    page.wait_for_selector('#landing', state='detached', timeout=3000)
     assert page.locator('.landing-scene').count() == 0
+    assert page.evaluate("document.body.classList.contains('landing-open')") is False
     assert not errors, errors
 
 

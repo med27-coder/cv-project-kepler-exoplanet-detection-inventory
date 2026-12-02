@@ -6968,7 +6968,7 @@
     paintRankArt(box);
     box.addEventListener('click', e => {
       const act = e.target.closest('[data-landing]')?.dataset.landing;
-      if (act === 'play') closeLanding();
+      if (act === 'play') startCampTilt(closeLanding);   // LC-004: the camera tilts up into the sky, then the map
       else if (act === 'tour') { closeLanding(); showTourStep(0); }
       else if (act === 'signin' || act === 'signup') landingAccount(box);
     });
@@ -6984,6 +6984,7 @@
   }
 
   function closeLanding() {
+    campTilt = null;
     document.getElementById('landing')?.remove();
     document.body.classList.remove('landing-open');
     document.getElementById('query')?.focus({ preventScroll: true });
@@ -7593,6 +7594,8 @@
   const CAMP_WARM = '#ff9a3c', CAMP_LAMP = '#ffd98a';
   const CAMP_LOOP = 2.64, CAMP_MS = 110;   // one loop of the approved concept GIF (24 frames of 110 ms)
   let lastCamp = 0;
+  const CAMP_TILT_MS = 1800, CAMP_FADE_MS = 600;   // LC-004: the tilt up, then the fade into the map
+  let campTilt = null, campSkyAbove = null, campFrame = null;
   const CAMP_STARS = ['#ffffff', '#fff1b0', '#9fd8ff', '#ffd34d', '#ff9a3c', '#7ff0e0'];
   const CAMP_GROUND = ['#123440', '#10303a', '#0e2a32', '#0c242a', '#0b1f24', '#0a1a1e'];
   const CAMP_EXPLORER = [
@@ -7823,10 +7826,58 @@
   function drawLandingCamp(now, force = false) {   // from the animation loop
     const canvas = document.querySelector('#landing .landing-scene');
     if (!canvas) return;
+    if (campTilt) { drawCampTilt(canvas, now); return; }
     const still = REDUCED_MOTION || SYSTEM_MS === Infinity;
     if (!force && (still || now - lastCamp < CAMP_MS)) return;
     lastCamp = now;
     drawCampsite(canvas, still ? 0 : (now / 1000 / CAMP_LOOP) % 1);
+  }
+
+  // LC-004, START EXPLORING: the words fade, the camera tilts slowly up from the camp into the sky above it, and the
+  // landing fades out onto the game's own starfield and map. Played by the one animation loop at its full rate; with
+  // reduced motion or the animation off it is a plain cut. The progress is this browser's own, so a returning
+  // explorer lands back in it.
+  function startCampTilt(done) {
+    const box = document.getElementById('landing');
+    if (campTilt) return;
+    if (!box || REDUCED_MOTION || SYSTEM_MS === Infinity) { done(); return; }
+    box.scrollTop = 0;
+    box.classList.add('landing-tilting');
+    campTilt = { start: performance.now(), done, leaving: false };
+    wake();
+  }
+
+  function campBuildSkyAbove() {   // the sky above the camp: the darkest band, the Milky Way going on, more stars
+    const W = CAMP_W, H = CAMP_H, c = Object.assign(document.createElement('canvas'), { width: W, height: H });
+    const img = new ImageData(W, H), px = img.data, base = campRGB(SKY_BANDS[0]);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const yy = y - H, d = Math.abs((x - 30) * 0.33 - (yy + 10)) / 1.05;
+      const col = d < 16 && campNoise(x * 31 + yy * 7, 3) > 0.35 + d / 24 ? campMix(base, '#5a6aa8', 0.35 * (1 - d / 16)) : base;
+      const i = (y * W + x) * 4;
+      px[i] = col[0]; px[i + 1] = col[1]; px[i + 2] = col[2]; px[i + 3] = 255;
+    }
+    for (let k = 0; k < 220; k++) {
+      const x = Math.floor(campNoise(k, 61) * W), y = Math.floor(campNoise(k, 62) * H), [r, g, b] = campRGB(CAMP_STARS[k % CAMP_STARS.length]);
+      const i = (y * W + x) * 4;
+      px[i] = r; px[i + 1] = g; px[i + 2] = b;
+    }
+    c.getContext('2d').putImageData(img, 0, 0);
+    return c;
+  }
+
+  function drawCampTilt(canvas, now) {
+    const p = Math.min(1, (now - campTilt.start) / CAMP_TILT_MS), o = Math.round(CAMP_H * (1 - Math.cos(Math.PI * p)) / 2);
+    campFrame ||= Object.assign(document.createElement('canvas'), { width: CAMP_W, height: CAMP_H });
+    campSkyAbove ||= campBuildSkyAbove();
+    drawCampsite(campFrame, (now / 1000 / CAMP_LOOP) % 1);   // the camp keeps living as it slides away
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(campSkyAbove, 0, o - CAMP_H);
+    ctx.drawImage(campFrame, 0, o);
+    if (p < 1 || campTilt.leaving) return;
+    campTilt.leaving = true;
+    document.getElementById('landing')?.classList.add('landing-leaving');
+    const done = campTilt.done;
+    setTimeout(() => { if (campTilt) done(); }, CAMP_FADE_MS);
   }
 
   // ---------------------------------------------------------------- wiring

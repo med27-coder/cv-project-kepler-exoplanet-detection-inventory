@@ -553,6 +553,11 @@ body.landing-open { overflow: hidden; }
 .landing-camp .landing-hero { padding-top: 7vh; text-shadow: 0 2px 0 #070b1a, 0 0 12px #070b1a; }
 .landing-camp .landing-actions button { min-height: 52px; padding: 0 28px; font-size: 14px; }
 .landing-camp .landing-note { color: var(--ink); }
+/* LC-004: START EXPLORING: the words fade, the camera tilts up (49l-campsite.js), then the landing fades out */
+.landing.landing-tilting { overflow: hidden; }
+.landing.landing-tilting .landing-camp > nav, .landing.landing-tilting .landing-hero,
+.landing.landing-tilting .landing-inner { opacity: 0; pointer-events: none; transition: opacity 0.35s; }
+.landing.landing-leaving { opacity: 0; transition: opacity 0.6s; }
 .landing-four { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 .landing-you { display: flex; gap: 12px; align-items: center; }
 .landing-you canvas { width: 48px; height: 48px; image-rendering: pixelated; }
