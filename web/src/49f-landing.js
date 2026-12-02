@@ -193,7 +193,7 @@ function showLanding() {
   paintRankArt(box);
   box.addEventListener('click', e => {
     const act = e.target.closest('[data-landing]')?.dataset.landing;
-    if (act === 'play') closeLanding();
+    if (act === 'play') startCampTilt(closeLanding);   // LC-004: the camera tilts up into the sky, then the map
     else if (act === 'tour') { closeLanding(); showTourStep(0); }
     else if (act === 'signin' || act === 'signup') landingAccount(box, act);
   });
@@ -214,6 +214,7 @@ function landingAccount(box, view) {
 }
 
 function closeLanding() {
+  campTilt = null;
   document.getElementById('landing')?.remove();
   document.body.classList.remove('landing-open');
   document.getElementById('query')?.focus({ preventScroll: true });

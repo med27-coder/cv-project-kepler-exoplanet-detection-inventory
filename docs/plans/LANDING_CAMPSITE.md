@@ -43,7 +43,7 @@ light moves in the trees, a star twinkles now and then.
 | LC-001 | Concept art: the campsite as a pixel-art draft (`pixel-art/concepts/`), reviewed by the user | the user approves the scene (**approved 1 December 2026**: `draft_campsite.png`, `.gif`, `draft_campsite_tiltup.gif`, from `scripts/starmap/draft_campsite.py`) |
 | LC-002 | The still scene as the landing's first screen, START EXPLORING first; SIGN IN / CREATE ACCOUNT small at the top right | browser test; reduced-motion test (**built 1 December 2026**: `49l-campsite.js` draws the approved scene; `test_landing_preview`, `test_landing_camp_reduced_motion`) |
 | LC-003 | Ambient animation (fire, trees, twinkle) through the one animation loop (`60-loop.js`), stopping when idle or hidden | no extra loop; performance check (**built 1 December 2026**: `drawLandingCamp` in the one loop; cached layers, about 3 ms a frame at ~9 fps; `test_landing_camp_animates`, reduced motion stays still) |
-| LC-004 | The tilt-up transition into the starfield; returning players resume their own progress | browser test of both paths |
+| LC-004 | The tilt-up transition into the starfield; returning players resume their own progress | browser test of both paths (**built 1 December 2026**: `startCampTilt` in `49l-campsite.js`; `test_landing_camp_animates`, `test_landing_preview` returning explorer; reduced motion cuts) |
 | LC-005 | Production switch: the campsite replaces `?landing` as the first visit's screen, with the first-visit tour after it | user review, then a release |
 
 Decided by the user (1 December 2026): the explorer is a fixed figure (red beanie, blue jacket), not the profile's
@@ -81,3 +81,11 @@ outfit; the van stays as drawn (the retro camper); the scene is always night (no
 - Performance: the sky, the land (with the van's steady door light) and the camp are built once as layers; each
   frame adds only what moves, and the firelight touches only the pixels it can reach. About 3 ms a frame (it was
   19 ms drawn whole), at about 9 frames a second.
+
+## LC-004, built (1 December 2026)
+
+- START EXPLORING: the words fade (0.35 s), the camera tilts up from the camp into the sky above it (1.8 s, slow at
+  both ends; the camp keeps living as it slides away, the Milky Way goes on above it), then the landing fades out
+  (0.6 s) onto the game's own starfield, the map and the Kepler field.
+- Played by the one animation loop at its full rate; with reduced motion or the animation off it is a plain cut.
+- A returning explorer lands back in their own progress (it is this browser's save), with the search box focused.
