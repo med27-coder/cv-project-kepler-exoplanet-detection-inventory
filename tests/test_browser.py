@@ -694,6 +694,29 @@ def test_landing_camp_animates(browser, site):
     assert not errors, errors
 
 
+def test_landing_first_visit(browser, site):
+    """LC-005: a new visitor opens on the camp by itself, then the quick tour; a returning one and a shared link don't."""
+    errors: list[str] = []
+    human = "Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false });"   # the real first visit
+    page = open_page(browser, site, errors, init_script=human)
+    page.wait_for_selector('#landing')
+    assert page.evaluate('document.activeElement.textContent') == 'START EXPLORING'
+    assert page.locator('.tour').count() == 0                             # the tour waits for the camp
+    page.keyboard.press('Enter')                                          # START EXPLORING
+    page.wait_for_selector('#landing', state='detached', timeout=5000)
+    page.wait_for_selector('.tour', timeout=3000)                         # then the tour, from its first step
+    assert page.locator('.tour .tour-step').inner_text().startswith('1 /')
+    page.click('.tour [data-tour="skip"]')
+    page.reload()
+    page.wait_for_load_state('load')
+    page.wait_for_timeout(1200)
+    assert page.locator('#landing').count() == 0                          # returning: straight to the map
+    fresh = open_page(browser, site + '#Kepler-16', errors, init_script=human)
+    fresh.wait_for_timeout(1200)
+    assert fresh.locator('#landing').count() == 0                         # a shared link goes where it points
+    assert not errors, errors
+
+
 def test_landing_camp_reduced_motion(browser, site):
     """LC-002: with reduced motion, and on a phone, the camp is the same still scene and START EXPLORING leads."""
     errors: list[str] = []

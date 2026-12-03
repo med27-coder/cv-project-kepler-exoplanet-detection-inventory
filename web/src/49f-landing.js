@@ -1,11 +1,11 @@
-// ---------------------------------------------------------------- landing page (preview)
+// ---------------------------------------------------------------- landing page
 // The first screen planned in docs/plans/ACCOUNTS_AND_ACCESS.md (section 9), second version
-// (docs/plans/PLATFORM_HARDENING.md section 1): the journey in four steps, START EXPLORING beside JOIN THE EXPLORER
-// REGISTRY, the visitor's own numbers, what an account saves and how it is protected. A preview for now: it opens only with
-// index.html?landing. Guest first; SIGN IN / CREATE ACCOUNT at the top right say accounts are not open yet. The
-// landing itself holds no form and sends nothing.
+// (docs/plans/PLATFORM_HARDENING.md section 1): the journey in four steps, the visitor's own numbers, what an account
+// will save and how it is protected. Guest first; SIGN IN / CREATE ACCOUNT at the top right say accounts are not open
+// yet. The landing itself holds no form and sends nothing.
 // LC-002 (docs/plans/LANDING_CAMPSITE.md): the first screen is the observer's camp (49l-campsite.js), with START
 // EXPLORING as the one main action and SIGN IN / CREATE ACCOUNT small at the top right; the rest follows below.
+// LC-005: it opens by itself on a new visitor's first visit, and the quick tour follows; ?landing opens it any time.
 // Every claim on it must stay literally true of what is built.
 
 Object.assign(ICONS, {
@@ -173,7 +173,7 @@ function landingMarkup() {
       <h2>HOW ACCOUNTS ARE PROTECTED</h2>
       <div class="landing-cards">${landingCards(LANDING_PROTECTION)}</div>
     </section>
-    <p class="landing-preview">PREVIEW · the Explorer Registry is being built and tested, and opens in a later version.</p>
+    <p class="landing-preview">COMING · the Explorer Registry is being built and tested, and opens in a later version.</p>
   </div>`;
 }
 
@@ -209,11 +209,25 @@ function landingAccount(box) {
 
 function closeLanding() {
   campTilt = null;
-  document.getElementById('landing')?.remove();
+  if (!landingOpen()) return;
+  document.getElementById('landing').remove();
   document.body.classList.remove('landing-open');
   document.getElementById('query')?.focus({ preventScroll: true });
+  if (landingFirstVisit && !progress.toured && !tourBox) setTimeout(() => { if (!tourBox) showTourStep(0); }, 400);   // LC-005: then the tour
+  landingFirstVisit = false;
 }
 
 const landingOpen = () => !!document.getElementById('landing');
 
-queueMicrotask(() => { if (/[?&]landing\b/.test(location.search)) showLanding(); });
+// LC-005: the camp is a new visitor's first screen (nothing found yet, tour not taken), never under automated testing
+// and never over a shared link (#system or another ?switch). ?landing opens it for anyone.
+let landingFirstVisit = false;
+function isFirstVisit() {
+  return !progress.toured && !Object.keys(progress.ach).length && !progress.systems.length
+    && !location.hash && !location.search && !navigator.webdriver;
+}
+
+queueMicrotask(() => {
+  landingFirstVisit = isFirstVisit();
+  if (landingFirstVisit || /[?&]landing\b/.test(location.search)) showLanding();
+});

@@ -44,7 +44,7 @@ light moves in the trees, a star twinkles now and then.
 | LC-002 | The still scene as the landing's first screen, START EXPLORING first; SIGN IN / CREATE ACCOUNT small at the top right | browser test; reduced-motion test (**built 1 December 2026**: `49l-campsite.js` draws the approved scene; `test_landing_preview`, `test_landing_camp_reduced_motion`) |
 | LC-003 | Ambient animation (fire, trees, twinkle) through the one animation loop (`60-loop.js`), stopping when idle or hidden | no extra loop; performance check (**built 1 December 2026**: `drawLandingCamp` in the one loop; cached layers, about 3 ms a frame at ~9 fps; `test_landing_camp_animates`, reduced motion stays still) |
 | LC-004 | The tilt-up transition into the starfield; returning players resume their own progress | browser test of both paths (**built 1 December 2026**: `startCampTilt` in `49l-campsite.js`; `test_landing_camp_animates`, `test_landing_preview` returning explorer; reduced motion cuts) |
-| LC-005 | Production switch: the campsite replaces `?landing` as the first visit's screen, with the first-visit tour after it | user review, then a release |
+| LC-005 | Production switch: the campsite replaces `?landing` as the first visit's screen, with the first-visit tour after it | user review, then a release (**built 3 December 2026** on `campsite-landing`, from main: `isFirstVisit` in `49f-landing.js`; `test_landing_first_visit`) |
 
 Decided by the user (1 December 2026): the explorer is a fixed figure (red beanie, blue jacket), not the profile's
 outfit; the van stays as drawn (the retro camper); the scene is always night (no time of day, no seasons).
@@ -89,3 +89,14 @@ outfit; the van stays as drawn (the retro camper); the scene is always night (no
   (0.6 s) onto the game's own starfield, the map and the Kepler field.
 - Played by the one animation loop at its full rate; with reduced motion or the animation off it is a plain cut.
 - A returning explorer lands back in their own progress (it is this browser's save), with the search box focused.
+
+## LC-005, built (3 December 2026)
+
+- Built on `campsite-landing`, a branch from main (cloud-prototype never merges into main): LC-001 to LC-004 were
+  brought over, and on main SIGN IN / CREATE ACCOUNT say accounts are not open yet (main has no account dialog).
+  The old preview forms (which sent nothing) are gone.
+- The camp opens by itself for a new visitor: tour not taken, no achievement, no system opened. A shared link
+  (`#system` or any `?switch`) goes straight where it points; a returning explorer goes straight to the map;
+  `?landing` opens the camp any time. Never under automated testing (`navigator.webdriver`), like the tour.
+- Leaving the camp on that first visit (START EXPLORING, or Escape) starts the quick tour at step 1.
+- The footer line reads COMING instead of PREVIEW.
