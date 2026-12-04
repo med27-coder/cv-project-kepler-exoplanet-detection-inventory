@@ -276,6 +276,11 @@ person; nothing is invented.**
   It snapshots the reviewed knowledge first, validates everything, and rolls back with a failure report if
   anything is wrong; it never commits, publishes or touches player progress. No reviewed facts have been written
   yet: that is the next step, one world at a time.
+- **The observatory's notes on every world card.** Open a system and its card says why each world matters (the
+  class and its computed reason), Star Gazer's notes, Colossus's review, the two models' debate where they
+  disagree, and its most similar worlds (click one to go there), each with the sources it was computed from and
+  "not yet reviewed by a person" (`scripts/knowledge/export_knowledge_web.py` -> `web/data/knowledge/`, loaded
+  with the system).
 - **Audits and revision history.** Every month the map's data is audited against a fresh query of NASA's
   confirmed-planet table (`audit.py`: the first audit, on 29 November 2026, matched 2,821 planets and found 5
   values NASA had updated since the October export and 13 confirmed planets to check), and every changed value is
@@ -288,6 +293,10 @@ person; nothing is invented.**
 - **Universe Enrichment:** each world's summary, discovery story, scientific importance, interesting facts and
   research timeline, written from NASA pages and peer-reviewed papers, each fact with its source, and shown on
   the world's card in the map.
+- **Observatory depth** ([docs/plans/OBSERVATORY_DEPTH.md](docs/plans/OBSERVATORY_DEPTH.md)): what makes the map an
+  observatory rather than a copy of NASA's database: each world's timeline from NASA's per-paper records, its
+  measurements with their error bars (and where papers disagree), a research dossier, a graph of related worlds,
+  daily expeditions and guided tours, and a public scoreboard of the models' and players' predictions.
 - **Star Gazer Lab (beta):** analyse a photo of the night sky in the browser (the photo never leaves your device)
   and suggest the bright stars and patterns it may show, with confidence scores and never a discovery claim.
 - **The Living Observatory:** the map, the researchers and the players' own journeys growing together as NASA's

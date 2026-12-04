@@ -42,6 +42,7 @@ superseded or archived. Generated text may state only derived numbers, compariso
 .venv\Scripts\python scripts\knowledge\run_foundations.py --tests    # and run the knowledge tests, restoring on failure
 .venv\Scripts\python scripts\knowledge\kb.py check                   # validate everything here
 .venv\Scripts\python scripts\knowledge\kb.py coverage                # the World Coverage Dashboard
+.venv\Scripts\python scripts\knowledge\export_knowledge_web.py       # the generated knowledge for the world cards (web/data/knowledge/; --check)
 .venv\Scripts\python scripts\knowledge\audit.py                      # the scientific audit (queries NASA; --cached, --print)
 .venv\Scripts\python scripts\knowledge\knowledge_report.py           # the monthly report (--revisions records the changes)
 .venv\Scripts\python scripts\knowledge\kb.py show "Kepler-442 b"     # one world's composed record
