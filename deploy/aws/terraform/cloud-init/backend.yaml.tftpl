@@ -1,0 +1,61 @@
+#cloud-config
+# The backend server's first boot (private subnet, no public address): Docker, then hardening. It reaches the
+# internet only outward, through the NAT gateway, and not at all once nat_enabled is switched off.
+package_update: true
+package_upgrade: true
+packages:
+  - docker.io
+  - docker-compose-v2
+  - fail2ban
+  - ufw
+  - unattended-upgrades
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/10-kepler.conf
+    content: |
+      # Key-only SSH for one user, reachable only through the edge (the security group allows nothing else).
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+      PubkeyAuthentication yes
+      AllowUsers ubuntu
+      MaxAuthTries 3
+      LoginGraceTime 30
+      X11Forwarding no
+      AllowAgentForwarding no
+      PermitTunnel no
+      ClientAliveInterval 300
+      # Local forwarding only: the owner's tunnel to the demo inbox on 127.0.0.1:8025.
+      AllowTcpForwarding local
+
+  - path: /etc/fail2ban/jail.d/kepler.local
+    content: |
+      [DEFAULT]
+      bantime = 1h
+      findtime = 10m
+      maxretry = 5
+
+      [sshd]
+      enabled = true
+
+  - path: /etc/docker/daemon.json
+    content: |
+      {
+        "log-driver": "json-file",
+        "log-opts": { "max-size": "10m", "max-file": "3" },
+        "no-new-privileges": true,
+        "live-restore": true
+      }
+
+runcmd:
+  - fallocate -l 1G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+  - echo '/swapfile none swap sw 0 0' >> /etc/fstab
+  - mkdir -p /opt/kepler
+  - ufw default deny incoming
+  - ufw default allow outgoing
+  - ufw allow from ${public_subnet_cidr} to any port 22 proto tcp
+  - ufw allow from ${public_subnet_cidr} to any port 8000 proto tcp
+  - ufw --force enable
+  - systemctl restart docker
+  - systemctl enable --now fail2ban
+  - systemctl restart ssh

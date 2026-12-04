@@ -25,10 +25,12 @@ const CLOUD_URL = {   // each mode accepts only its own kind of address
   local: /^http:\/\/(127\.0\.0\.1|localhost):\d+$/,
   staging: /^https:\/\/[a-z0-9]{20}\.supabase\.co$/,
   production: /^https:\/\/[a-z0-9]{20}\.supabase\.co$/,
+  demo: /^https:\/\/[a-z0-9-]{1,63}\.duckdns\.org$/,   // the one-week class demo (deploy/aws, docs/cloud-demo)
 };
 const CLOUD_NOTES = {   // the line at the top of the dialog; none in production
   local: 'LOCAL TEST: this account lives on this computer only. Emails are caught by Mailpit.',
   staging: 'STAGING: a test copy. Accounts here may be erased at any time.',
+  demo: 'CLASS DEMO: a one-week cloud demo. Emails go to a demo inbox, not to you, and every account is erased when it ends.',
 };
 const CLOUD_TERMS = '1.2';   // the Terms of Use and Privacy Notice version (public.current_terms() in the database)
 const LEGAL_LINKS = `the <a href="legal/account-terms.html" target="_blank" rel="noopener">Terms of Use</a> and the

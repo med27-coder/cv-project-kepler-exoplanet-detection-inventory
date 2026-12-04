@@ -1,0 +1,12 @@
+# On the real backend server only (added with -f after compose.yml). The gateway listens on the server's private
+# address (never 0.0.0.0), and the AWS security group lets only the edge server reach it. Mailpit's inbox listens on
+# the server's loopback: the owner opens it through an SSH tunnel (docs/cloud-demo/DEPLOY_GUIDE.md).
+# Docker writes its own iptables rules and would bypass ufw for a port published on every address: binding each port
+# to one address is what keeps it closed.
+services:
+  gateway:
+    ports:
+      - "${GATEWAY_BIND:?the backend's private IP}:8000:8000"
+  mailpit:
+    ports:
+      - "127.0.0.1:8025:8025"

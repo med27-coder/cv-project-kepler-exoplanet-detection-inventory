@@ -1,0 +1,29 @@
+# The rehearsal (scripts/accounts/demo_deploy.py rehearse up): the AWS layout on this computer, in Docker.
+#   private  -> the private subnet with its NAT switched off: internal, no route to the internet at all
+#   public   -> the public subnet: only the edge sits on it, with ports 80 and 443 on 127.0.0.1
+# The edge runs the same nginx config the real edge server gets (build/demo/edge/kepler.conf), with a self-signed
+# certificate. The demo inbox is published on 127.0.0.1:8025, standing in for the SSH tunnel on the real servers.
+services:
+  edge:
+    image: nginx:1.27.5-alpine
+    depends_on: [gateway]
+    ports:
+      - "127.0.0.1:80:80"
+      - "127.0.0.1:443:443"
+    volumes:
+      - ../edge/kepler.conf:/etc/nginx/conf.d/default.conf:ro
+      - ../edge/kepler_proxy.conf:/etc/nginx/kepler_proxy.conf:ro
+      - ../rehearsal/tls:/etc/nginx/tls:ro
+      - ../site:/var/www/kepler:ro
+    networks: [public, private]
+
+  mailpit:
+    ports:
+      - "127.0.0.1:8025:8025"
+    networks: [private, inbox]
+
+networks:
+  private:
+    internal: true
+  public:
+  inbox:

@@ -1,0 +1,81 @@
+# The edge server (public subnet): the only machine the internet can reach. Rendered by
+# scripts/accounts/demo_deploy.py ({{HOST}}, {{BACKEND}}, {{CERT}}, {{CERT_KEY}}, {{ROOT}}).
+# - Port 80 only answers Let's Encrypt's challenge and redirects everything else to HTTPS.
+# - Port 443 serves the game's static files and passes ONLY the account paths the page uses to the backend's
+#   gateway in the private subnet; every other /auth or /rest path is refused here and never crosses the boundary.
+# - Each visitor is rate limited; the visitor's address is passed on as X-Real-IP (overwriting whatever they sent).
+
+limit_req_zone $binary_remote_addr zone=kepler_auth:10m rate=30r/m;    # sign-up, sign-in, reset, verify
+limit_req_zone $binary_remote_addr zone=kepler_api:10m rate=120r/m;    # saves and loads
+limit_req_zone $binary_remote_addr zone=kepler_site:10m rate=20r/s;    # the static site
+limit_conn_zone $binary_remote_addr zone=kepler_conn:10m;
+limit_req_status 429;
+limit_conn_status 429;
+
+upstream kepler_backend {
+    server {{BACKEND}};
+    keepalive 8;
+}
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name {{HOST}};
+    server_tokens off;
+
+    location /.well-known/acme-challenge/ { root /var/www/certbot; }
+    location / { return 301 https://$host$request_uri; }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name {{HOST}};
+    server_tokens off;
+    charset utf-8;
+    root {{ROOT}};
+    index index.html;
+
+    ssl_certificate {{CERT}};
+    ssl_certificate_key {{CERT_KEY}};
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+    ssl_session_timeout 1d;
+    ssl_session_cache shared:KeplerTLS:10m;
+    ssl_session_tickets off;
+
+    client_max_body_size 256k;
+    client_body_timeout 10s;
+    client_header_timeout 10s;
+    limit_conn kepler_conn 30;
+
+    # The page keeps its own Content-Security-Policy (a meta tag in index.html); these add what a meta tag cannot.
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header Content-Security-Policy "frame-ancestors 'none'" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+
+    location / {
+        limit_req zone=kepler_site burst=200 nodelay;
+        try_files $uri $uri/ =404;
+    }
+    location ~ /\. { deny all; return 404; }                  # never serve hidden files
+
+    # The allowlist: exactly the account calls web/src/49j-cloud.js makes (tests/test_cloud_demo.py keeps it true).
+    location ~ ^/auth/v1/(signup|token|recover|verify|user|logout)$ {
+        limit_req zone=kepler_auth burst=20 nodelay;
+        proxy_pass http://kepler_backend;
+        include /etc/nginx/kepler_proxy.conf;
+    }
+    location ~ ^/rest/v1/rpc/(load_progress|save_progress|record_predictions|accept_terms|my_data|delete_my_account)$ {
+        limit_req zone=kepler_api burst=30 nodelay;
+        proxy_pass http://kepler_backend;
+        include /etc/nginx/kepler_proxy.conf;
+    }
+    location /auth/ { return 404; }                           # admin, settings, anything else: refused here
+    location /rest/ { return 404; }
+}

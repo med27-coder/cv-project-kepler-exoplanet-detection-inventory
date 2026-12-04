@@ -59,3 +59,10 @@ coverage.xml
 web/cloud.local.js
 # a cloud project's public config: published only at CF-006, with the user's go
 web/cloud.js
+# the cloud demo (deploy/aws/terraform): state holds every resource id and address; tfvars holds your IP and email
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+terraform.tfvars
+crash.log

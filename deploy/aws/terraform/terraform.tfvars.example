@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars (git-ignored) and fill in. Nothing secret goes here: the SSH key is the PUBLIC half, and
+# the DuckDNS token never goes through Terraform (demo_deploy.py sends it to the server over SSH).
+admin_cidr          = "203.0.113.7/32"                 # your public IP: https://checkip.amazonaws.com, then /32
+ssh_public_key_path = "~/.ssh/kepler_demo.pub"         # ssh-keygen -t ed25519 -f ~/.ssh/kepler_demo
+budget_email        = "you@example.com"
+# region            = "us-east-1"
+# nat_enabled       = false                            # after setup: the backend loses its way out

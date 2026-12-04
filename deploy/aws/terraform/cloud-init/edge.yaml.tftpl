@@ -1,0 +1,115 @@
+#cloud-config
+# The edge server's first boot (public subnet): hardened before anything is deployed to it.
+# No secrets here: user data is readable in the AWS console. The DuckDNS token arrives later over SSH
+# (scripts/accounts/demo_deploy.py deploy) into /etc/duckdns/token, readable by root only.
+package_update: true
+package_upgrade: true
+packages:
+  - nginx
+  - certbot
+  - fail2ban
+  - ufw
+  - unattended-upgrades
+  - curl
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/10-kepler.conf
+    content: |
+      # Key-only SSH for one user. The first value read wins, so this file comes before the image's own.
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+      PubkeyAuthentication yes
+      AllowUsers ubuntu
+      MaxAuthTries 3
+      LoginGraceTime 30
+      X11Forwarding no
+      AllowAgentForwarding no
+      PermitTunnel no
+      ClientAliveInterval 300
+      # The edge is the jump host: it forwards SSH connections on to the backend.
+      AllowTcpForwarding yes
+
+  - path: /etc/fail2ban/jail.d/kepler.local
+    content: |
+      [DEFAULT]
+      bantime = 1h
+      findtime = 10m
+      maxretry = 5
+
+      [sshd]
+      enabled = true
+
+      [nginx-limit-req]
+      enabled = true
+      port = http,https
+      logpath = /var/log/nginx/error.log
+
+  - path: /etc/nginx/conf.d/00-hardening.conf
+    content: |
+      server_tokens off;
+
+  - path: /etc/nginx/sites-available/acme.conf
+    content: |
+      # Until the certificate exists: port 80 answers only Let's Encrypt's challenge.
+      server {
+          listen 80 default_server;
+          listen [::]:80 default_server;
+          server_name _;
+          location /.well-known/acme-challenge/ { root /var/www/certbot; }
+          location / { return 404; }
+      }
+
+  - path: /usr/local/sbin/duckdns-update
+    permissions: '0755'
+    content: |
+      #!/bin/sh
+      # Points the DuckDNS name at this server's public address. The token is fed to curl on stdin,
+      # so it never appears in the process list or the logs.
+      set -eu
+      [ -s /etc/duckdns/token ] && [ -s /etc/duckdns/domain ] || exit 0
+      domain=$(cat /etc/duckdns/domain); token=$(cat /etc/duckdns/token)
+      printf 'url = "https://www.duckdns.org/update?domains=%s&token=%s&ip="\n' "$domain" "$token" \
+        | curl -fsS --max-time 20 -K - | logger -t duckdns
+
+  - path: /etc/systemd/system/duckdns.service
+    content: |
+      [Unit]
+      Description=Update the DuckDNS record
+      After=network-online.target
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/sbin/duckdns-update
+
+  - path: /etc/systemd/system/duckdns.timer
+    content: |
+      [Unit]
+      Description=Update the DuckDNS record every 30 minutes
+      [Timer]
+      OnBootSec=1min
+      OnUnitActiveSec=30min
+      [Install]
+      WantedBy=timers.target
+
+  - path: /etc/letsencrypt/renewal-hooks/deploy/reload-nginx
+    permissions: '0755'
+    content: |
+      #!/bin/sh
+      systemctl reload nginx
+
+runcmd:
+  - mkdir -p /var/www/certbot /var/www/kepler /opt/kepler
+  - install -d -m 700 /etc/duckdns
+  - rm -f /etc/nginx/sites-enabled/default
+  - ln -sf /etc/nginx/sites-available/acme.conf /etc/nginx/sites-enabled/acme.conf
+  - nginx -t && systemctl reload nginx
+  - ufw default deny incoming
+  - ufw default allow outgoing
+  - ufw allow 80/tcp
+  - ufw allow 443/tcp
+  - ufw allow from ${admin_cidr} to any port 22 proto tcp
+  - ufw --force enable
+  - systemctl enable --now fail2ban
+  - systemctl daemon-reload
+  - systemctl enable --now duckdns.timer
+  - systemctl restart ssh
