@@ -259,9 +259,21 @@ def migrate_local() -> None:
 
 
 # ---- the real servers -----------------------------------------------------------------------------------------
+def check_key(key: str) -> str:
+    """The private key's path: it must exist, and have no spaces (it is passed inside SSH's ProxyCommand)."""
+    if ' ' in key or not Path(key).expanduser().is_file():
+        sys.exit('The SSH key must be an existing file with no spaces in its path, e.g. C:/Users/you/.ssh/kepler_demo')
+    return str(Path(key).expanduser())
+
+
+def jump_via(key: str, edge: str) -> list[str]:
+    """Reach the backend through the edge (the jump host), with the same key for both hops."""
+    return ['-o', f'ProxyCommand=ssh -i {key} -o IdentitiesOnly=yes -W %h:%p {SSH_USER}@{edge}']
+
+
 def ssh_base(key: str) -> list[str]:
     return ['ssh', '-i', key, '-o', 'IdentitiesOnly=yes', '-o', 'StrictHostKeyChecking=accept-new',
-            '-o', 'ServerAliveInterval=30']
+            '-o', 'ServerAliveInterval=30', '-o', 'ConnectTimeout=15']
 
 
 def on_edge(key: str, edge: str, command: str) -> None:
@@ -270,7 +282,7 @@ def on_edge(key: str, edge: str, command: str) -> None:
 
 
 def on_backend(key: str, edge: str, backend: str, command: str) -> None:
-    jump = ['-o', f'ProxyCommand=ssh -i {key} -o IdentitiesOnly=yes -W %h:%p {SSH_USER}@{edge}']
+    jump = jump_via(key, edge)
     if subprocess.run([*ssh_base(key), *jump, f'{SSH_USER}@{backend}', command], check=False).returncode:
         sys.exit(f'Failed on the backend server: {command.split()[0]} ...')
 
@@ -279,12 +291,19 @@ def copy_to(key: str, edge: str, src: Path, dest: str, backend: str | None = Non
     """Copy a folder's contents to a server (through the edge for the backend), as a tar stream over SSH."""
     tar = subprocess.Popen(['tar', '-C', str(src), '-cf', '-', '.'], stdout=subprocess.PIPE)
     target = [f'{SSH_USER}@{backend or edge}']
-    jump = (['-o', f'ProxyCommand=ssh -i {key} -o IdentitiesOnly=yes -W %h:%p {SSH_USER}@{edge}'] if backend else [])
-    done = subprocess.run([*ssh_base(key), *jump, *target,
-                           f'sudo mkdir -p {dest} && sudo tar -C {dest} -xf - && sudo chown -R root:root {dest}'],
-                          stdin=tar.stdout, check=False)
-    tar.wait()
-    if done.returncode or tar.returncode:
+    jump = (jump_via(key, edge) if backend else [])
+    ssh = subprocess.Popen([*ssh_base(key), *jump, *target,
+                            f'sudo mkdir -p {dest} && sudo tar -C {dest} -xf - && sudo chown -R root:root {dest}'],
+                           stdin=tar.stdout)
+    assert tar.stdout is not None
+    tar.stdout.close()   # only ssh holds the pipe now: if ssh fails early, tar stops instead of waiting forever
+    ssh.wait()
+    try:
+        tar.wait(timeout=60)
+    except subprocess.TimeoutExpired:
+        tar.kill()
+        sys.exit(f'Copying {src.name} failed: tar did not finish.')
+    if ssh.returncode or tar.returncode:
         sys.exit(f'Copying {src.name} failed.')
 
 
@@ -292,7 +311,7 @@ def put_file(key: str, edge: str, text: str, dest: str) -> None:
     """Write a small secret file on the edge, readable by root only, sent over SSH's stdin (never a command line)."""
     done = subprocess.run([*ssh_base(key), f'{SSH_USER}@{edge}',
                            f'sudo install -m 600 -o root -g root /dev/stdin {dest}'],
-                          input=text + '\n', text=True, check=False)
+                          input=(text + '\n').encode(), check=False)   # bytes: text mode adds \r on Windows
     if done.returncode:
         sys.exit(f'Could not write {dest} on the edge server.')
 
@@ -311,7 +330,7 @@ def wait_dns(host: str, ip: str, seconds: int = 300) -> None:
 
 
 def deploy(host: str, edge: str, backend: str, key: str, email: str) -> None:
-    host, edge, backend = check_host(host), check_ip(edge), check_ip(backend)
+    host, edge, backend, key = check_host(host), check_ip(edge), check_ip(backend), check_key(key)
     if not re.fullmatch(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', email):
         sys.exit("Not an email address (Let's Encrypt sends certificate expiry notices there).")
     token_file = ROOT / '.secrets' / 'duckdns.token'
@@ -344,11 +363,11 @@ def deploy(host: str, edge: str, backend: str, key: str, email: str) -> None:
 
 
 def backup(edge: str, backend: str, key: str) -> None:
-    edge, backend = check_ip(edge), check_ip(backend)
+    edge, backend, key = check_ip(edge), check_ip(backend), check_key(key)
     folder = ROOT / '.secrets' / 'db-backups'
     folder.mkdir(parents=True, exist_ok=True)
     out = folder / f'kepler-demo-{dt.datetime.now():%Y%m%d-%H%M%S}.sql'
-    jump = ['-o', f'ProxyCommand=ssh -i {key} -o IdentitiesOnly=yes -W %h:%p {SSH_USER}@{edge}']
+    jump = jump_via(key, edge)
     cmd = (f'cd {REMOTE}/backend && sudo docker compose exec -T db pg_dump -U postgres -h localhost '
            '--data-only --schema=public --schema=auth --exclude-table=auth.sessions '
            '--exclude-table=auth.refresh_tokens --exclude-table=auth.audit_log_entries postgres')
@@ -361,10 +380,10 @@ def backup(edge: str, backend: str, key: str) -> None:
 
 
 def tunnel(edge: str, backend: str, key: str) -> None:
-    edge, backend = check_ip(edge), check_ip(backend)
+    edge, backend, key = check_ip(edge), check_ip(backend), check_key(key)
     print('Opening the demo inbox at http://127.0.0.1:8025 (Ctrl+C closes the tunnel) ...')
-    subprocess.run([*ssh_base(key), '-N', '-J', f'{SSH_USER}@{edge}', '-L', '8025:127.0.0.1:8025',
-                    f'{SSH_USER}@{backend}'], check=False)
+    jump = jump_via(key, edge)
+    subprocess.run([*ssh_base(key), *jump, '-N', '-L', '8025:127.0.0.1:8025', f'{SSH_USER}@{backend}'], check=False)
 
 
 def main() -> None:
