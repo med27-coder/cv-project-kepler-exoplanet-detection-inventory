@@ -625,3 +625,8 @@ dialog#star-detail::backdrop { background: rgba(3, 5, 14, 0.7); }
 #gallery .sky-modes button { min-height: 48px; min-width: 120px; font: 9px var(--pixel); }
 .sky-modes button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 #star-detail .star-legend { font: 9px var(--pixel); color: #9fd0ff; }
+
+/* The observatory's notes on a world card (30b-knowledge.js) */
+.kb-world { margin: 6px 0; border-left: 2px solid var(--accent); padding-left: 10px; }
+.kb-world summary { cursor: pointer; font-weight: bold; }
+.kb-world p { margin: 6px 0; }

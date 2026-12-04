@@ -1,7 +1,9 @@
 # Observatory depth: from a planet database to an observatory
 
-*Plan, 4 December 2026, from two advisor notes the owner passed on. Nothing here is built yet. Decisions for the
-owner are at the end.*
+*Plan, 4 December 2026, from two advisor notes the owner passed on. Decisions for the owner are at the end.*
+
+**Status:** OD-001 built on this branch (`plan/observatory-depth`, not merged, not released): the card's
+THE OBSERVATORY'S NOTES. The rest is plan.
 
 ## The question
 

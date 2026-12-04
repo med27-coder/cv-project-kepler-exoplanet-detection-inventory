@@ -184,6 +184,7 @@ function showSystem(s, detail) {
     ${origin}${subdwarf}${timing}
     ${planetTable(detail)}
     ${caseFiles(detail, s[COL.name])}
+    <div class="kb-slot"></div>
     <p class="note">~ mass estimated from size · green band = habitable zone (approx.) · bottom strip = the
       star's brightness as Kepler sees it: it dips when a planet crosses in front (dips exaggerated) ·
       planet looks are a guess from size and temperature · Kepler ID ${esc(detail.kepid)}</p>`;
@@ -195,6 +196,7 @@ function showSystem(s, detail) {
     Object.assign(sview, { zoom, panX, panY });
     layout();
   });
+  fillKnowledge(s, detail);   // the observatory's notes (30b-knowledge.js)
   setScene(buildScene(detail));
 }
 
@@ -213,10 +215,12 @@ function showUnconfirmed(s, detail) {
     </div></div>
     ${planetTable(detail)}
     ${caseFiles(detail, s[COL.name])}
+    <div class="kb-slot"></div>
     <p class="note">Candidates are signals that look like transits but haven't been confirmed or ruled out ·
       Kepler ID ${esc(detail.kepid)}</p>`;
   wireSkyThumbs();
   wireCalls(info);
+  fillKnowledge(s, detail);
   const scene = buildScene(detail);
   scene.ghost = true;
   setScene(scene);

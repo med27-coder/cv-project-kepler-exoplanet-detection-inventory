@@ -1236,3 +1236,21 @@ def test_night_sky(browser, site, tmp_path):
     assert re.search(r'PROGRESS · 0 / [\d,]+', dialog.inner_text())
     page.click('#star-detail-close')
     assert not errors, errors
+
+
+def test_world_card_shows_the_observatorys_notes(browser, site):
+    """OD-001: a world card shows why it matters, both models' notes, their debate and similar worlds, with sources."""
+    errors = []
+    page = browser.new_page()
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.route('**/alasky.cds.unistra.fr/**', blank_image)
+    page.goto(site + '#KOI-64')                                     # Star Gazer and Colossus disagree on it
+    page.wait_for_selector('.kb-world')
+    notes = page.locator('.kb-slot').inner_text()
+    assert 'A DEBATE' in notes and 'NASA has not ruled yet' in notes and 'Not yet reviewed by a person' in notes
+    page.goto(site + '#Kepler-442')
+    page.wait_for_function("() => document.querySelector('.kb-slot')?.textContent.includes('EARTH ANALOG')")
+    page.locator('.kb-slot button[data-world]').first.click()      # a similar world opens its own system
+    page.wait_for_function("() => document.querySelector('#sys-title')?.textContent !== 'KEPLER-442'")
+    assert not errors, errors
+
