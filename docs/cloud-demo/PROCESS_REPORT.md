@@ -126,3 +126,33 @@ budget alarm emails the owner at 50% of $15. `terraform destroy` at the end remo
 1. Create the AWS account (free plan, MFA) and the DuckDNS subdomain, and put the token in `.secrets\duckdns.token`.
 2. Follow [DEPLOY_GUIDE.md](DEPLOY_GUIDE.md), sections 1 to 6 (about 45 minutes).
 3. Review the branch. Nothing has been pushed: the commits are local on `cloud-prototype`.
+
+## Later the same day: operations and demo-day readiness
+
+After a review of the deployment risks, four commands were added to `demo_deploy.py`, each working on the rehearsal
+(`--rehearsal`) or on AWS:
+
+- **`drill`**: the disaster-recovery drill. It backs up, erases every account, restores, and compares every table
+  by row count and a hash of its content with the state before. A live test wraps it: it creates a real account
+  through the edge, saves progress, runs the drill, then signs in again with the same password and reads the same
+  progress back. It passed on its first run, in about a second.
+- **`restore`**: loads a backup, after saving the current state first.
+- **`audit`**: Auth's own record of sign-ups, verifications, sign-ins, sign-outs and password resets, plus the
+  owner's actions. Accounts appear as short hashes, never as emails.
+- **`preflight`**: the demo-day check, covering Terraform drift, DNS, HTTPS, certificate life, the door and the wall.
+
+Found on the way:
+
+- The first backup command had never run against the rehearsal, and its dump would not have loaded into a fresh
+  database. It included Auth's own migrations table and the catalog, which a fresh database rebuilds. Fixed, and
+  proven by the drill.
+- Auth's audit log keeps each event's email address, and those entries outlive a deleted account. This is now listed
+  as a known limit in SECURITY.md. Changing it is a decision for the owner.
+- Auth records no client address behind the edge, because it reads a different header from the one the edge sets.
+  `audit` therefore does not show addresses.
+- The pre-commit hook failed once with a Windows process error (WinError 31). The retry passed, and the hook was
+  never skipped.
+
+The deployment guide gained a class checklist, a teardown checklist and a risks and fallbacks table. The fallbacks
+include two MFA devices, a hosts-file override if DuckDNS fails (the certificate stays valid) and the Let's Encrypt
+weekly limit, with the local rehearsal as Plan C.
