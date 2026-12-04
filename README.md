@@ -42,10 +42,11 @@
 2. [Results across versions](#results-across-versions): metrics, ablation, cross-validation, explainability, candidates
 3. [The Kepler Star Map](#the-kepler-star-map): the pixel-art site and its game
 4. [The next mission](#the-next-mission-from-a-classifier-to-a-living-observatory): knowledge about every world, with its sources
-5. [Technical details](#technical-approach): approach, dataset, model architecture, data sources
-6. [How to run](#how-to-run-vs-code), [repository structure](#repository-structure)
-7. [Security](#security), [licence and terms of use](#licence-and-terms-of-use)
-8. [Course record](#course-record): plan vs. implementation, weekly log, risks, AI usage
+5. [The cloud demo](#the-cloud-demo-aws-one-week): the site with player accounts in a private AWS network
+6. [Technical details](#technical-approach): approach, dataset, model architecture, data sources
+7. [How to run](#how-to-run-vs-code), [repository structure](#repository-structure)
+8. [Security](#security), [licence and terms of use](#licence-and-terms-of-use)
+9. [Course record](#course-record): plan vs. implementation, weekly log, risks, AI usage
 
 
 ---
@@ -226,7 +227,8 @@ dwarf planets), comets and asteroids cross the map to be caught, and a lost astr
 outfits. Your achievements grow **your star** in the page header, from stardust to a black hole for the final
 mission (open every system on the map, its progress shown from day one). Visitors can **make their own predictions** on candidates (planet or
 not?), scored when NASA rules, and there's a **daily mystery star**. Progress stays in your own browser (no
-accounts, no tracking) and can be backed up to a file. A first-visit tour shows the way around, and the antenna
+tracking) and can be backed up to a file; on this branch, an optional account with a verified email keeps it in
+sync across devices and stores predictions with the server's clock (see [the cloud demo](#the-cloud-demo-aws-one-week)). A first-visit tour shows the way around, and the antenna
 on the page's edge holds a note from the maker and every update, version by version
 ([CHANGELOG.md](CHANGELOG.md)); each release is tagged on GitHub.
 
@@ -294,6 +296,34 @@ person; nothing is invented.**
   data grows.
 
 Details: [docs/plans/KNOWLEDGE_FOUNDATIONS.md](docs/plans/KNOWLEDGE_FOUNDATIONS.md) and [knowledge/README.md](knowledge/README.md).
+
+---
+
+## The cloud demo (AWS, one week)
+
+For a one-week class demonstration, the star map runs with player accounts on AWS, built as code
+([docs/cloud-demo/](docs/cloud-demo/README.md)):
+
+<p align="center"><img src="docs/cloud-demo/network.png" width="860" alt="The demo's network: the internet reaches only the edge server in the public subnet; the backend with the database sits in a private subnet with no public address"></p>
+
+- **A VPC of its own** (Terraform, `deploy/aws/terraform/`): a public subnet with one edge server, a private subnet
+  whose backend has no public address and, once set up, no route to the internet at all.
+- **Firewalls at three layers:** security groups (the backend accepts only the edge's group), network ACLs per
+  subnet, and `ufw` on each server; VPC flow logs record every accepted and refused connection.
+- **One narrow door:** the edge's nginx serves the site over HTTPS (Let's Encrypt, on a DuckDNS name) and passes
+  on only the 12 account calls the page makes, with rate limits; everything else is refused.
+- **The database stays in our network:** a self-hosted subset of Supabase (Postgres, Auth, PostgREST, a demo
+  inbox for the verification emails), with the project's row-level security unchanged.
+- **Checked, not claimed:** the 91 database security tests pass on the self-hosted backend; 24 live checks
+  (including a whole account in a real browser and a disaster-recovery drill) pass against a full rehearsal in
+  Docker; an independent scanner (Trivy) finds nothing in the running configuration.
+- **Operated like a service:** backups, a restore and a recovery drill that proves every table comes back
+  identical, an audit trail of sign-ups and sign-ins that never shows an email, and a demo-day preflight check.
+
+Why it matters for the research, not only the site: a prediction kept in a browser can be edited, while one
+stored with the server's own clock is evidence ([RESEARCH_CONTRIBUTION.md](docs/cloud-demo/RESEARCH_CONTRIBUTION.md),
+[WHY_STAR_GAZER_EXISTS.md](docs/cloud-demo/WHY_STAR_GAZER_EXISTS.md)). Security design and accepted risks:
+[SECURITY.md](docs/cloud-demo/SECURITY.md); step by step: [DEPLOY_GUIDE.md](docs/cloud-demo/DEPLOY_GUIDE.md).
 
 ---
 
@@ -495,6 +525,7 @@ cv-project-kepler-exoplanet-detection-inventory/
 │   ├── Exoplanet_Detection_V2.ipynb            ← V2 notebook (VS Code)
 │   └── archive_colab/                          ← Original Colab notebooks (V1, V1.5, V2 draft, exploration), unchanged
 ├── knowledge/                    ← What the map knows about each world: schemas, sources, reviewed records, generated comparisons, journal
+├── deploy/aws/                   ← The cloud demo: Terraform network and firewalls, the backend, the edge
 ├── web/                          ← Pixel star map (static site, deployed by .github/workflows/pages.yml)
 ├── pixel-art/                    ← The map's sprites enlarged (solar-system/, spacecraft/, icons/), concept art (emblems/, concepts/), official reference photos (references/)
 ├── tests/                        ← pytest suite (run on every push by .github/workflows/tests.yml)

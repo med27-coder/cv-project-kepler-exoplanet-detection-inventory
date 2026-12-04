@@ -19,6 +19,8 @@ Windows, Python venv at `.venv` (use `.venv/Scripts/python`, not `python`). The 
 .venv\Scripts\streamlit run app.py                                  # the Star Gazer demo (Streamlit; tests use its AppTest)
 .venv\Scripts\python scripts\pipeline\run_pipeline.py --list         # V3 ML pipeline steps (--from <step> resumes)
 npx supabase@2.122.1 start | test db | db reset | stop             # player accounts, local only (needs Docker Desktop running)
+.venv\Scripts\python scripts\accounts\demo_deploy.py rehearse up|test|down   # the AWS class demo, rehearsed in Docker (docs/cloud-demo/)
+.venv\Scripts\python scripts\accounts\demo_deploy.py drill|audit|backup --rehearsal   # recovery drill, audit trail, backup (or --edge/--key on AWS)
 ```
 
 Player accounts (`docs/plans/ACCOUNTS_AND_ACCESS.md`): `supabase/migrations/` is the database (tables, row-level

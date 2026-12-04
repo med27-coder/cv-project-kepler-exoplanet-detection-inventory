@@ -24,6 +24,17 @@
 | [THREAT_MODEL.md](star-map/THREAT_MODEL.md) | The player accounts: what could go wrong, what stops it, the main flows as diagrams, and the go-online checklist |
 | [STARMAP_PLAN.md](star-map/STARMAP_PLAN.md) | The star map's roadmap, phase by phase |
 
+## The cloud demo ([cloud-demo/](cloud-demo/README.md))
+
+| Document | Read it for |
+|---|---|
+| [ARCHITECTURE.md](cloud-demo/ARCHITECTURE.md) | What runs where on AWS, a request followed end to end, why this design, the cost |
+| [SECURITY.md](cloud-demo/SECURITY.md) | Data levels, security boundaries, every firewall rule, hardening, the evidence and the accepted risks |
+| [DEPLOY_GUIDE.md](cloud-demo/DEPLOY_GUIDE.md) | From nothing to live and back: accounts, Terraform, deploy, checks, the class checklist, teardown, fallbacks |
+| [RESEARCH_CONTRIBUTION.md](cloud-demo/RESEARCH_CONTRIBUTION.md) | What Star Gazer adds to NASA's work, with the numbers and what is not claimed |
+| [WHY_STAR_GAZER_EXISTS.md](cloud-demo/WHY_STAR_GAZER_EXISTS.md) | The short academic case for the project |
+| [PROCESS_REPORT.md](cloud-demo/PROCESS_REPORT.md) | How the demo was built: what worked, what held it back, the workarounds |
+
 ## Planning and everything else
 
 | Document | Read it for |
