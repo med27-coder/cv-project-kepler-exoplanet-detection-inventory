@@ -254,3 +254,43 @@ def test_live_a_whole_account_in_a_real_browser(demo_browser, tmp_path):
     page.wait_for_function("() => document.querySelector('.cloud-msg').textContent.includes('account is deleted')")
     ctx.close()
     assert not errors, errors
+
+
+def api_sign_in(email: str, password: str, anon: str) -> str:
+    res, data = request('/auth/v1/token?grant_type=password', 'POST', {'email': email, 'password': password},
+                        {'apikey': anon})
+    assert res.status == 200, (res.status, data[:200])
+    return json.loads(data)['access_token']
+
+
+@live
+@pytest.mark.skipif(ADDR not in ('127.0.0.1', 'localhost'), reason='the drill erases the database: rehearsal only')
+def test_live_disaster_recovery_drill_brings_back_every_account():
+    """Back up, erase everything, restore (demo_deploy.py drill), then the same explorer signs in again with the
+    same password and finds the same progress: the backup really is a backup."""
+    import subprocess
+    anon = demo_deploy.load_secrets()['anon_key']
+    tag = secrets.token_hex(3).lower()
+    email, password = f'drill.{tag}@example.com', 'a long enough passphrase 5'
+    res, data = request(f'/auth/v1/signup?redirect_to=https://{HOST}/', 'POST',
+                        {'email': email, 'password': password,
+                         'data': {'explorer_name': f'DRILL-{tag.upper()}', 'terms_version': '1.2'}}, {'apikey': anon})
+    assert res.status == 200, (res.status, data[:200])
+    link = link_in_mail(email, 'signup')
+    res, _ = request(link.removeprefix(f'https://{HOST}'))                     # the email's link, through the edge
+    assert res.status in (302, 303), res.status
+    token = api_sign_in(email, password, anon)
+    auth = {'apikey': anon, 'Authorization': f'Bearer {token}'}
+    saved = {'ach': {'first-light': '2026-12-01'}, 'motto': 'Every star has a story.'}
+    res, data = request('/rest/v1/rpc/save_progress', 'POST', {'payload': saved}, auth)
+    assert res.status == 200, (res.status, data[:200])
+    drill = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'accounts' / 'demo_deploy.py'), 'drill',
+                            '--rehearsal'], capture_output=True, text=True, check=False)
+    assert drill.returncode == 0 and '4/4 PASS' in drill.stdout, drill.stdout + drill.stderr
+    auth['Authorization'] = f'Bearer {api_sign_in(email, password, anon)}'   # the restored password hash works
+    res, data = request('/rest/v1/rpc/load_progress', 'POST', {}, auth)
+    assert res.status == 200, (res.status, data[:200])
+    back = json.loads(data)
+    assert back['ach'] == saved['ach'] and back['motto'] == saved['motto'], back
+    res, _ = request('/rest/v1/rpc/delete_my_account', 'POST', {}, auth)      # and leave nothing behind
+    assert res.status in (200, 204)

@@ -74,6 +74,9 @@ address; the backend allows 22 and 8000 from the public subnet only.
 |---|---|
 | The project's database security tests (pgTAP), run against the **self-hosted** backend | 91 of 91 pass |
 | Live checks against the rehearsal (`tests/test_cloud_demo.py`): HTTPS and headers, HTTP redirect, 9 paths outside the allowlist refused, account calls without a token refused, backend ports closed from outside, a whole account in a real browser (sign up, verify through the demo inbox, sync, download, delete) | 23 pass, 1 skipped (SSH, which the rehearsal does not have) |
+| Disaster-recovery drill (`demo_deploy.py drill`, and a live test around it): an account with progress, backed up, every account erased, restored; every table compared by row count and a hash of its content; then the same explorer signs in with the same password and loads the same progress | pass; recovery in about a second at demo size |
+| Audit trail (`demo_deploy.py audit`): Auth's own record of sign-ups, verifications, sign-ins, sign-outs and password resets, and the owner's actions | every step of the drill test appears in it; accounts shown as short hashes, never emails |
+| Demo-day check (`demo_deploy.py preflight`): Terraform drift, DNS, HTTPS and certificate life, the accounts behind the edge, the admin API refused, the redirect | passes on the rehearsal |
 | Static checks in CI: the allowlist equals the paths the page calls; no backend port published; SSH never open to the internet; the backend has no public IP; IMDSv2 and disk encryption on every server; generated keys are what they claim | 6 pass |
 | `terraform validate` | valid |
 | Trivy (independent infrastructure scanner), running state (NAT off) | **0 findings** |
@@ -108,6 +111,14 @@ Stated plainly, because a security design is only as honest as its list of what 
   updated and applied. AWS Systems Manager Session Manager would remove port 22 entirely; it needs an IAM role and
   VPC endpoints, more than a week-long demo needs.
 - **Flow logs are evidence, not alerts.** Nobody is paged; they are read afterwards.
+- **Auth's own audit log keeps email addresses.** Supabase Auth writes each event's email into its table
+  `auth.audit_log_entries`, and those rows stay after an account is deleted (deletion through DELETE MY ACCOUNT
+  happens in our database function, so Auth does not log it either). It is Auth's table, not ours: it is never
+  backed up or exported, and `audit` prints a hash instead of the address. For the demo it disappears with
+  `terraform destroy`; a production system should clear a deleted account's entries (a change to the deletion
+  function, for the owner to decide).
+- **Backups and restores sign everyone out.** Sessions and refresh tokens are deliberately not backed up, so a
+  restore ends every session; players sign in again with their unchanged passwords.
 
 ## 7. When the week ends
 

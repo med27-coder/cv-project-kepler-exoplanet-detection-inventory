@@ -5,8 +5,13 @@
     .venv\\Scripts\\python scripts\\accounts\\demo_deploy.py render --host NAME.duckdns.org --backend 10.20.2.10
     .venv\\Scripts\\python scripts\\accounts\\demo_deploy.py deploy --host NAME.duckdns.org --edge EDGE_IP \\
             --backend 10.20.2.10 --key PATH_TO_SSH_KEY [--email ADDRESS_FOR_LETS_ENCRYPT]
-    .venv\\Scripts\\python scripts\\accounts\\demo_deploy.py backup --edge EDGE_IP --backend 10.20.2.10 --key PATH
     .venv\\Scripts\\python scripts\\accounts\\demo_deploy.py tunnel --edge EDGE_IP --backend 10.20.2.10 --key PATH
+    .venv\\Scripts\\python scripts\\accounts\\demo_deploy.py preflight --host NAME.duckdns.org --edge EDGE_IP  # demo day
+Operations, on AWS (--edge EDGE_IP --key PATH) or on the rehearsal (--rehearsal):
+    backup                      every account and its progress, to .secrets/db-backups/
+    restore FILE --yes          replace the accounts with a backup (a backup of the current state is made first)
+    drill [--yes]               disaster-recovery drill: back up, erase, restore, prove every table identical
+    audit [--hours 24]          who signed up, verified, signed in or out, reset a password (never prints emails)
 
 Secrets (the database password, the JWT secret, the anon and service keys) are generated here, kept in
 .secrets/demo/ (git-ignored) and never printed. Only the public anon key reaches the page (build/demo/site/cloud.js);
@@ -27,10 +32,14 @@ import base64
 import datetime as dt
 import hashlib
 import hmac
+import http.client
 import json
 import re
 import secrets
+import shlex
 import shutil
+import socket
+import ssl
 import subprocess
 import sys
 import time
@@ -40,6 +49,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cloud_config import key_is_public, with_meta
+from manage import NOT_BACKED_UP
 
 ROOT = Path(__file__).resolve().parents[2]
 DEPLOY = ROOT / 'deploy' / 'aws'
@@ -362,21 +372,247 @@ def deploy(host: str, edge: str, backend: str, key: str, email: str) -> None:
     print(f'Deployed: https://{host}/  (check it with: pytest tests/test_cloud_demo.py, KEPLER_DEMO_HOST={host})')
 
 
-def backup(edge: str, backend: str, key: str) -> None:
-    edge, backend, key = check_ip(edge), check_ip(backend), check_key(key)
+# ---- operations: backup, restore, the restore drill, the audit trail, the demo-day check -----------------------
+# A target is where the database runs: None for the rehearsal on this PC, or (key, edge, backend) on AWS.
+Target = tuple[str, str, str] | None
+REHEARSAL_DB = 'kepler-rehearsal-db-1'
+NOT_DUMPED = [*NOT_BACKED_UP, 'auth.schema_migrations']   # Auth and the migrations rebuild these themselves
+COPY_TABLE = re.compile(rb'^COPY ([a-z_]+\.[a-z_]+) ', re.MULTILINE)
+DRILL_TABLES = ['auth.users', 'auth.identities', 'public.profiles', 'public.preferences', 'public.progress',
+                'public.finds', 'public.predictions', 'public.rulings', 'public.audit_log', 'public.limits']
+EVENTS = {   # Auth's audit actions, in plain words
+    'user_confirmation_requested': 'sign-up: verification email sent',
+    'user_signedup': 'email verified: account active',
+    'user_repeated_signup': 'sign-up again with an existing email',
+    'login': 'signed in',
+    'logout': 'signed out',
+    'token_refreshed': 'session refreshed',
+    'token_revoked': 'session ended',
+    'user_recovery_requested': 'password reset requested',
+    'user_updated_password': 'password changed',
+    'user_modified': 'account details changed',
+    'user_deleted': 'account deleted (admin)',
+}
+
+
+def target_of(a: argparse.Namespace) -> Target:
+    if a.rehearsal:
+        return None
+    if not (a.edge and a.key and a.backend):
+        sys.exit('Give --rehearsal, or --edge, --backend and --key for the servers on AWS.')
+    return check_key(a.key), check_ip(a.edge), check_ip(a.backend)
+
+
+def in_db(target: Target, args: list[str]) -> list[str]:
+    """A command inside the database container, as Postgres's superuser over the container's own socket."""
+    if target is None:
+        return ['docker', 'exec', '-i', REHEARSAL_DB, *args]
+    key, edge, backend = target
+    return [*ssh_base(key), *jump_via(key, edge), f'{SSH_USER}@{backend}',
+            f'cd {REMOTE}/backend && sudo docker compose exec -T db {shlex.join(args)}']
+
+
+def psql_args(*extra: str) -> list[str]:
+    return ['psql', '-U', 'supabase_admin', '-d', 'postgres', '-q', '-v', 'ON_ERROR_STOP=1', *extra]
+
+
+def sql(target: Target, query: str) -> list[list[str]]:
+    out = subprocess.run(in_db(target, psql_args('-tA', '-F', '\t', '-c', query)), capture_output=True, check=False)
+    if out.returncode:
+        sys.exit(f'The database query failed: {out.stderr.decode(errors="replace").strip()[-300:]}')
+    return [line.split('\t') for line in out.stdout.decode().splitlines() if line]
+
+
+def dump(target: Target) -> bytes:
+    """Every account and its progress (public and auth data); never sessions, tokens, Auth's logs or the catalog."""
+    args = ['pg_dump', '-U', 'supabase_admin', '-d', 'postgres', '--data-only', '--schema=public', '--schema=auth',
+            *[f'--exclude-table={t}' for t in NOT_DUMPED]]
+    out = subprocess.run(in_db(target, args), capture_output=True, check=False)
+    if out.returncode or b'COPY public.profiles ' not in out.stdout:
+        sys.exit(f'The backup failed: {out.stderr.decode(errors="replace").strip()[-300:]}')
+    return out.stdout
+
+
+def backup(target: Target, label: str = '') -> Path:
     folder = ROOT / '.secrets' / 'db-backups'
     folder.mkdir(parents=True, exist_ok=True)
-    out = folder / f'kepler-demo-{dt.datetime.now():%Y%m%d-%H%M%S}.sql'
-    jump = jump_via(key, edge)
-    cmd = (f'cd {REMOTE}/backend && sudo docker compose exec -T db pg_dump -U postgres -h localhost '
-           '--data-only --schema=public --schema=auth --exclude-table=auth.sessions '
-           '--exclude-table=auth.refresh_tokens --exclude-table=auth.audit_log_entries postgres')
-    with out.open('wb') as fh:
-        done = subprocess.run([*ssh_base(key), *jump, f'{SSH_USER}@{backend}', cmd], stdout=fh, check=False)
-    if done.returncode:
-        out.unlink(missing_ok=True)
-        sys.exit('The backup failed.')
-    print(f'Backup: {out.relative_to(ROOT)} ({out.stat().st_size} bytes)')
+    where = 'rehearsal' if target is None else 'demo'
+    out = folder / f'kepler-{where}-{dt.datetime.now():%Y%m%d-%H%M%S}{"-" + label if label else ""}.sql'
+    out.write_bytes(dump(target))
+    accounts = sql(target, 'select count(*) from auth.users')[0][0]
+    print(f'Backup: {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB, {accounts} accounts)')
+    return out
+
+
+def load(target: Target, data: bytes) -> None:
+    """Replace the backed-up tables' rows with the backup's, in one transaction (all or nothing).
+    session_replication_role = replica switches the tables' checks off while loading, as a backup must."""
+    tables = sorted({t.decode() for t in COPY_TABLE.findall(data)})
+    script = (b'SET session_replication_role = replica;\n'
+              + f'TRUNCATE {", ".join(tables)} CASCADE;\n'.encode() + data)
+    out = subprocess.run(in_db(target, psql_args('--single-transaction', '-f', '-')), input=script,
+                         capture_output=True, check=False)
+    if out.returncode:
+        sys.exit(f'Restore failed, nothing changed: {out.stderr.decode(errors="replace").strip()[-400:]}')
+
+
+def restore(target: Target, path: Path, yes: bool) -> None:
+    data = path.read_bytes() if path.is_file() else b''
+    if b'COPY public.profiles ' not in data:
+        sys.exit(f'{path} is not a backup made by demo_deploy.py.')
+    if not yes:
+        sys.exit('restore replaces every account and all progress with the backup. Run it again with --yes.')
+    safety = backup(target, 'before-restore')
+    load(target, data)
+    print(f'Restored {path.name}. Everyone signs in again. The state before it: {safety.relative_to(ROOT)}')
+
+
+def fingerprint(target: Target) -> dict[str, tuple[int, str]]:
+    """Each table's row count and a hash of all its rows, to prove a restore brought back exactly what was there."""
+    parts = [f"select '{t}', count(*), md5(coalesce(string_agg(x::text, ',' order by x::text), '')) from {t} x"
+             for t in DRILL_TABLES]
+    return {t: (int(n), h) for t, n, h in sql(target, ' union all '.join(parts))}
+
+
+def drill(target: Target, yes: bool) -> None:
+    """The disaster-recovery drill: back up, lose everything, restore, and prove nothing changed."""
+    if target is not None and not yes:
+        sys.exit('The drill erases the live accounts and restores them from a fresh backup. On AWS, run it only '
+                 'before real players arrive, with --yes.')
+    before = fingerprint(target)
+    if not before['auth.users'][0]:
+        sys.exit('No accounts to protect yet: sign up once (or run the live tests) before the drill.')
+    print(f"1/4 now: {before['auth.users'][0]} accounts, {before['public.finds'][0]} finds, "
+          f"{before['public.predictions'][0]} predictions")
+    path = backup(target, 'drill')
+    data = path.read_bytes()
+    tables = sorted({t.decode() for t in COPY_TABLE.findall(data)})
+    print('2/4 the disaster: every account and all progress erased')
+    sql(target, f'truncate {", ".join(tables)} cascade')
+    lost = fingerprint(target)
+    if lost['auth.users'][0] or lost['public.profiles'][0]:
+        sys.exit('The erase did not take; drill stopped.')
+    start = time.monotonic()
+    print(f'3/4 recovery: restore {path.name}')
+    load(target, data)
+    took = time.monotonic() - start
+    after = fingerprint(target)
+    changed = [t for t in DRILL_TABLES if after[t] != before[t]]
+    if changed:
+        sys.exit(f'4/4 FAIL: these tables differ after the restore: {", ".join(changed)}')
+    print(f'4/4 PASS: all {len(DRILL_TABLES)} tables identical to before (row counts and content hashes); '
+          f'recovered in {took:.1f} s. Sessions were not restored: everyone signs in again.')
+
+
+def audit(target: Target, hours: int) -> None:
+    """Who did what, and when: Auth's own audit trail and the owner's actions. Never prints an email address."""
+    rows = sql(target, "select to_char(created_at at time zone 'UTC', 'YYYY-MM-DD HH24:MI:SS'), "
+                       "payload->>'action', left(md5(coalesce(payload->>'actor_id', '')), 8) "
+                       'from auth.audit_log_entries '
+                       f"where created_at > now() - make_interval(hours => {int(hours)}) "
+                       'order by created_at desc limit 200')
+    owner = sql(target, "select to_char(at at time zone 'UTC', 'YYYY-MM-DD HH24:MI:SS'), action, "
+                        "coalesce(target, '-'), result from public.audit_log "
+                        f'where at > now() - make_interval(hours => {int(hours)}) order by at desc limit 50')
+    print(f'Account events, last {hours} h (UTC; "account" is a short hash of the account id, never the email):')
+    print(f'  {"time":19}  {"event":38}  account')
+    for when, action, who in rows:
+        print(f'  {when:19}  {EVENTS.get(action, action):38}  {who}')
+    counts: dict[str, int] = {}
+    for _, action, _ in rows:
+        counts[action] = counts.get(action, 0) + 1
+    print('  totals: ' + (', '.join(f'{EVENTS.get(a, a)} {n}' for a, n in sorted(counts.items())) or 'none'))
+    print('Owner actions (roles, clean-ups):')
+    for when, action, tgt, result in owner or [['-', 'none', '-', '-']]:
+        print(f'  {when:19}  {action:24}  {tgt:20}  {result}')
+
+
+class Pinned(http.client.HTTPSConnection):
+    """HTTPS to an address of our choosing, while the certificate is checked against the real name."""
+    def __init__(self, host: str, addr: str, context: ssl.SSLContext) -> None:
+        super().__init__(host, 443, context=context, timeout=10)
+        self.addr = addr
+
+    def connect(self) -> None:
+        sock = socket.create_connection((self.addr, 443), timeout=10)
+        self.sock = self._context.wrap_socket(sock, server_hostname=self.host)  # type: ignore[attr-defined]
+
+
+def preflight(host: str, edge: str, rehearsal: bool) -> None:
+    """The demo-day check: infrastructure as coded, name, certificate, the door and the wall, in one go."""
+    if rehearsal:
+        host, edge = REHEARSAL_HOST, '127.0.0.1'
+        ctx = ssl.create_default_context(cafile=str(BUILD / 'rehearsal' / 'tls' / 'fullchain.pem'))
+    else:
+        host, edge = check_host(host), check_ip(edge)
+        ctx = ssl.create_default_context()
+    results: list[tuple[bool, str, str]] = []
+
+    def get(path: str) -> tuple[int, dict[str, str], dict]:
+        conn = Pinned(host, edge, ctx)
+        conn.request('GET', path, headers={'Host': host})
+        res = conn.getresponse()
+        res.read()
+        cert = conn.sock.getpeercert() or {}  # type: ignore[union-attr]
+        conn.close()
+        return res.status, {k.lower(): v for k, v in res.getheaders()}, cert
+
+    def check(name: str, fn) -> None:  # type: ignore[no-untyped-def]
+        try:
+            ok, detail = fn()
+        except Exception as e:  # noqa: BLE001 - every failure is a result to report, not a crash
+            ok, detail = False, f'{type(e).__name__}: {e}'
+        results.append((ok, name, detail))
+
+    def terraform() -> tuple[bool, str]:
+        out = subprocess.run(['terraform', f'-chdir={DEPLOY / "terraform"}', 'plan', '-detailed-exitcode',
+                              '-input=false', '-lock=false', '-no-color'], capture_output=True, text=True,
+                             check=False)
+        if out.returncode == 0:
+            return True, 'AWS matches the code: no drift'
+        if out.returncode == 2:
+            return False, 'AWS differs from the code (a change by hand?): read `terraform plan`'
+        return False, out.stderr.strip()[-200:]
+
+    def dns() -> tuple[bool, str]:
+        got = socket.gethostbyname(host)
+        return got == edge, f'{host} -> {got}' + ('' if got == edge else f' (expected {edge})')
+
+    def page() -> tuple[bool, str]:
+        status, headers, cert = get('/')
+        days = (ssl.cert_time_to_seconds(cert['notAfter']) - time.time()) / 86400
+        hsts = 'strict-transport-security' in headers
+        return (status == 200 and days > 7 and hsts,
+                f'HTTP {status}, certificate valid {days:.0f} more days, HSTS {"on" if hsts else "MISSING"}')
+
+    def door() -> tuple[bool, str]:
+        status, _, _ = get('/auth/v1/user')
+        return status in (401, 403), f'an account call without a token: HTTP {status} (the backend answered)'
+
+    def wall() -> tuple[bool, str]:
+        status, _, _ = get('/auth/v1/admin/users')
+        return status == 404, f'Auth admin API through the edge: HTTP {status}'
+
+    def redirect() -> tuple[bool, str]:
+        conn = http.client.HTTPConnection(edge, 80, timeout=10)
+        conn.request('GET', '/', headers={'Host': host})
+        res = conn.getresponse()
+        conn.close()
+        where = res.getheader('location') or ''
+        return res.status == 301 and where.startswith('https://'), f'HTTP {res.status} -> {where}'
+
+    if not rehearsal:
+        check('infrastructure (terraform plan)', terraform)
+        check('name (DuckDNS)', dns)
+    check('site over HTTPS', page)
+    check('accounts reachable', door)
+    check('admin API refused', wall)
+    check('HTTP redirects to HTTPS', redirect)
+    for ok, name, detail in results:
+        print(f'  {"ok  " if ok else "FAIL"}  {name:34}  {detail}')
+    if not all(ok for ok, _, _ in results):
+        sys.exit('Preflight failed: see the lines marked FAIL (and "If something goes wrong" in DEPLOY_GUIDE.md).')
+    print('Preflight passed.')
 
 
 def tunnel(edge: str, backend: str, key: str) -> None:
@@ -393,7 +629,7 @@ def main() -> None:
     s.add_argument('--rotate', action='store_true')
     r = sub.add_parser('rehearse')
     r.add_argument('action', choices=['up', 'test', 'down'])
-    for name in ('render', 'deploy', 'backup', 'tunnel'):
+    for name in ('render', 'deploy', 'tunnel'):
         q = sub.add_parser(name)
         if name in ('render', 'deploy'):
             q.add_argument('--host', required=True)
@@ -403,6 +639,22 @@ def main() -> None:
         q.add_argument('--backend', required=True)
         if name == 'deploy':
             q.add_argument('--email', required=True, help="for Let's Encrypt's expiry notices only")
+    for name in ('backup', 'restore', 'drill', 'audit'):
+        q = sub.add_parser(name)
+        q.add_argument('--rehearsal', action='store_true', help='the rehearsal on this PC instead of AWS')
+        q.add_argument('--edge')
+        q.add_argument('--key')
+        q.add_argument('--backend', default='10.20.2.10')
+        if name == 'restore':
+            q.add_argument('file', type=Path)
+        if name in ('restore', 'drill'):
+            q.add_argument('--yes', action='store_true')
+        if name == 'audit':
+            q.add_argument('--hours', type=int, default=24)
+    f = sub.add_parser('preflight')
+    f.add_argument('--rehearsal', action='store_true')
+    f.add_argument('--host', default='')
+    f.add_argument('--edge', default='')
     a = p.parse_args()
     if a.cmd == 'secrets':
         make_secrets(a.rotate)
@@ -412,10 +664,18 @@ def main() -> None:
         render(a.host, a.backend)
     elif a.cmd == 'deploy':
         deploy(a.host, a.edge, a.backend, a.key, a.email)
-    elif a.cmd == 'backup':
-        backup(a.edge, a.backend, a.key)
     elif a.cmd == 'tunnel':
         tunnel(a.edge, a.backend, a.key)
+    elif a.cmd == 'backup':
+        backup(target_of(a))
+    elif a.cmd == 'restore':
+        restore(target_of(a), a.file, a.yes)
+    elif a.cmd == 'drill':
+        drill(target_of(a), a.yes)
+    elif a.cmd == 'audit':
+        audit(target_of(a), a.hours)
+    elif a.cmd == 'preflight':
+        preflight(a.host, a.edge, a.rehearsal)
 
 
 if __name__ == '__main__':
