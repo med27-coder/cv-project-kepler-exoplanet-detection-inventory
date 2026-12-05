@@ -37,9 +37,23 @@ def read_vizier_tsv(text):
     return table
 
 
+# VizieR's mirrors serve the same catalogues; the main address answered 404 on 4 December 2026, so the monthly
+# refresh tries each in turn.
+VIZIER_MIRRORS = ('https://vizier.cds.unistra.fr/', 'https://vizier.cfa.harvard.edu/')
+
+
 def fetch_gaia_stars(url):
-    with urllib.request.urlopen(url, timeout=300) as r:
-        table = read_vizier_tsv(r.read().decode('utf-8'))
+    errors = []
+    for mirror in VIZIER_MIRRORS:
+        try:
+            with urllib.request.urlopen(url.replace(VIZIER_MIRRORS[0], mirror, 1), timeout=300) as r:
+                text = r.read().decode('utf-8')
+            break
+        except OSError as e:   # HTTPError and URLError included
+            errors.append(f'{mirror}: {e}')
+    else:
+        raise SystemExit('Gaia stars: every VizieR mirror failed: ' + '; '.join(errors))
+    table = read_vizier_tsv(text)
     table = table.rename(columns={'KIC': 'kepid', 'Mass': 'gaia_smass', 'Teff': 'gaia_steff',
                                   'logg': 'gaia_slogg', '[Fe/H]': 'gaia_smet', 'Rad': 'gaia_srad',
                                   'rho': 'gaia_log_srho', 'Lum': 'gaia_log_lum', 'Age': 'gaia_age',
