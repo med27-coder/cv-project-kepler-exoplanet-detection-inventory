@@ -45,6 +45,39 @@ function knowledgeEvent([kind, date, ref, a, b, uses]) {
   return text ? `<li><b>${esc(date)}</b> · ${text()}</li>` : '';
 }
 
+// The relationship graph (OD-006): the world in the middle, its closest worlds around it, each labelled with what
+// makes it close (overall, size, orbit, warmth, mass, star), and Earth as an anchor with the Earth Similarity Index.
+// SVG built from escaped strings (no style attributes, so the strict CSP holds); nodes open their world.
+const REL_WORDS = { radius: 'size', orbit: 'orbit', temperature: 'warmth', mass: 'mass', star: 'star' };
+function knowledgeGraph(name, e) {
+  const why = new Map();
+  for (const n of e.like || []) why.set(n, ['overall']);
+  for (const [k, n] of Object.entries(e.rel || {})) why.set(n, [...(why.get(n) || []), REL_WORDS[k] || k]);
+  why.delete(name);
+  const nodes = [...why].slice(0, 10).map(([n, w]) => ({ n, w, world: true }));
+  if (!nodes.length) return '';
+  if (e.esi != null) nodes.push({ n: 'EARTH', w: [`ESI ${Number(e.esi).toFixed(2)}`], world: false });
+  const W = 360, H = 260, cx = W / 2, cy = H / 2 + 4;
+  const at = i => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / nodes.length;
+    return [Math.round(cx + 128 * Math.cos(a)), Math.round(cy + 96 * Math.sin(a))];
+  };
+  const lines = nodes.map((p, i) => {
+    const [x, y] = at(i);
+    return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" class="${p.world ? 'kb-edge' : 'kb-edge kb-earth'}"/>`;
+  }).join('');
+  const dots = nodes.map((p, i) => {
+    const [x, y] = at(i);
+    const open = p.world ? ` data-world="${esc(p.n)}" role="button" tabindex="0"` : '';
+    return `<g class="${p.world ? 'kb-node' : 'kb-node kb-earth'}" transform="translate(${x} ${y})"${open}>
+      <circle r="5"/><text y="-9">${esc(p.n)}</text><text y="17" class="kb-why">${esc(p.w.join(' · '))}</text></g>`;
+  }).join('');
+  return `<p><b>RELATED WORLDS.</b> The closest worlds by each measure; open one to go there.</p>
+    <svg class="kb-graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`${name} and its closest worlds`)}">
+      ${lines}${dots}<g class="kb-center" transform="translate(${cx} ${cy})"><circle r="8"/><text y="-13">${esc(name)}</text></g>
+    </svg>`;
+}
+
 function knowledgeDebate(d) {
   const side = ([call, score]) => `${esc(call.toUpperCase())} (${esc(fmt(Math.round(score * 100)))}%)`;
   const end = d.ruling ? `NASA ruled: ${esc(String(d.ruling).toUpperCase())}.${d.winner ? ` ${esc(d.winner)} called it.` : ''}`
@@ -65,7 +98,7 @@ function knowledgeWorld(name, e, open) {
       is written by a person from NASA pages and papers, every fact with its source.</p>` : '';
   return `<details class="kb-world"${open ? ' open' : ''}>
       <summary>${esc(name)}${e.why ? ` · ${esc(e.why[0][0].toUpperCase())}` : ''}</summary>
-      ${why}${sg}${co}${e.debate ? knowledgeDebate(e.debate) : ''}${ms}${tl}${like}${story}
+      ${why}${sg}${co}${e.debate ? knowledgeDebate(e.debate) : ''}${ms}${tl}${knowledgeGraph(name, e)}${like}${story}
       <p class="note">Computed from: ${e.src.map(knowledgeSource).join(' · ')}. Not yet reviewed by a person.</p>
     </details>`;
 }
@@ -81,7 +114,11 @@ function fillKnowledge(s, detail) {
     const first = worlds.findIndex(([, e]) => e.why);   // open the first world that has a reason to matter
     slot.innerHTML = `<h3 class="facts-title">RESEARCH DOSSIERS</h3>
       ${worlds.map(([name, e], i) => knowledgeWorld(name, e, i === Math.max(first, 0))).join('')}`;
-    slot.querySelectorAll('button[data-world]').forEach(b =>
-      b.addEventListener('click', () => lookup(b.dataset.world)));
+    slot.querySelectorAll('[data-world]').forEach(b => {   // the list's buttons and the graph's nodes
+      b.addEventListener('click', () => lookup(b.dataset.world));
+      if (b.tagName !== 'BUTTON') b.addEventListener('keydown', ev => {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); lookup(b.dataset.world); }
+      });
+    });
   }, () => {});
 }

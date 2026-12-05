@@ -25,6 +25,7 @@ CHUNK = re.compile(r'window\.STARMAP_DETAILS\((\d+),(.*)\);\s*$', re.DOTALL)
 # Star Gazer's notes shown on the card, in this order. Its 'discovery' and 'historical' notes (the status and its
 # score) repeat what the card's planet table already shows, so they stay in knowledge/ only.
 ASPECTS = ['science', 'explorer']
+RELATIONS = ('radius', 'orbit', 'temperature', 'mass', 'star')   # similar-worlds.json's measures besides 'most'
 RESOLUTIONS_SINCE = re.compile(r'"since":"([0-9-]+)"')
 
 
@@ -69,6 +70,10 @@ def entry(name: str, sig: dict, notes: dict, similar: dict, debate: dict | None)
         used.update(notes['colossus'].get('sources', []))
     if similar.get('most'):
         out['like'] = similar['most'][:5]
+        # The relationship graph (OD-006): the closest world by each measure, labelled on the graph.
+        out['rel'] = {k: similar[k][0] for k in RELATIONS if similar.get(k)}
+    if notes.get('esi') is not None:
+        out['esi'] = notes['esi']
     if debate:
         out['debate'] = {'sg': [debate['star_gazer_position']['call'], debate['star_gazer_position']['score']],
                          'co': [debate['colossus_position']['call'], debate['colossus_position']['score']],

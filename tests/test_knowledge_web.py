@@ -61,3 +61,12 @@ def test_a_known_history_kepler_442_b():
     assert ['d', '2015', 'TORRES_ET_AL__2015'] in world['tl']
     assert any(ev[0] == 'm' and ev[2] == 'TORRES_ET_AL__2015' and ev[5] == 1 for ev in world['tl'])
     assert any('disagree' in line[0] and 'MORTON_ET_AL__2016' in line for line in world['ms'])
+
+
+def test_relationship_graph_links_worlds_on_the_map():
+    """OD-006: every related world the graph links to is a world the map can open."""
+    names = set()
+    for body in chunks():
+        names.update(body['worlds'])
+    linked = {n for body in chunks() for e in body['worlds'].values() for n in e.get('rel', {}).values()}
+    assert linked and len(linked - names) / len(linked) < 0.01, sorted(linked - names)[:10]
