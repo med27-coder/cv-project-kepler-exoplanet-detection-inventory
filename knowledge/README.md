@@ -26,7 +26,7 @@ superseded or archived. Generated text may state only derived numbers, compariso
 | [sources/](sources/) | the source registry: id, name, type, link, trust level, last reviewed, status | a person |
 | `planet-knowledge/` | one reviewed record per world (`kepler-22-b.json`), facts with provenance; none written yet | a person, by pull request |
 | [templates/](templates/) | `planet.json`, the empty record (`enrich.py "<world>" --write` starts one) | a person |
-| `generated/` | `similar-worlds.json`, `significance.json`, `notes.json` (Star Gazer's notes, Colossus's reviews, the Earth Similarity Index, giant classes) for every planet and candidate on the map | `run_foundations.py` only |
+| `generated/` | `history.json` (each confirmed planet's discovery and every published solution from NASA's per-paper `ps` table, by `fetch_history.py`), `similar-worlds.json`, `significance.json`, `notes.json` (Star Gazer's notes, Colossus's reviews, the Earth Similarity Index, giant classes) for every planet and candidate on the map | `run_foundations.py` only |
 | `researcher-journal/` | the scientists' history, one file a month: NASA's rulings, each model's settled predictions (append only) | `run_foundations.py`, from real changes |
 | `debates/` | candidates where Star Gazer and Colossus disagree; NASA's ruling settles each one, once | `run_foundations.py` |
 | `revisions/` | the before and after of each change, one file a month (proposed for reviewed knowledge, applied for NASA's values), with its source and why | `knowledge_report.py --revisions`, in the monthly refresh |

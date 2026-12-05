@@ -50,6 +50,8 @@ jobs:
           if ls results/scoreboard/scores_*.csv >/dev/null 2>&1; then python scripts/pipeline/scoreboard.py check; fi
       - name: Recompute the world knowledge (similar worlds, significance, notes, journal, debates; rolls back on failure)
         run: python scripts/knowledge/run_foundations.py   # validates, rolls back and fails the job on a problem
+      - name: Each confirmed planet's research history from NASA's per-paper table (knowledge/generated/history.json)
+        run: python scripts/knowledge/fetch_history.py
       - name: Bring the knowledge to the world cards (web/data/knowledge/)
         run: python scripts/knowledge/export_knowledge_web.py
       - name: Write the knowledge report (NASA's changes, the models' record, debates, coverage) and record the revisions

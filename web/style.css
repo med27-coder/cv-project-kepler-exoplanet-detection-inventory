@@ -630,3 +630,5 @@ dialog#star-detail::backdrop { background: rgba(3, 5, 14, 0.7); }
 .kb-world { margin: 6px 0; border-left: 2px solid var(--accent); padding-left: 10px; }
 .kb-world summary { cursor: pointer; font-weight: bold; }
 .kb-world p { margin: 6px 0; }
+.kb-timeline { margin: 4px 0 8px; padding-left: 18px; }
+.kb-timeline li { margin: 2px 0; }

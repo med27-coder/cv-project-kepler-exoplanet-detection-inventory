@@ -25,23 +25,32 @@ CHUNK = re.compile(r'window\.STARMAP_DETAILS\((\d+),(.*)\);\s*$', re.DOTALL)
 # Star Gazer's notes shown on the card, in this order. Its 'discovery' and 'historical' notes (the status and its
 # score) repeat what the card's planet table already shows, so they stay in knowledge/ only.
 ASPECTS = ['science', 'explorer']
+RESOLUTIONS_SINCE = re.compile(r'"since":"([0-9-]+)"')
 
 
 def load(name: str):
     return json.loads((KNOWLEDGE / name).read_text(encoding='utf-8'))
 
 
-def chunk_of_planet() -> dict[str, int]:
-    """Every planet's (and candidate's) detail chunk, read from the generated detail files."""
-    where: dict[str, int] = {}
+def planets_by_chunk() -> list[tuple[int, dict]]:
+    """(chunk number, planet record) for every planet and candidate in the generated detail files."""
+    out = []
     for f in sorted(DETAILS.glob('*.js')):
         m = CHUNK.search(f.read_text(encoding='utf-8'))
         if not m:
             sys.exit(f'{f} is not a detail chunk.')
-        for system in json.loads(m.group(2)).values():
-            for p in system['planets']:
-                where[p['name']] = int(m.group(1))
-    return where
+        out += [(int(m.group(1)), p) for system in json.loads(m.group(2)).values() for p in system['planets']]
+    return out
+
+
+def chunk_of_planet() -> dict[str, int]:
+    """Every planet's (and candidate's) detail chunk."""
+    return {p['name']: k for k, p in planets_by_chunk()}
+
+
+def details() -> dict[str, dict]:
+    """Every planet's (and candidate's) record on the map: status, size, Star Gazer's score..."""
+    return {p['name']: p for _, p in planets_by_chunk()}
 
 
 def entry(name: str, sig: dict, notes: dict, similar: dict, debate: dict | None) -> tuple[dict, set[str]]:
@@ -70,21 +79,126 @@ def entry(name: str, sig: dict, notes: dict, similar: dict, debate: dict | None)
     return out, used
 
 
+def value(v: float, up: float | None, down: float | None) -> str:
+    """1.34 (+0.11/-0.18), or 1.34 +/- 0.1 when symmetric, or 1.34 alone."""
+    if up is None or down is None:
+        return f'{v:g}'
+    if abs(up) == abs(down):
+        return f'{v:g} ± {abs(up):g}'
+    return f'{v:g} (+{abs(up):g}/−{abs(down):g})'
+
+
+MEASURED = {'Mass', 'Msini'}   # pl_bmassprov: measured; 'M-R relationship' is an estimate from size
+
+
+def disagreement(rows: list[dict], key: str) -> tuple[dict, dict] | None:
+    """The two studies whose error bars are furthest apart without overlapping, if any."""
+    best, gap = None, 0.0
+    for a in rows:
+        for b in rows:
+            va, ua = a[key][0], a[key][1]
+            vb, db = b[key][0], b[key][2]
+            if va is None or vb is None or ua is None or db is None or va >= vb:
+                continue
+            g = (vb + db) - (va + ua)   # db is negative: b's lower edge minus a's upper edge
+            if g > gap:
+                best, gap = (a, b), g
+    return best
+
+
+def story(name: str, history: dict, planet: dict, since: str) -> tuple[list, list, set[str]]:
+    """A world's timeline and measurement lines from NASA's records: every event dated, every line with a source."""
+    timeline: list[list] = []
+    lines: list[list] = []
+    refs: set[str] = set()
+    h = history['worlds'].get(name)
+    if h:
+        sols = h['solutions']
+        # Events as short codes the page turns into sentences (30b-knowledge.js), to keep the files small:
+        # ['d', year, ref] discovered; ['k', date, ref] first in a KOI table; ['m', date, ref, radius, mass, nasa
+        # uses it (1/0)] a study's measurements (text, or '' when it gave none); ['s', date, ref] studied again with
+        # no new size or mass; ['p', date, '', call, percent] Star Gazer's dated prediction.
+        if h.get('discovered') and h['discovered'][0]:
+            timeline.append(['d', str(h['discovered'][0]), h['discovered'][1]])
+            refs.add(h['discovered'][1])
+        cats = [s for s in sols if s['catalog']]
+        if cats:
+            timeline.append(['k', cats[0]['date'], cats[0]['ref']])
+            refs.add(cats[0]['ref'])
+        for s in sols:
+            if s['catalog']:
+                continue
+            refs.add(s['ref'])
+            radius = value(*s['radius']) if s['radius'][0] is not None else ''
+            mass = ''
+            if s['mass'][0] is not None:
+                mass = value(*s['mass'][:3]) + ('' if s['mass'][3] in MEASURED else ' (estimated from its size)')
+            if radius or mass:
+                timeline.append(['m', s['date'], s['ref'], radius, mass, int(s['nasa_uses'])])
+            else:
+                timeline.append(['s', s['date'], s['ref']])
+        papers = [s for s in sols if not s['catalog']]
+        for key, label, unit in (('radius', 'Radius', "x Earth's"), ('mass', 'Mass', "x Earth's")):
+            rows = [s for s in papers if s[key][0] is not None and (key == 'radius' or s[key][3] in MEASURED)]
+            if not rows:
+                continue
+            vals = [s[key][0] for s in rows]
+            used = next((s for s in sols if s['nasa_uses'] and s[key][0] is not None), None)
+            text = (f'{label}: {len(rows)} {"study" if len(rows) == 1 else "studies"}, from {min(vals):g} to '
+                    f'{max(vals):g} {unit}.')
+            if used:
+                text += f' NASA uses {value(*used[key][:3])}.'
+                refs.add(used['ref'])
+                shown = planet.get('radius') if key == 'radius' else None
+                if shown and abs(used[key][0] - shown) / shown > 0.05:
+                    table = ("NASA's Kepler candidate table (one analysis of all Kepler's signals)" if planet.get('koi')
+                             else "NASA's combined planet table")
+                    text += (f" The planet table above shows {shown:g}, from {table}: the same world measured "
+                             'by different analyses.')
+            lines.append([text, used['ref'] if used else rows[0]['ref']])
+            pair = disagreement(rows, key)
+            if pair:
+                a, b = pair
+                text = f'Studies disagree beyond their error bars: {value(*a[key][:3])} against {value(*b[key][:3])}.'
+                lines.append([text, a['ref'], b['ref']])
+                refs.update((a['ref'], b['ref']))
+    if planet.get('status') == 'candidate' and planet.get('sg') is not None:
+        timeline.append(['p', since, '', 1 if planet.get('sg_planet') else 0, round(planet['sg'] * 100)])
+    timeline.sort(key=lambda t: t[1])
+    return timeline, lines, refs
+
+
 def build() -> dict[str, str]:
     significance, notes, similar = load('generated/significance.json'), load('generated/notes.json'), \
         load('generated/similar-worlds.json')
     debates = {d['entity_id']: d for d in load('debates/debates.json')}
+    has_history = (KNOWLEDGE / 'generated' / 'history.json').exists()
+    history = load('generated/history.json') if has_history else {'refs': {}, 'worlds': {}}
+    info = details()
+    since = RESOLUTIONS_SINCE.search((ROOT / 'web' / 'data' / 'resolutions.js').read_text(encoding='utf-8')).group(1)
+    refs_by: dict[int, set[str]] = {}
     registry = {s['id']: [s['source_name'], s['source_url']] for s in load('sources/registry.json')}
     where = chunk_of_planet()
     chunks: dict[int, dict] = {}
     used_by: dict[int, set[str]] = {}
-    for name in sorted(set(significance) | set(notes) | set(similar)):
+    for name in sorted(set(significance) | set(notes) | set(similar) | set(history['worlds']) | set(info)):
         if name not in where:
             continue   # a world the map does not draw (the knowledge covers a few more)
         e, used = entry(name, significance.get(name, {}), notes.get(name, {}), similar.get(name, {}),
                         debates.get(name))
+        timeline, lines, refs = story(name, history, info.get(name, {}), since)
+        if timeline:
+            e['tl'] = timeline
+        if lines:
+            e['ms'] = lines
+        if refs:
+            used.add('nasa-exoplanet-archive')
+        if timeline and not refs:
+            used.add('star-gazer-v3')
         if e:
+            e['src'] = sorted(set(e.get('src', [])) | used)
             k = where[name]
+            refs_by.setdefault(k, set()).update(refs)
             chunks.setdefault(k, {})[name] = e
             used_by.setdefault(k, set()).update(used)
     unknown = set().union(*used_by.values()) - set(registry)
@@ -92,7 +206,8 @@ def build() -> dict[str, str]:
         sys.exit(f'Sources missing from knowledge/sources/registry.json: {", ".join(sorted(unknown))}')
     files = {}
     for k, worlds in sorted(chunks.items()):
-        body = {'sources': {s: registry[s] for s in sorted(used_by[k])}, 'worlds': worlds}
+        body = {'sources': {s: registry[s] for s in sorted(used_by[k])},
+                'refs': {r: history['refs'][r] for r in sorted(refs_by.get(k, set()))}, 'worlds': worlds}
         files[f'{k:02d}.js'] = (HEADER + f'window.STARMAP_KNOWLEDGE({k},'
                                 + json.dumps(body, ensure_ascii=False, separators=(',', ':')) + ');\n')
     return files

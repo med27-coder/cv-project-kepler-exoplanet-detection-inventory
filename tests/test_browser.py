@@ -1250,6 +1250,7 @@ def test_world_card_shows_the_observatorys_notes(browser, site):
     assert 'A DEBATE' in notes and 'NASA has not ruled yet' in notes and 'Not yet reviewed by a person' in notes
     page.goto(site + '#Kepler-442')
     page.wait_for_function("() => document.querySelector('.kb-slot')?.textContent.includes('EARTH ANALOG')")
+    assert 'Torres et al. 2015' in page.locator('.kb-slot').inner_text()       # its research history, sourced
     page.locator('.kb-slot button[data-world]').first.click()      # a similar world opens its own system
     page.wait_for_function("() => document.querySelector('#sys-title')?.textContent !== 'KEPLER-442'")
     assert not errors, errors
