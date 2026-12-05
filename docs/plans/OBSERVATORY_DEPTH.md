@@ -2,8 +2,7 @@
 
 *Plan, 4 December 2026, from two advisor notes the owner passed on. Decisions for the owner are at the end.*
 
-**Status:** OD-001 built on this branch (`plan/observatory-depth`, not merged, not released): the card's
-THE OBSERVATORY'S NOTES. The rest is plan.
+**Status (5 Dec 2026):** OD-001 to OD-005 built on this branch (`plan/observatory-depth`, not merged): each world card's RESEARCH DOSSIERS (notes, debate, similar worlds, a dated TIMELINE and MEASUREMENTS from NASA's per-paper `ps` table, a reviewed story marked not written yet). The owner's decisions of 5 Dec: ship with v1.9.9.3 "Observatory Depth"; milestone-only tour achievements; tour names chosen (two held back: they claim habitability); lore semi-mythological. Next: OD-006 graph, OD-007/008 expeditions and tours, OD-009 journal page.
 
 ## The question
 
