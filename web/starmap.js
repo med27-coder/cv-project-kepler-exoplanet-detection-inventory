@@ -122,6 +122,9 @@
   // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
   // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
   const HISTORY = [
+    { v: '1.9.9.2.7', date: '5 Dec 2026', notes: [
+      "New: the observer's camp: a night campsite welcomes new explorers, and START EXPLORING lifts your eyes from the fire into Kepler's sky.",
+    ] },
     { v: '1.9.9.2.6', date: '1 Dec 2026', notes: [
       'New: your first star system now lights the North Star in your night sky, with a tip on finding it in the real sky.',
     ] },
