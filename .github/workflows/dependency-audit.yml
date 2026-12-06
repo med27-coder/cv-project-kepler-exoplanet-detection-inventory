@@ -28,11 +28,10 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-      - name: Install the project's dependencies
+      - name: Install pip-audit in its own environment (hash-locked, so it can't change the project's packages)
         run: |
-          pip install --require-hashes -r requirements.lock
-          pip install --no-deps -e .
-      - name: Audit the installed packages
+          python -m venv "$RUNNER_TEMP/audit"
+          "$RUNNER_TEMP/audit/bin/pip" install --require-hashes -r requirements-audit.lock
+      - name: Audit the exact versions pinned in the locks (every package, every platform)
         run: |
-          pip install pip-audit==2.10.1
-          pip-audit --progress-spinner off --desc --skip-editable   # our own package isn't on PyPI
+          "$RUNNER_TEMP/audit/bin/pip-audit" --progress-spinner off --desc --disable-pip --require-hashes -r requirements.lock -r requirements-dev.lock

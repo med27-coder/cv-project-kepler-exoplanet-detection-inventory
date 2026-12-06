@@ -538,8 +538,26 @@ dialog#thanks .tabs [role="tab"] { padding: 8px 14px; line-height: 1.2; font-siz
 
 /* landing page (preview, 49f-landing.js): why the map exists, what an account saves, how it is protected */
 body.landing-open { overflow: hidden; }
-.landing { position: fixed; inset: 0; z-index: 40; overflow-y: auto; padding: 24px 16px 40px;
+.landing { position: fixed; inset: 0; z-index: 40; overflow-y: auto; padding: 0;
            background: var(--bg); }
+/* LC-002: the first screen is the observer's camp (49l-campsite.js), full screen; the text sits in its sky */
+.landing-camp { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
+                padding: 16px; overflow: hidden; background: #070b1a; }
+.landing-scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 100%;
+                 image-rendering: pixelated; }
+.landing-camp > nav, .landing-camp > section { position: relative; }
+@media (max-aspect-ratio: 4/5) {   /* tall phones: the camp's middle (fire, explorer, telescope) at the foot of the screen */
+  .landing-scene { top: auto; bottom: 0; left: -56%; width: 212%; height: auto;
+                   -webkit-mask-image: linear-gradient(transparent, #000 30%); mask-image: linear-gradient(transparent, #000 30%); }
+}
+.landing-camp .landing-hero { padding-top: 7vh; text-shadow: 0 2px 0 #070b1a, 0 0 12px #070b1a; }
+.landing-camp .landing-actions button { min-height: 52px; padding: 0 28px; font-size: 14px; }
+.landing-camp .landing-note { color: var(--ink); }
+/* LC-004: START EXPLORING: the words fade, the camera tilts up (49l-campsite.js), then the landing fades out */
+.landing.landing-tilting { overflow: hidden; }
+.landing.landing-tilting .landing-camp > nav, .landing.landing-tilting .landing-hero,
+.landing.landing-tilting .landing-inner { opacity: 0; pointer-events: none; transition: opacity 0.35s; }
+.landing.landing-leaving { opacity: 0; transition: opacity 0.6s; }
 .landing-four { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 .landing-you { display: flex; gap: 12px; align-items: center; }
 .landing-you canvas { width: 48px; height: 48px; image-rendering: pixelated; }
@@ -551,7 +569,7 @@ body.landing-open { overflow: hidden; }
 .landing-stat span { font-family: var(--pixel); font-size: 8px; color: var(--ink-2); }
 .landing-note .linkish { margin-left: 6px; }
 .landing [hidden] { display: none !important; }
-.landing-inner { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; }
+.landing-inner { max-width: 880px; margin: 0 auto; padding: 28px 16px 40px; display: flex; flex-direction: column; gap: 26px; }
 .landing section > p, .landing-hero p { margin: 0 0 8px; }
 .landing h2 { font-size: 12px; color: var(--accent); margin: 0 0 12px; }
 .landing-hero { text-align: center; padding: 28px 0 8px; }
@@ -579,16 +597,8 @@ body.landing-open { overflow: hidden; }
 .landing-lists li::before { display: inline-block; width: 1.4em; font-family: var(--pixel); font-size: 12px; }
 .landing-saved li::before { content: "+"; color: #4fd17a; }
 .landing-not li::before { content: "x"; color: var(--alert); }
-.landing-forms { display: flex; justify-content: center; }
-.landing-form { width: min(420px, 100%); display: flex; flex-direction: column; gap: 10px; padding: 16px;
-                background: var(--panel); border: 2px solid var(--accent); }
-.landing-form label { display: flex; flex-direction: column; gap: 4px; }
-.landing-form small { color: var(--ink-2); font-size: 17px; }
-.landing-form .landing-check { flex-direction: row; align-items: center; gap: 8px; }
-.landing-form .landing-check input { flex: none; width: 18px; height: 18px; margin: 0; padding: 0; }
-.landing-form .landing-check { justify-content: flex-start; }
-.landing-form button { min-height: 42px; margin-top: 4px; }
-.landing-warn { margin: 0; color: var(--alert); font-size: 19px; }
+.landing-top { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.landing-top button { min-height: 44px; font-size: 10px; background: rgba(7, 11, 26, 0.7); }
 .landing-msg { margin: 0; min-height: 1.2em; color: var(--accent); }
 .landing-preview { text-align: center; font: 9px/1.8 var(--pixel); color: var(--ink-2); margin: 0; }
 @media (max-width: 600px) {

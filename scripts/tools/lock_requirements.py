@@ -3,7 +3,8 @@
     .venv\\Scripts\\python -m pip install uv
     .venv\\Scripts\\python scripts\\tools\\lock_requirements.py
 
-requirements.lock (app) and requirements-dev.lock (app + test tools, used by CI) pin every package,
+requirements.lock (app), requirements-dev.lock (app + test tools, used by CI) and requirements-audit.lock
+(pip-audit, installed in its own environment by the dependency-audit workflow) pin every package,
 including indirect ones, to an exact version with its SHA-256 hashes for all platforms (uv's
 universal resolution, Python 3.12). Installing with `pip install --require-hashes -r <lock>` then
 refuses any file that doesn't match, so a compromised or swapped upload on PyPI can't sneak in.
@@ -55,6 +56,7 @@ def lock(src, out):
 def main():
     lock('requirements.txt', 'requirements.lock')
     lock('requirements-dev.txt', 'requirements-dev.lock')
+    lock('requirements-audit.txt', 'requirements-audit.lock')   # pip-audit, in its own environment (dependency-audit.yml)
 
 
 if __name__ == '__main__':

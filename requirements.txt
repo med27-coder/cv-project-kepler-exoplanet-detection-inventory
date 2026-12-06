@@ -42,3 +42,5 @@ pytest>=9.0.3
 # This project's own package (src/kepler_cnn), installed in editable mode so the scripts,
 # app and notebooks can `import kepler_cnn` from anywhere; edits to src/ apply immediately.
 -e .
+tornado>=6.6.1                  # security floor: streamlit's web server (CVE-2026-116577, -115927, -116578, -126347)
+soupsieve>=4.0.0                # security floor: beautifulsoup4's CSS selectors (CVE-2026-126190)

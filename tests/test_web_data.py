@@ -81,7 +81,7 @@ def test_page_security_policy():
     assert "'unsafe-inline'" not in csp.group(1) and "'unsafe-eval'" not in csp.group(1)
     assert policy['object-src'] == "'none'" and policy['base-uri'] == "'none'"
     # nothing inline: no <script> bodies, style attributes or on*= handlers, in the page or the JS templates
-    assert not re.search(r'<script(?![^>]*\bsrc=)[^>]*>', html)
+    assert not re.search(r'<script(?![^>]*\bsrc=)[^>]*>', html, re.IGNORECASE)
     js = (WEB / 'starmap.js').read_text(encoding='utf-8')
     for text in (html, js):
         assert not re.search(r'\sstyle="', text)

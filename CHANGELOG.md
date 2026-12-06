@@ -8,6 +8,18 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.2.7] - 2026-12-05
+
+### Added
+- **The observer's camp:** a new visitor's first screen is a night campsite drawn in the page (a fire, a camper
+  van, a telescope under the stars), animated through the one animation loop and still with reduced motion. START
+  EXPLORING tilts the camera up into the sky and fades onto the Kepler field; the quick tour follows. Returning
+  explorers and shared links go straight to the map; `?landing` opens the camp any time
+  (`docs/plans/LANDING_CAMPSITE.md`, LC-001 to LC-005).
+
+### Changed
+- On the landing, SIGN IN and CREATE ACCOUNT say that accounts are not open yet; the old preview forms are gone.
+
 ## [1.9.9.2.6] - 2026-12-01
 
 ### Changed
@@ -389,6 +401,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.2.7]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.7
 [1.9.9.2.6]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.6
 [1.9.9.2.5]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.5
 [1.9.9.2.4]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.4
