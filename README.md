@@ -2,11 +2,13 @@
   <a href="https://med27-coder.github.io/cv-project-kepler-exoplanet-detection-inventory/"><img src="docs/media/banner.gif" width="960" alt="Kepler Star Map: the title in pixel letters next to the Kepler-90 system, its eight planets orbiting a pixel sun"></a>
 </p>
 
-<h1 align="center">Kepler Exoplanet Detection: from a 1D CNN to Star Gazer</h1>
+<h1 align="center">Star Gazer: an exoplanet observatory built on NASA's Kepler mission</h1>
 
 <p align="center">
-  A deep-learning vetter for NASA Kepler planet candidates, and a pixel-art map of every Kepler planet system.<br>
-  Computer Vision, ITAI 1378 · a student portfolio project
+  Explore 3,600+ planetary systems in pixel art, find the worlds hidden in the search, predict how NASA will rule<br>
+  on open planet candidates, build your own night sky, and see how Star Gazer, a deep-learning model, judges every candidate.<br>
+  <b>NASA discovers the worlds. Star Gazer helps people explore them.</b><br>
+  <sub>Computer Vision, ITAI 1378 · a student portfolio project</sub>
 </p>
 
 <p align="center">
@@ -20,7 +22,7 @@
 </p>
 
 <p align="center">
-  <a href="#at-a-glance">At a glance</a> ·
+  <a href="#start-here">Start here</a> ·
   <a href="#results-across-versions">Results</a> ·
   <a href="#the-kepler-star-map">Star map</a> ·
   <a href="#how-to-run-vs-code">How to run</a> ·
@@ -28,13 +30,66 @@
   <a href="#licence-and-terms-of-use">Licence</a>
 </p>
 
+## Start here
+
+New here? Open the **[Kepler Star Map](https://med27-coder.github.io/cv-project-kepler-exoplanet-detection-inventory/)**, then:
+
+1. **Visit a system.** Click any pixel, or search `Kepler-90`: eight planets orbit, and the light curve dips as each one crosses its star.
+2. **Make a call.** Open a candidate and say planet or not. NASA's future ruling scores you, and Star Gazer.
+3. **Find a hidden world.** The gear button opens the Galleria: 38 easter eggs wait as silhouettes with clues.
+4. **Earn an achievement.** There are 81, from your first system to opening every one on the map.
+5. **Watch your night sky.** Each achievement lights a star in a real constellation.
+
+<table>
+  <tr>
+    <td width="40%" align="center"><img src="docs/media/map.png" width="300" alt="The Kepler field map: thousands of coloured pixels in Kepler's 21 camera squares, highlight filters below"></td>
+    <td width="60%" align="center"><img src="docs/media/system.gif" width="480" alt="Kepler-90 animated: eight planets orbit a glowing star inside a green habitable zone, a light curve dips along the bottom"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Every star Kepler found a planet or candidate around, in its 21 camera squares</sub></td>
+    <td align="center"><sub>Pick one: its planets orbit, and the light curve dips as each one crosses the star</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/media/universe.gif" width="300" alt="The UNIVERSE view stepping out: the Sun's neighbourhood, the Milky Way, the Local Group, Laniakea, the observable universe"></td>
+    <td align="center"><img src="docs/media/galleria.png" width="480" alt="A Galleria card: the James Webb Space Telescope as pixel art next to its NASA photo, half pixelated by the slider"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>UNIVERSE: zoom out sector by sector, from Kepler's field to the oldest light</sub></td>
+    <td align="center"><sub>The Galleria: each easter egg's pixel art next to the real photo, with a slider between them</sub></td>
+  </tr>
+</table>
+
+<sub>Pictures made by <code>scripts/starmap/make_readme_media.py</code> from the live page.</sub>
+
 ## At a glance
 
-| Star Gazer accuracy | Area under ROC | Kepler systems mapped | The star map's game |
+| Explore | Predict | Discover | Learn |
 |:---:|:---:|:---:|:---:|
-| **97.1% ± 0.4**<br><sub>5-fold cross-validation, held-out stars</sub> | **0.994**<br><sub>test split; ensemble accuracy 97.23%</sub> | **3,600+**<br><sub>every star with a planet or candidate</sub> | **38 easter eggs, 81 achievements**<br><sub>progress saved in your browser</sub> |
+| **3,600+ star systems**<br><sub>4,800+ planets and candidates, every one Kepler found</sub> | **Your calls on candidates**<br><sub>scored when NASA rules, next to Star Gazer's</sub> | **38 easter eggs, 81 achievements**<br><sub>a night sky that grows as you explore</sub> | **Every world's numbers, with sources**<br><sub>NASA, Gaia and TESS data, refreshed monthly</sub> |
+
+**The model behind it:** Star Gazer reaches **97.1% ± 0.4** accuracy in 5-fold cross-validation on held-out stars
+(test split: AUC **0.994**, ensemble accuracy 97.23%). Progress stays in your browser: no accounts, no tracking.
 
 > **V3 "Star Gazer" (October 2026):** every Kepler quarter of every labelled star (~7,586 KOIs), AstroNet / ExoMiner-style views, and NASA catalog parameters in one hybrid network: **97.23% test accuracy, AUC 0.994**, up from 73.3% / 0.830 in V2. See [Results across versions](#results-across-versions) and [How to Run](#how-to-run-vs-code). Use is subject to the [Terms of Use](TERMS_OF_USE.md).
+
+## Why Star Gazer exists
+
+NASA's Kepler mission found thousands of worlds, and NASA's archive is where they are recorded. Star Gazer starts
+from that record and adds what a catalogue can't: a place to explore it, context for why a world matters, and a
+way to take part in discoveries still being made. It began as one question, "is this Kepler signal a planet?",
+and grew into an observatory around the answer.
+
+**What makes it different:**
+- **An independent second opinion.** Star Gazer judges every open candidate from its light curve, without NASA's
+  own vetting scores, and its dated predictions wait for NASA's rulings in public, right or wrong.
+- **Two models that disagree.** Colossus, an experimental giant-planet specialist, argues with Star Gazer on 51
+  candidates; NASA's ruling settles each one.
+- **Context for every world.** Similar worlds, why a world matters and both models' notes are computed for all
+  4,811 worlds ([the next mission](#the-next-mission-from-a-classifier-to-a-living-observatory)), every fact with its source.
+- **Exploration as a game.** Achievements become stars in real constellations, and your own predictions are scored
+  against NASA's.
+- **Honest measurement.** Star-grouped splits, an independent audit, and experiments registered before training,
+  failures published too.
 
 ## Contents
 
@@ -190,26 +245,7 @@ NASA still lists 1,977 KOIs as CANDIDATE (neither confirmed nor ruled out). `scr
 
 **[Open the star map](https://med27-coder.github.io/cv-project-kepler-exoplanet-detection-inventory/)** (or open `web/index.html` straight from disk).
 
-<table>
-  <tr>
-    <td width="40%" align="center"><img src="docs/media/map.png" width="300" alt="The Kepler field map: thousands of coloured pixels in Kepler's 21 camera squares, highlight filters below"></td>
-    <td width="60%" align="center"><img src="docs/media/system.gif" width="480" alt="Kepler-90 animated: eight planets orbit a glowing star inside a green habitable zone, a light curve dips along the bottom"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Every star Kepler found a planet or candidate around, in its 21 camera squares</sub></td>
-    <td align="center"><sub>Pick one: its planets orbit, and the light curve dips as each one crosses the star</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/media/universe.gif" width="300" alt="The UNIVERSE view stepping out: the Sun's neighbourhood, the Milky Way, the Local Group, Laniakea, the observable universe"></td>
-    <td align="center"><img src="docs/media/galleria.png" width="480" alt="A Galleria card: the James Webb Space Telescope as pixel art next to its NASA photo, half pixelated by the slider"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>UNIVERSE: zoom out sector by sector, from Kepler's field to the oldest light</sub></td>
-    <td align="center"><sub>The Galleria: each easter egg's pixel art next to the real photo, with a slider between them</sub></td>
-  </tr>
-</table>
-
-<sub>Pictures made by <code>scripts/starmap/make_readme_media.py</code> from the live page.</sub>
+<sub>Pictures of the map: [Start here](#start-here).</sub>
 
 A pixel map of the Kepler field with every star that has a planet or planet candidate (3,600+, including the
 planets Kepler found outside its usual candidate list, like Kepler-16 b, a real "Tatooine" with two suns). Search a system (`Kepler-90`, `KOI-351`, `K00351.01` or a Kepler ID), click a pixel or use the arrow keys, and the system pops up as pixel art: a limb-darkened star coloured by temperature, shaded planets sized by radius and coloured by temperature (banded giants, icy caps, lava worlds), eccentric orbits that follow Kepler's equation, an approximate habitable zone, a companion star in multi-star systems, and a live light curve that dips whenever a planet crosses its star, the way Kepler found them. Each system can be zoomed and dragged, fitted to show its whole habitable zone, or switched to true scale (real distances and sizes, with a scale bar and Earth's orbit for comparison). Behind the map is the real Milky Way (ESA Gaia DR3); each system has real sky photos (DSS2, Pan-STARRS, 2MASS infrared), star facts (mass, age, metals, distance), TESS re-detections, and a table with masses, orbits, sunlight and discovery years. Systems whose only planets are unscored candidates show *"Soon to cross the stars"*; once Star Gazer has scored them, they are drawn and coloured by its verdict.
