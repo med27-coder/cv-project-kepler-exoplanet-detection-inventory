@@ -180,7 +180,10 @@ def build() -> dict[str, str]:
     has_history = (KNOWLEDGE / 'generated' / 'history.json').exists()
     history = load('generated/history.json') if has_history else {'refs': {}, 'worlds': {}}
     info = details()
-    since = RESOLUTIONS_SINCE.search((ROOT / 'web' / 'data' / 'resolutions.js').read_text(encoding='utf-8')).group(1)
+    found = RESOLUTIONS_SINCE.search((ROOT / 'web' / 'data' / 'resolutions.js').read_text(encoding='utf-8'))
+    if not found:
+        sys.exit('web/data/resolutions.js has no "since" date: run scripts/starmap/export_starmap.py')
+    since = found.group(1)
     refs_by: dict[int, set[str]] = {}
     registry = {s['id']: [s['source_name'], s['source_url']] for s in load('sources/registry.json')}
     where = chunk_of_planet()
