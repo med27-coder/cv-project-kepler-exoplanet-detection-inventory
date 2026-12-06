@@ -133,3 +133,17 @@ def test_journal_is_up_to_date_and_tells_the_true_counts():
         assert m['scored'] > 0 and m['right'] >= 0 and m['wrong'] >= 0
     if j['ruled'] == 0:                                                     # nothing settles before NASA rules
         assert j['entryCount'] == 0 and all(m['right'] + m['wrong'] == 0 for m in j['models'].values())
+
+
+def test_readme_predictions_box_matches_the_journal():
+    """The README's open-predictions box (readme_predictions.py) tells the journal's own numbers; the monthly
+    refresh rewrites both together."""
+    done = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'knowledge' / 'readme_predictions.py'), '--check'],
+                          capture_output=True, text=True, check=False)
+    assert done.returncode == 0, done.stdout + done.stderr
+    readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+    box = readme[readme.index('<!-- predictions:start -->'):readme.index('<!-- predictions:end -->')]
+    text = JOURNAL.read_text(encoding='utf-8')
+    j = json.loads(text[text.index('=') + 1:text.rindex(';')])
+    assert f"**{j['models']['star-gazer']['scored']:,}** by Star Gazer" in box
+    assert f"| NASA rulings since then | **{j['ruled']:,}** |" in box

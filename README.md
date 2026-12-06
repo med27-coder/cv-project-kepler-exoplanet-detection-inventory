@@ -40,6 +40,11 @@ New here? Open the **[Kepler Star Map](https://med27-coder.github.io/cv-project-
 4. **Take a tour.** The TOURS tab has ten guided routes and a new expedition every day.
 5. **Watch your night sky.** Each of the 85 achievements lights a star in a real constellation.
 
+<p align="center">
+  <img src="docs/media/game-loop.gif" width="640" alt="The first minutes on the map: Kepler-90 opens and its planets orbit; a call of PLANET on a candidate earns two achievements; the Galleria's night sky shows them as lit stars, Polaris in Ursa Minor among them">
+  <br><sub>How it plays: open a system, make a call, earn an achievement, watch its star light up</sub>
+</p>
+
 <table>
   <tr>
     <td width="40%" align="center"><img src="docs/media/map.png" width="300" alt="The Kepler field map: thousands of coloured pixels in Kepler's 21 camera squares, highlight filters below"></td>
@@ -71,6 +76,30 @@ New here? Open the **[Kepler Star Map](https://med27-coder.github.io/cv-project-
 (test split: AUC **0.994**, ensemble accuracy 97.23%). Progress stays in your browser: no accounts, no tracking.
 
 > **V3 "Star Gazer" (October 2026):** every Kepler quarter of every labelled star (~7,586 KOIs), AstroNet / ExoMiner-style views, and NASA catalog parameters in one hybrid network: **97.23% test accuracy, AUC 0.994**, up from 73.3% / 0.830 in V2. See [Results across versions](#results-across-versions) and [How to Run](#how-to-run-vs-code). Use is subject to the [Terms of Use](TERMS_OF_USE.md).
+
+<!-- predictions:start -->
+| Star Gazer's open predictions | |
+|:---|:---|
+| Candidates scored | **1,976** by Star Gazer, 289 by Colossus (experimental), on 14 October 2026 |
+| NASA rulings since then | **0** |
+| Star Gazer's record | none settled yet |
+| Colossus's record | none settled yet |
+| Debates between the two | 51, 0 settled |
+
+<sub>Updated by the monthly data refresh from NASA's archive. Every prediction, with its date, is in the Research Journal ([the map](https://med27-coder.github.io/cv-project-kepler-exoplanet-detection-inventory/), Galleria, RESEARCH tab).</sub>
+<!-- predictions:end -->
+
+> **For researchers.** The headline estimate is **97.1% ± 0.4** accuracy in 5-fold cross-validation grouped
+> by star (no star in both training and test; AUC 0.994 on the held-out test split). The design is frozen and
+> never tuned on the test split. An independent audit rebuilt the split, recomputed every metric and checked
+> for leakage: [AUDIT_V3.md](docs/star-gazer/AUDIT_V3.md). Every later model was pre-registered before training
+> and its result published as it came out, failures included: V3.1 failed and was not adopted
+> ([registration](docs/star-gazer/V3_1_PREREGISTRATION.md), [results](docs/star-gazer/V3_1_RESULTS.md)); Colossus
+> failed its primary endpoint ([registration](docs/star-gazer/V4_PREREGISTRATION.md),
+> [results](docs/star-gazer/V4_RESULTS.md)); Colossus 2 was mixed and not adopted
+> ([registration](docs/star-gazer/V4B_PREREGISTRATION.md), [results](docs/star-gazer/V4B_RESULTS.md)). The data:
+> [DATA_ANALYSIS.md](docs/star-gazer/DATA_ANALYSIS.md); the experiments behind V3:
+> [EXPERIMENTS_V3.md](docs/star-gazer/EXPERIMENTS_V3.md).
 
 ## Why Star Gazer exists
 

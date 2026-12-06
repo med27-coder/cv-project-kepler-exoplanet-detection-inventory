@@ -10,6 +10,7 @@ Serves web/ locally, drives it with Playwright (Chromium) and writes:
   system.gif    a system animating, with its light curve
   galleria.png  a Galleria card, photo half-way to pixel art
   universe.gif  the UNIVERSE view stepping through its sectors
+  game-loop.gif a new explorer's first minutes: a system, a call, the night sky (`--only game-loop` makes just this)
 Re-run it after a visible change to the site.
 """
 
@@ -105,13 +106,63 @@ REPO_PREVIEW = {**PREVIEW, 'w': 1280, 'h': 640, 'title': 'STAR GAZER',
                           ['github.com/med27-coder', '#ffd34d']]}
 
 
+def game_loop(browser, url):
+    """game-loop.gif: a new explorer's first minutes, as the README's "how it plays" picture: open a system (FIRST
+    LIGHT), call a candidate (FIRST CALL), then see those achievements lit as stars in the NIGHT SKY."""
+    page = browser.new_page(viewport={'width': 1280, 'height': 900}, device_scale_factor=1)
+    page.clock.set_system_time('2026-10-14T15:00:00')   # an afternoon: no time-of-day achievement joins in
+    page.goto(url)
+    page.evaluate("localStorage.setItem('starmap.progress.v1', JSON.stringify({toured: true}))")
+    page.reload()
+    page.evaluate('document.fonts.ready.then(() => true)')
+    frames = []
+
+    def hold(n, ms=150):
+        for _ in range(n):
+            frames.append(png(page.screenshot()).resize((640, 450), Image.LANCZOS))
+            page.wait_for_timeout(ms)
+
+    hold(4)
+    page.fill('#query', 'Kepler-90')
+    page.press('#query', 'Enter')
+    page.wait_for_timeout(700)
+    hold(14)                                   # the system orbits; FIRST LIGHT pops up
+    page.fill('#query', 'KOI-3444')
+    page.press('#query', 'Enter')
+    page.wait_for_timeout(700)
+    page.locator('.call[data-koi="K03444.01"]').scroll_into_view_if_needed()
+    hold(4)
+    page.click('.call[data-koi="K03444.01"] button[data-call="planet"]')
+    page.wait_for_timeout(300)
+    hold(12)                                   # the call is saved; FIRST CALL pops up
+    page.click('#open-gallery')
+    page.click('#tab-sky')
+    page.wait_for_selector('#sky-canvas')
+    hold(5)                                    # the whole sky
+    page.click('[data-chapter="EXPLORER"]')     # Ursa Minor: FIRST LIGHT is its Polaris
+    page.wait_for_selector('.sky-star.lit')
+    page.wait_for_timeout(400)
+    hold(14)                                  # the night sky: earned achievements are lit stars
+    page.close()
+    save_gif(frames, OUT / 'game-loop.gif', 150)
+
+
 def main():
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--only', choices=['game-loop'], help='make just this picture (the others stay as they are)')
+    args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(WEB)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     url = f'http://127.0.0.1:{server.server_address[1]}/index.html'
     with sync_playwright() as p:
         browser = p.chromium.launch()
+        game_loop(browser, url)
+        if args.only:
+            browser.close()
+            server.shutdown()
+            return
         page = browser.new_page(viewport={'width': 1280, 'height': 900}, device_scale_factor=1)
         page.goto(url)
         page.evaluate(PROGRESS)
