@@ -37,8 +37,8 @@ New here? Open the **[Kepler Star Map](https://med27-coder.github.io/cv-project-
 1. **Visit a system.** Click any pixel, or search `Kepler-90`: eight planets orbit, and the light curve dips as each one crosses its star.
 2. **Make a call.** Open a candidate and say planet or not. NASA's future ruling scores you, and Star Gazer.
 3. **Find a hidden world.** The gear button opens the Galleria: 38 easter eggs wait as silhouettes with clues.
-4. **Earn an achievement.** There are 81, from your first system to opening every one on the map.
-5. **Watch your night sky.** Each achievement lights a star in a real constellation.
+4. **Take a tour.** The TOURS tab has ten guided routes and a new expedition every day.
+5. **Watch your night sky.** Each of the 85 achievements lights a star in a real constellation.
 
 <table>
   <tr>
@@ -65,7 +65,7 @@ New here? Open the **[Kepler Star Map](https://med27-coder.github.io/cv-project-
 
 | Explore | Predict | Discover | Learn |
 |:---:|:---:|:---:|:---:|
-| **3,600+ star systems**<br><sub>4,800+ planets and candidates, every one Kepler found</sub> | **Your calls on candidates**<br><sub>scored when NASA rules, next to Star Gazer's</sub> | **38 easter eggs, 81 achievements**<br><sub>a night sky that grows as you explore</sub> | **Every world's numbers, with sources**<br><sub>NASA, Gaia and TESS data, refreshed monthly</sub> |
+| **3,600+ star systems**<br><sub>4,800+ planets and candidates, every one Kepler found</sub> | **Your calls on candidates**<br><sub>scored when NASA rules, next to Star Gazer's</sub> | **38 easter eggs, 85 achievements**<br><sub>tours, daily expeditions, a night sky that grows</sub> | **A research dossier on every world**<br><sub>its history paper by paper, related worlds, every fact sourced</sub> |
 
 **The model behind it:** Star Gazer reaches **97.1% ± 0.4** accuracy in 5-fold cross-validation on held-out stars
 (test split: AUC **0.994**, ensemble accuracy 97.23%). Progress stays in your browser: no accounts, no tracking.
@@ -84,8 +84,11 @@ and grew into an observatory around the answer.
   own vetting scores, and its dated predictions wait for NASA's rulings in public, right or wrong.
 - **Two models that disagree.** Colossus, an experimental giant-planet specialist, argues with Star Gazer on 51
   candidates; NASA's ruling settles each one.
-- **Context for every world.** Similar worlds, why a world matters and both models' notes are computed for all
-  4,811 worlds ([the next mission](#the-next-mission-from-a-classifier-to-a-living-observatory)), every fact with its source.
+- **Context for every world.** Each world card carries a research dossier: why it matters, both models' notes,
+  its history paper by paper from NASA's archive, where studies disagree, and a graph of related worlds, every
+  fact with its source.
+- **A public scoreboard.** The Research Journal keeps every dated prediction, the models' and yours, until
+  NASA's rulings settle them.
 - **Exploration as a game.** Achievements become stars in real constellations, and your own predictions are scored
   against NASA's.
 - **Honest measurement.** Star-grouped splits, an independent audit, and experiments registered before training,
@@ -93,8 +96,7 @@ and grew into an observatory around the answer.
 
 **Why it matters.** NASA's archive records what was found. The observatory tries to show why a world is
 interesting: how it compares with Earth and with its neighbours, what makes it rare, and what is still unknown.
-The knowledge layer already computes this for every world, with its sources; it reaches the world cards in the next
-release.
+Every world's card shows it, with its sources: its research dossier.
 
 ## Contents
 
@@ -125,7 +127,7 @@ The **UNIVERSE** button zooms out in six sectors (◀ ▶ or the arrow keys): Ke
 
 **It's also a game.** The gear button opens the **Galleria**: 38 hidden easter eggs to find by name (each shows its
 pixel art next to the real NASA photo, with a slider that turns one into the other, plus fun facts and why it was
-hidden), 81 achievements with trophies by difficulty, set badges and a hologram close-up of every trophy. The
+hidden), 85 achievements with trophies by difficulty, set badges and a hologram close-up of every trophy. The
 **NIGHT SKY** tab turns them into stars: REAL SKY places each group in a real constellation (Ursa Minor, Cygnus,
 Lyra...) whose stars light up as you earn them, and LEGENDS draws three figures of our own from the same stars:
 Star Gazer, Colossus, the hunter of giants, and a final legend. Some eggs open their own animated scenes (the rovers at work on Mars and the Moon, a farm on Mars, the
@@ -181,11 +183,17 @@ person; nothing is invented.**
   It snapshots the reviewed knowledge first, validates everything, and rolls back with a failure report if
   anything is wrong; it never commits, publishes or touches player progress. No reviewed facts have been written
   yet: that is the next step, one world at a time.
-- **The observatory's notes on every world card.** Open a system and its card says why each world matters (the
-  class and its computed reason), Star Gazer's notes, Colossus's review, the two models' debate where they
-  disagree, and its most similar worlds (click one to go there), each with the sources it was computed from and
-  "not yet reviewed by a person" (`scripts/knowledge/export_knowledge_web.py` -> `web/data/knowledge/`, loaded
-  with the system).
+- **Research dossiers on every world card** (v1.9.9.3, [Observatory Depth](docs/plans/OBSERVATORY_DEPTH.md)).
+  Open a system and its card says why each world matters (the class and its computed reason), Star Gazer's
+  notes, Colossus's review, the two models' debate where they disagree, a dated timeline and the measurements of
+  every study in NASA's per-paper table (where studies disagree beyond their error bars, and which values NASA
+  uses), and a graph of related worlds by size, orbit, warmth, mass and star, with Earth as an anchor. Each line
+  carries its sources and "not yet reviewed by a person" (`scripts/knowledge/export_knowledge_web.py`,
+  `fetch_history.py` -> `web/data/knowledge/`, loaded with the system).
+- **Tours, expeditions and the Research Journal** (v1.9.9.3). Ten guided tours, each a stated rule over the
+  map's data, and a daily expedition the same for everyone (`export_tours.py`); the Research Journal, a public
+  scoreboard of each model's dated predictions, the explorer's own, and the 51 debates, settled only by NASA's
+  rulings (`export_journal.py`). The monthly refresh regenerates all of it.
 - **Audits and revision history.** Every month the map's data is audited against a fresh query of NASA's
   confirmed-planet table (`audit.py`: the first audit, on 29 November 2026, matched 2,821 planets and found 5
   values NASA had updated since the October export and 13 confirmed planets to check), and every changed value is
@@ -198,10 +206,6 @@ person; nothing is invented.**
 - **Universe Enrichment:** each world's summary, discovery story, scientific importance, interesting facts and
   research timeline, written from NASA pages and peer-reviewed papers, each fact with its source, and shown on
   the world's card in the map.
-- **Observatory depth** ([docs/plans/OBSERVATORY_DEPTH.md](docs/plans/OBSERVATORY_DEPTH.md)): what makes the map an
-  observatory rather than a copy of NASA's database: each world's timeline from NASA's per-paper records, its
-  measurements with their error bars (and where papers disagree), a research dossier, a graph of related worlds,
-  daily expeditions and guided tours, and a public scoreboard of the models' and players' predictions.
 - **Star Gazer Lab (beta):** analyse a photo of the night sky in the browser (the photo never leaves your device)
   and suggest the bright stars and patterns it may show, with confidence scores and never a discovery claim.
 - **The Living Observatory:** the map, the researchers and the players' own journeys growing together as NASA's

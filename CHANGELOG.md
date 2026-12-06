@@ -8,6 +8,33 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.3] - 2026-12-06
+
+"Observatory Depth" (`docs/plans/OBSERVATORY_DEPTH.md`, OD-001 to OD-009): what makes the map an observatory rather
+than a copy of NASA's database.
+
+### Added
+- **Research dossiers on the world cards:** each world's significance and its reason, Star Gazer's notes,
+  Colossus's review, the two models' debate, and similar worlds, each line with its sources and marked "not yet
+  reviewed by a person" (`scripts/knowledge/export_knowledge_web.py` -> `web/data/knowledge/`, loaded with the
+  system).
+- **Research history from NASA's per-paper table:** a dated timeline (discovery, first Kepler candidate table,
+  every study's measurements, Star Gazer's dated prediction) and measurement lines (how many studies, the range,
+  the values NASA uses, where studies disagree beyond their error bars) for 2,773 planets
+  (`scripts/knowledge/fetch_history.py`).
+- **Related worlds:** a graph in each dossier of the closest worlds by size, orbit, warmth, mass and star, with
+  Earth as an anchor (Earth Similarity Index); each node opens its world.
+- **Tours and the daily expedition** (Galleria, TOURS): ten guided tours, each a stated rule over the map's data
+  (`scripts/knowledge/export_tours.py`), and a daily route of 3 Earth analogs, 2 rare giants and 1 historic
+  discovery, the same for everyone each UTC day. Four milestone achievements in a new TOURS chapter (Bootes in the
+  night sky): FIRST TOUR, HISTORIC DISCOVERIES, EARTH ANALOG TOUR, TEN EXPEDITIONS.
+- **The Research Journal** (Galleria, RESEARCH): each model's dated predictions and record on NASA's rulings, the
+  explorer's record beside them, the 51 debates settled or waiting, and the journal's entries; every count the
+  true one, zero included (`scripts/knowledge/export_journal.py`).
+
+### Changed
+- The monthly data refresh also fetches the research history and regenerates the dossiers, tours and journal.
+
 ## [1.9.9.2.7] - 2026-12-05
 
 ### Added
@@ -401,6 +428,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.3]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.3
 [1.9.9.2.7]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.7
 [1.9.9.2.6]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.6
 [1.9.9.2.5]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.5

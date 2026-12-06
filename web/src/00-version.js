@@ -6,6 +6,11 @@
 // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
 // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
 const HISTORY = [
+  { v: '1.9.9.3', date: '6 Dec 2026', notes: [
+    "New: research dossiers on every world card: why it matters, both models' notes, its history paper by paper, its measurements and a map of related worlds.",
+    'New: guided tours and a daily expedition through notable worlds, in the Galleria\'s TOURS tab, with four new achievements.',
+    "New: the Research Journal (RESEARCH tab): Star Gazer's and Colossus's dated predictions, their debates, and your own record, all settled by NASA's rulings.",
+  ] },
   { v: '1.9.9.2.7', date: '5 Dec 2026', notes: [
     "New: the observer's camp: a night campsite welcomes new explorers, and START EXPLORING lifts your eyes from the fire into Kepler's sky.",
   ] },
