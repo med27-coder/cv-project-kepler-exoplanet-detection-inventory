@@ -388,8 +388,8 @@ function achieve(id) {
 
 function unlockEgg(id) {
   const egg = EGG.get(id);
-  if (!egg || progress.eggs[id]) return;   // found before: its view opening is answer enough, no pop-up
-  progress.eggs[id] = today();
+  if (!egg || progress.eggs[egg.id]) return;   // found before: its view opening is answer enough, no pop-up
+  progress.eggs[egg.id] = today();   // the key is the egg's own id (from EGGS), never the text that was searched
   saveProgress();
   glow();
   toast('egg', egg.toast, `${egg.name} found! See it in the ⚙ Galleria.`, egg);
