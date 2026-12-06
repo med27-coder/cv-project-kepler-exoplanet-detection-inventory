@@ -110,3 +110,26 @@ def test_every_tour_stop_is_a_world_of_its_system_on_the_map():
         pool = body['expedition']['pools'][cls]
         assert len({s for s, _ in pool}) >= n * 4, cls                    # enough for a varied route every day
         assert all(w in systems.get(s, set()) for s, w in pool), cls
+
+
+JOURNAL = ROOT / 'web' / 'data' / 'journal.js'
+
+
+def test_journal_is_up_to_date_and_tells_the_true_counts():
+    """OD-009: the scoreboard's numbers are the knowledge layer's own: every debate, each model's record from the
+    Researcher Journal, and the rulings recorded since the dated predictions."""
+    done = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'knowledge' / 'export_journal.py'), '--check'],
+                          capture_output=True, text=True, check=False)
+    assert done.returncode == 0, done.stdout + done.stderr
+    text = JOURNAL.read_text(encoding='utf-8')
+    j = json.loads(text[text.index('=') + 1:text.rindex(';')])
+    debates = json.loads((ROOT / 'knowledge' / 'debates' / 'debates.json').read_text(encoding='utf-8'))
+    assert sorted(d[0] for d in j['debates']) == sorted(d['entity_id'] for d in debates)
+    assert all(d[1] for d in j['debates'])                                  # every debate opens a system on the map
+    assert sum(bool(d[6]) for d in j['debates']) == sum(bool(d['ruling']) for d in debates)
+    resolutions = (ROOT / 'web' / 'data' / 'resolutions.js').read_text(encoding='utf-8')
+    assert j['ruled'] == len(json.loads(resolutions[resolutions.index('=') + 1:resolutions.rindex(';')])['resolved'])
+    for m in j['models'].values():
+        assert m['scored'] > 0 and m['right'] >= 0 and m['wrong'] >= 0
+    if j['ruled'] == 0:                                                     # nothing settles before NASA rules
+        assert j['entryCount'] == 0 and all(m['right'] + m['wrong'] == 0 for m in j['models'].values())

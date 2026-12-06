@@ -1283,3 +1283,35 @@ def test_tours_and_the_daily_expedition(browser, site):
     stored = page.evaluate("() => JSON.parse(localStorage.getItem('starmap.progress.v1'))")
     assert stored['tours']['classics']['d'] == '2026-10-14' and 'historic-tour' not in stored['ach']
     assert not errors, errors
+
+
+def test_research_journal(browser, site):
+    """OD-009: the RESEARCH tab shows each model's dated predictions with the true counts (zero until NASA rules),
+    the explorer's record beside them, and the debates; a settled debate and a journal entry read correctly."""
+    errors = []
+    page = open_page(browser, site, errors)
+    page.evaluate("s => localStorage.setItem('starmap.progress.v1', JSON.stringify(s))", {'toured': True})
+    page.reload()
+    page.click('#open-gallery')
+    page.click('#tab-journal')
+    page.wait_for_selector('#pane-journal .dash-tile')
+    text = page.locator('#pane-journal').inner_text()
+    assert '1,976 open candidates scored on 14 Oct 2026' in text and 'none settled yet' in text
+    assert 'NASA has not ruled on any of these candidates' in text and '51 · 0 settled · 51 waiting' in text
+    assert 'No entries yet' in text
+    page.locator('#pane-journal button[data-system]').first.click()          # a debate opens its system
+    page.wait_for_function("() => !document.getElementById('gallery').open")
+    # A settled debate and a journal entry, as they will look after NASA's first ruling
+    body = ('window.STARMAP_JOURNAL = {"since":"2026-10-14","ruled":1,"models":{"star-gazer":{"scored":1975,"right":1,'
+            '"wrong":0},"colossus":{"scored":289,"right":0,"wrong":1}},"debates":[["K00064.01","KOI-64","not a planet",47,'
+            '"planet",87,"false positive","Star Gazer","2026-12-03"]],"entries":[["2026-12-03","star-gazer",'
+            '"KOI-64: called right","Scored 47% (not a planet); NASA ruled it false positive.","K00064.01"]],"entryCount":1};')
+    page.route('**/data/journal.js', lambda r: r.fulfill(status=200, content_type='text/javascript', body=body))
+    page.reload()
+    page.click('#open-gallery')
+    page.click('#tab-journal')
+    page.wait_for_selector('#pane-journal .log-entry')
+    text = page.locator('#pane-journal').inner_text()
+    assert 'NASA has ruled on 1 of these candidates' in text and '1 right · 0 wrong' in text
+    assert 'FALSE POSITIVE · 3 Dec 2026 · Star Gazer called it' in text and 'KOI-64: called right' in text
+    assert not errors, errors
