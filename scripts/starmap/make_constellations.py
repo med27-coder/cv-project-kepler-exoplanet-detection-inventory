@@ -37,6 +37,7 @@ CHAPTERS = {
     'TWO SUNS': ('CMi', 'Canis Minor', 'Procyon is itself a double star, with a white dwarf'),
     'PREDICTIONS': ('Lib', 'Libra', "the scales: NASA's ruling"),
     'DAILY SKY': ('Sge', 'Sagitta', 'the arrow: one a day'),
+    'TOURS': ('Boo', 'Boötes', 'the herdsman who leads the Bears around the pole: a guide'),
     'SECRET': ('Mon', 'Monoceros', 'the unicorn: faint and hard to find'),
 }
 

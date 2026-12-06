@@ -70,3 +70,43 @@ def test_relationship_graph_links_worlds_on_the_map():
         names.update(body['worlds'])
     linked = {n for body in chunks() for e in body['worlds'].values() for n in e.get('rel', {}).values()}
     assert linked and len(linked - names) / len(linked) < 0.01, sorted(linked - names)[:10]
+
+
+TOURS = ROOT / 'web' / 'data' / 'tours.js'
+
+
+def tours() -> dict:
+    text = TOURS.read_text(encoding='utf-8')
+    return json.loads(text[text.index('=') + 1:text.rindex(';')])
+
+
+def test_tours_are_up_to_date():
+    done = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'knowledge' / 'export_tours.py'), '--check'],
+                          capture_output=True, text=True, check=False)
+    assert done.returncode == 0, done.stdout + done.stderr
+
+
+def test_every_tour_stop_is_a_world_of_its_system_on_the_map():
+    """OD-007/008: each stop names a system and one of its worlds; a tour states its rule and keeps the knowledge
+    rule; the tours that earn their own achievement exist (TOUR_ACH in web/src/49m-tours.js)."""
+    systems = {}
+    for f in sorted((ROOT / 'web' / 'data' / 'details').glob('*.js')):
+        m = re.search(r'window\.STARMAP_DETAILS\((\d+),(.*)\);\s*$', f.read_text(encoding='utf-8'), re.DOTALL)
+        for name, s in json.loads(m.group(2)).items():
+            systems[name] = {p['name'] for p in s['planets']}
+    body = tours()
+    ids = [t['id'] for t in body['tours']]
+    assert len(ids) == len(set(ids)) and {'changed', 'cousins', 'classics'} <= set(ids)
+    js = (ROOT / 'web' / 'src' / '49m-tours.js').read_text(encoding='utf-8')
+    assert set(re.findall(r"(\w+): '[\w-]+'", js[js.index('const TOUR_ACH'):js.index('};', js.index('const TOUR_ACH'))])) <= set(ids)
+    for t in body['tours']:
+        assert t['rule'] and 3 <= len(t['stops']) <= 12, t['id']
+        assert len({s[0] for s in t['stops']}) == len(t['stops']), t['id']          # one stop per system
+        for system, world, reason in t['stops']:
+            assert world in systems.get(system, set()), (t['id'], system, world)
+            assert not FORBIDDEN.search(reason), (t['id'], reason)
+        assert not FORBIDDEN.search(t['rule']), t['id']
+    for cls, n in body['expedition']['plan']:
+        pool = body['expedition']['pools'][cls]
+        assert len({s for s, _ in pool}) >= n * 4, cls                    # enough for a varied route every day
+        assert all(w in systems.get(s, set()) for s, w in pool), cls

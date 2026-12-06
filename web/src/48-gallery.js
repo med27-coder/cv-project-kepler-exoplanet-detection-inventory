@@ -205,6 +205,10 @@ const ACHIEVEMENTS = [
   { g: 'PREDICTIONS', id: 'patience', title: 'PATIENCE OF A STAR', how: 'Have a call settled a year or more after you made it.' },
   { g: 'DAILY SKY', id: 'daily', title: 'MYSTERY SOLVED', how: 'Find the mystery star of the day (in the Galleria).' },
   { g: 'DAILY SKY', id: 'streak', title: 'WEEK OF WONDERS', how: 'Solve the daily mystery seven days in a row.' },
+  { g: 'TOURS', id: 'first-tour', title: 'FIRST TOUR', how: "Complete a guided tour (in the Galleria's TOURS tab)." },
+  { g: 'TOURS', id: 'historic-tour', title: 'HISTORIC DISCOVERIES', how: 'Complete the Worlds That Changed Astronomy tour.' },
+  { g: 'TOURS', id: 'cousins-tour', title: 'EARTH ANALOG TOUR', how: "Complete the Earth's Distant Cousins tour." },
+  { g: 'TOURS', id: 'ten-expeditions', title: 'TEN EXPEDITIONS', how: 'Complete ten daily expeditions.' },
   { g: 'SECRET', id: 'patient', title: 'PATIENT OBSERVER', how: 'Watch one system for two minutes. Kepler watched for four years.', secret: true },
   { g: 'SECRET', id: 'night', title: 'NIGHT SHIFT', how: 'Go stargazing after midnight.', secret: true },
   { g: 'SECRET', id: 'hollow', title: 'NO SIGNAL', how: "Search for things that aren't there five times in one visit.", secret: true },
@@ -219,9 +223,9 @@ const ACHIEVEMENTS = [
 const TIER_OF = {
   rare: ['star-hopper', 'first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny', 'double', 'lava', 'ancient', 'flare',
          'believer', 'skeptic', 'coin', 'highlighter', 'l2', 'interstellar', 'photo-finish', 'tatooine', 'prophet', 'patience', 'daily', 'cosmic-zoom', 'rare-threads', 'walk-in-closet',
-         'tail-chaser', 'ufo-spotter', 'lunar-drivers', 'meet-colossus'],
+         'tail-chaser', 'ufo-spotter', 'lunar-drivers', 'meet-colossus', 'historic-tour', 'cousins-tour'],
   epic: ['census', 'cartographer', 'dwarf-king', 'asteroid-catcher', 'meteor-catcher', 'runway', 'space-wardrobe', 'mission-control', 'red-fleet', 'rover-roster', 'jupiter-crew', 'sun-chasers', 'curator', 'grand-tour',
-         'double-sunset', 'seer', 'cassandra', 'contrarian', 'streak'],
+         'double-sunset', 'seer', 'cassandra', 'contrarian', 'streak', 'ten-expeditions'],
 };
 for (const a of ACHIEVEMENTS) {
   a.tier = a.id === 'star-gazer' ? 'legend' : a.secret ? 'secret' : TIER_OF.rare.includes(a.id) ? 'rare' : TIER_OF.epic.includes(a.id) ? 'epic' : 'common';
@@ -258,7 +262,8 @@ const progress = { eggs: {}, ach: {}, systems: [], toasts: true, seen: '', viewe
                    outfit: '', outfits: [], astroVisits: 0, astroLastRoll: 0, astroDry: 0, astroDays: [],   // the lost astronaut's wardrobe (47c-astronaut.js)
                    comets: 0, asteroids: 0, ufos: 0, meteors: 0,   // sky events caught (05-sky-events.js)
                    model: 'stargazer',   // the case files' score switch (48d-models.js)
-                   favoriteWorld: '', motto: '' };   // the explorer's identity (49h-profile.js)
+                   favoriteWorld: '', motto: '',   // the explorer's identity (49h-profile.js)
+                   tours: {}, expedition: { date: '', v: [] }, expeditions: [] };   // tours and expeditions (49m-tours.js)   // the explorer's identity (49h-profile.js)
 const ID = /^[\w-]{1,40}$/, DATE = /^\d{4}-\d{2}-\d{2}$/;
 // the same limits as the account database (20261128020000_explorer_identity.sql); the motto uses the card's letters
 const FAVORITE = /^[A-Za-z0-9 .+'-]{0,60}$/, MOTTO = /^[A-Za-z0-9 .,/?%:-]{0,40}$/;
@@ -309,6 +314,22 @@ function mergeProgress(saved) {   // from storage or an imported file; keeps the
   if (DATE.test(String(saved.lastExport))) progress.lastExport = saved.lastExport;
   if (Number.isInteger(saved.lastStars)) progress.lastStars = saved.lastStars;
   if (['animated', 'still', 'plain'].includes(saved.backdrop)) progress.backdrop = saved.backdrop;
+  // tours (49m-tours.js): the earliest start and done dates win, visited stops add up
+  const tours = saved.tours && typeof saved.tours === 'object' ? Object.entries(saved.tours).slice(0, 40) : [];
+  for (const [id, t] of tours) {
+    if (!ID.test(id) || !t || !DATE.test(String(t.s))) continue;
+    const have = progress.tours[id] || { s: t.s, d: '', v: [] };
+    const done = [have.d, DATE.test(String(t.d)) ? t.d : ''].filter(Boolean).sort()[0] || '';
+    const v = Array.isArray(t.v) ? t.v.filter(n => typeof n === 'string' && n.length < 60) : [];
+    progress.tours[id] = { s: t.s < have.s ? t.s : have.s, d: done, v: [...new Set([...have.v, ...v])].slice(0, 100) };
+  }
+  if (saved.expedition && DATE.test(String(saved.expedition.date)) && saved.expedition.date >= progress.expedition.date
+      && Array.isArray(saved.expedition.v)) {
+    const same = saved.expedition.date === progress.expedition.date ? progress.expedition.v : [];
+    progress.expedition = { date: saved.expedition.date,
+                            v: [...new Set([...same, ...saved.expedition.v.filter(n => typeof n === 'string' && n.length < 60)])].slice(0, 20) };
+  }
+  if (Array.isArray(saved.expeditions)) progress.expeditions = [...new Set([...progress.expeditions, ...saved.expeditions.filter(d => DATE.test(String(d)))])].sort().slice(-400);
   if (Array.isArray(saved.notified)) progress.notified = [...new Set([...progress.notified, ...saved.notified.filter(k => /^K\d{5}\.\d{2}$/.test(k))])];
   return true;
 }
@@ -430,6 +451,7 @@ function systemOpened(s) {   // from select(): counts systems for the achievemen
   if (hour < 4) achieve('night');
   if (FAMOUS[name]) achieve(FAMOUS[name]);
   dailyCheck(s);
+  tourVisit(name);   // 49m-tours.js
   if (TAGS.twosuns && s[COL.tags] & TAGS.twosuns) {
     achieve('tatooine');
     if (twoSunCount() >= TWO_SUN_STARS.length) achieve('double-sunset');
@@ -451,6 +473,7 @@ function achProgress(a) {
     'grand-tour': [EGGS.filter(e => progress.eggs[e.id]).length, EGGS.length], cartographer: [session.hops, 25],
     curator: [session.cards.size, 10], highlighter: [session.highlights.size, Object.keys(HIGHLIGHTS).length],
   };
+  if (a.id === 'ten-expeditions') return [progress.expeditions.length, EXPEDITION_GOAL];
   if (a.id === 'double-sunset') return [twoSunCount(), TWO_SUN_STARS.length];
   if (a.id === 'star-gazer') return [gazeCount(), gazeTotal()];
   if (EGG_SETS[a.id]) return [EGG_SETS[a.id].filter(k => progress.eggs[k]).length, EGG_SETS[a.id].length];
@@ -555,7 +578,7 @@ function drawEggArt(canvas, egg, t, silhouette) {
 // ---- the Galleria dialog
 const galleryDialog = document.getElementById('gallery');
 const panes = { eggs: document.getElementById('pane-eggs'), ach: document.getElementById('pane-ach'),
-                pred: document.getElementById('pane-pred'), log: document.getElementById('pane-log'), profile: document.getElementById('pane-profile'), sky: document.getElementById('pane-sky'),   // log: 49g-log.js (preview)
+                pred: document.getElementById('pane-pred'), log: document.getElementById('pane-log'), profile: document.getElementById('pane-profile'), sky: document.getElementById('pane-sky'), tours: document.getElementById('pane-tours'),   // log: 49g-log.js (preview)
                 set: document.getElementById('pane-set') };
 let detailEgg = null, detailFrame = 0;
 const blanks = name => [...name].map(ch => (/[A-Za-z0-9]/.test(ch) ? '_' : ch === ' ' ? ' ' : ch)).join('');
@@ -871,6 +894,7 @@ function showTab(name) {
   if (name === 'log') renderLog();
   if (name === 'profile') renderProfile();   // 49h-profile.js (preview)
   if (name === 'sky') renderNightSky();   // 49i-night-sky.js
+  if (name === 'tours') renderTours();   // 49m-tours.js
 }
 const tabs = [...document.querySelectorAll('#gallery [role="tab"]')];
 tabs.forEach(tab => {

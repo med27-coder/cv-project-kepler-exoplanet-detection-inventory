@@ -1256,3 +1256,30 @@ def test_world_card_shows_the_observatorys_notes(browser, site):
     page.wait_for_function("() => document.querySelector('#sys-title')?.textContent !== 'KEPLER-442'")
     assert not errors, errors
 
+
+
+def test_tours_and_the_daily_expedition(browser, site):
+    """OD-007/008: the TOURS tab shows today's expedition and the guided tours; opening the last stop of a tour
+    completes it and earns FIRST TOUR (milestones only)."""
+    errors = []
+    page = open_page(browser, site, errors)
+    page.route('**/alasky.cds.unistra.fr/**', blank_image)
+    five = ['Kepler-10', 'Kepler-90', 'Kepler-452', 'Kepler-186', 'Kepler-51']
+    saved = {'toured': True, 'tours': {'classics': {'s': '2026-10-01', 'd': '', 'v': five}}}
+    page.evaluate("s => localStorage.setItem('starmap.progress.v1', JSON.stringify(s))", saved)
+    page.reload()
+    page.click('#open-gallery')
+    page.click('#tab-tours')
+    page.wait_for_selector('#pane-tours .tour-head')
+    pane = page.locator('#pane-tours')
+    assert "TODAY'S EXPEDITION" in pane.inner_text()
+    assert page.locator('#pane-tours .expedition .tour-stop').count() == 6     # 3 Earth Analog, 2 Rare Giant, 1 Historic
+    assert 'Habitable' not in pane.inner_text() and 'habitable' not in pane.inner_text()
+    page.click('[data-tour="classics"]')
+    assert '5 / 6' in page.locator('[data-tour="classics"]').inner_text()
+    page.click('#pane-tours [data-stop="Kepler-37"]')                      # the last stop: opens its system
+    page.wait_for_function("() => document.querySelector('#sys-title')?.textContent === 'KEPLER-37'")
+    page.wait_for_function("() => JSON.parse(localStorage.getItem('starmap.progress.v1')).ach['first-tour']")
+    stored = page.evaluate("() => JSON.parse(localStorage.getItem('starmap.progress.v1'))")
+    assert stored['tours']['classics']['d'] == '2026-10-14' and 'historic-tour' not in stored['ach']
+    assert not errors, errors

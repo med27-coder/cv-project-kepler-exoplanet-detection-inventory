@@ -54,6 +54,8 @@ jobs:
         run: python scripts/knowledge/fetch_history.py
       - name: Bring the knowledge to the world cards (web/data/knowledge/)
         run: python scripts/knowledge/export_knowledge_web.py
+      - name: The guided tours and the daily expedition's pools (web/data/tours.js)
+        run: python scripts/knowledge/export_tours.py
       - name: Write the knowledge report (NASA's changes, the models' record, debates, coverage) and record the revisions
         run: python scripts/knowledge/knowledge_report.py --out "$RUNNER_TEMP/pr-body.md" --revisions
       - name: Check the recorded revisions
