@@ -23,8 +23,8 @@
 
 <p align="center">
   <a href="#start-here">Start here</a> ·
-  <a href="#results-across-versions">Results</a> ·
-  <a href="#the-kepler-star-map">Star map</a> ·
+  <a href="#the-star-gazer-model">The model</a> ·
+  <a href="#the-observatory">The observatory</a> ·
   <a href="#how-to-run-vs-code">How to run</a> ·
   <a href="docs/README.md">Docs</a> ·
   <a href="#licence-and-terms-of-use">Licence</a>
@@ -91,157 +91,28 @@ and grew into an observatory around the answer.
 - **Honest measurement.** Star-grouped splits, an independent audit, and experiments registered before training,
   failures published too.
 
+**Why it matters.** NASA's archive records what was found. The observatory tries to show why a world is
+interesting: how it compares with Earth and with its neighbours, what makes it rare, and what is still unknown.
+The knowledge layer already computes this for every world, with its sources; it reaches the world cards in the next
+release.
+
 ## Contents
 
-1. [Overview](#overview): the problem, the solution and how it works
-2. [Results across versions](#results-across-versions): metrics, ablation, cross-validation, explainability, candidates
-3. [The Kepler Star Map](#the-kepler-star-map): the pixel-art site and its game
-4. [The next mission](#the-next-mission-from-a-classifier-to-a-living-observatory): knowledge about every world, with its sources
-5. [Technical details](#technical-approach): approach, dataset, model architecture, data sources
-6. [How to run](#how-to-run-vs-code), [repository structure](#repository-structure)
+1. [The Observatory](#the-observatory): the Kepler Star Map and its game
+2. [The next mission](#the-next-mission-from-a-classifier-to-a-living-observatory): knowledge about every world, with its sources
+3. [The Story](#the-story): from a 59% classifier to an observatory
+4. [The Star Gazer model](#the-star-gazer-model): results, ablation, cross-validation, explainability, architecture, data
+5. [Architecture](#architecture): how the pieces fit
+6. [How to run](#how-to-run-vs-code), [repository structure](#repository-structure), [contributing](#contributing)
 7. [Security](#security), [licence and terms of use](#licence-and-terms-of-use)
 8. [Course record](#course-record): plan vs. implementation, weekly log, risks, AI usage
 
 
 ---
 
-## Overview
+## The Observatory
 
-### Problem
-
-NASA's Kepler Space Telescope recorded brightness measurements for over 150,000 stars, generating thousands of potential exoplanet transit signals (Kepler Objects of Interest, or KOIs). Astronomers must distinguish genuine exoplanet transits from false positives caused by binary stars, instrument noise, or other astrophysical phenomena. Manual classification is time-consuming, subjective, and doesn't scale to the volume of data produced by modern space missions.
-
-### Solution
-
-An automated exoplanet vetting pipeline that outputs a probability (0–1) that a transit signal is a confirmed planet rather than a false positive. It evolved in four versions:
-
-| Version | Input | Model | Result |
-|---|---|---|---|
-| **V1** (Mar 2026, Colab) | One Kepler quarter per star, folded to 201 points; 320 curves | 1D CNN (AstroNet-inspired) | 59.4% accuracy, AUC 0.573 |
-| **V1.5** (May 2026, Colab) | Same, 794 curves; caching and parallel downloads | Same CNN | 70.4%, AUC 0.771 |
-| **V2** (Oct 6, 2026, VS Code) | Same, 3,576 curves; local package, duplicates removed | Same CNN | 73.3%, AUC 0.830 |
-| **V3 Star Gazer** (Oct 7, 2026) | **All quarters** per star; global, local, odd/even, secondary-eclipse and centroid views; NASA catalog parameters; ~7,586 KOIs | Multi-branch CNN + feature MLP | **97.23%, AUC 0.994** |
-
-### How it works
-
-```mermaid
-flowchart LR
-  LC["Kepler light curves<br/>MAST, up to 4 years per star"] --> V["Detrend and fold<br/>six views per KOI"]
-  CAT["NASA KOI catalog<br/>22 parameters"] --> SG
-  V --> SG["Star Gazer<br/>multi-branch CNN + MLP<br/>5-network ensemble"]
-  SG --> P["P(planet) for every KOI<br/>and the open candidates"]
-  P --> MAP["Kepler Star Map<br/>static site, GitHub Pages"]
-  NASA["NASA Exoplanet Archive<br/>Gaia, TESS, JPL"] --> MAP
-```
-
----
-
-## Results across versions
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="results/version_progress_dark.png">
-  <img alt="Line charts of test accuracy, precision, recall and ROC AUC for V1, V1.5, V2 and V3, and a bar chart of usable light curves per version. Accuracy rises from 59.4% (V1) to 70.4%, 73.3% and 97.23% (V3); AUC from 0.573 to 0.771, 0.830 and 0.994." src="results/version_progress.png">
-</picture>
-
-*Regenerate with `.venv\Scripts\python scripts\experiments\plot_version_progress.py` (reads `results/v2/metrics.json` and `results/v3/metrics.json`).*
-
-| Metric | Target | V1 | V1.5 | V2 | V3 Star Gazer |
-|---|---|---|---|---|---|
-| Test Accuracy | >80% | 59.38% | 70.44% | 73.32% | **97.23%** |
-| Test AUC | >0.85 | 0.573 | 0.771 | 0.830 | **0.994** |
-| Precision | >80% | 59.57% | 72.73% | 73.84% | **95.68%** |
-| Recall | >80% | **80.00%** | 73.56% | 71.55% | **96.72%** |
-| Prediction speed | <1s per curve | **7.4 ms** | **7.4 ms** | **9.0 ms** | **under 1 s** (after a one-time ~10 s download of the star's light curves) |
-| Test set size | — | 64 | 159 | 716 | 1,517 KOIs on held-out stars |
-
-All numbers are on a held-out test set at the 0.5 decision threshold. Bold: meets the project's target.
-
-**How to read the jump to V3.** Three things changed at once, and the ablation below separates them:
-
-1. **All quarters instead of one.** V1–V2 folded ~90 days of data, so a planet with a long period showed one or two transits buried in noise (Kepler-90 g, P = 210 d, could not be folded at all). V3 stitches up to 18 quarters (~4 years), so every transit is averaged in.
-2. **Views that show what a false positive looks like.** Odd- vs even-transit depth, a secondary eclipse and a centroid shift are the classic signatures of eclipsing binaries, which are the most common false positives. V1–V2 could not see any of them.
-3. **NASA catalog parameters** (period, duration, depth, planet radius, stellar properties…). The columns that encode NASA's own decision (dispositions, `koi_score`, `koi_fpflag_*`) are never used as inputs.
-
-Two caveats keep the comparison honest. V3 uses every labelled KOI, so its classes are not balanced like V1–V2's 50/50 samples (about 64% are false positives). It also splits **by star**: no star contributes KOIs to both training and test.
-
-### V3 ablation: which inputs matter?
-
-Every variant was trained on the same star-grouped split (4,855 train / 1,214 validation / 1,517 test KOIs):
-
-| Variant | Inputs | Test accuracy | Test AUC |
-|---|---|---|---|
-| Global + local transit view (AstroNet baseline) | light curve | 93.21% | 0.975 |
-| All light-curve views | + odd/even, centroid, secondary eclipse | 96.37% | 0.988 |
-| Catalog features only | 22 NASA catalog parameters, no light curve | 92.35% | 0.978 |
-| **Star Gazer** (final model) | all views + catalog parameters | **97.23%** | **0.994** |
-| Star Gazer + NASA diagnostics | adds NASA's Robovetter statistics (partly circular, ablation only) | 96.64% | 0.994 |
-
-**Reading the ablation.** The light-curve views carry most of the signal: the odd/even, centroid and secondary-eclipse views lift the AstroNet-style baseline from 93.2% to 96.4%. The 22 catalog numbers alone reach 92.4%, and combining both gives the best model. Two notes keep this fair. First, Star Gazer's row is the 5-network ensemble while the other rows are single networks; Star Gazer's own single networks score 96.5–97.4%, so roughly half a point of its lead comes from averaging. Second, single-split differences move by about ±0.4 points from seed to seed, so only gaps of about a point or more mean anything. Adding NASA's own Robovetter diagnostics doesn't help (96.6%, same AUC): the light curves already hold that information. Feature ablations are in [docs/star-gazer/EXPERIMENTS_V3.md](docs/star-gazer/EXPERIMENTS_V3.md): adding Gaia stellar properties lands within the normal seed-to-seed range (no clear gain), and removing `koi_count` barely changes anything, so the model doesn't lean on that flagged input.
-
-The decision threshold that maximises validation accuracy is 0.70. At that threshold the test accuracy is 97.63%. The web app uses this threshold.
-
-The final model is an **ensemble of 5 networks** (same architecture, different random seeds) whose probabilities are averaged. That makes it more stable and better calibrated: its Brier score is 0.021 (0 is perfect), and the calibration curve is in `results/v3/evaluation.png`.
-
-### Cross-validation: how stable is the result?
-
-A single test split can be lucky. `scripts/pipeline/cross_validate.py` repeats training 5 times so that every star is in the test set exactly once (still grouped by star):
-
-| Variant | Accuracy (mean ± std) | AUC (mean ± std) |
-|---|---|---|
-| Global + local view (AstroNet baseline) | 92.95% ± 0.60 | 0.976 ± 0.004 |
-| **Star Gazer** (single network) | 97.09% ± 0.42 | 0.993 ± 0.002 |
-
-**Main estimate:** a single Star Gazer network scores **97.1% ± 0.4** across the 5 folds, in line with the headline split (fold 1 *is* the headline split; the other four are new). The 5-network ensemble adds roughly half a point on top. Cross-validation here trains single networks, not the ensemble.
-
-**Independently audited:** a separate review rebuilt the split, recomputed every metric and checked for leakage, test-set tuning and repeated re-runs; verdict, caveats and baselines in [docs/star-gazer/AUDIT_V3.md](docs/star-gazer/AUDIT_V3.md). In short: genuine (95% interval for accuracy ≈ 96.4–98.1%), measured on already-resolved KOIs, not on brand-new signals.
-
-### Comparison with published models
-
-| Model | Data and labels | Result |
-|---|---|---|
-| AstroNet ([Shallue & Vanderburg 2018](https://arxiv.org/abs/1712.05044)) | Kepler DR24 TCEs, Autovetter labels; 1,523 test TCEs | AUC 0.988, precision 0.93, recall 0.95 |
-| ExoMiner ([Valizadegan et al. 2022](https://arxiv.org/abs/2111.10009)) | Kepler Q1–Q17 DR25 TCEs, cross-validated | Recall 0.936 at precision 0.99 |
-| **Star Gazer (this project)** | Kepler cumulative KOI table, CONFIRMED vs FALSE POSITIVE; 1,517 test KOIs on held-out stars | AUC 0.994, precision 95.68%, recall 96.72%; recall 0.907 at precision 0.99 |
-
-The label sets differ (TCEs vs KOIs, Autovetter vs archive dispositions), so this is context, not a head-to-head ranking. Star Gazer also uses catalog parameters, which AstroNet does not.
-
-### Explainability: what does the model look at?
-
-`src/kepler_cnn/saliency.py` hides one small window of a view at a time, or one catalog feature, re-runs the model and records how much P(planet) drops. Blue regions pushed the score towards "planet", red towards "false positive". The web app shows this for any KOI ("Explain this prediction").
-
-![Saliency map for a confirmed planet](results/v3_public/saliency_planet.png)
-
-![Average saliency over test KOIs](results/v3_public/saliency_average.png)
-
-**What the saliency shows.** On average the evidence for "planet" sits in the transit itself: the dip in the global view and the transit window in the close-up, with the odd- and even-transit channels both supporting it (a planet's transits are identical; an eclipsing binary's alternate). The centroid channel argues slightly against "planet" when it moves, as it should. The secondary-eclipse view contributes little on average, about 1/100 of the transit's effect, because only a minority of false positives show one. Among the catalog numbers the largest effects come from the star's metallicity and the number of KOIs on the star. The independent audit flags the second as partly reflecting how NASA confirmed planets (multi-planet systems were validated in bulk). False positives also more often carry default stellar values, so part of the metallicity signal may be the same kind of bookkeeping artefact rather than astrophysics. The `no-koi-count` ablation measures it.
-
-**Through another telescope (TESS).** For 40 confirmed Kepler planets that NASA's TESS satellite saw again, views built from TESS light curves give the same verdict as Kepler's own for 85% (7 of 7 for planets never seen in training). It also exposed a weakness: these are mostly giant planets with deep transits, and even with Kepler data only 75% of them are called planets, well below the 96.7% recall on the full test set. Details: [docs/star-gazer/EXPERIMENTS_V3.md](docs/star-gazer/EXPERIMENTS_V3.md).
-
-**Where it succeeds and fails.** Broken down by planet size, signal strength, period and star ([docs/star-gazer/DATA_ANALYSIS.md](docs/star-gazer/DATA_ANALYSIS.md)), Star Gazer finds 96–100% of small planets (under 4 Earth radii) but only 1 of the 7 real giant planets above 15 Earth radii in the test set, because nearly every KOI that big is an eclipsing binary. That is the main target for V4.
-
-### Scoring the unlabelled candidates
-
-NASA still lists 1,977 KOIs as CANDIDATE (neither confirmed nor ruled out). `scripts/pipeline/score_candidates.py` scores the 1,976 that have usable views: **737 (37%)** score above the threshold, and Star Gazer agrees with NASA's own Robovetter score (`koi_score`, never a model input) on 61% of them. The ten most planet-like:
-
-| KOI | Period (d) | Radius (R⊕) | Star Gazer P(planet) | NASA `koi_score` |
-|---|---|---|---|---|
-| K03444.01 | 12.67 | 0.76 | 0.999 | 1.000 |
-| K01590.01 | 12.89 | 1.93 | 0.999 | 0.998 |
-| K04032.05 | 7.24 | 0.82 | 0.999 | 0.790 |
-| K01053.02 | 46.25 | 2.46 | 0.999 | 0.908 |
-| K02926.05 | 75.73 | 3.47 | 0.999 | 0.889 |
-| K01151.05 | 21.72 | 0.80 | 0.998 | 0.795 |
-| K01590.03 | 4.75 | 1.30 | 0.998 | 0.996 |
-| K02449.01 | 53.36 | 3.41 | 0.998 | 1.000 |
-| K06132.01 | 33.32 | 13.00 | 0.998 | 0.996 |
-| K01628.03 | 37.84 | 1.76 | 0.998 | 0.000 |
-
-> [!NOTE]
-> These are model outputs for an educational project, **not** discoveries or classifications (see the [Terms of Use](TERMS_OF_USE.md)).
-
----
-
-## The Kepler Star Map
+The observatory's front door is the **Kepler Star Map**, a static pixel-art site anyone can open in a browser.
 
 **[Open the star map](https://med27-coder.github.io/cv-project-kepler-exoplanet-detection-inventory/)** (or open `web/index.html` straight from disk).
 
@@ -280,8 +151,6 @@ Library (Galleria photos) and Star Gazer's candidate scores:
 One familiar system is hidden in the search even though it isn't in the Kepler field. Hint: every star on the map is seen from there. There are many more: the Galleria shows each one as a silhouette with a clue. (Spoilers: [docs/star-map/EASTER_EGGS.md](docs/star-map/EASTER_EGGS.md).)
 
 Roadmap: [docs/star-map/STARMAP_PLAN.md](docs/star-map/STARMAP_PLAN.md). The game's design: [docs/star-map/STAR_GAZER_MISSION.md](docs/star-map/STAR_GAZER_MISSION.md). Data files: [docs/star-map/DATA_DICTIONARY.md](docs/star-map/DATA_DICTIONARY.md). All documentation: [docs/README.md](docs/README.md). Contributing (architecture, setup, checks): [CONTRIBUTING.md](CONTRIBUTING.md).
-
----
 
 ## The next mission: from a classifier to a living observatory
 
@@ -331,9 +200,158 @@ person; nothing is invented.**
 
 Details: [docs/plans/KNOWLEDGE_FOUNDATIONS.md](docs/plans/KNOWLEDGE_FOUNDATIONS.md) and [knowledge/README.md](knowledge/README.md).
 
+
 ---
 
-## Technical Approach
+## The Story
+
+NASA's Kepler Space Telescope watched more than 150,000 stars for four years, waiting for the tiny dip in light
+when a planet crosses in front of its star. It recorded thousands of such signals, the Kepler Objects of Interest
+(KOIs). Some are planets. Many are false alarms: two stars eclipsing each other, light from a neighbouring star,
+noise in the instrument. Telling them apart takes time and judgement, and every signal needs a verdict.
+
+This project began in March 2026 as a computer-vision course exercise with one question: can a small neural
+network learn that judgement from a light curve? The first version saw one quarter of data from 320 stars and was
+right 59% of the time. Each version added data and ideas, until V3, **Star Gazer**, read every quarter of every
+labelled star in six views, together with NASA's catalogue parameters, and reached 97%:
+
+| Version | Input | Model | Result |
+|---|---|---|---|
+| **V1** (Mar 2026, Colab) | One Kepler quarter per star, folded to 201 points; 320 curves | 1D CNN (AstroNet-inspired) | 59.4% accuracy, AUC 0.573 |
+| **V1.5** (May 2026, Colab) | Same, 794 curves; caching and parallel downloads | Same CNN | 70.4%, AUC 0.771 |
+| **V2** (Oct 6, 2026, VS Code) | Same, 3,576 curves; local package, duplicates removed | Same CNN | 73.3%, AUC 0.830 |
+| **V3 Star Gazer** (Oct 7, 2026) | **All quarters** per star; global, local, odd/even, secondary-eclipse and centroid views; NASA catalog parameters; ~7,586 KOIs | Multi-branch CNN + feature MLP | **97.23%, AUC 0.994** |
+
+Then the answers needed a place to live. Star Gazer's scores became a pixel-art map of every star Kepler found a
+planet around; the map became a game, with hidden worlds, achievements and a night sky that grows as you explore;
+and the game is becoming an observatory, where every world will tell its story with its sources, and where
+predictions, the model's and the players', wait in public for NASA's rulings.
+
+### How it works
+
+```mermaid
+flowchart LR
+  LC["Kepler light curves<br/>MAST, up to 4 years per star"] --> V["Detrend and fold<br/>six views per KOI"]
+  CAT["NASA KOI catalog<br/>22 parameters"] --> SG
+  V --> SG["Star Gazer<br/>multi-branch CNN + MLP<br/>5-network ensemble"]
+  SG --> P["P(planet) for every KOI<br/>and the open candidates"]
+  P --> MAP["Kepler Star Map<br/>static site, GitHub Pages"]
+  NASA["NASA Exoplanet Archive<br/>Gaia, TESS, JPL"] --> MAP
+```
+
+
+---
+
+## The Star Gazer model
+
+Everything about the model: how well it works, what it looks at, and how it was built. The headline is the
+5-fold cross-validation on held-out stars, **97.1% ± 0.4**. The design is frozen and was audited independently
+([docs/star-gazer/AUDIT_V3.md](docs/star-gazer/AUDIT_V3.md)): it is never tuned on the test split.
+
+### Results across versions
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="results/version_progress_dark.png">
+  <img alt="Line charts of test accuracy, precision, recall and ROC AUC for V1, V1.5, V2 and V3, and a bar chart of usable light curves per version. Accuracy rises from 59.4% (V1) to 70.4%, 73.3% and 97.23% (V3); AUC from 0.573 to 0.771, 0.830 and 0.994." src="results/version_progress.png">
+</picture>
+
+*Regenerate with `.venv\Scripts\python scripts\experiments\plot_version_progress.py` (reads `results/v2/metrics.json` and `results/v3/metrics.json`).*
+
+| Metric | Target | V1 | V1.5 | V2 | V3 Star Gazer |
+|---|---|---|---|---|---|
+| Test Accuracy | >80% | 59.38% | 70.44% | 73.32% | **97.23%** |
+| Test AUC | >0.85 | 0.573 | 0.771 | 0.830 | **0.994** |
+| Precision | >80% | 59.57% | 72.73% | 73.84% | **95.68%** |
+| Recall | >80% | **80.00%** | 73.56% | 71.55% | **96.72%** |
+| Prediction speed | <1s per curve | **7.4 ms** | **7.4 ms** | **9.0 ms** | **under 1 s** (after a one-time ~10 s download of the star's light curves) |
+| Test set size | — | 64 | 159 | 716 | 1,517 KOIs on held-out stars |
+
+All numbers are on a held-out test set at the 0.5 decision threshold. Bold: meets the project's target.
+
+**How to read the jump to V3.** Three things changed at once, and the ablation below separates them:
+
+1. **All quarters instead of one.** V1–V2 folded ~90 days of data, so a planet with a long period showed one or two transits buried in noise (Kepler-90 g, P = 210 d, could not be folded at all). V3 stitches up to 18 quarters (~4 years), so every transit is averaged in.
+2. **Views that show what a false positive looks like.** Odd- vs even-transit depth, a secondary eclipse and a centroid shift are the classic signatures of eclipsing binaries, which are the most common false positives. V1–V2 could not see any of them.
+3. **NASA catalog parameters** (period, duration, depth, planet radius, stellar properties…). The columns that encode NASA's own decision (dispositions, `koi_score`, `koi_fpflag_*`) are never used as inputs.
+
+Two caveats keep the comparison honest. V3 uses every labelled KOI, so its classes are not balanced like V1–V2's 50/50 samples (about 64% are false positives). It also splits **by star**: no star contributes KOIs to both training and test.
+
+#### V3 ablation: which inputs matter?
+
+Every variant was trained on the same star-grouped split (4,855 train / 1,214 validation / 1,517 test KOIs):
+
+| Variant | Inputs | Test accuracy | Test AUC |
+|---|---|---|---|
+| Global + local transit view (AstroNet baseline) | light curve | 93.21% | 0.975 |
+| All light-curve views | + odd/even, centroid, secondary eclipse | 96.37% | 0.988 |
+| Catalog features only | 22 NASA catalog parameters, no light curve | 92.35% | 0.978 |
+| **Star Gazer** (final model) | all views + catalog parameters | **97.23%** | **0.994** |
+| Star Gazer + NASA diagnostics | adds NASA's Robovetter statistics (partly circular, ablation only) | 96.64% | 0.994 |
+
+**Reading the ablation.** The light-curve views carry most of the signal: the odd/even, centroid and secondary-eclipse views lift the AstroNet-style baseline from 93.2% to 96.4%. The 22 catalog numbers alone reach 92.4%, and combining both gives the best model. Two notes keep this fair. First, Star Gazer's row is the 5-network ensemble while the other rows are single networks; Star Gazer's own single networks score 96.5–97.4%, so roughly half a point of its lead comes from averaging. Second, single-split differences move by about ±0.4 points from seed to seed, so only gaps of about a point or more mean anything. Adding NASA's own Robovetter diagnostics doesn't help (96.6%, same AUC): the light curves already hold that information. Feature ablations are in [docs/star-gazer/EXPERIMENTS_V3.md](docs/star-gazer/EXPERIMENTS_V3.md): adding Gaia stellar properties lands within the normal seed-to-seed range (no clear gain), and removing `koi_count` barely changes anything, so the model doesn't lean on that flagged input.
+
+The decision threshold that maximises validation accuracy is 0.70. At that threshold the test accuracy is 97.63%. The web app uses this threshold.
+
+The final model is an **ensemble of 5 networks** (same architecture, different random seeds) whose probabilities are averaged. That makes it more stable and better calibrated: its Brier score is 0.021 (0 is perfect), and the calibration curve is in `results/v3/evaluation.png`.
+
+#### Cross-validation: how stable is the result?
+
+A single test split can be lucky. `scripts/pipeline/cross_validate.py` repeats training 5 times so that every star is in the test set exactly once (still grouped by star):
+
+| Variant | Accuracy (mean ± std) | AUC (mean ± std) |
+|---|---|---|
+| Global + local view (AstroNet baseline) | 92.95% ± 0.60 | 0.976 ± 0.004 |
+| **Star Gazer** (single network) | 97.09% ± 0.42 | 0.993 ± 0.002 |
+
+**Main estimate:** a single Star Gazer network scores **97.1% ± 0.4** across the 5 folds, in line with the headline split (fold 1 *is* the headline split; the other four are new). The 5-network ensemble adds roughly half a point on top. Cross-validation here trains single networks, not the ensemble.
+
+**Independently audited:** a separate review rebuilt the split, recomputed every metric and checked for leakage, test-set tuning and repeated re-runs; verdict, caveats and baselines in [docs/star-gazer/AUDIT_V3.md](docs/star-gazer/AUDIT_V3.md). In short: genuine (95% interval for accuracy ≈ 96.4–98.1%), measured on already-resolved KOIs, not on brand-new signals.
+
+#### Comparison with published models
+
+| Model | Data and labels | Result |
+|---|---|---|
+| AstroNet ([Shallue & Vanderburg 2018](https://arxiv.org/abs/1712.05044)) | Kepler DR24 TCEs, Autovetter labels; 1,523 test TCEs | AUC 0.988, precision 0.93, recall 0.95 |
+| ExoMiner ([Valizadegan et al. 2022](https://arxiv.org/abs/2111.10009)) | Kepler Q1–Q17 DR25 TCEs, cross-validated | Recall 0.936 at precision 0.99 |
+| **Star Gazer (this project)** | Kepler cumulative KOI table, CONFIRMED vs FALSE POSITIVE; 1,517 test KOIs on held-out stars | AUC 0.994, precision 95.68%, recall 96.72%; recall 0.907 at precision 0.99 |
+
+The label sets differ (TCEs vs KOIs, Autovetter vs archive dispositions), so this is context, not a head-to-head ranking. Star Gazer also uses catalog parameters, which AstroNet does not.
+
+#### Explainability: what does the model look at?
+
+`src/kepler_cnn/saliency.py` hides one small window of a view at a time, or one catalog feature, re-runs the model and records how much P(planet) drops. Blue regions pushed the score towards "planet", red towards "false positive". The web app shows this for any KOI ("Explain this prediction").
+
+![Saliency map for a confirmed planet](results/v3_public/saliency_planet.png)
+
+![Average saliency over test KOIs](results/v3_public/saliency_average.png)
+
+**What the saliency shows.** On average the evidence for "planet" sits in the transit itself: the dip in the global view and the transit window in the close-up, with the odd- and even-transit channels both supporting it (a planet's transits are identical; an eclipsing binary's alternate). The centroid channel argues slightly against "planet" when it moves, as it should. The secondary-eclipse view contributes little on average, about 1/100 of the transit's effect, because only a minority of false positives show one. Among the catalog numbers the largest effects come from the star's metallicity and the number of KOIs on the star. The independent audit flags the second as partly reflecting how NASA confirmed planets (multi-planet systems were validated in bulk). False positives also more often carry default stellar values, so part of the metallicity signal may be the same kind of bookkeeping artefact rather than astrophysics. The `no-koi-count` ablation measures it.
+
+**Through another telescope (TESS).** For 40 confirmed Kepler planets that NASA's TESS satellite saw again, views built from TESS light curves give the same verdict as Kepler's own for 85% (7 of 7 for planets never seen in training). It also exposed a weakness: these are mostly giant planets with deep transits, and even with Kepler data only 75% of them are called planets, well below the 96.7% recall on the full test set. Details: [docs/star-gazer/EXPERIMENTS_V3.md](docs/star-gazer/EXPERIMENTS_V3.md).
+
+**Where it succeeds and fails.** Broken down by planet size, signal strength, period and star ([docs/star-gazer/DATA_ANALYSIS.md](docs/star-gazer/DATA_ANALYSIS.md)), Star Gazer finds 96–100% of small planets (under 4 Earth radii) but only 1 of the 7 real giant planets above 15 Earth radii in the test set, because nearly every KOI that big is an eclipsing binary. That is the main target for V4.
+
+#### Scoring the unlabelled candidates
+
+NASA still lists 1,977 KOIs as CANDIDATE (neither confirmed nor ruled out). `scripts/pipeline/score_candidates.py` scores the 1,976 that have usable views: **737 (37%)** score above the threshold, and Star Gazer agrees with NASA's own Robovetter score (`koi_score`, never a model input) on 61% of them. The ten most planet-like:
+
+| KOI | Period (d) | Radius (R⊕) | Star Gazer P(planet) | NASA `koi_score` |
+|---|---|---|---|---|
+| K03444.01 | 12.67 | 0.76 | 0.999 | 1.000 |
+| K01590.01 | 12.89 | 1.93 | 0.999 | 0.998 |
+| K04032.05 | 7.24 | 0.82 | 0.999 | 0.790 |
+| K01053.02 | 46.25 | 2.46 | 0.999 | 0.908 |
+| K02926.05 | 75.73 | 3.47 | 0.999 | 0.889 |
+| K01151.05 | 21.72 | 0.80 | 0.998 | 0.795 |
+| K01590.03 | 4.75 | 1.30 | 0.998 | 0.996 |
+| K02449.01 | 53.36 | 3.41 | 0.998 | 1.000 |
+| K06132.01 | 33.32 | 13.00 | 0.998 | 0.996 |
+| K01628.03 | 37.84 | 1.76 | 0.998 | 0.000 |
+
+> [!NOTE]
+> These are model outputs for an educational project, **not** discoveries or classifications (see the [Terms of Use](TERMS_OF_USE.md)).
+
+### Technical Approach
 
 | Field | V1 – V2 | V3 Star Gazer |
 |---|---|---|
@@ -342,9 +360,7 @@ Details: [docs/plans/KNOWLEDGE_FOUNDATIONS.md](docs/plans/KNOWLEDGE_FOUNDATIONS.
 | **Framework** | TensorFlow 2.x / Keras, scikit-learn | Same; `lightkurve` + direct MAST downloads; `cryptography` for private artifacts |
 | **Why** | 1D CNNs capture local patterns in sequential flux data (AstroNet) | Each view targets one false-positive mechanism (ExoMiner); catalog parameters add physical context the light curve alone lacks |
 
----
-
-## Dataset
+### Dataset
 
 | Field | Details |
 |---|---|
@@ -363,9 +379,7 @@ Details: [docs/plans/KNOWLEDGE_FOUNDATIONS.md](docs/plans/KNOWLEDGE_FOUNDATIONS.
 > [!NOTE]
 > No data files are committed to this repository. Light curves are streamed from NASA MAST on demand and cached locally under `data/`. See [data/README.md](data/README.md).
 
----
-
-## Model Architecture
+### Model Architecture
 
 **V1 – V2: single-view 1D CNN**
 
@@ -406,9 +420,7 @@ filters 16 → 256                 filters 16 → 32                     filters
 | Split | 68 / 12 / 20, stratified by label | ~64 / 16 / 20, stratified **and grouped by star** |
 | Threshold | 0.5 | 0.5 reported; best-validation threshold saved for the app |
 
----
-
-## Data Sources
+### Data Sources
 
 No data files are committed to this repository.
 
@@ -422,6 +434,35 @@ No data files are committed to this repository.
 | 6 | Sky photos around each star (DSS2, Pan-STARRS1, 2MASS) | [CDS hips2fits](https://alasky.cds.unistra.fr/hips-image-services/hips2fits) | Fetched live by the star map, 40×40 pixels; nothing stored |
 | 7 | TESS Objects of Interest in the Kepler field | [NASA Exoplanet Archive TAP API](https://exoplanetarchive.ipac.caltech.edu/) (`toi` table) | `scripts/starmap/export_starmap.py` → `data/raw/toi_kepler_field.csv` (star map) |
 | 8 | Milky Way colour map (ESA Gaia DR3) | [CDS hips2fits](https://alasky.cds.unistra.fr/hips-image-services/hips2fits) | `scripts/starmap/make_sky_backdrop.py` → `web/sky.png` (star map background) |
+
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  MAST["MAST<br/>Kepler light curves"] --> SG["Star Gazer V3<br/>the model of record"]
+  NASA["NASA Exoplanet Archive<br/>KOI, planets, TESS"] --> SG
+  NASA --> EXP["export_starmap.py"]
+  SG --> SC["Dated candidate scores<br/>results/v3_public/"]
+  CO["Colossus<br/>experimental, giants"] --> SC
+  SC --> EXP
+  EXT["Gaia, JPL Horizons,<br/>NASA images"] --> EXP
+  EXP --> MAP["Kepler Star Map<br/>static site, GitHub Pages"]
+  NASA --> KB["knowledge/<br/>similar worlds, significance,<br/>notes, debates, journal"]
+  SC --> KB
+  KB --> REP["Monthly knowledge report<br/>a pull request a person reviews"]
+```
+
+| Part | Where | What it does |
+|---|---|---|
+| **Star Gazer** | `src/kepler_cnn/`, `scripts/pipeline/` | builds the light-curve views, trains and scores; the trained model is committed only encrypted (`secure/`) |
+| **Colossus** | `docs/star-gazer/V4_RESULTS.md` | an experimental giant-planet specialist; shown on the map labelled EXPERIMENTAL, never the model of record |
+| **The star map** | `web/` | the static site: data generated by `scripts/starmap/`, page code in `web/src/` built into one file |
+| **The knowledge layer** | `knowledge/`, `scripts/knowledge/` | what is known about every world, each fact with its source, confidence and review status |
+| **The monthly refresh** | `.github/workflows/data-refresh.yml` | downloads NASA's tables again, re-exports the map and the knowledge, and opens a pull request; nothing merges by itself |
+
 
 ---
 
@@ -488,8 +529,6 @@ Without the key, retrain with step 4. After retraining, `secure_artifacts.py loc
 
 **Tests:** `.venv\Scripts\python -m pytest`
 
----
-
 ## Repository Structure
 
 <details>
@@ -555,7 +594,11 @@ cv-project-kepler-exoplanet-detection-inventory/
 
 </details>
 
----
+## Contributing
+
+Ideas, bug reports and corrections are welcome as GitHub issues. [CONTRIBUTING.md](CONTRIBUTING.md) explains the
+architecture, the setup and the checks every change passes (tests, lint, types, the built page). One rule covers the
+science: NASA changes the data; everything else is reviewed by a person; nothing is invented.
 
 ## Security
 
@@ -563,14 +606,13 @@ cv-project-kepler-exoplanet-detection-inventory/
 
 The star map is a static site with a strict Content Security Policy (only its own scripts, styles and self-hosted fonts; no inline code, cookies or analytics). The web demo validates every input, limits concurrent use and loads models in Keras safe mode. The trained model is committed only encrypted, and the key never enters the repository. GitHub Actions are pinned to commit SHAs with least-privilege permissions; CodeQL, a weekly dependency audit and Dependabot run automatically. Details and how to report a problem: [SECURITY.md](SECURITY.md).
 
----
-
 ## Licence and terms of use
 
 > [!IMPORTANT]
 > Free for personal, educational and research use with credit; commercial use needs permission.
 
 The project's own code, pixel art and docs are licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE) (free for personal, educational and research use with credit; commercial use needs permission); third-party data and images keep their own terms ([NOTICE.md](NOTICE.md)). Use is also governed by [TERMS_OF_USE.md](TERMS_OF_USE.md): educational / non-commercial use, model output is **not** a scientific classification, no warranty, and responsible use of NASA/MAST services. The notebooks, scripts and web app ask for acceptance before downloading data or making predictions.
+
 
 ---
 
@@ -708,8 +750,6 @@ The project evolved across four versions. V2 began as a Colab notebook titled "V
 | Oct 12, 2026 | Claude Code (Anthropic) | Kepler Star Map, code-review fixes, security | Pixel star map web page and its data export, GitHub Pages deploy, saliency/CV/candidate scripts, code-review fixes, security hardening and CI scanning |
 
 </details>
-
----
 
 ## Contact
 
