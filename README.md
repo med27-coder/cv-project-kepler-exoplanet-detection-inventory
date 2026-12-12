@@ -133,13 +133,14 @@ Every world's card shows it, with its sources: its research dossier.
 ## Contents
 
 1. [The Observatory](#the-observatory): the Kepler Star Map and its game
-2. [The next mission](#the-next-mission-from-a-classifier-to-a-living-observatory): knowledge about every world, with its sources
-3. [The Story](#the-story): from a 59% classifier to an observatory
-4. [The Star Gazer model](#the-star-gazer-model): results, ablation, cross-validation, explainability, architecture, data
-5. [Architecture](#architecture): how the pieces fit
-6. [How to run](#how-to-run-vs-code), [repository structure](#repository-structure), [contributing](#contributing)
-7. [Security](#security), [licence and terms of use](#licence-and-terms-of-use)
-8. [Course record](#course-record): plan vs. implementation, weekly log, risks, AI usage
+2. [What's next](#whats-next): the models' blind spots, credit where it is due, every fact traced to its source
+3. [The next mission](#the-next-mission-from-a-classifier-to-a-living-observatory): knowledge about every world, with its sources
+4. [The Story](#the-story): from a 59% classifier to an observatory
+5. [The Star Gazer model](#the-star-gazer-model): results, ablation, cross-validation, explainability, architecture, data
+6. [Architecture](#architecture): how the pieces fit
+7. [How to run](#how-to-run-vs-code), [repository structure](#repository-structure), [contributing](#contributing)
+8. [Security](#security), [licence and terms of use](#licence-and-terms-of-use)
+9. [Course record](#course-record): plan vs. implementation, weekly log, risks, AI usage
 
 
 ---
@@ -186,6 +187,29 @@ One familiar system is hidden in the search even though it isn't in the Kepler f
 
 Roadmap: [docs/star-map/STARMAP_PLAN.md](docs/star-map/STARMAP_PLAN.md). The game's design: [docs/star-map/STAR_GAZER_MISSION.md](docs/star-map/STAR_GAZER_MISSION.md). Data files: [docs/star-map/DATA_DICTIONARY.md](docs/star-map/DATA_DICTIONARY.md). All documentation: [docs/README.md](docs/README.md). Contributing (architecture, setup, checks): [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## What's next
+
+Star Gazer started with one question: can a network tell Kepler's planets from its false alarms? It can (97.1% in
+star-grouped cross-validation). The question now is which worlds it still cannot see, and what the public record
+says about each one.
+
+- **The models' blind spots.** Audits show Star Gazer misses giant planets that resemble eclipsing binaries, and
+  weak or sparse signals, not small planets ([AUDIT_NASA_DISAGREEMENTS.md](docs/star-gazer/AUDIT_NASA_DISAGREEMENTS.md),
+  [KESTREL_FEASIBILITY_AUDIT.md](docs/star-gazer/KESTREL_FEASIBILITY_AUDIT.md)). Colossus, a giant-planet specialist,
+  has its pass criteria registered before training, and its result is published either way
+  ([COLOSSUS_3A_PREREGISTRATION.md](docs/star-gazer/COLOSSUS_3A_PREREGISTRATION.md)). Kestrel (signals the pipeline
+  never flagged) and Nomad (free-floating planets) begin as feasibility studies ([MODELS.md](docs/star-gazer/MODELS.md)).
+- **An observatory, not a database.** Every world credits who found it, with which telescope, and the paper that
+  announced it, and each has a profile showing what is measured and what is not.
+- **Every fact traced to its source.** Data from NASA, JPL and the IAU comes in automatically; anything else is
+  reviewed by a person; Wikipedia is used only to find the original source
+  ([OBSERVATORY_SOURCES.md](docs/plans/OBSERVATORY_SOURCES.md)).
+
+Plans: [docs/plans/](docs/plans/README.md).
+
+
+---
+
 ## The next mission: from a classifier to a living observatory
 
 Star Gazer started as one question, "is this Kepler signal a planet?", and the star map turned its answers into a
@@ -222,6 +246,12 @@ person; nothing is invented.**
   uses), and a graph of related worlds by size, orbit, warmth, mass and star, with Earth as an anchor. Each line
   carries its sources and "not yet reviewed by a person" (`scripts/knowledge/export_knowledge_web.py`,
   `fetch_history.py` -> `web/data/knowledge/`, loaded with the system).
+- **Planet profiles and credit where it is due.** Click a planet, on the drawing or in the table, for its
+  profile: a pixel picture that says what it is (pixel art from NASA's photographs for the Solar System, an
+  impression from size and temperature for other worlds, a ghost with a question mark for a candidate), what is
+  measured and what is not, what the numbers say it is made of, every name it goes by and who gave it, and the
+  discovery credit: the facility, telescope, instrument, method and discovery paper, as NASA's archive records them
+  (`web/src/30c-planet.js`, `fetch_history.py`). BACK returns to the system; the arrows step through its planets.
 - **Tours, expeditions and the Research Journal** (v1.9.9.3). Ten guided tours, each a stated rule over the
   map's data, and a daily expedition the same for everyone (`export_tours.py`); the Research Journal, a public
   scoreboard of each model's dated predictions, the explorer's own, and the 51 debates, settled only by NASA's
