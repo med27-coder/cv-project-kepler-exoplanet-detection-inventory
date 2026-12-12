@@ -42,7 +42,7 @@ after seeing a result.
 | low signal-to-noise | the transit is near the noise floor | a finer local view, Gaia-corrected stellar density as a physics check, an ensemble over more seeds |
 | grazing, binary profile | V-shaped transits look like eclipsing binaries | difference images and Gaia binarity (RUWE), shared with Colossus |
 | lone KOIs | `koi_count` may encode how NASA confirmed planets (the V3 audit's concern) | report the lone-KOI subgroup separately; test a version without it on that subgroup |
-| stellar values | NASA's table mixes refined and default star values (confirmed false-positive giants grow 26% with Gaia radii, planets 0%) | Gaia-uniform stellar inputs (Berger et al. 2020) instead of the table's |
+| stellar values | NASA's table mixes refined and default star values (with Gaia radii, false-positive giants grow 26% and confirmed giants 0%) | Gaia-uniform stellar inputs (Berger et al. 2020) instead of the table's |
 
 ### D. Specialists voting (later)
 When Colossus (and a Kestrel, if it ever exists) are calibrated, show their disagreements as "investigate" rather
