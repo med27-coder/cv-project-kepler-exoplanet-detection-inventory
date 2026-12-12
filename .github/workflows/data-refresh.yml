@@ -22,6 +22,7 @@ jobs:
       contents: write        # push the refresh branch
       pull-requests: write   # open the pull request
       issues: write          # open an issue when the refresh fails
+      actions: write         # start the tests on the refresh branch
     env:
       KEPLER_ACCEPT_TERMS: '1'
       PYTHONIOENCODING: utf-8
@@ -73,6 +74,7 @@ jobs:
       - name: Audit the exported data against a fresh query of NASA's table (a report only)
         run: python scripts/knowledge/audit.py
       - name: Open a pull request with the changes
+        id: pr
         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1  # v8.1.1
         with:
           branch: data-refresh
@@ -90,6 +92,12 @@ jobs:
             knowledge/debates/**
             knowledge/revisions/**
             knowledge/reports/**
+      - name: Run the tests on the refresh branch (main accepts only commits whose checks passed)
+        if: steps.pr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run tests.yml --ref data-refresh
       - name: Open an issue if the refresh failed (scripts/tools/alert_issue.sh)
         if: failure()
         env:
