@@ -54,6 +54,14 @@ def test_class_weights_balance():
     assert w[1] * 1 == pytest.approx(w[0] * 3)
 
 
+def test_sample_weights_balanced_by_default_and_flat_when_off():
+    """V3's recipe weighs each class equally; Colossus 3a's fine-tuning turns that off (every example weighs 1)."""
+    y = np.array([0, 0, 0, 1])
+    on = S.sample_weights(y)
+    assert on[3] == pytest.approx(3 * on[0]) and on.sum() == pytest.approx(len(y))
+    assert S.sample_weights(y, class_weighted=False).tolist() == [1.0] * 4
+
+
 @pytest.fixture(scope='module')
 def keras():
     return pytest.importorskip('tensorflow').keras

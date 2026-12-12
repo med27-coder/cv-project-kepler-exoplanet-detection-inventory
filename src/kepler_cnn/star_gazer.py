@@ -284,7 +284,17 @@ def _batches(x, y, weights, batch_size, seed, flip):
     return Batches()
 
 
-def train(model, ds, features, tr, va, epochs=50, batch_size=64, verbose=2, augment=True, seed=C.SEED):
+def sample_weights(y, class_weighted=True):
+    """Per-example training weights: balanced by class (V3's recipe), or all 1 (class_weighted=False, used by
+    Colossus 3a's fine-tuning, docs/star-gazer/COLOSSUS_3A_PREREGISTRATION.md)."""
+    if not class_weighted:
+        return np.ones(len(y), dtype=np.float32)
+    cw = class_weights(y)
+    return np.where(y == 1, cw[1], cw[0]).astype(np.float32)
+
+
+def train(model, ds, features, tr, va, epochs=50, batch_size=64, verbose=2, augment=True, seed=C.SEED,
+          class_weighted=True):
     from tensorflow import keras
     callbacks = [
         keras.callbacks.EarlyStopping(monitor='val_auc', mode='max', patience=8,
@@ -292,8 +302,7 @@ def train(model, ds, features, tr, va, epochs=50, batch_size=64, verbose=2, augm
         keras.callbacks.ReduceLROnPlateau(monitor='val_loss', factor=0.5, patience=4),
     ]
     y_tr = ds['y'][tr]
-    cw = class_weights(y_tr)
-    weights = np.where(y_tr == 1, cw[1], cw[0]).astype(np.float32)
+    weights = sample_weights(y_tr, class_weighted)
     data = _batches(model_inputs(model, ds, tr, features), y_tr, weights, batch_size, seed, augment)
     h = model.fit(data, validation_data=(model_inputs(model, ds, va, features), ds['y'][va]),
                   epochs=epochs, callbacks=callbacks, verbose=verbose)

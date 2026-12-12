@@ -1,6 +1,8 @@
 # Plan: a more accurate Colossus (Colossus 3)
 
-**Status: plan only (21 October 2026).** Nothing is trained until the user picks a path, and then a pre-registration
+**Status (12 December 2026): path A registered as Colossus 3a,**
+[COLOSSUS_3A_PREREGISTRATION.md](../star-gazer/COLOSSUS_3A_PREREGISTRATION.md) (calibration by Platt scaling, no
+class weights, new folds, the laptop CPU). Written as a plan on 21 October 2026: nothing is trained until the user picks a path, and then a pre-registration
 comes first (like [V4B_PREREGISTRATION.md](../star-gazer/V4B_PREREGISTRATION.md)), judged on folds no earlier attempt
 has seen. V3 stays the model of record either way.
 
