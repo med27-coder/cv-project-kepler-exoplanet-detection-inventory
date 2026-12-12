@@ -1,0 +1,90 @@
+[
+  {
+    "after": 285.67,
+    "before": 75.56,
+    "date": "2026-12-12",
+    "entity_id": "Kepler-1541 b",
+    "field": "insol",
+    "id": "R-2026-12-12-kepler-1541-b-insol",
+    "source_id": "nasa-exoplanet-archive",
+    "status": "applied",
+    "why": "NASA's monthly data: starlight (Earth = 1) updated"
+  },
+  {
+    "after": null,
+    "before": 1.65,
+    "date": "2026-12-12",
+    "entity_id": "Kepler-1541 b",
+    "field": "mass",
+    "id": "R-2026-12-12-kepler-1541-b-mass",
+    "source_id": "nasa-exoplanet-archive",
+    "status": "applied",
+    "why": "NASA's monthly data: mass (Earth's) updated"
+  },
+  {
+    "after": null,
+    "before": 2016,
+    "date": "2026-12-12",
+    "entity_id": "Kepler-1541 b",
+    "field": "year",
+    "id": "R-2026-12-12-kepler-1541-b-year",
+    "source_id": "nasa-exoplanet-archive",
+    "status": "applied",
+    "why": "NASA's monthly data: discovery year updated"
+  },
+  {
+    "after": 69.62,
+    "before": 161.12,
+    "date": "2026-12-12",
+    "entity_id": "Kepler-281 c",
+    "field": "mass",
+    "id": "R-2026-12-12-kepler-281-c-mass",
+    "source_id": "nasa-exoplanet-archive",
+    "status": "applied",
+    "why": "NASA's monthly data: mass (Earth's) updated"
+  },
+  {
+    "after": 2.5,
+    "before": 2.62,
+    "date": "2026-12-12",
+    "entity_id": "Kepler-297 d",
+    "field": "insol",
+    "id": "R-2026-12-12-kepler-297-d-insol",
+    "source_id": "nasa-exoplanet-archive",
+    "status": "applied",
+    "why": "NASA's monthly data: starlight (Earth = 1) updated"
+  },
+  {
+    "after": 40.2,
+    "before": null,
+    "date": "2026-12-12",
+    "entity_id": "Kepler-297 d",
+    "field": "mass",
+    "id": "R-2026-12-12-kepler-297-d-mass",
+    "source_id": "nasa-exoplanet-archive",
+    "status": "applied",
+    "why": "NASA's monthly data: mass (Earth's) updated"
+  },
+  {
+    "after": 969.23,
+    "before": 1862.11,
+    "date": "2026-12-12",
+    "entity_id": "Kepler-32 f",
+    "field": "mass",
+    "id": "R-2026-12-12-kepler-32-f-mass",
+    "source_id": "nasa-exoplanet-archive",
+    "status": "applied",
+    "why": "NASA's monthly data: mass (Earth's) updated"
+  },
+  {
+    "after": 666.95,
+    "before": 521.76,
+    "date": "2026-12-12",
+    "entity_id": "Kepler-725 b",
+    "field": "mass",
+    "id": "R-2026-12-12-kepler-725-b-mass",
+    "source_id": "nasa-exoplanet-archive",
+    "status": "applied",
+    "why": "NASA's monthly data: mass (Earth's) updated"
+  }
+]

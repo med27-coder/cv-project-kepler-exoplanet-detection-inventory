@@ -85,7 +85,7 @@ New here? Open the **[Kepler Star Map](https://med27-coder.github.io/cv-project-
 | Star Gazer's record | none settled yet |
 | Colossus's record | none settled yet |
 | Debates between the two | 51, 0 settled |
-| Data from NASA's archive as of | 19 October 2026 |
+| Data from NASA's archive as of | 12 December 2026 |
 
 <sub>Updated by the monthly data refresh from NASA's archive. Every prediction, with its date, is in the Research Journal ([the map](https://med27-coder.github.io/cv-project-kepler-exoplanet-detection-inventory/), Galleria, RESEARCH tab).</sub>
 <!-- predictions:end -->
