@@ -246,6 +246,7 @@ function showHome(updateHash = true) {
       temperatures as the Kepler catalog would list them (no greenhouse effect: Venus is really
       ~464 °C) · planet sizes on the drawing are exaggerated; try TRUE SCALE to see how empty it
       really is · you found the easter egg!</p>`;
+  worldProfileFor('The Solar System', home);
   setScene(buildScene(home));
   document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
   if (updateHash) history.replaceState(null, '', '#Sun');

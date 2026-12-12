@@ -1343,6 +1343,32 @@ def test_world_card_shows_the_observatorys_notes(browser, site):
     assert not errors, errors
 
 
+def test_planet_profile_opens_steps_and_goes_back(browser, site):
+    """A planet's name opens its profile: a picture that says what it is, what is measured (unknown said so), what
+    it is made of, the discovery credit; the arrows stay in this system; BACK returns focus to the table."""
+    errors = []
+    page = browser.new_page()
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.route('**/alasky.cds.unistra.fr/**', blank_image)
+    page.goto(site + '#Kepler-186')
+    page.click('[data-profile="Kepler-186 f"]')
+    view = page.locator('#planet-view')
+    page.wait_for_selector('#planet-view .kb-world')
+    text = view.inner_text()
+    assert 'Kepler-186 f' in text and 'AN IMPRESSION, not a photograph' in text and 'WHAT IT IS MADE OF' in text
+    assert 'DISCOVERY CREDIT' in text and 'Quintana et al. 2014' in text and '5 / 5' in text
+    assert 'KOI-571.05' in text and 'KIC 8120608' in text           # OS-2: its names, and who gave them
+    page.click('#profile-next')                                     # wraps round to the system's first planet
+    assert page.locator('#planet-view-title').inner_text() == 'Kepler-186 b'
+    page.click('#profile-back')
+    assert not page.evaluate("document.getElementById('planet-view').open")
+    assert page.evaluate("document.activeElement.dataset.profile") == 'Kepler-186 f'
+    page.goto(site + '#Sun')
+    page.click('[data-profile="Saturn"]')
+    assert 'PIXEL ART drawn from NASA' in view.inner_text() and 'Density 0.6' in view.inner_text()
+    page.keyboard.press('Escape')
+    assert not errors, errors
+
 
 def test_tours_and_the_daily_expedition(browser, site):
     """OD-007/008: the TOURS tab shows today's expedition and the guided tours; opening the last stop of a tour

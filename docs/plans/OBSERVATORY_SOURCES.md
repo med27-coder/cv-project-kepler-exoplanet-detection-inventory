@@ -77,10 +77,46 @@ Each layer is player-visible first. Each is behind its own gate: its tests pass 
 3. Discovery and naming credit are stored as data, not prose, so the same shape works for planets, moons and spacecraft.
 4. A DOI is checked against the DOI pattern before it is shown. ADS links already come from NASA.
 
-## Owner decisions
+## Owner decisions (answered 12 Dec)
 
-1. **JPL's trust level.** The registry lists JPL as `review` today. This plan proposes `auto` for JPL's **numbers**
-   (Horizons, the Solar System Dynamics tables): they are NASA's own navigation and physical data. Their text would
-   stay `review`.
-2. **The IAU** as an `auto` source, for names and their dates only.
-3. **Order.** Recommended: OS-2, then OS-4 and OS-5 (credit for the Solar System's discoverers and craft), then OS-6.
+1. **JPL: `auto` for its numbers** (Horizons, the Solar System Dynamics tables: orbits, positions, sizes, moon and
+   spacecraft data). Its descriptions and histories stay `review`.
+2. **The IAU: `auto`** for official names, naming dates, the naming authority and the name's citation.
+3. **Order:** OS-2, OS-3, OS-4, OS-5, OS-6, OS-7, OS-8. Planet profiles came right after OS-2 (below).
+
+## OS-2 Naming credit: built for the map's worlds (12 Dec)
+
+The IAU's NameExoWorlds list (the 2019 full table, 113 named systems, downloaded 12 Dec 2026) names **none** of the
+map's worlds. So a Kepler world's names are catalogue designations, each credited to the team that gave it:
+
+| Name | Given by | Source shown |
+|---|---|---|
+| KOI-571.05 | the Kepler team, when the signal was first flagged | NASA Exoplanet Archive, the KOI table |
+| Kepler-186 f | at confirmation: the star's Kepler number, the planet's letter from b | NASA Exoplanet Archive |
+| TOI-... | NASA's TESS team, when TESS saw it again | NASA Exoplanet Archive |
+| KIC 8120608 | the Kepler Input Catalog, made before launch | Brown et al. 2011 (DOI checked) |
+
+They show on each planet's profile under ITS NAMES, AND WHO GAVE THEM. IAU proper names will appear for the moons and
+Solar System bodies (OS-4), and for any map world the IAU names in a later campaign.
+
+## Planet profiles (12 Dec)
+
+Click a planet on the drawing, or its name in the table, and its profile opens over the system
+(`web/src/30c-planet.js`). BACK returns to the system with focus where it was. The arrows, and the arrow keys, step
+through the planets of that system only. Escape closes it. The profile shows:
+
+- **A pixel picture that says what it is.**
+  - Solar System planets: pixel art drawn from NASA's photographs.
+  - Other confirmed worlds: an impression made from their size and temperature, labelled "not a photograph". The
+    map's four looks are drawn large: giant bands, a lava world's glowing cracks, a cold world's ice caps, a mottled
+    surface otherwise.
+  - Candidates: a dithered ghost with a question mark.
+  - Worlds with no measurements: grey with a question mark.
+- **What is measured**, with "unknown" for anything that is not, and an estimated mass labelled as such.
+- **What it is made of**, from rules on the numbers only:
+  - With a measured mass, its density.
+  - Otherwise by size alone, citing Rogers 2015 and Fulton et al. 2017. Badged MEASURED, SIZE ONLY or UNKNOWN.
+- **Its names**, the discovery credit and the full research dossier (timeline, measurements, related worlds), which
+  loads with a small version of the loading screen's picture.
+
+Not yet: a link in the address bar for a profile, and showing a real photograph (no Kepler world has one).

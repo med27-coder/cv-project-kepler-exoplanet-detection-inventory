@@ -96,7 +96,7 @@ function planetTable(detail) {
     return `
     <tr>
       <td><button type="button" class="fav" data-fav="${esc(p.name)}" aria-pressed="${p.name === progress.favoriteWorld}"
-        title="My favourite world" aria-label="Make ${esc(p.name)} my favourite world">${p.name === progress.favoriteWorld ? '★' : '☆'}</button><span class="dot ${cls}"></span>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.name)}</a>` : esc(p.name)}${tess}${ecc}</td>
+        title="My favourite world" aria-label="Make ${esc(p.name)} my favourite world">${p.name === progress.favoriteWorld ? '★' : '☆'}</button><span class="dot ${cls}"></span><button type="button" class="linkish" data-profile="${esc(p.name)}" title="Open its profile">${esc(p.name)}</button>${tess}${ecc}</td>
       <td class="num">${fmt(p.radius, 1)}</td>
       <td class="num">${mass}</td>
       <td class="num">${fmt(p.period, 1)}</td>
@@ -185,7 +185,7 @@ function showSystem(s, detail) {
     ${planetTable(detail)}
     ${caseFiles(detail, s[COL.name])}
     <div class="kb-slot"></div>
-    <p class="note">~ mass estimated from size · green band = habitable zone (approx.) · bottom strip = the
+    <p class="note">click a planet or its name for its profile · ~ mass estimated from size · green band = habitable zone (approx.) · bottom strip = the
       star's brightness as Kepler sees it: it dips when a planet crosses in front (dips exaggerated) ·
       planet looks are a guess from size and temperature · Kepler ID ${esc(detail.kepid)}</p>`;
   wireSkyThumbs();
@@ -197,6 +197,7 @@ function showSystem(s, detail) {
     layout();
   });
   fillKnowledge(s, detail);   // the observatory's notes (30b-knowledge.js)
+  worldProfileFor(s[COL.name], detail);   // clicking a planet opens its profile (30c-planet.js)
   setScene(buildScene(detail));
 }
 
@@ -221,6 +222,7 @@ function showUnconfirmed(s, detail) {
   wireSkyThumbs();
   wireCalls(info);
   fillKnowledge(s, detail);
+  worldProfileFor(s[COL.name], detail);
   const scene = buildScene(detail);
   scene.ghost = true;
   setScene(scene);

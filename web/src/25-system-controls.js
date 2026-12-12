@@ -87,7 +87,7 @@ function sysPoint(evt) {
   return [(evt.clientX - r.left) * SW / r.width, (evt.clientY - r.top) * SH / r.height];
 }
 
-let sysDrag = null, pinch = null;
+let sysDrag = null, pinch = null, tapStart = null;   // tapStart: where a press began, to tell a tap from a drag
 const touches = new Map();   // pointerId -> [x, y] in canvas pixels, for two-finger pinch zoom
 const spread = () => { const [a, b] = [...touches.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; };
 const middle = () => { const [a, b] = [...touches.values()]; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
@@ -101,6 +101,7 @@ sys.addEventListener('pointerdown', e => {
     return;
   }
   sysDrag = { x: e.clientX, y: e.clientY, panX: sview.panX, panY: sview.panY };
+  tapStart = [e.clientX, e.clientY];
 });
 sys.addEventListener('pointermove', e => {
   if (touches.has(e.pointerId)) touches.set(e.pointerId, sysPoint(e));
@@ -122,7 +123,12 @@ const endSysDrag = e => {
   rememberView();
 };
 sys.addEventListener('pointerup', endSysDrag);
-sys.addEventListener('click', e => { if (scene?.onTap?.(...sysPoint(e))) wake(); });   // things to catch in a scene (the ISS's meteors)
+sys.addEventListener('click', e => {
+  if (scene?.onTap?.(...sysPoint(e))) { wake(); return; }   // things to catch in a scene (the ISS's meteors)
+  const still = !tapStart || Math.hypot(e.clientX - tapStart[0], e.clientY - tapStart[1]) < 6;
+  const hit = still && planetAt(e);
+  if (hit) openWorldProfile(hit.name, sys);   // a planet: its profile (30c-planet.js)
+});
 sys.addEventListener('pointerleave', () => { if (scene) scene.hover = null; });
 sys.addEventListener('pointercancel', endSysDrag);
 sys.addEventListener('dblclick', fitAll);
