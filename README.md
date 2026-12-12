@@ -90,12 +90,14 @@ New here? Open the **[Kepler Star Map](https://med27-coder.github.io/cv-project-
 <sub>Updated by the monthly data refresh from NASA's archive. Every prediction, with its date, is in the Research Journal ([the map](https://med27-coder.github.io/cv-project-kepler-exoplanet-detection-inventory/), Galleria, RESEARCH tab).</sub>
 <!-- predictions:end -->
 
-> **For researchers.** The headline estimate is **97.1% ± 0.4** accuracy in 5-fold cross-validation grouped
+> **For researchers.** Each model is numbered on its own: Star Gazer (the model of record) and Colossus (giant
+> planets, experimental); their versions and the old names are in [MODELS.md](docs/star-gazer/MODELS.md). The
+> headline estimate is **97.1% ± 0.4** accuracy in 5-fold cross-validation grouped
 > by star (no star in both training and test; AUC 0.994 on the held-out test split). The design is frozen and
 > never tuned on the test split. An independent audit rebuilt the split, recomputed every metric and checked
 > for leakage: [AUDIT_V3.md](docs/star-gazer/AUDIT_V3.md). Every later model was pre-registered before training
-> and its result published as it came out, failures included: V3.1 failed and was not adopted
-> ([registration](docs/star-gazer/V3_1_PREREGISTRATION.md), [results](docs/star-gazer/V3_1_RESULTS.md)); Colossus
+> and its result published as it came out, failures included: Star Gazer 3.1 failed and was not adopted
+> ([registration](docs/star-gazer/V3_1_PREREGISTRATION.md), [results](docs/star-gazer/V3_1_RESULTS.md)); Colossus 1
 > failed its primary endpoint ([registration](docs/star-gazer/V4_PREREGISTRATION.md),
 > [results](docs/star-gazer/V4_RESULTS.md)); Colossus 2 was mixed and not adopted
 > ([registration](docs/star-gazer/V4B_PREREGISTRATION.md), [results](docs/star-gazer/V4B_RESULTS.md)). The data:

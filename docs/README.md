@@ -4,6 +4,7 @@
 
 | Document | Read it for |
 |---|---|
+| [MODELS.md](star-gazer/MODELS.md) | The four models and their versions: Star Gazer, Colossus, Kestrel, Nomad; the versioning rules and the old names (V4 = Colossus 1, V4b = Colossus 2) |
 | [AUDIT_V3.md](star-gazer/AUDIT_V3.md) | The independent check of the V3 results: leakage, test-set tuning, re-runs. Verdict: genuine |
 | [DATA_ANALYSIS.md](star-gazer/DATA_ANALYSIS.md) | Where Star Gazer succeeds and fails: by planet size, signal strength, period, star; its biggest mistakes; the candidates |
 | [EXPERIMENTS_V3.md](star-gazer/EXPERIMENTS_V3.md) | Follow-up experiments: the TESS transfer test and the feature ablations (Gaia, `koi_count`) |
