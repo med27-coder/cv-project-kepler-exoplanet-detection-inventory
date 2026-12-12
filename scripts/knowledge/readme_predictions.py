@@ -5,7 +5,7 @@
 
 Reads web/data/journal.js (export_journal.py) and rewrites the lines between the README's
 <!-- predictions:start --> and <!-- predictions:end --> markers: how many candidates each model scored and when,
-and its record on NASA's rulings so far, zero included. It writes README.md and, where it exists, the README's
+its record on NASA's rulings so far, zero included, and the date of the map's data (web/data/systems.js). It writes README.md and, where it exists, the README's
 template (build/readme/README.template.md, git-ignored, so only in a local checkout).
 """
 from __future__ import annotations
@@ -19,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 JOURNAL = ROOT / 'web' / 'data' / 'journal.js'
+SYSTEMS = ROOT / 'web' / 'data' / 'systems.js'
 READMES = [ROOT / 'README.md', ROOT / 'build' / 'readme' / 'README.template.md']
 BLOCK = re.compile(r'(<!-- predictions:start -->\n).*?(<!-- predictions:end -->)', re.DOTALL)
 SITE = 'https://med27-coder.github.io/cv-project-kepler-exoplanet-detection-inventory/'
@@ -31,14 +32,26 @@ def journal() -> dict:
     return json.loads(m.group(1))
 
 
+def exported() -> dt.date:
+    """The date the map's data was last exported from NASA's archive (export_starmap.py stamps it)."""
+    with SYSTEMS.open(encoding='utf-8') as f:
+        m = re.search(r'"exported":"(\d{4}-\d{2}-\d{2})"', f.read(4096))
+    if not m:
+        sys.exit(f'{SYSTEMS} has no "exported" date: run scripts/starmap/export_starmap.py.')
+    return dt.date.fromisoformat(m.group(1))
+
+
+def nice(d: dt.date) -> str:
+    return f'{d.day} {d:%B %Y}'
+
+
 def record(model: dict) -> str:
     right, wrong = model['right'], model['wrong']
     return f'{right} right, {wrong} wrong' if right + wrong else 'none settled yet'
 
 
-def box(j: dict) -> str:
-    since = dt.date.fromisoformat(j['since'])
-    date = f'{since.day} {since:%B %Y}'
+def box(j: dict, data_date: dt.date) -> str:
+    date = nice(dt.date.fromisoformat(j['since']))
     sg, co = j['models']['star-gazer'], j['models']['colossus']
     settled = sum(1 for d in j['debates'] if d[6])
     return (
@@ -49,6 +62,7 @@ def box(j: dict) -> str:
         f'| Star Gazer\'s record | {record(sg)} |\n'
         f'| Colossus\'s record | {record(co)} |\n'
         f'| Debates between the two | {len(j["debates"])}, {settled} settled |\n'
+        f'| Data from NASA\'s archive as of | {nice(data_date)} |\n'
         '\n'
         f'<sub>Updated by the monthly data refresh from NASA\'s archive. Every prediction, with its date, is in the '
         f'Research Journal ([the map]({SITE}), Galleria, RESEARCH tab).</sub>\n'
@@ -59,7 +73,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--check', action='store_true', help='fail if a README box is out of date')
     args = parser.parse_args()
-    new = box(journal())
+    new = box(journal(), exported())
     stale = []
     for path in READMES:
         if not path.exists():

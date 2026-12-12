@@ -14,6 +14,7 @@ Already-downloaded files are skipped unless --refresh.
 
 import argparse
 import io
+import time
 import urllib.request
 
 import pandas as pd
@@ -37,14 +38,18 @@ def read_vizier_tsv(text):
     return table
 
 
-# VizieR's mirrors serve the same catalogues; the main address answered 404 on 4 December 2026, so the monthly
-# refresh tries each in turn.
+# VizieR's mirrors serve the same catalogues; the main address timed out on 3 November 2026 and answered 404 on
+# 4 December, failing both monthly refreshes, so each mirror is tried twice, a minute apart. (The catalogue never
+# changes: the refresh workflow also caches the file, so it is downloaded only once.)
 VIZIER_MIRRORS = ('https://vizier.cds.unistra.fr/', 'https://vizier.cfa.harvard.edu/')
+ATTEMPTS, PAUSE = 2, 60
 
 
 def fetch_gaia_stars(url):
     errors = []
-    for mirror in VIZIER_MIRRORS:
+    for attempt, mirror in [(a, m) for a in range(ATTEMPTS) for m in VIZIER_MIRRORS]:
+        if attempt and mirror == VIZIER_MIRRORS[0]:
+            time.sleep(PAUSE)
         try:
             with urllib.request.urlopen(url.replace(VIZIER_MIRRORS[0], mirror, 1), timeout=300) as r:
                 text = r.read().decode('utf-8')

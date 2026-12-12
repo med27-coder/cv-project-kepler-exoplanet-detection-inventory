@@ -1,5 +1,7 @@
-# Weekly check that NASA's Exoplanet Archive tables still have every column this project reads
-# (scripts/data/check_nasa_schema.py), so a renamed column is caught before a refresh or rebuild breaks.
+# Weekly checks on the data's health: NASA's Exoplanet Archive tables still have every column this project reads
+# (scripts/data/check_nasa_schema.py), so a renamed column is caught before a refresh or rebuild breaks; and the
+# map's data is not stale (scripts/data/data_age.py), so a monthly refresh that failed or stopped running is
+# noticed within a week. A failure opens an issue (scripts/tools/alert_issue.sh).
 name: nasa-schema
 
 on:
@@ -14,6 +16,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write          # open an issue when a check fails
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -23,3 +28,16 @@ jobs:
           python-version: '3.12'
       - name: Check the NASA tables
         run: python scripts/data/check_nasa_schema.py   # standard library only
+      - name: Check the map data's age (fails when the last refresh is over 45 days old)
+        if: success() || failure()   # runs even when the schema check failed
+        run: python scripts/data/data_age.py
+      - name: Open an issue if a check failed (scripts/tools/alert_issue.sh)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: >-
+          bash scripts/tools/alert_issue.sh 'Data health check failed'
+          'Either a NASA table lost a column this project reads, or the map data is stale (the monthly refresh has
+          not succeeded for over 45 days). The failed step says which.'

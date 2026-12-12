@@ -21,6 +21,7 @@ jobs:
     permissions:
       contents: write        # push the refresh branch
       pull-requests: write   # open the pull request
+      issues: write          # open an issue when the refresh fails
     env:
       KEPLER_ACCEPT_TERMS: '1'
       PYTHONIOENCODING: utf-8
@@ -37,6 +38,11 @@ jobs:
         run: |
           pip install --require-hashes -r requirements.lock
           pip install --no-deps -e .
+      - name: Reuse the Gaia stellar properties (Berger et al. 2020, a published catalogue that never changes)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: data/raw/berger2020_gaia_kepler.csv
+          key: berger2020-gaia-kepler-v1
       - name: Download the NASA catalog and Gaia stellar properties
         run: |
           python -c "from kepler_cnn import star_gazer as S; S.load_catalog()"
@@ -84,3 +90,13 @@ jobs:
             knowledge/debates/**
             knowledge/revisions/**
             knowledge/reports/**
+      - name: Open an issue if the refresh failed (scripts/tools/alert_issue.sh)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: >-
+          bash scripts/tools/alert_issue.sh 'Monthly data refresh failed'
+          'The map, the Research Journal and the README predictions box keep the old data until a refresh succeeds.
+          Read the failed step in the run, fix it, then start the data-refresh workflow again by hand.'
