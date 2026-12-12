@@ -1709,9 +1709,11 @@
   const KNOWLEDGE_SOURCES = new Map();  // source id -> [name, link]
   const KNOWLEDGE_REFS = new Map();     // paper or catalogue id -> [name, link] (NASA's references)
   const knowledgeLoads = new Map();     // chunk number -> Promise
+  let KNOWLEDGE_RETRIEVED = '';         // when the map last read NASA's per-paper table
   window.STARMAP_KNOWLEDGE = (k, body) => {
     for (const [id, src] of Object.entries(body.sources)) KNOWLEDGE_SOURCES.set(id, src);
     for (const [id, ref] of Object.entries(body.refs || {})) KNOWLEDGE_REFS.set(id, ref);
+    if (body.retrieved) KNOWLEDGE_RETRIEVED = body.retrieved;
     for (const [name, e] of Object.entries(body.worlds)) KNOWLEDGE.set(name, e);
   };
   function loadKnowledge(k) {
@@ -1744,6 +1746,20 @@
       p: () => `Star Gazer's dated prediction: ${a ? 'PLANET' : 'NOT A PLANET'} (${esc(String(b))}%). NASA has not ruled yet.`,
     }[kind];
     return text ? `<li><b>${esc(date)}</b> · ${text()}</li>` : '';
+  }
+
+  // Discovery credit, as NASA's archive records it: who found the world, with what, and the paper that announced it.
+  // cr = [method, facility, telescope, instrument, 'Space' or 'Ground', paper month, paper ref or null].
+  function knowledgeCredit(cr) {
+    if (!cr) return '';
+    const [method, facility, telescope, instrument, locale, month, paper] = cr;
+    const kit = [telescope, instrument].filter(Boolean).map(esc).join(', ');
+    const where = locale === 'Space' ? 'from space' : locale === 'Ground' ? 'from the ground' : '';
+    const found = facility ? `Found by <b>${esc(facility)}</b>${kit ? ` (${kit})` : ''}${where ? `, ${where}` : ''}` : 'Found';
+    const how = method ? ` by the ${esc(String(method).toLowerCase())} method` : '';
+    const pub = paper ? ` Announced in ${knowledgeRef(paper)}${month ? ` (${esc(month)})` : ''}.` : '';
+    const when = KNOWLEDGE_RETRIEVED ? `, read ${esc(KNOWLEDGE_RETRIEVED)}` : '';
+    return `<p><b>DISCOVERY CREDIT.</b> ${found}${how}.${pub} <span class="note">Credit as recorded by the NASA Exoplanet Archive${when}.</span></p>`;
   }
 
   // The relationship graph (OD-006): the world in the middle, its closest worlds around it, each labelled with what
@@ -1799,7 +1815,7 @@
         is written by a person from NASA pages and papers, every fact with its source.</p>` : '';
     return `<details class="kb-world"${open ? ' open' : ''}>
         <summary>${esc(name)}${e.why ? ` · ${esc(e.why[0][0].toUpperCase())}` : ''}</summary>
-        ${why}${sg}${co}${e.debate ? knowledgeDebate(e.debate) : ''}${ms}${tl}${knowledgeGraph(name, e)}${like}${story}
+        ${knowledgeCredit(e.cr)}${why}${sg}${co}${e.debate ? knowledgeDebate(e.debate) : ''}${ms}${tl}${knowledgeGraph(name, e)}${like}${story}
         <p class="note">Computed from: ${e.src.map(knowledgeSource).join(' · ')}. Not yet reviewed by a person.</p>
       </details>`;
   }

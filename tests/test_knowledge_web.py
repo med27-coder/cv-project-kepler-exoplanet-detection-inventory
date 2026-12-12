@@ -63,6 +63,24 @@ def test_a_known_history_kepler_442_b():
     assert any('disagree' in line[0] and 'MORTON_ET_AL__2016' in line for line in world['ms'])
 
 
+def test_discovery_credit_names_who_found_each_world():
+    """Credit where it is due: each confirmed world with a NASA record names its discovery facility and method,
+    its paper is a known reference, and the chunk says when NASA's table was read."""
+    credited = 0
+    for body in chunks():
+        for name, e in body['worlds'].items():
+            if 'cr' not in e:
+                continue
+            credited += 1
+            method, facility, *_, paper = e['cr']
+            assert len(e['cr']) == 7 and method and facility, (name, e['cr'])
+            assert paper is None or paper in body['refs'], (name, paper)
+            assert re.fullmatch(r'\d{4}-\d{2}-\d{2}', body['retrieved']), body.get('retrieved')
+    assert credited > 2500
+    world = next(b['worlds']['Kepler-186 f'] for b in chunks() if 'Kepler-186 f' in b['worlds'])
+    assert world['cr'][:2] == ['Transit', 'Kepler'] and world['cr'][6] == 'QUINTANA_ET_AL__2014'
+
+
 def test_relationship_graph_links_worlds_on_the_map():
     """OD-006: every related world the graph links to is a world the map can open."""
     names = set()

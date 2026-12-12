@@ -197,6 +197,12 @@ def build() -> dict[str, str]:
         timeline, lines, refs = story(name, history, info.get(name, {}), since)
         if timeline:
             e['tl'] = timeline
+        h = history['worlds'].get(name, {})
+        if h.get('credit'):   # [method, facility, telescope, instrument, locale, paper month, paper ref or None]
+            paper = h['discovered'][1] if h.get('discovered') else None
+            e['cr'] = [*h['credit'], paper]
+            if paper:
+                refs.add(paper)
         if lines:
             e['ms'] = lines
         if refs:
@@ -214,7 +220,7 @@ def build() -> dict[str, str]:
         sys.exit(f'Sources missing from knowledge/sources/registry.json: {", ".join(sorted(unknown))}')
     files = {}
     for k, worlds in sorted(chunks.items()):
-        body = {'sources': {s: registry[s] for s in sorted(used_by[k])},
+        body = {'sources': {s: registry[s] for s in sorted(used_by[k])}, 'retrieved': history.get('retrieved'),
                 'refs': {r: history['refs'][r] for r in sorted(refs_by.get(k, set()))}, 'worlds': worlds}
         files[f'{k:02d}.js'] = (HEADER + f'window.STARMAP_KNOWLEDGE({k},'
                                 + json.dumps(body, ensure_ascii=False, separators=(',', ':')) + ');\n')
