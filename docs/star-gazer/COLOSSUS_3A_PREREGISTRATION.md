@@ -98,4 +98,42 @@ short fine-tunes per fold, about a minute an epoch); a stopped run resumes from 
 
 ## 9. Changes after registration
 
-(none)
+**12 December 2026, before any training on the seed-2027 folds** (no network trained, no result of these folds exists).
+Nothing in sections 3 to 6 changes: the model, the folds, both endpoints and the 0.2-point margin stay as registered.
+Added after review, so the result can be read honestly:
+
+1. **Power, computed before the run**
+   ([`scripts/experiments/power_analysis.py colossus3a`](../../scripts/experiments/power_analysis.py): simulation on the
+   real giant set, 184 planets on 172 stars, Star Gazer 3 finding 81.0% at a 0.92% false-alarm rate, star-clustered
+   intervals as registered, 1,000 simulations per row):
+
+   | True gain in giant recall | 1 point | 2 | 3 | 5 | 7 | 10 |
+   |---|---|---|---|---|---|---|
+   | Power, if it loses none of Star Gazer's finds (as Colossus 2 did) | 10% | 52% | 82% | 99% | 100% | 100% |
+   | if it loses 2% of them | 9% | 19% | 38% | 74% | 93% | 99% |
+   | if it loses 5% of them | 4% | 11% | 23% | 49% | 76% | 97% |
+
+   | True accuracy difference of the combined system | -0.2 points | -0.1 | 0 | +0.1 | +0.2 |
+   |---|---|---|---|---|---|
+   | Chance the non-inferiority endpoint passes | 3% | 17% | **50%** | 82% | 97% |
+
+   The combined system differs from Star Gazer on only about 0.8% of KOIs (Colossus 2's rate), so the 95% interval of
+   the accuracy difference is about as wide as the margin: **a Colossus 3a exactly as accurate as Star Gazer passes
+   only half the time.** The margin is not widened (that would weaken the very requirement Colossus 2 failed);
+   instead the outcomes are named in advance (point 2).
+2. **Four outcomes for each primary endpoint** ([MODELS.md](MODELS.md), statistical standard): **pass** (the lower
+   bound beats the registered bound: above 0 for giants, above -0.2 points for accuracy); **inconclusive** (the
+   interval contains both the bound and no difference); **fail** (the whole interval is below no difference);
+   **regression** (for accuracy: the whole interval is below -0.2 points). Adoption still needs both to pass. An
+   inconclusive non-inferiority result with the giant endpoint passing would justify a larger test (more folds or
+   seeds), registered separately, not adoption.
+3. **Error control.** Both primary endpoints must pass, an intersection-union test, so each is judged at 5% and no
+   correction is needed. Secondary measures and ablations are descriptive.
+4. **Why Brier score and calibration error stay secondary.** Platt scaling is fitted to minimise the log loss on the
+   validation giants, so a better Brier score and calibration error on the giants are close to guaranteed; the
+   question that sank Colossus 2 is whether the combined system keeps Star Gazer's accuracy, and that stays primary.
+5. **One calibration method, chosen before the run.** Temperature scaling and isotonic regression are not compared on
+   the test folds (choosing the best of several on them would be selection); isotonic regression was ruled out
+   because each fold's validation set holds only about 30 giant planets.
+6. **A stated limitation.** The intervals cover the sampling of stars, not the randomness of training (another seed
+   would give slightly different networks); the registered test, like Colossus 2's, does not include it.

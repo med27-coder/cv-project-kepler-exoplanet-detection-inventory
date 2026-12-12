@@ -77,3 +77,36 @@ them apart, in order of expected value:
 2. Difference images: worth the heavier downloads (a pilot first, recommended)?
 3. Injection and recovery: add synthetic giants to training (more work, likely the biggest long-term gain)?
 4. Compute: keep to the laptop CPU (days per attempt), or use a free cloud GPU for 3b?
+
+**Answered (12 December 2026):** 1. 3a first; 2. a 200-KOI pilot only; 3. yes, later in 3b, measured separately
+from any other change; 4. the laptop CPU, a cloud GPU only if the difference-image work grows.
+
+## 6. The large-planet program, after 3a (12 December 2026)
+
+The giant problem looks like a **data** problem more than an architecture one: 184 confirmed giants, and most giant
+false positives are eclipsing binaries. Each phase below is measured before the next, and anything that trains a
+model is registered first ([../star-gazer/MODELS.md](../star-gazer/MODELS.md), statistical standard).
+
+**What the numbers already say** (`scripts/experiments/disagreement_audit.py`, Gaia check of 12 December 2026):
+- 35 confirmed giants are missed by Star Gazer (`results/disagreement/giant_failures.csv`, local, with Colossus 2's
+  score beside each).
+- **Stellar radii are uneven.** Re-scaled with Gaia's uniform stellar radii (Berger et al. 2020), false-positive
+  giants grow by a median 26% while confirmed giants do not change (NASA refined the stars of confirmed systems and
+  left defaults elsewhere): the table's radius partly encodes the label. 12% of confirmed "giants" fall below 6 Earth
+  radii with Gaia, so they belong to Star Gazer's side of the hand-off.
+- **Above about 30 Earth radii nothing is a planet**: 1,604 KOIs reach that size with Gaia radii, 6 of them
+  confirmed. The hard region is roughly 6 to 20 Earth radii, where Colossus's effort should go.
+
+| Phase | What | Output | Trains a model? |
+|---|---|---|---|
+| 1 | **Colossus 3a**: calibration, no class weights | registered, waiting for its run | yes (registered) |
+| 2 | **Giant failure inventory**: each missed giant with its views, saliency, Gaia radius and NASA's flags; one line of cause each | `GIANT_FAILURES.md` | no |
+| 3 | **Gaia-uniform radii and the hand-off**: re-cut the giant set by Gaia radius; how many KOIs move, how the 6 to 10 blend changes | a short audit | no |
+| 4 | **Villanova eclipsing binaries** (about 2,900 Kepler binaries): overlap with the KOI false positives, how many new negatives they add, whether their labels agree with NASA's | `BINARY_NEGATIVE_AUDIT.md` | no |
+| 5 | **Difference-image pilot** (200 KOIs from Kepler's pixel files): does the location of the dimming separate binaries the views cannot? | pilot report, then a 3b registration if it does | pilot: no |
+| 6 | **Gaia binarity** (RUWE, the non-single-star catalogue; `scripts/data/fetch_gaia_ruwe.py` exists): a companion flag | added to the 3b candidate features | no |
+| 7 | **More confirmed giants**: TESS planets confirmed by follow-up (hot Jupiters), with their label quality, and stars seen by both missions kept on one side of every split | `TESS_GIANTS_AUDIT.md` | no |
+| 8 | **Colossus 3b**: the features and data the phases above justify, plus injected giant transits, each change measured separately | registration, then run | yes (registered) |
+
+The order puts the no-training audits (2 to 4) before the expensive work (5, 7), and every new feature or data source
+earns its place in a measured pilot before it reaches a registration.

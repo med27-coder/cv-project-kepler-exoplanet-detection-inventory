@@ -13,6 +13,9 @@
 | [V4B_PREREGISTRATION.md](star-gazer/V4B_PREREGISTRATION.md) | Colossus 2: V3's network reading the light curve, with physics features, fine-tuned on giants |
 | [V4B_RESULTS.md](star-gazer/V4B_RESULTS.md) | Colossus 2's result: more giants found (86% vs 81%), but miscalibrated, so overall accuracy failed; Stage A (physics inside V3) is the lead |
 | [V3_1_PREREGISTRATION.md](star-gazer/V3_1_PREREGISTRATION.md) | Star Gazer V3.1 (V3 plus the physics features), registered before training, judged on new folds |
+| [AUDIT_NASA_DISAGREEMENTS.md](star-gazer/AUDIT_NASA_DISAGREEMENTS.md) | Where NASA and Star Gazer disagree: each right about half the time; the "NASA high, Star Gazer low" cases share the eclipsing-binary profile |
+| [KESTREL_FEASIBILITY_AUDIT.md](star-gazer/KESTREL_FEASIBILITY_AUDIT.md) | Should Kestrel exist? Part 1: Star Gazer misses weak and sparse signals, not small planets; part 2 (what the pipeline missed) open |
+| [NOMAD_FEASIBILITY_STUDY.md](star-gazer/NOMAD_FEASIBILITY_STUDY.md) | Should Nomad exist? The protocol: starting from "no public dataset supports it", with its decision rule fixed in advance |
 | [COLOSSUS_3A_PREREGISTRATION.md](star-gazer/COLOSSUS_3A_PREREGISTRATION.md) | Colossus 3a: Colossus 2 without class weights and with calibrated probabilities, registered before training, judged on new folds |
 | [V3_1_RESULTS.md](star-gazer/V3_1_RESULTS.md) | V3.1's result: both primary endpoints failed on fresh folds; the earlier lead did not replicate; V3 stays |
 

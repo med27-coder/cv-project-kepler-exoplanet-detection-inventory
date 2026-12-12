@@ -8,8 +8,8 @@ The observatory has four models, each a specialist instrument with its own job a
 |---|---|---|---|
 | **Star Gazer** | the generalist: is this Kepler signal a planet? | **model of record** | 3 |
 | **Colossus** | giant planets, where Star Gazer is weakest | EXPERIMENTAL (shown on the map, never the model of record) | 2 (3a registered) |
-| **Kestrel** | small, faint planets that the standard pipeline may never have flagged | planned: feasibility audit first | none yet |
-| **Nomad** | free-floating (rogue) planets, with no host star | planned: feasibility study first | none yet |
+| **Kestrel** | faint, rarely seen planets that the standard pipeline may never have flagged | feasibility audit, part 1 done | none yet |
+| **Nomad** | free-floating (rogue) planets, with no host star | feasibility study: protocol written | none yet |
 
 Star Gazer finds what Kepler saw; Colossus judges the giants Star Gazer gets wrong; Kestrel, a small hawk that
 spots what others can't, looks for the faintest worlds; Nomad looks for worlds that drift without a star.
@@ -30,6 +30,32 @@ registered test says otherwise ([AUDIT_V3.md](AUDIT_V3.md): its design is frozen
    `COLOSSUS_3_PREREGISTRATION.md`.
 5. **Model versions are not site releases.** The Kepler Star Map's numbers (1.9.9.x) count the site's releases;
    they never share numbers with the models.
+
+## Statistical standard
+
+How every model claim is judged, from 12 December 2026 (the earlier registrations already follow points 1 to 4):
+
+1. **Fresh, star-grouped folds.** A registered test runs on folds no earlier attempt has used, and KOIs of one star
+   always stay together (a star in both training and test would leak).
+2. **Paired comparisons, clustered by star.** The challenger and its baseline score the same KOIs, and intervals
+   resample **stars**, not KOIs (planets of one star are not independent). Tests built for independent samples (a
+   two-proportion z-test, for example) are never used for two models scored on the same KOIs.
+3. **Every number with its sample size and 95% interval**, and the effect stated as a difference with its interval.
+   A point estimate alone never adopts anything.
+4. **Error control that fits the claim.** When every primary endpoint must pass (an intersection-union test), each
+   is judged at the 5% level and no correction is needed; when a claim rests on **any** of several endpoints,
+   Holm-Bonferroni. Secondary measures and ablations are descriptive.
+5. **Power before the run, never after.** Each registration states what effect its sample can detect, computed by
+   [`scripts/experiments/power_analysis.py`](../../scripts/experiments/power_analysis.py) (simulation on the real
+   sample where one exists). "Observed power" computed from the result itself is never reported: it adds nothing to
+   the interval.
+6. **Four outcomes, named in advance**: **pass** (the registered bound is met), **inconclusive** (the interval
+   includes both the margin and no difference: the sample could not decide), **fail** (the estimate points the wrong
+   way), **regression** (the whole interval is worse than the baseline). Only a pass adopts.
+7. **Audits are descriptive.** A feasibility audit estimates and applies a decision rule fixed before it looks; it
+   does not run significance tests, because nothing is being changed. Tests belong to a model's registration.
+8. **A specialist must beat the baseline on its own population** and leave the whole no worse: Colossus is judged on
+   giants and on the combined system's accuracy; a Kestrel would be judged on the signals it targets.
 
 ### Old names, new names
 
@@ -71,13 +97,20 @@ argues with Star Gazer on 51 candidates; it is never the model of record. **Curr
 | 3a | registered 12 December 2026 | Colossus 2 without class weights in its fine-tuning, its probabilities calibrated (Platt scaling on the inner validation giants); judged on new folds (seed 2027) | waiting for its run. [Registration](COLOSSUS_3A_PREREGISTRATION.md); plan: [../plans/COLOSSUS_3.md](../plans/COLOSSUS_3.md) |
 | 3b | planned | new evidence (difference images, injected transits), registered separately | |
 
-The limit stated up front: there are only 184 confirmed giant planets among the labelled KOIs, so a gain under about
-5 points cannot be told apart from noise.
+The limit stated up front: there are only 184 confirmed giant planets among the labelled KOIs. The power analysis
+(12 December 2026) puts the detectable gain at about 3 points if a challenger loses none of Star Gazer's finds (82%
+power), but about 5 to 7 points if it loses 2 to 5% of them; and it shows the 0.2-point non-inferiority margin is
+as wide as the interval itself, so a challenger exactly as accurate as Star Gazer passes it only half the time
+([COLOSSUS_3A_PREREGISTRATION.md](COLOSSUS_3A_PREREGISTRATION.md), section 9).
 
 ## Kestrel
 
-**Purpose:** find small, faint planets the standard pipeline may have missed. **Status:** planned. **Current
-version:** none yet.
+**Purpose:** find faint and rarely seen planets the standard pipeline may have missed. **Status:** feasibility audit,
+part 1 done ([KESTREL_FEASIBILITY_AUDIT.md](KESTREL_FEASIBILITY_AUDIT.md)). **Current version:** none yet.
+
+Part 1 of the audit changed its definition: Star Gazer's misses among confirmed planets are not about size (under 1
+Earth radius: 93.8%, a gap that sample cannot distinguish from chance) but about **weak and sparse signals**: long
+periods (89.7%), few transits (90.2%), signal-to-noise under 15 (91.3%), against 97.0% overall.
 
 What it is not: a second opinion on the existing small-planet KOIs. Star Gazer already finds 95.7% of Earth-sized
 and 99.7% of super-Earth-sized planets among them, which leaves too little to improve measurably. The small planets
@@ -85,14 +118,14 @@ that are really missed are the signals too weak for Kepler's pipeline to ever tu
 the light curves for them (removing the known planets, searching what is left, ranking what it finds), with NASA's
 DR25 injected-transit data to measure how often the search succeeds.
 
-**First step: Kestrel feasibility audit** (no training): how many confirmed planets under 2, 1.5 and 1 Earth radii
-there are, Star Gazer's recall and near-misses in each group, how many low-signal KOIs exist, what DR25's injection
-and simulated data offer, and what new data would add (K2, Gaia DR3, the California-Kepler Survey).
+**Next: part 2 of the audit** (no training): Kepler's own completeness from DR25's injected transits, the expected
+number of planets left behind, and whether a search could recover them at a tolerable false-alarm rate; its decision
+rule is fixed in the audit.
 
 ## Nomad
 
-**Purpose:** free-floating (rogue) planets, worlds with no host star. **Status:** planned. **Current version:** none
-yet.
+**Purpose:** free-floating (rogue) planets, worlds with no host star. **Status:** feasibility study, protocol written
+([NOMAD_FEASIBILITY_STUDY.md](NOMAD_FEASIBILITY_STUDY.md)). **Current version:** none yet.
 
 Nomad is a different science from the other three: these planets are found by gravitational microlensing (a brief
 brightening when one passes in front of a distant star), not by transits, so it needs different data, different
@@ -101,10 +134,9 @@ which the Kepler field is not; the one Kepler link is K2's Campaign 9 (2016), a 
 by nature (a "rogue planet" is a short lensing event with no host star seen), and there are few of them, so Nomad may
 be an anomaly ranker ("this event looks unusual") rather than a classifier.
 
-**First step: Nomad feasibility study** (written, no code): how many free-floating planet candidates are published,
-which surveys hold public light curves (OGLE, KMTNet, MOA, K2 Campaign 9), whether labelled simulations exist (such as
-the Roman telescope's microlensing data challenge), how many negatives there are, and whether classification or
-anomaly ranking fits. No model is built unless the study finds the data.
+The study starts from **H0: no public dataset currently supports reliable supervised learning for free-floating
+planets**, and its verdict (proceed, proceed with restrictions, do not proceed) follows a rule fixed before anything
+is counted. No model is built unless the study finds the data.
 
 ## Retired and experimental models
 
