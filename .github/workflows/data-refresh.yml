@@ -52,6 +52,8 @@ jobs:
         run: python scripts/starmap/export_starmap.py
       - name: Update spacecraft positions
         run: python scripts/starmap/fetch_spacecraft.py
+      - name: The Solar System's moons and who discovered them, from NASA JPL (web/data/moons.js, OS-4)
+        run: python scripts/knowledge/fetch_moons.py
       - name: Check the prediction scoreboard
         run: |
           if ls results/scoreboard/scores_*.csv >/dev/null 2>&1; then python scripts/pipeline/scoreboard.py check; fi

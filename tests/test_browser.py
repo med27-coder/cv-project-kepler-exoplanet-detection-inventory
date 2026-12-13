@@ -1366,6 +1366,9 @@ def test_planet_profile_opens_steps_and_goes_back(browser, site):
     page.goto(site + '#Sun')
     page.click('[data-profile="Saturn"]')
     assert 'PIXEL ART drawn from NASA' in view.inner_text() and 'Density 0.6' in view.inner_text()
+    page.wait_for_selector('#planet-view .profile-dossier .facts')      # OS-4: its moons, from NASA JPL
+    moons = view.inner_text()
+    assert 'Titan' in moons and 'found 1655 by C. Huygens' in moons and 'NASA JPL Solar System Dynamics' in moons
     page.keyboard.press('Escape')
     assert not errors, errors
 

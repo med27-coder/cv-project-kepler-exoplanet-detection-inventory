@@ -165,3 +165,22 @@ def test_readme_predictions_box_matches_the_journal():
     j = json.loads(text[text.index('=') + 1:text.rindex(';')])
     assert f"**{j['models']['star-gazer']['scored']:,}** by Star Gazer" in box
     assert f"| NASA rulings since then | **{j['ruled']:,}** |" in box
+
+
+def test_moons_credit_who_found_them():
+    """OS-4: web/data/moons.js holds every moon in JPL's table, each with its year and discoverers, and says where
+    and when it was read."""
+    text = (ROOT / 'web' / 'data' / 'moons.js').read_text(encoding='utf-8')
+    meta = json.loads(text[text.index('Object.assign(') + 14:text.index(', {"planets"')])
+    planets = json.loads(text[text.index('{"planets"'):text.rindex('})')] + '}')['planets']
+    assert meta['source'] == 'jpl-ssd' and re.fullmatch(r'\d{4}-\d{2}-\d{2}', meta['retrieved'])
+    assert all(u.startswith('https://ssd.jpl.nasa.gov/') for u in meta['urls'])
+    assert {'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'} <= set(planets)
+    assert sum(len(v) for v in planets.values()) > 400
+    for planet, moons in planets.items():
+        for name, _prov, year, by, radius, density in moons:
+            assert name and (year is None) == (name == 'Moon'), (planet, name)
+            assert name == 'Moon' or by, (planet, name)
+            assert radius is None or radius > 0, (planet, name)
+    titan = next(m for m in planets['Saturn'] if m[0] == 'Titan')
+    assert titan[2] == 1655 and 'Huygens' in titan[3]

@@ -68,7 +68,7 @@ patches, write a script file (scratchpad) and run it, or use the Edit tool.
   (`kepler_cnn` catalog), NASA `pscomppars` (matched to KOI stars **by position**, since NASA renames hosts),
   `keplernames` (Kepler IDs; extra systems found outside the KOI list, e.g. Kepler-16), TESS TOIs, Gaia, and
   Star Gazer scores. `resolutions.js` records candidates NASA confirms or rejects, dated when first seen.
-- Other generators: `fetch_spacecraft.py` (JPL Horizons), `make_earth_map.py`, `fetch_references.py` (NASA
+- Other generators: `fetch_spacecraft.py` (JPL Horizons), `scripts/knowledge/fetch_moons.py` (`data/moons.js`, JPL's moons and their discoverers), `make_earth_map.py`, `fetch_references.py` (NASA
   photos -> `pixel-art/references/` and `web/gallery/`; images credited to ESA are **linked, never copied**),
   `export_pixel_art.py` (sprites -> `pixel-art/`). A monthly workflow (`data-refresh.yml`) opens a PR with fresh data.
 

@@ -118,6 +118,23 @@ Git's history of that file shows which rows changed in which month.
 The first records will come from the first refresh. Local copies of the tables were from October when this was
 built, so they are not used as the baseline; this is the kind of drift the fingerprints make visible.
 
+## OS-4 Moons and their discoverers: built (13 Dec)
+
+`scripts/knowledge/fetch_moons.py` reads two public NASA JPL Solar System Dynamics pages: the discovery
+circumstances of every planetary moon, and the physical parameters of the larger ones. It writes `web/data/moons.js`:
+461 moons (Mars 2, Jupiter 115, Saturn 293, Uranus 29, Neptune 16, Pluto 5, and the Moon), each with the year it was
+found and who found it (an astronomer, or a mission such as Voyager or Cassini), and 46 with their radius and
+density. It also records the date JPL last updated the table and the date it was read.
+
+- A moon first seen and later confirmed (Janus: 1966, then 1980) keeps both discoverers, as JPL lists them.
+- The Moon is not in the discovery table, since it was never discovered, so it shows as known since prehistory.
+
+Each Solar System planet's profile lists its moons: the largest first with their sizes, the rest in order of
+discovery. A planet with none says "None in NASA JPL's table of planetary moons", not "none". JPL's table has no
+moons for Eris, Haumea or Makemake, which do have moons.
+
+New sources: `jpl-ssd` and `iau-wgpsn`, both `auto` (the owner's decision). The monthly refresh runs the script.
+
 ## Planet profiles (12 Dec)
 
 Click a planet on the drawing, or its name in the table, and its profile opens over the system

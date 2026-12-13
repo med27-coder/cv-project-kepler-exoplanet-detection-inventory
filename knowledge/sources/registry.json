@@ -81,5 +81,25 @@
     "last_reviewed": "2026-12-12",
     "status": "active",
     "notes": "Gaia-based star sizes, masses and distances for 186,301 Kepler stars (VizieR). A published catalogue's numbers, used as data like NASA's tables; never its text."
+  },
+  {
+    "id": "jpl-ssd",
+    "source_name": "NASA JPL Solar System Dynamics: planetary satellites",
+    "source_type": "jpl",
+    "source_url": "https://ssd.jpl.nasa.gov/sats/",
+    "trust_level": "auto",
+    "last_reviewed": "2026-12-13",
+    "status": "active",
+    "notes": "Each moon's discovery year and discoverers, and the larger moons' radius and density (scripts/knowledge/fetch_moons.py). Owner's decision, 12 Dec 2026: JPL's numbers are trusted automatically; its descriptions are reviewed."
+  },
+  {
+    "id": "iau-wgpsn",
+    "source_name": "IAU Working Group for Planetary System Nomenclature",
+    "source_type": "iau",
+    "source_url": "https://planetarynames.wr.usgs.gov/",
+    "trust_level": "auto",
+    "last_reviewed": "2026-12-13",
+    "status": "active",
+    "notes": "The official names of moons and planetary features (the Gazetteer of Planetary Nomenclature). Owner's decision, 12 Dec 2026: the IAU is trusted automatically for names, naming dates and the naming authority."
   }
 ]

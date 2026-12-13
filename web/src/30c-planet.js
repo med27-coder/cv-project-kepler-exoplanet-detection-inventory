@@ -173,7 +173,7 @@ function renderWorldProfile() {
     <p>${esc(comp.text)} <span class="badge">${esc(comp.confidence)}</span></p>
     <p class="note">From: ${esc(comp.evidence)}${refs.length ? ` · ${refs.join(' · ')}` : ''}. A rule from the numbers, not reviewed by a person yet.</p>
     ${p.url ? `<p><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${p.art ? 'NASA: its page' : "NASA's record of it"}</a></p>` : ''}
-    <div class="profile-dossier"><p class="status"><img src="loading-still.png" width="40" height="44" alt=""> Loading its dossier...</p></div>`;
+    <div class="profile-dossier"><p class="status"><img src="loading-still.png" width="40" height="44" alt=""> Loading its ${detail.home ? 'moons' : 'dossier'}...</p></div>`;
   drawProfilePlanet(profileDialog.querySelector('canvas'), p);
   profileDialog.querySelector('#profile-back').addEventListener('click', closeWorldProfile);
   profileDialog.querySelector('#profile-prev').addEventListener('click', () => stepWorldProfile(-1));
@@ -187,7 +187,38 @@ function renderWorldProfile() {
     slot.querySelectorAll('[data-world]').forEach(b => b.addEventListener('click', () => { closeWorldProfile(); lookup(b.dataset.world); }));
   };
   if (sys && !detail.home) loadKnowledge(sys[COL.chunk]).then(fill, () => { if (token === profileToken) slot.innerHTML = ''; });
-  else slot.innerHTML = '';
+  else if (detail.home) {   // a Solar System planet: its moons and who found them (OS-4)
+    loadProfileMoons().then(() => { if (token === profileToken) slot.innerHTML = profileMoonList(p.name); },
+      () => { if (token === profileToken) slot.innerHTML = ''; });
+  } else slot.innerHTML = '';
+}
+
+// The Solar System's moons, from NASA JPL's Solar System Dynamics (data/moons.js, scripts/knowledge/fetch_moons.py):
+// each with the year it was found and who found it, the largest with their size. Loaded the first time it is needed.
+let profileMoonsLoad = null;
+function loadProfileMoons() {
+  if (!profileMoonsLoad) {
+    profileMoonsLoad = loadScript('data/moons.js');
+    profileMoonsLoad.catch(() => { profileMoonsLoad = null; });
+  }
+  return profileMoonsLoad;
+}
+function profileMoonList(planet) {
+  const data = window.STARMAP_MOONS, moons = data && data.planets[planet];
+  if (!moons || !moons.length) return `<h3 class="facts-title">MOONS</h3><p>None in NASA JPL's table of planetary moons.</p>`;
+  const line = ([name, prov, year, by, radius, density]) => `<li><b>${esc(name)}</b>${prov ? ` (${esc(prov)})` : ''}:
+    ${year == null ? 'known since prehistory' : `found ${esc(String(year))} by ${esc(by)}`}${
+    radius != null ? ` · radius ${esc(fmt(radius, 1))} km` : ''}${density != null ? ` · density ${esc(fmt(density, 2))} g/cm³` : ''}</li>`;
+  const big = moons.filter(m => m[4] != null).sort((a, b) => b[4] - a[4]);
+  const rest = moons.filter(m => m[4] == null);
+  const more = rest.length ? (big.length ? `<details><summary>${esc(plural(rest.length, 'smaller moon'))}, in order of discovery</summary>
+      <ul class="facts">${rest.map(line).join('')}</ul></details>` : `<ul class="facts">${rest.map(line).join('')}</ul>`) : '';
+  const [disc, phys] = data.urls.map(u => esc(u));
+  return `<h3 class="facts-title">MOONS (${esc(fmt(moons.length))}), AND WHO FOUND THEM</h3>
+    ${big.length ? `<ul class="facts">${big.map(line).join('')}</ul>` : ''}${more}
+    <p class="note">From NASA JPL Solar System Dynamics: <a href="${disc}" target="_blank" rel="noopener noreferrer">discovery
+      circumstances</a> and <a href="${phys}" target="_blank" rel="noopener noreferrer">physical parameters</a> (JPL updated
+      ${esc(data.jpl_updated)}, read ${esc(data.retrieved)}); names approved by the IAU.</p>`;
 }
 
 function stepWorldProfile(d) {
