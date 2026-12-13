@@ -35,6 +35,7 @@ results/power/
 results/disagreement/
 results/giant_failures/
 results/gaia_radii/
+results/binary_negatives/
 .secrets/
 
 # Hugging Face Space bundle (scripts/tools/make_hf_space.py)
