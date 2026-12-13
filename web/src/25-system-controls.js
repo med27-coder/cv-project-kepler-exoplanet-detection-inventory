@@ -20,7 +20,8 @@ function setScene(next) {   // a new system: reset the view, keep the chosen sca
   pendingView = null;
 }
 
-// Shareable views: the URL remembers zoom, true scale and Kepler's view (#Kepler-90?view=true&zoom=4).
+// Shareable views: the URL remembers zoom, true scale, Kepler's view and an open planet profile
+// (#Kepler-90?view=true&zoom=4&planet=Kepler-90 h).
 let pendingView = null, hashTimer = 0;
 function applyView(v) {
   if (v.view === 'true' || v.view === 'overview') {
@@ -31,6 +32,7 @@ function applyView(v) {
   const zoom = Number(v.zoom);
   if (Number.isFinite(zoom) && zoom > 0) sview.zoom = clamp(zoom, ...SVIEW_ZOOM[sview.mode]);
   layout();
+  if (v.planet) queueMicrotask(() => openWorldProfile(v.planet, sys));   // #Kepler-186?planet=Kepler-186 f
 }
 function rememberView() {
   clearTimeout(hashTimer);
@@ -41,6 +43,7 @@ function rememberView() {
     if (sview.mode === 'true') params.set('view', 'true');
     if (Math.abs(sview.zoom - 1) > 0.01) params.set('zoom', String(+sview.zoom.toPrecision(3)));
     if (TILT === TILT_KEPLER) params.set('edge', '1');
+    if (worldProfileName()) params.set('planet', worldProfileName());   // an open planet profile (30c-planet.js)
     const extra = params.toString();
     history.replaceState(null, '', '#' + name + (extra ? '?' + extra : ''));
   }, 400);

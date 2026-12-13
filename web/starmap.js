@@ -1287,7 +1287,8 @@
     pendingView = null;
   }
 
-  // Shareable views: the URL remembers zoom, true scale and Kepler's view (#Kepler-90?view=true&zoom=4).
+  // Shareable views: the URL remembers zoom, true scale, Kepler's view and an open planet profile
+  // (#Kepler-90?view=true&zoom=4&planet=Kepler-90 h).
   let pendingView = null, hashTimer = 0;
   function applyView(v) {
     if (v.view === 'true' || v.view === 'overview') {
@@ -1298,6 +1299,7 @@
     const zoom = Number(v.zoom);
     if (Number.isFinite(zoom) && zoom > 0) sview.zoom = clamp(zoom, ...SVIEW_ZOOM[sview.mode]);
     layout();
+    if (v.planet) queueMicrotask(() => openWorldProfile(v.planet, sys));   // #Kepler-186?planet=Kepler-186 f
   }
   function rememberView() {
     clearTimeout(hashTimer);
@@ -1308,6 +1310,7 @@
       if (sview.mode === 'true') params.set('view', 'true');
       if (Math.abs(sview.zoom - 1) > 0.01) params.set('zoom', String(+sview.zoom.toPrecision(3)));
       if (TILT === TILT_KEPLER) params.set('edge', '1');
+      if (worldProfileName()) params.set('planet', worldProfileName());   // an open planet profile (30c-planet.js)
       const extra = params.toString();
       history.replaceState(null, '', '#' + name + (extra ? '?' + extra : ''));
     }, 400);
@@ -2076,11 +2079,17 @@
         ${esc(data.jpl_updated)}, read ${esc(data.retrieved)}); names approved by the IAU.</p>`;
   }
 
+  // The open profile's planet, for the address bar (25-system-controls.js rememberView); '' when closed.
+  function worldProfileName() {
+    return profileDialog.open && profileSystem ? profileSystem.detail.planets[profileIndex].name : '';
+  }
+
   function stepWorldProfile(d) {
     const n = profileSystem.detail.planets.length;
     profileIndex = (profileIndex + d + n) % n;
     renderWorldProfile();
     profileDialog.querySelector(d < 0 ? '#profile-prev' : '#profile-next').focus();
+    rememberView();
   }
 
   function openWorldProfile(name, opener = document.activeElement) {
@@ -2092,12 +2101,14 @@
     renderWorldProfile();
     if (!profileDialog.open) profileDialog.showModal();
     profileDialog.querySelector('#profile-back').focus();
+    rememberView();
     return true;
   }
 
   function closeWorldProfile() { if (profileDialog.open) profileDialog.close(); }
   profileDialog.addEventListener('close', () => {
     ++profileToken;
+    rememberView();
     if (profileOpener && profileOpener.isConnected) profileOpener.focus();
     profileOpener = null;
   });
@@ -8711,7 +8722,7 @@
     }
     const [name, query = ''] = q.split('?');
     const params = new URLSearchParams(query);
-    pendingView = { view: params.get('view'), zoom: params.get('zoom'), edge: params.get('edge') };
+    pendingView = { view: params.get('view'), zoom: params.get('zoom'), edge: params.get('edge'), planet: params.get('planet') };
     if (query) achieve('link');
     if (name) { input.value = name; lookup(name, false); }
   }

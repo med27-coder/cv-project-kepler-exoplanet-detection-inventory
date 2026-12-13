@@ -155,4 +155,5 @@ through the planets of that system only. Escape closes it. The profile shows:
 - **Its names**, the discovery credit and the full research dossier (timeline, measurements, related worlds), which
   loads with a small version of the loading screen's picture.
 
-Not yet: a link in the address bar for a profile, and showing a real photograph (no Kepler world has one).
+An open profile is in the address bar (`#Kepler-186?planet=Kepler-186+f`), so a link opens it (13 Dec). Not yet:
+showing a real photograph (no Kepler world has one).

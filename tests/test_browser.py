@@ -1360,9 +1360,15 @@ def test_planet_profile_opens_steps_and_goes_back(browser, site):
     assert 'KOI-571.05' in text and 'KIC 8120608' in text           # OS-2: its names, and who gave them
     page.click('#profile-next')                                     # wraps round to the system's first planet
     assert page.locator('#planet-view-title').inner_text() == 'Kepler-186 b'
+    page.wait_for_function("() => new URLSearchParams(location.hash.split('?')[1] || '').get('planet') === 'Kepler-186 b'")
     page.click('#profile-back')
     assert not page.evaluate("document.getElementById('planet-view').open")
+    page.wait_for_function("() => !location.hash.includes('planet=')")
     assert page.evaluate("document.activeElement.dataset.profile") == 'Kepler-186 f'
+    page.goto(site + '#Kepler-442?planet=Kepler-442%20b')               # a link straight to a profile
+    page.wait_for_function("() => document.getElementById('planet-view').open")
+    assert page.locator('#planet-view-title').inner_text() == 'Kepler-442 b'
+    page.keyboard.press('Escape')
     page.goto(site + '#Sun')
     page.click('[data-profile="Saturn"]')
     assert 'PIXEL ART drawn from NASA' in view.inner_text() and 'Density 0.6' in view.inner_text()

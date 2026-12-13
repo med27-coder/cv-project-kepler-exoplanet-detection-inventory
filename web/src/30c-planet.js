@@ -221,11 +221,17 @@ function profileMoonList(planet) {
       ${esc(data.jpl_updated)}, read ${esc(data.retrieved)}); names approved by the IAU.</p>`;
 }
 
+// The open profile's planet, for the address bar (25-system-controls.js rememberView); '' when closed.
+function worldProfileName() {
+  return profileDialog.open && profileSystem ? profileSystem.detail.planets[profileIndex].name : '';
+}
+
 function stepWorldProfile(d) {
   const n = profileSystem.detail.planets.length;
   profileIndex = (profileIndex + d + n) % n;
   renderWorldProfile();
   profileDialog.querySelector(d < 0 ? '#profile-prev' : '#profile-next').focus();
+  rememberView();
 }
 
 function openWorldProfile(name, opener = document.activeElement) {
@@ -237,12 +243,14 @@ function openWorldProfile(name, opener = document.activeElement) {
   renderWorldProfile();
   if (!profileDialog.open) profileDialog.showModal();
   profileDialog.querySelector('#profile-back').focus();
+  rememberView();
   return true;
 }
 
 function closeWorldProfile() { if (profileDialog.open) profileDialog.close(); }
 profileDialog.addEventListener('close', () => {
   ++profileToken;
+  rememberView();
   if (profileOpener && profileOpener.isConnected) profileOpener.focus();
   profileOpener = null;
 });

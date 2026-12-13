@@ -144,7 +144,7 @@ function fromHash() {
   }
   const [name, query = ''] = q.split('?');
   const params = new URLSearchParams(query);
-  pendingView = { view: params.get('view'), zoom: params.get('zoom'), edge: params.get('edge') };
+  pendingView = { view: params.get('view'), zoom: params.get('zoom'), edge: params.get('edge'), planet: params.get('planet') };
   if (query) achieve('link');
   if (name) { input.value = name; lookup(name, false); }
 }
