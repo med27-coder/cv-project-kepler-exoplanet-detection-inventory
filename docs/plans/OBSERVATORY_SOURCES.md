@@ -135,6 +135,22 @@ moons for Eris, Haumea or Makemake, which do have moons.
 
 New sources: `jpl-ssd` and `iau-wgpsn`, both `auto` (the owner's decision). The monthly refresh runs the script.
 
+## OS-5 Spacecraft facts: built (13 Dec)
+
+`scripts/knowledge/fetch_craft_facts.py` reads NASA's NSSDCA Master Catalog record for each NASA craft the map draws
+(14: Voyager 1 and 2, New Horizons, JWST, Parker Solar Probe, Juno, Europa Clipper, Lucy, Psyche, OSIRIS-APEX,
+MRO, Mars Odyssey, Curiosity, Perseverance) and writes `web/data/craft-facts.js`: the catalogue ID, launch date, rocket,
+launch site, mass at launch, funding agencies, and the team as NASA lists it (name, role, affiliation; 49 people).
+
+- People's e-mail addresses are never stored; a test fails if an `@` appears in the file.
+- ESA-led craft (Euclid, SOHO, Solar Orbiter, BepiColombo, JUICE, Mars Express, the ExoMars Trace Gas Orbiter) have
+  no NSSDCA record: the page says so and points to the agency's own page, rather than filling the gap.
+- The spacecraft page shows a "Mission records, and who ran them" block for the craft the player has found (or the
+  one in focus), each record linked to NSSDCA and dated.
+
+New source: `nasa-nssdca` (`auto`). The monthly refresh runs the script after `fetch_spacecraft.py`. Still to do from
+the original row: the "contributed to" links (Kepler found, TESS observed again), which belong with OS-6.
+
 ## Planet profiles (12 Dec)
 
 Click a planet on the drawing, or its name in the table, and its profile opens over the system

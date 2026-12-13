@@ -306,6 +306,10 @@ def test_spacecraft_and_iss_easter_eggs(browser, site):
     page.wait_for_function("() => document.getElementById('sys-title').textContent === 'JAMES WEBB SPACE TELESCOPE'")
     page.wait_for_selector('#info tr.focus')
     assert 'James Webb' in page.locator('#info tr.focus').inner_text()
+    page.wait_for_selector('.craft-records details[open]')         # OS-5: its NASA record and team, found only
+    records = page.locator('.craft-records').inner_text()
+    assert 'Ariane 5' in records and 'THE TEAM, AS NASA LISTS IT' in records and '2021-130A' in records
+    assert 'Voyager' not in records                                # craft not found yet stay hidden
     page.goto(site + '#Spacecraft')                                # ...and it stays revealed
     page.wait_for_selector('#info table')
     names = page.locator('#info tbody tr td:nth-child(2)').all_inner_texts()

@@ -184,3 +184,21 @@ def test_moons_credit_who_found_them():
             assert radius is None or radius > 0, (planet, name)
     titan = next(m for m in planets['Saturn'] if m[0] == 'Titan')
     assert titan[2] == 1655 and 'Huygens' in titan[3]
+
+
+def test_craft_records_come_from_nssdca_without_emails():
+    """OS-5: web/data/craft-facts.js holds NASA's NSSDCA record for each craft on the map: its ID, launch date and
+    record link, and the team by name, role and affiliation, never an e-mail address."""
+    text = (ROOT / 'web' / 'data' / 'craft-facts.js').read_text(encoding='utf-8')
+    assert '@' not in text
+    data = json.loads(text[text.index('=') + 1:text.rindex(';')])
+    assert data['source'] == 'nasa-nssdca' and re.fullmatch(r'\d{4}-\d{2}-\d{2}', data['retrieved'])
+    craft = data['craft']
+    assert len(craft) >= 14 and {'Voyager 1', 'James Webb Space Telescope'} <= set(craft)
+    assert not set(craft) & set(data['no_record'])
+    for name, c in craft.items():
+        assert re.fullmatch(r'\d{4}-\d{3}[A-Z]+|[A-Z0-9-]+', c['id']), name
+        assert c['url'].startswith('https://nssdc.gsfc.nasa.gov/nmc/'), name
+        assert c['launched'] is None or re.fullmatch(r'\d{4}-\d{2}-\d{2}', c['launched']), name
+        for person in c['people']:
+            assert len(person) == 3 and person[0], name

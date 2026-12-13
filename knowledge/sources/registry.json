@@ -101,5 +101,15 @@
     "last_reviewed": "2026-12-13",
     "status": "active",
     "notes": "The official names of moons and planetary features (the Gazetteer of Planetary Nomenclature). Owner's decision, 12 Dec 2026: the IAU is trusted automatically for names, naming dates and the naming authority."
+  },
+  {
+    "id": "nasa-nssdca",
+    "source_name": "NASA Space Science Data Coordinated Archive (NSSDCA) Master Catalog",
+    "source_type": "mission-data",
+    "source_url": "https://nssdc.gsfc.nasa.gov/nmc/",
+    "trust_level": "auto",
+    "last_reviewed": "2026-12-13",
+    "status": "active",
+    "notes": "Each spacecraft's launch date, rocket, launch site, mass, funding agencies and the team as NASA lists it (scripts/knowledge/fetch_craft_facts.py, OS-5). People's names, roles and affiliations only: their email addresses are never stored. ESA-led craft have no record here and link to their agency instead."
   }
 ]

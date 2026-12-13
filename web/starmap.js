@@ -2465,6 +2465,36 @@
     return craftLoad;
   }
 
+  // Each spacecraft's record and who ran it (OS-5), from NASA's NSSDCA Master Catalog (data/craft-facts.js,
+  // scripts/knowledge/fetch_craft_facts.py): shown only for craft the explorer has found, so nothing is spoiled.
+  let craftFactsLoad = null;
+  function loadCraftFacts() {
+    if (!craftFactsLoad) {
+      craftFactsLoad = loadScript('data/craft-facts.js').then(() => window.STARMAP_CRAFT_FACTS);
+      craftFactsLoad.catch(() => { craftFactsLoad = null; });
+    }
+    return craftFactsLoad;
+  }
+  function craftRecords(found, facts, focus) {
+    const items = found.map(c => {
+      const r = facts.craft[c.name];
+      if (!r) {
+        return facts.no_record.includes(c.name) ? `<details${c.name === focus ? ' open' : ''}><summary>${esc(c.name)}</summary>
+          <p>No record in NASA's NSSDCA catalogue (an ESA-led mission): see <a href="${esc(c.url)}" target="_blank"
+          rel="noopener noreferrer">its agency's page</a>.</p></details>` : '';
+      }
+      const facts1 = [['Launched', r.launched], ['Rocket', r.vehicle], ['From', r.site], ['Mass at launch', r.mass]]
+        .filter(([, v]) => v).map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join('');
+      const team = r.people.length ? `<p><b>THE TEAM, AS NASA LISTS IT.</b> ${r.people.map(([name, role, from]) =>
+        `${esc(name)} (${esc(role)}${from ? `, ${esc(from)}` : ''})`).join('; ')}.</p>` : '';
+      return `<details${c.name === focus ? ' open' : ''}><summary>${esc(c.name)}</summary>
+        <ul class="facts">${facts1}${r.agencies.length ? `<li><b>Funded by:</b> ${r.agencies.map(esc).join('; ')}</li>` : ''}</ul>${team}
+        <p class="note">NASA NSSDCA record <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.id)}</a>
+          ("${esc(r.title)}"), read ${esc(facts.retrieved)}.</p></details>`;
+    }).join('');
+    return items ? `<h3 class="facts-title">MISSION RECORDS, AND WHO RAN THEM</h3>${items}` : '';
+  }
+
   // Radius on screen for a distance from the Sun, matching the planets in either view mode.
   function screenRadius(sc, au) {
     return sview.mode === 'true' ? au * sc.pxPerAU * sview.zoom : sc.logR(au) * sview.zoom;
@@ -2579,10 +2609,16 @@
         ${craftTable(data, focus)}
         <h3 class="facts-title">ON MARS</h3>
         <ul class="facts">${rovers}</ul>
+        <div class="craft-records"></div>
         <p class="note">Signal delay = how long radio (light) takes to travel between Earth and the spacecraft ·
           sources: ${esc(data.source)}, NASA and ESA mission pages · pixel art drawn from official NASA images
           (and ESA's designs for JUICE and BepiColombo) · you found an easter egg!</p>`;
       paintSpriteIcons(info);
+      const found = [...data.spacecraft, ...data.rovers].filter(c => craftFound(c) || c.name === focus);
+      loadCraftFacts().then(facts => {
+        const slot = info.querySelector('.craft-records');
+        if (token === selectToken && slot) slot.innerHTML = craftRecords(found, facts, focus);
+      }, () => {});
       const sc = buildScene({ ...SOLAR, planets: SOLAR.planets.map(p => ({ ...p, ecc: 0 })) });
       sc.planets.forEach((p, i) => {   // real positions on that date: ecliptic longitude, circular orbits
         const lon = data.planets[SOLAR.planets[i].name]?.lon ?? 0;
