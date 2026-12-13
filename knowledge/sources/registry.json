@@ -111,5 +111,26 @@
     "last_reviewed": "2026-12-13",
     "status": "active",
     "notes": "Each spacecraft's launch date, rocket, launch site, mass, funding agencies and the team as NASA lists it (scripts/knowledge/fetch_craft_facts.py, OS-5). People's names, roles and affiliations only: their email addresses are never stored. ESA-led craft have no record here and link to their agency instead."
+  },
+  {
+    "id": "exofop-tess",
+    "source_name": "ExoFOP-TESS: the TESS Follow-up Observing Program's TOI list (NASA Exoplanet Science Institute)",
+    "source_type": "nasa-archive",
+    "source_url": "https://exofop.ipac.caltech.edu/tess/",
+    "trust_level": "auto",
+    "last_reviewed": "2026-12-13",
+    "status": "active",
+    "notes": "For each TESS Object of Interest: the sectors TESS observed it in, the date it was alerted and the number of follow-up observations listed (scripts/knowledge/fetch_observations.py, OS-6). Counts and dates only; the comments are not stored."
+  },
+  {
+    "id": "gaia-dr3",
+    "source_name": "Gaia Data Release 3 (ESA/Gaia/DPAC), cross-matched by CDS xMatch",
+    "source_type": "esa",
+    "source_url": "https://www.cosmos.esa.int/web/gaia/dr3",
+    "reference": "Gaia Collaboration, Vallenari et al. 2023, A&A 674, A1",
+    "trust_level": "auto",
+    "last_reviewed": "2026-12-13",
+    "status": "active",
+    "notes": "Each KOI star's Gaia DR3 source and RUWE, matched by position within 2 arcseconds (scripts/data/fetch_gaia_ruwe.py). Catalogue values, ODbL; a fixed release."
   }
 ]

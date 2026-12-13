@@ -1362,6 +1362,8 @@ def test_planet_profile_opens_steps_and_goes_back(browser, site):
     assert 'Kepler-186 f' in text and 'AN IMPRESSION, not a photograph' in text and 'WHAT IT IS MADE OF' in text
     assert 'DISCOVERY CREDIT' in text and 'Quintana et al. 2014' in text and '5 / 5' in text
     assert 'KOI-571.05' in text and 'KIC 8120608' in text           # OS-2: its names, and who gave them
+    assert 'OBSERVED BY, MISSION BY MISSION' in text and '17 quarters' in text   # OS-6: each mission's own record
+    assert 'Gaia DR3 source 2079000330051813376' in text
     page.click('#profile-next')                                     # wraps round to the system's first planet
     assert page.locator('#planet-view-title').inner_text() == 'Kepler-186 b'
     page.wait_for_function("() => new URLSearchParams(location.hash.split('?')[1] || '').get('planet') === 'Kepler-186 b'")
@@ -1372,6 +1374,12 @@ def test_planet_profile_opens_steps_and_goes_back(browser, site):
     page.goto(site + '#Kepler-442?planet=Kepler-442%20b')               # a link straight to a profile
     page.wait_for_function("() => document.getElementById('planet-view').open")
     assert page.locator('#planet-view-title').inner_text() == 'Kepler-442 b'
+    page.keyboard.press('Escape')
+    page.goto(site + '#KOI-5?planet=K00005.01')                          # OS-6: TESS saw it again
+    page.wait_for_selector('#planet-view .kb-world')
+    tess = ' '.join(view.inner_text().split())
+    assert 'TESS (NASA): observed it in sectors 14, 15' in tess and 'as TOI-1241.01, alerted 2019-10-17' in tess
+    assert 'spectroscopy' in tess
     page.keyboard.press('Escape')
     page.goto(site + '#Sun')
     page.click('[data-profile="Saturn"]')

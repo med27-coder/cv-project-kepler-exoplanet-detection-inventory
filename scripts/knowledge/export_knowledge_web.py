@@ -179,6 +179,8 @@ def build() -> dict[str, str]:
     debates = {d['entity_id']: d for d in load('debates/debates.json')}
     has_history = (KNOWLEDGE / 'generated' / 'history.json').exists()
     history = load('generated/history.json') if has_history else {'refs': {}, 'worlds': {}}
+    has_obs = (KNOWLEDGE / 'generated' / 'observations.json').exists()
+    observations = load('generated/observations.json') if has_obs else {'sources': {}, 'worlds': {}}
     info = details()
     found = RESOLUTIONS_SINCE.search((ROOT / 'web' / 'data' / 'resolutions.js').read_text(encoding='utf-8'))
     if not found:
@@ -189,7 +191,8 @@ def build() -> dict[str, str]:
     where = chunk_of_planet()
     chunks: dict[int, dict] = {}
     used_by: dict[int, set[str]] = {}
-    for name in sorted(set(significance) | set(notes) | set(similar) | set(history['worlds']) | set(info)):
+    for name in sorted(set(significance) | set(notes) | set(similar) | set(history['worlds']) | set(info)
+                       | set(observations['worlds'])):
         if name not in where:
             continue   # a world the map does not draw (the knowledge covers a few more)
         e, used = entry(name, significance.get(name, {}), notes.get(name, {}), similar.get(name, {}),
@@ -205,6 +208,10 @@ def build() -> dict[str, str]:
                 refs.add(paper)
         if lines:
             e['ms'] = lines
+        ob = observations['worlds'].get(name)
+        if ob:   # OS-6: {'kepler': [first Q, last Q, quarters], 'tess': [TOI, sectors, alerted, ts, spec, img], 'gaia': [...]}
+            e['ob'] = ob
+            used.update(observations['sources'][k] for k in ob)
         if refs:
             used.add('nasa-exoplanet-archive')
         if timeline and not refs:

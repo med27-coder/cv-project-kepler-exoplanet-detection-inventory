@@ -1778,6 +1778,34 @@
     return `<p><b>DISCOVERY CREDIT.</b> ${found}${how}.${pub} <span class="note">Credit as recorded by the NASA Exoplanet Archive${when}.</span></p>`;
   }
 
+  // Which missions observed the world (OS-6), each only as its own record lists it: Kepler's searched quarters (the KOI
+  // table), TESS's sectors and follow-up counts (ExoFOP-TESS), its star in Gaia DR3. Nothing is inferred: a world with
+  // no TOI may still have crossed TESS's view, so its absence is not stated.
+  function knowledgeObserved(ob) {
+    if (!ob) return '';
+    const items = [];
+    if (ob.kepler) {
+      const [first, last, n] = ob.kepler;
+      items.push(`<b>KEPLER</b> (NASA): its pipeline searched ${esc(plural(n, 'quarter'))} of data for it, Q${esc(String(first))}
+        to Q${esc(String(last))}. Kepler's quarters ran from May 2009 (Q1) to May 2013 (Q17).`);
+    }
+    if (ob.tess) {
+      const [toi, sectors, alerted, ts, spec, img] = ob.tess;
+      const seen = sectors.length ? `observed it in ${sectors.length === 1 ? 'sector' : 'sectors'} ${esc(sectors.join(', '))}` : 'listed it';
+      const follow = [[ts, 'time-series'], [spec, 'spectroscopy'], [img, 'imaging']].filter(([c]) => c > 0)
+        .map(([c, w]) => `${esc(String(c))} ${w}`);
+      items.push(`<b>TESS</b> (NASA): ${seen}, as ${esc(toi)}${alerted ? `, alerted ${esc(alerted)}` : ''}.${follow.length
+        ? ` Follow-up by telescopes on the ground and in space, as the TESS Follow-up Observing Program lists it: ${follow.join(', ')} observations.`
+        : ''}`);
+    }
+    if (ob.gaia) {
+      const [source, ruwe] = ob.gaia;
+      items.push(`<b>GAIA</b> (ESA): its star is Gaia DR3 source ${esc(source)}; RUWE ${esc(fmt(ruwe, 2))}, how well a single
+        star fits Gaia's measurements of its position.`);
+    }
+    return items.length ? `<p><b>OBSERVED BY, MISSION BY MISSION.</b></p><ul class="kb-timeline">${items.map(i => `<li>${i}</li>`).join('')}</ul>` : '';
+  }
+
   // The relationship graph (OD-006): the world in the middle, its closest worlds around it, each labelled with what
   // makes it close (overall, size, orbit, warmth, mass, star), and Earth as an anchor with the Earth Similarity Index.
   // SVG built from escaped strings (no style attributes, so the strict CSP holds); nodes open their world.
@@ -1831,7 +1859,7 @@
         is written by a person from NASA pages and papers, every fact with its source.</p>` : '';
     return `<details class="kb-world"${open ? ' open' : ''}>
         <summary>${esc(name)}${e.why ? ` · ${esc(e.why[0][0].toUpperCase())}` : ''}</summary>
-        ${knowledgeCredit(e.cr)}${why}${sg}${co}${e.debate ? knowledgeDebate(e.debate) : ''}${ms}${tl}${knowledgeGraph(name, e)}${like}${story}
+        ${knowledgeCredit(e.cr)}${knowledgeObserved(e.ob)}${why}${sg}${co}${e.debate ? knowledgeDebate(e.debate) : ''}${ms}${tl}${knowledgeGraph(name, e)}${like}${story}
         <p class="note">Computed from: ${e.src.map(knowledgeSource).join(' · ')}. Not yet reviewed by a person.</p>
       </details>`;
   }

@@ -151,6 +151,25 @@ launch site, mass at launch, funding agencies, and the team as NASA lists it (na
 New source: `nasa-nssdca` (`auto`). The monthly refresh runs the script after `fetch_spacecraft.py`. Still to do from
 the original row: the "contributed to" links (Kepler found, TESS observed again), which belong with OS-6.
 
+## OS-6 Observations across missions: built (13 Dec)
+
+`scripts/knowledge/fetch_observations.py` writes `knowledge/generated/observations.json`, and each world's card and
+profile gain "OBSERVED BY, MISSION BY MISSION". Each mission is shown only as its own record lists it:
+
+| Mission | What is shown | Source (trust) | Worlds |
+|---|---|---|---|
+| Kepler | the quarters of data its pipeline searched (`koi_quarters`), Q1 to Q17 | NASA's cumulative KOI table (`auto`) | 4,252 |
+| TESS | its sectors, the date the TOI was alerted, the follow-up observations listed (time series, spectroscopy, imaging) | ExoFOP-TESS, the TESS Follow-up Observing Program at NExScI (`auto`; counts and dates only, never the comments) | 106 (every TOI the map matches) |
+| Gaia | its star's Gaia DR3 source and RUWE | Gaia DR3 via CDS xMatch (`auto`; ESA, ODbL) | 4,720 |
+
+- Nothing is inferred. A world with no TOI may still have crossed TESS's view, so the card says nothing about TESS
+  rather than "not observed"; RUWE is shown without a verdict.
+- Gaia DR3 is a fixed release that the monthly refresh does not download, so the script keeps the previous Gaia
+  values when its input is absent.
+
+New sources: `exofop-tess` and `gaia-dr3`. The monthly refresh runs the script after `fetch_history.py`. A later
+step could add K2 and TESS light curves on MAST for worlds without a TOI, once it can say so without guessing.
+
 ## Planet profiles (12 Dec)
 
 Click a planet on the drawing, or its name in the table, and its profile opens over the system

@@ -202,3 +202,29 @@ def test_craft_records_come_from_nssdca_without_emails():
         assert c['launched'] is None or re.fullmatch(r'\d{4}-\d{2}-\d{2}', c['launched']), name
         for person in c['people']:
             assert len(person) == 3 and person[0], name
+
+
+def test_observations_list_each_missions_own_record():
+    """OS-6: knowledge/generated/observations.json says which missions observed each world, only as each mission's
+    record lists it (Kepler's searched quarters, TESS's sectors and follow-up, the star in Gaia DR3), and the cards
+    get it."""
+    doc = json.loads((ROOT / 'knowledge' / 'generated' / 'observations.json').read_text(encoding='utf-8'))
+    registry = {s['id'] for s in json.loads((ROOT / 'knowledge' / 'sources' / 'registry.json').read_text(encoding='utf-8'))}
+    assert set(doc['sources'].values()) <= registry and re.fullmatch(r'\d{4}-\d{2}-\d{2}', doc['retrieved'])
+    worlds = doc['worlds']
+    assert len(worlds) > 4000 and sum('tess' in e for e in worlds.values()) > 50
+    for name, e in worlds.items():
+        assert set(e) <= {'kepler', 'tess', 'gaia'}, name
+        if 'kepler' in e:
+            first, last, n = e['kepler']
+            assert 1 <= first <= last <= 17 and 1 <= n <= last - first + 1, name
+        if 'tess' in e:
+            toi, sectors, alerted, *counts = e['tess']
+            assert re.fullmatch(r'TOI-\d+\.\d{2}', toi) and all(s > 0 for s in sectors), name
+            assert alerted is None or re.fullmatch(r'\d{4}-\d{2}-\d{2}', alerted), name
+            assert len(counts) == 3 and all(c >= 0 for c in counts), name
+        if 'gaia' in e:
+            assert e['gaia'][0].isdigit() and e['gaia'][1] > 0, name   # the id stays a string: too long for JS
+    assert worlds['Kepler-186 f']['kepler'] == [1, 17, 17]
+    chunk = next((ROOT / 'web' / 'data' / 'knowledge').glob('*.js')).read_text(encoding='utf-8')
+    assert '"ob":{' in chunk
