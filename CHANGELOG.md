@@ -8,6 +8,43 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.4] - 2026-12-13
+
+"New Frontiers" (`docs/plans/OBSERVATORY_SOURCES.md`, OS-1 to OS-4, and the research plans of 12 December): from a
+classifier to an observatory that credits who found each world and traces every fact to its source.
+
+### Added
+- **Planet profiles:** click a planet on the drawing, or its name in the table, and its profile opens over the
+  system (`web/src/30c-planet.js`). It shows a large pixel picture that says what it is (pixel art from NASA's
+  photographs for the Solar System; an impression from size and temperature, labelled "not a photograph", for other
+  worlds; a ghost with a question mark for a candidate), what is measured with unknowns said so, what it is made of
+  from rules on the numbers only (its density when the mass is measured, otherwise by size alone, citing Rogers 2015
+  and Fulton et al. 2017), its names and the research dossier. BACK returns to the system and gives focus back; the
+  arrows, and the arrow keys, step through that system's planets only; Escape closes.
+- **Discovery credit (OS-1):** every confirmed world with a NASA record names its discovery facility, telescope,
+  instrument, method and discovery paper, as NASA's per-paper table records them, with the date it was read
+  (2,772 worlds; `scripts/knowledge/fetch_history.py`).
+- **Naming credit (OS-2):** each world's names and who gave them: its KOI number (the Kepler team), its Kepler name
+  (at confirmation), its TOI number (the TESS team) and its star's KIC number (Brown et al. 2011). The IAU's
+  NameExoWorlds list names none of the map's worlds.
+- **Moons and their discoverers (OS-4):** each Solar System planet's profile lists its moons from NASA JPL's Solar
+  System Dynamics, 461 in all, with the year each was found and who found it, and the larger ones' radius and
+  density (`scripts/knowledge/fetch_moons.py` -> `web/data/moons.js`).
+- **Snapshot fingerprints (OS-3):** the monthly refresh records, for each NASA table the map is built from, the date
+  it was read, its rows, a SHA-256 of its content and which rows were added, removed or changed
+  (`scripts/knowledge/fingerprint.py` -> `knowledge/snapshots/`).
+- **Research plans and statistics:** the model registry (`docs/star-gazer/MODELS.md`: Star Gazer, Colossus,
+  Kestrel, Nomad) with its statistical standard; the Colossus 3a pre-registration with an executable power analysis;
+  the NASA/Star Gazer disagreement audit; the Kestrel feasibility audit, part 1; the Nomad feasibility protocol; the
+  plans for Star Gazer's accuracy and for collecting what NASA makes public. README: What's next.
+
+### Changed
+- The monthly data refresh also fetches the moons, fingerprints every table it downloaded, opens an issue when it
+  fails, and dispatches the tests on its own pull request; a weekly check warns when the data is older than 45
+  days.
+- Sources registered: Berger et al. 2020 (the Gaia catalogue), NASA JPL Solar System Dynamics and the IAU's
+  planetary nomenclature, the last two trusted automatically for numbers and names (the owner's decision).
+
 ## [1.9.9.3] - 2026-12-06
 
 "Observatory Depth" (`docs/plans/OBSERVATORY_DEPTH.md`, OD-001 to OD-009): what makes the map an observatory rather
@@ -428,6 +465,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.4]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.4
 [1.9.9.3]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.3
 [1.9.9.2.7]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.7
 [1.9.9.2.6]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.6

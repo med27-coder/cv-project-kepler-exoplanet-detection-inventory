@@ -6,6 +6,11 @@
 // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
 // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
 const HISTORY = [
+  { v: '1.9.9.4', date: '13 Dec 2026', notes: [
+    'New: click any planet, on the drawing or in its table, to open its profile: a pixel picture, what is measured and what is not, what it is made of, and BACK or the arrows to move on.',
+    'New: credit where it is due. Every world now names who found it, with which telescope, the paper that announced it, and who gave each of its names.',
+    "New: the Solar System's planets list their moons, all 461 of them, each with the year it was found and who found it.",
+  ] },
   { v: '1.9.9.3', date: '6 Dec 2026', notes: [
     "New: research dossiers on every world card: why it matters, both models' notes, its history paper by paper, its measurements and a map of related worlds.",
     'New: guided tours and a daily expedition through notable worlds, in the Galleria\'s TOURS tab, with four new achievements.',
