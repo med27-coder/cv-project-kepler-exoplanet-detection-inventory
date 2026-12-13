@@ -228,3 +228,19 @@ def test_observations_list_each_missions_own_record():
     assert worlds['Kepler-186 f']['kepler'] == [1, 17, 17]
     chunk = next((ROOT / 'web' / 'data' / 'knowledge').glob('*.js')).read_text(encoding='utf-8')
     assert '"ob":{' in chunk
+
+
+def test_microlensing_inventory_says_what_it_is_not():
+    """OS-7: the archive's microlensing planets for the Nomad study, with their discovery credit, counts that add up,
+    and the file's own warning that these are bound planets, not the study's free-floating positives."""
+    doc = json.loads((ROOT / 'knowledge' / 'generated' / 'microlensing.json').read_text(encoding='utf-8'))
+    assert doc['source'] == 'nasa-exoplanet-archive' and "discoverymethod='Microlensing'" in doc['query']
+    assert 'does not list free-floating planets' in doc['what_this_is_not']
+    planets = doc['planets']
+    assert doc['count'] == len(planets) > 200
+    assert sum(doc['by_facility'].values()) == sum(doc['by_year'].values()) == len(planets)
+    assert len({p[0] for p in planets}) == len(planets)
+    for p in planets:
+        row = dict(zip(doc['columns'], p, strict=True))
+        assert row['name'] and row['host'] and row['facility'] and 1990 < row['year'] <= 2100, row['name']
+        assert row['paper_url'] is None or row['paper_url'].startswith('https://'), row['name']

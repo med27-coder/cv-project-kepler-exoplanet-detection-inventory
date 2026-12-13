@@ -170,6 +170,18 @@ profile gain "OBSERVED BY, MISSION BY MISSION". Each mission is shown only as it
 New sources: `exofop-tess` and `gaia-dr3`. The monthly refresh runs the script after `fetch_history.py`. A later
 step could add K2 and TESS light curves on MAST for worlds without a TOI, once it can say so without guessing.
 
+## OS-7 Microlensing planets, as data for the Nomad study: built (13 Dec)
+
+`scripts/knowledge/fetch_microlensing.py` writes `knowledge/generated/microlensing.json`: every planet in the
+archive's composite table found by microlensing (296 on 13 Dec: KMTNet 149, OGLE 106, MOA 34, a few others, one by
+K2), each with its host, discovery year, facility and paper, measured mass, orbit, host mass and distance, and the
+counts by facility and by year. Nothing is shown on the map.
+
+The file says what it is not: these are planets **bound** to a host star. The archive lists no free-floating planets
+(the study's positives), no light curves and no non-planet events (its negatives), so this is one row of the study's
+inventory, not an answer to it. The study itself has not started ([NOMAD_FEASIBILITY_STUDY.md](../star-gazer/NOMAD_FEASIBILITY_STUDY.md)).
+The monthly refresh runs the script.
+
 ## Planet profiles (12 Dec)
 
 Click a planet on the drawing, or its name in the table, and its profile opens over the system

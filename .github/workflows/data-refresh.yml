@@ -65,6 +65,8 @@ jobs:
         run: python scripts/knowledge/fetch_history.py
       - name: Which missions observed each world (Kepler quarters, TESS sectors from ExoFOP, Gaia DR3; OS-6)
         run: python scripts/knowledge/fetch_observations.py
+      - name: The archive's microlensing planets, data for the Nomad study (knowledge/generated/microlensing.json, OS-7)
+        run: python scripts/knowledge/fetch_microlensing.py
       - name: Fingerprint every downloaded table and record which rows changed (knowledge/snapshots/, OS-3)
         run: python scripts/knowledge/fingerprint.py
       - name: Bring the knowledge to the world cards (web/data/knowledge/)
