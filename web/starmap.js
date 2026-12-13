@@ -122,6 +122,11 @@
   // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
   // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
   const HISTORY = [
+    { v: '1.9.9.5', date: '13 Dec 2026', notes: [
+      'New: every world now shows which missions observed it: the quarters Kepler watched it, the sectors TESS saw it again, and its star in Gaia.',
+      "New: spacecraft you find now carry NASA's mission record: launch date, rocket, mass, and the team who ran them.",
+      "New: a planet's profile has its own link, so you can share it or come straight back to it.",
+    ] },
     { v: '1.9.9.4', date: '13 Dec 2026', notes: [
       'New: click any planet, on the drawing or in its table, to open its profile: a pixel picture, what is measured and what is not, what it is made of, and BACK or the arrows to move on.',
       'New: credit where it is due. Every world now names who found it, with which telescope, the paper that announced it, and who gave each of its names.',

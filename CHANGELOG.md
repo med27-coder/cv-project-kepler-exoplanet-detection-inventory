@@ -8,6 +8,29 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.5] - 2026-12-13
+
+More of what NASA makes public, each fact with its source (`docs/plans/OBSERVATORY_SOURCES.md`, OS-5 to OS-7), and
+the Colossus 3a result.
+
+### Added
+- **Observed by, mission by mission (OS-6):** each world's card and profile list the missions that observed it, each
+  only as its own record lists it: the Kepler quarters its pipeline searched (NASA's KOI table, 4,252 worlds), the
+  TESS sectors, alert date and follow-up counts for every TOI on the map (ExoFOP-TESS, 106), and its star's Gaia DR3
+  source and RUWE (4,720). Nothing is inferred (`scripts/knowledge/fetch_observations.py`).
+- **Spacecraft mission records (OS-5):** each NASA craft the map draws shows its NSSDCA record: launch date, rocket,
+  site, mass, funding agencies and the team by name, role and affiliation (never e-mail addresses); ESA-led craft
+  point to their agency (`scripts/knowledge/fetch_craft_facts.py` -> `web/data/craft-facts.js`).
+- **Profile links:** an open planet profile is in the address bar (`#Kepler-442?planet=Kepler-442%20b`), so it can
+  be shared and reopened.
+- **Microlensing data for the Nomad study (OS-7):** the archive's 296 microlensing planets with counts by facility
+  and year (`knowledge/generated/microlensing.json`); bound planets only, as the file says. Not shown on the map.
+- New sources: `nasa-nssdca`, `exofop-tess`, `gaia-dr3`. The monthly refresh runs the three new scripts.
+
+### Changed
+- **Colossus 3a tested and not adopted** (`docs/star-gazer/COLOSSUS_3A_RESULTS.md`): giants inconclusive (+1.6
+  points, -5.1 to +5.7), non-inferiority passed (+0.03 points). Colossus 2 stays on the map as it is.
+
 ## [1.9.9.4] - 2026-12-13
 
 "New Frontiers" (`docs/plans/OBSERVATORY_SOURCES.md`, OS-1 to OS-4, and the research plans of 12 December): from a
@@ -465,6 +488,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.5]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.5
 [1.9.9.4]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.4
 [1.9.9.3]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.3
 [1.9.9.2.7]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.2.7
