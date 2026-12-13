@@ -33,6 +33,8 @@ results/v3_1/
 results/colossus3a/
 results/power/
 results/disagreement/
+results/giant_failures/
+results/gaia_radii/
 .secrets/
 
 # Hugging Face Space bundle (scripts/tools/make_hf_space.py)

@@ -101,8 +101,8 @@ model is registered first ([../star-gazer/MODELS.md](../star-gazer/MODELS.md), s
 | Phase | What | Output | Trains a model? |
 |---|---|---|---|
 | 1 | **Colossus 3a**: calibration, no class weights | run 13 Dec: not adopted ([results](../star-gazer/COLOSSUS_3A_RESULTS.md)) | yes (registered) |
-| 2 | **Giant failure inventory**: each missed giant with its views, saliency, Gaia radius and NASA's flags; one line of cause each | `GIANT_FAILURES.md` | no |
-| 3 | **Gaia-uniform radii and the hand-off**: re-cut the giant set by Gaia radius; how many KOIs move, how the 6 to 10 blend changes | a short audit | no |
+| 2 | **Giant failure inventory**: each missed giant with its views, saliency, Gaia radius and NASA's flags; one line of cause each | **done 13 Dec**: [GIANT_FAILURES.md](../star-gazer/GIANT_FAILURES.md) (40 missed on either split, 25 on both; grazing and over-20-radii giants stand out; leads: hot Jupiters' own light, timing variations; reading the views is left for a person) | no |
+| 3 | **Gaia-uniform radii and the hand-off**: re-cut the giant set by Gaia radius; how many KOIs move, how the 6 to 10 blend changes | **done 13 Dec**: [GAIA_RADII_AUDIT.md](../star-gazer/GAIA_RADII_AUDIT.md) (giants' table radii run 26% small for false positives, not for planets: use Gaia radii in 3b, and train on the Gaia-cut set) | no |
 | 4 | **Villanova eclipsing binaries** (about 2,900 Kepler binaries): overlap with the KOI false positives, how many new negatives they add, whether their labels agree with NASA's | `BINARY_NEGATIVE_AUDIT.md` | no |
 | 5 | **Difference-image pilot** (200 KOIs from Kepler's pixel files): does the location of the dimming separate binaries the views cannot? | pilot report, then a 3b registration if it does | pilot: no |
 | 6 | **Gaia binarity** (RUWE, the non-single-star catalogue; `scripts/data/fetch_gaia_ruwe.py` exists): a companion flag | added to the 3b candidate features | no |
