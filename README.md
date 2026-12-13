@@ -196,8 +196,8 @@ says about each one.
 - **The models' blind spots.** Audits show Star Gazer misses giant planets that resemble eclipsing binaries, and
   weak or sparse signals, not small planets ([AUDIT_NASA_DISAGREEMENTS.md](docs/star-gazer/AUDIT_NASA_DISAGREEMENTS.md),
   [KESTREL_FEASIBILITY_AUDIT.md](docs/star-gazer/KESTREL_FEASIBILITY_AUDIT.md)). Colossus, a giant-planet specialist,
-  has its pass criteria registered before training, and its result is published either way
-  ([COLOSSUS_3A_PREREGISTRATION.md](docs/star-gazer/COLOSSUS_3A_PREREGISTRATION.md)). Kestrel (signals the pipeline
+  had its pass criteria registered before training; its latest test (3a) fixed its accuracy but showed no gain on
+  giants that the test could see, so it was not adopted ([COLOSSUS_3A_RESULTS.md](docs/star-gazer/COLOSSUS_3A_RESULTS.md)). Kestrel (signals the pipeline
   never flagged) and Nomad (free-floating planets) begin as feasibility studies ([MODELS.md](docs/star-gazer/MODELS.md)).
 - **An observatory, not a database.** Every world credits who found it, with which telescope, and the paper that
   announced it, and each has a profile showing what is measured and what is not.

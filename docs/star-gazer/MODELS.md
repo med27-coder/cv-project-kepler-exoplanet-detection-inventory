@@ -7,7 +7,7 @@ The observatory has four models, each a specialist instrument with its own job a
 | Model | Hunts for | Status | Current version |
 |---|---|---|---|
 | **Star Gazer** | the generalist: is this Kepler signal a planet? | **model of record** | 3 |
-| **Colossus** | giant planets, where Star Gazer is weakest | EXPERIMENTAL (shown on the map, never the model of record) | 2 (3a registered) |
+| **Colossus** | giant planets, where Star Gazer is weakest | EXPERIMENTAL (shown on the map, never the model of record) | 2 (3a tested 13 Dec: not adopted) |
 | **Kestrel** | faint, rarely seen planets that the standard pipeline may never have flagged | feasibility audit, part 1 done | none yet |
 | **Nomad** | free-floating (rogue) planets, with no host star | feasibility study: protocol written | none yet |
 
@@ -94,7 +94,7 @@ argues with Star Gazer on 51 candidates; it is never the model of record. **Curr
 |---|---|---|---|
 | 1 | 17 October 2026 | catalog values only, a tree model | **failed**: 72% of giants found at Star Gazer's false-alarm rate, vs 81%. [Registration](V4_PREREGISTRATION.md), [results](V4_RESULTS.md) |
 | 2 | 18 October 2026 | Star Gazer's network with physics features, fine-tuned on giants | **mixed, not adopted**: more giants found (86.4% vs 81.0%), but its probabilities run high, so overall accuracy failed (96.69% vs 97.02%). [Registration](V4B_PREREGISTRATION.md), [results](V4B_RESULTS.md) |
-| 3a | registered 12 December 2026 | Colossus 2 without class weights in its fine-tuning, its probabilities calibrated (Platt scaling on the inner validation giants); judged on new folds (seed 2027) | waiting for its run. [Registration](COLOSSUS_3A_PREREGISTRATION.md); plan: [../plans/COLOSSUS_3.md](../plans/COLOSSUS_3.md) |
+| 3a | registered 12 December 2026 | Colossus 2 without class weights in its fine-tuning, its probabilities calibrated (Platt scaling on the inner validation giants); judged on new folds (seed 2027) | **not adopted** (13 December 2026): giants **inconclusive** (+1.6 points, -5.1 to +5.7; 85.3% vs 83.7%), non-inferiority **passed** (97.24% vs 97.22%, +0.03 points, -0.11 to +0.15): the calibration fixed Colossus 2's accuracy problem, but the gain on giants is too small for this test to see. [Registration](COLOSSUS_3A_PREREGISTRATION.md), [results](COLOSSUS_3A_RESULTS.md) |
 | 3b | planned | new evidence (difference images, injected transits), registered separately | |
 
 The limit stated up front: there are only 184 confirmed giant planets among the labelled KOIs. The power analysis

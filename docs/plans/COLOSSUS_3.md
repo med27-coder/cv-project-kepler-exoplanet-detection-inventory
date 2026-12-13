@@ -1,6 +1,7 @@
 # Plan: a more accurate Colossus (Colossus 3)
 
-**Status (12 December 2026): path A registered as Colossus 3a,**
+**Status (13 December 2026): Colossus 3a run and not adopted** (giants inconclusive, non-inferiority passed:
+[COLOSSUS_3A_RESULTS.md](../star-gazer/COLOSSUS_3A_RESULTS.md)). Path A was registered as Colossus 3a,
 [COLOSSUS_3A_PREREGISTRATION.md](../star-gazer/COLOSSUS_3A_PREREGISTRATION.md) (calibration by Platt scaling, no
 class weights, new folds, the laptop CPU). Written as a plan on 21 October 2026: nothing is trained until the user picks a path, and then a pre-registration
 comes first (like [V4B_PREREGISTRATION.md](../star-gazer/V4B_PREREGISTRATION.md)), judged on folds no earlier attempt
@@ -99,7 +100,7 @@ model is registered first ([../star-gazer/MODELS.md](../star-gazer/MODELS.md), s
 
 | Phase | What | Output | Trains a model? |
 |---|---|---|---|
-| 1 | **Colossus 3a**: calibration, no class weights | registered, waiting for its run | yes (registered) |
+| 1 | **Colossus 3a**: calibration, no class weights | run 13 Dec: not adopted ([results](../star-gazer/COLOSSUS_3A_RESULTS.md)) | yes (registered) |
 | 2 | **Giant failure inventory**: each missed giant with its views, saliency, Gaia radius and NASA's flags; one line of cause each | `GIANT_FAILURES.md` | no |
 | 3 | **Gaia-uniform radii and the hand-off**: re-cut the giant set by Gaia radius; how many KOIs move, how the 6 to 10 blend changes | a short audit | no |
 | 4 | **Villanova eclipsing binaries** (about 2,900 Kepler binaries): overlap with the KOI false positives, how many new negatives they add, whether their labels agree with NASA's | `BINARY_NEGATIVE_AUDIT.md` | no |
