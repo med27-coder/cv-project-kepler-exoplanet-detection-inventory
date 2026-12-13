@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "snapshot.schema.json",
+  "title": "A snapshot fingerprint (OS-3)",
+  "description": "What one downloaded table looked like when the map used it: when it was read, its rows and columns, a SHA-256 of its content in a fixed order, the fingerprint before it, and which rows were added, removed or changed since (scripts/knowledge/fingerprint.py).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "table", "source_id", "file", "date", "retrieved", "rows", "columns", "key", "sha256", "previous", "status"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^S-[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+$"},
+    "table": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "source_id": {"type": "string"},
+    "file": {"type": "string", "minLength": 1},
+    "date": {"type": "string", "format": "date"},
+    "retrieved": {"type": "string", "format": "date"},
+    "rows": {"type": "integer", "minimum": 0},
+    "columns": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "key": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "previous": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "changes": {
+      "type": "object", "additionalProperties": false, "required": ["added", "removed", "changed"],
+      "properties": {"added": {"type": "integer", "minimum": 0}, "removed": {"type": "integer", "minimum": 0},
+                     "changed": {"type": "integer", "minimum": 0}}
+    },
+    "examples": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"added": {"type": "array", "items": {"type": "string"}},
+                     "removed": {"type": "array", "items": {"type": "string"}},
+                     "changed": {"type": "array", "items": {"type": "string"}}}
+    },
+    "status": {"enum": ["first", "unchanged", "changed"]}
+  }
+}

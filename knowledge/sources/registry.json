@@ -70,5 +70,16 @@
     "last_reviewed": null,
     "status": "active",
     "notes": "The Earth Similarity Index formula (radius and starlight). A similarity score, not a habitability claim."
+  },
+  {
+    "id": "berger-2020-gaia",
+    "source_name": "Berger et al. 2020, The Gaia-Kepler Stellar Properties Catalog I",
+    "source_type": "paper",
+    "source_url": "https://doi.org/10.3847/1538-3881/159/6/280",
+    "reference": "Berger T. A. et al. 2020, AJ 159, 280",
+    "trust_level": "auto",
+    "last_reviewed": "2026-12-12",
+    "status": "active",
+    "notes": "Gaia-based star sizes, masses and distances for 186,301 Kepler stars (VizieR). A published catalogue's numbers, used as data like NASA's tables; never its text."
   }
 ]

@@ -99,6 +99,25 @@ map's worlds. So a Kepler world's names are catalogue designations, each credite
 They show on each planet's profile under ITS NAMES, AND WHO GAVE THEM. IAU proper names will appear for the moons and
 Solar System bodies (OS-4), and for any map world the IAU names in a later campaign.
 
+## OS-3 Snapshot fingerprints: built (12 Dec)
+
+`scripts/knowledge/fingerprint.py` runs in the monthly refresh after the downloads. For each table the map is built
+from (the KOI table, the Kepler confirmed planets, Kepler names, TESS TOIs, NASA's per-paper table and the Gaia
+catalogue), it records the following in `knowledge/snapshots/YYYY-MM.json` (checked by `kb.py check` against
+`snapshot.schema.json`):
+
+- the date the table was read;
+- its rows and columns;
+- a SHA-256 of its content in a fixed order (sorted by its key, so the same data always gives the same fingerprint);
+- the fingerprint before it;
+- how many rows were added, removed or changed, with up to 10 of each.
+
+For the four tables the map reads row by row, `knowledge/snapshots/rows/<table>.tsv` keeps one short hash per row.
+Git's history of that file shows which rows changed in which month.
+
+The first records will come from the first refresh. Local copies of the tables were from October when this was
+built, so they are not used as the baseline; this is the kind of drift the fingerprints make visible.
+
 ## Planet profiles (12 Dec)
 
 Click a planet on the drawing, or its name in the table, and its profile opens over the system

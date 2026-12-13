@@ -30,6 +30,7 @@ superseded or archived. Generated text may state only derived numbers, compariso
 | `researcher-journal/` | the scientists' history, one file a month: NASA's rulings, each model's settled predictions (append only) | `run_foundations.py`, from real changes |
 | `debates/` | candidates where Star Gazer and Colossus disagree; NASA's ruling settles each one, once | `run_foundations.py` |
 | `revisions/` | the before and after of each change, one file a month (proposed for reviewed knowledge, applied for NASA's values), with its source and why | `knowledge_report.py --revisions`, in the monthly refresh |
+| `snapshots/` | each downloaded NASA table's fingerprint per refresh: read date, rows, columns, SHA-256, and which rows were added, removed or changed (OS-3) | `fingerprint.py`, in the monthly refresh |
 | `reports/runs/` | each run's report: what it computed, the World Coverage Dashboard, its checks, open items for a person | `run_foundations.py` |
 | `reports/audits/` | the scientific audit: the map's data against a fresh query of NASA's table (changed, missing, dropped values; planets to check) | `audit.py`, in the monthly refresh |
 | [queue/](queue/) | suggestions waiting for a person | anyone |

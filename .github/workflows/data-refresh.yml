@@ -59,6 +59,8 @@ jobs:
         run: python scripts/knowledge/run_foundations.py   # validates, rolls back and fails the job on a problem
       - name: Each confirmed planet's research history from NASA's per-paper table (knowledge/generated/history.json)
         run: python scripts/knowledge/fetch_history.py
+      - name: Fingerprint every downloaded table and record which rows changed (knowledge/snapshots/, OS-3)
+        run: python scripts/knowledge/fingerprint.py
       - name: Bring the knowledge to the world cards (web/data/knowledge/)
         run: python scripts/knowledge/export_knowledge_web.py
       - name: The guided tours and the daily expedition's pools (web/data/tours.js)
@@ -91,6 +93,7 @@ jobs:
             knowledge/researcher-journal/**
             knowledge/debates/**
             knowledge/revisions/**
+            knowledge/snapshots/**
             knowledge/reports/**
       - name: Run the tests on the refresh branch (main accepts only commits whose checks passed)
         if: steps.pr.outputs.pull-request-number != ''

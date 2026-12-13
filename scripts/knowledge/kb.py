@@ -24,7 +24,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parents[2]
 KNOWLEDGE = ROOT / 'knowledge'
-SCHEMAS = ('source', 'planet', 'journal', 'revision', 'debate')
+SCHEMAS = ('source', 'planet', 'journal', 'revision', 'debate', 'snapshot')
 SECTIONS = ('summary', 'discoveryStory', 'scientificImportance', 'interestingFacts', 'researchTimeline',
             'starGazerNotes', 'colossusNotes')
 CONFIDENCE = {'high': 1.0, 'medium': 0.6, 'low': 0.3}
@@ -143,7 +143,7 @@ def check(root: Path = KNOWLEDGE, planet_names: set | None = None) -> list[str]:
             problems.append(f'{where}: confidenceScore should be {confidence_score(doc)}')
         if doc.get('reviewStatus') == 'reviewed' and not doc.get('lastReviewed'):
             problems.append(f'{where}: reviewed without a lastReviewed date')
-    for folder, schema in (('researcher-journal', 'journal'), ('revisions', 'revision')):
+    for folder, schema in (('researcher-journal', 'journal'), ('revisions', 'revision'), ('snapshots', 'snapshot')):
         for path in month_files(root / folder):
             for rec in read_json(path, []):
                 where = f"{folder}/{path.name} {rec.get('id')}"
