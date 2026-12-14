@@ -1,0 +1,95 @@
+{
+ "generated": "2026-12-13",
+ "items": [
+  {
+   "map_craft": "Euclid",
+   "horizons": "-680",
+   "candidates": [
+    {
+     "id": "gcat:D01123",
+     "name": "Euclid",
+     "launched": "2023-07-01"
+    }
+   ],
+   "why": "name match only: a person confirms before the ids are joined"
+  },
+  {
+   "map_craft": "SOHO",
+   "horizons": "-21",
+   "candidates": [
+    {
+     "id": "gcat:D00717",
+     "name": "SOHO",
+     "launched": "1995-12-02"
+    }
+   ],
+   "why": "name match only: a person confirms before the ids are joined"
+  },
+  {
+   "map_craft": "Solar Orbiter",
+   "horizons": "-144",
+   "candidates": [
+    {
+     "id": "gcat:D01024",
+     "name": "Solar Orbiter",
+     "launched": "2020-02-10"
+    }
+   ],
+   "why": "name match only: a person confirms before the ids are joined"
+  },
+  {
+   "map_craft": "BepiColombo",
+   "horizons": "-121",
+   "candidates": [],
+   "why": "no candidate in GCAT beyond Earth orbit or in the selection"
+  },
+  {
+   "map_craft": "Europa Clipper",
+   "horizons": "-159",
+   "candidates": [
+    {
+     "id": "gcat:D01174",
+     "name": "Europa Clipper",
+     "launched": "2024-10-14"
+    }
+   ],
+   "why": "name match only: a person confirms before the ids are joined"
+  },
+  {
+   "map_craft": "JUICE",
+   "horizons": "-28",
+   "candidates": [
+    {
+     "id": "gcat:D01121",
+     "name": "JUICE",
+     "launched": "2023-04-14"
+    }
+   ],
+   "why": "name match only: a person confirms before the ids are joined"
+  },
+  {
+   "map_craft": "Mars Express",
+   "horizons": "-41",
+   "candidates": [
+    {
+     "id": "gcat:D00802",
+     "name": "Mars Express",
+     "launched": "2003-06-02"
+    }
+   ],
+   "why": "name match only: a person confirms before the ids are joined"
+  },
+  {
+   "map_craft": "ExoMars Trace Gas Orbiter",
+   "horizons": "-143",
+   "candidates": [
+    {
+     "id": "gcat:D00969",
+     "name": "ExoMars Trace Gas Orbiter",
+     "launched": "2016-03-14"
+    }
+   ],
+   "why": "name match only: a person confirms before the ids are joined"
+  }
+ ]
+}

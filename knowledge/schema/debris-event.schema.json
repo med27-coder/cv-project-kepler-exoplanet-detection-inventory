@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "debris-event.schema.json",
+  "title": "A debris event: an event, never a fragment (HUMAN_EXPLORATION.md)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tier",
+    "object",
+    "name",
+    "fragments_catalogued",
+    "fragments_in_orbit",
+    "sources"
+  ],
+  "properties": {
+    "tier": {
+      "enum": [
+        "S",
+        "A",
+        "B",
+        "D"
+      ]
+    },
+    "kind": {
+      "type": "string"
+    },
+    "object": {
+      "type": "string",
+      "pattern": "^gcat:[A-Z]\\d{5}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "launched": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+    },
+    "reentered": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+    },
+    "fragments_catalogued": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fragments_in_orbit": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "odpo": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "why": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review": {
+      "enum": [
+        "draft",
+        "reviewed"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "tier": {
+        "enum": [
+          "S",
+          "A",
+          "D"
+        ]
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "kind",
+      "why",
+      "review"
+    ]
+  }
+}

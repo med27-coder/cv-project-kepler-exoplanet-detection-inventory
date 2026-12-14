@@ -1,0 +1,366 @@
+{
+ "generated": "2026-12-13",
+ "credit": "data from GCAT (J. McDowell, planet4589.org/space/gcat)",
+ "programmes": [
+  {
+   "state": "US",
+   "name": "USA",
+   "craft_beyond_earth_orbit": 221,
+   "first_satellite_owned": {
+    "id": "gcat:S00004",
+    "name": "Explorer I",
+    "launched": "1958-02-01"
+   },
+   "first_beyond_earth_orbit": {
+    "id": "gcat:D00003",
+    "name": "Pioneer 4",
+    "launched": "1959-03-03"
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "state": "SU",
+   "name": "USSR",
+   "craft_beyond_earth_orbit": 117,
+   "first_satellite_owned": {
+    "id": "gcat:S00002",
+    "name": "1-y ISZ",
+    "launched": "1957-10-04"
+   },
+   "first_beyond_earth_orbit": {
+    "id": "gcat:D00002",
+    "name": "AMS Luna-1",
+    "launched": "1959-01-02"
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "state": "J",
+   "name": "Japan",
+   "craft_beyond_earth_orbit": 39,
+   "first_satellite_owned": {
+    "id": "gcat:S04330",
+    "name": "Ohsumi",
+    "launched": "1970-02-11"
+   },
+   "first_beyond_earth_orbit": {
+    "id": "gcat:D00662",
+    "name": "Sakigake",
+    "launched": "1985-01-07"
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "state": "CN",
+   "name": "China",
+   "craft_beyond_earth_orbit": 32,
+   "first_satellite_owned": {
+    "id": "gcat:S04382",
+    "name": "DFH-1",
+    "launched": "1970-04-24"
+   },
+   "first_beyond_earth_orbit": {
+    "id": "gcat:D00869",
+    "name": "Chang'e-1",
+    "launched": "2007-10-24"
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "state": "I-ESA",
+   "name": "ESA",
+   "craft_beyond_earth_orbit": 24,
+   "first_satellite_owned": {
+    "id": "gcat:S08062",
+    "name": "COS-B",
+    "launched": "1975-08-09"
+   },
+   "first_beyond_earth_orbit": {
+    "id": "gcat:D00636",
+    "name": "Exosat",
+    "launched": "1983-05-26"
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "state": "IN",
+   "name": "India",
+   "craft_beyond_earth_orbit": 10,
+   "first_satellite_owned": {
+    "id": "gcat:S07752",
+    "name": "Aryabhata",
+    "launched": "1975-04-19"
+   },
+   "first_beyond_earth_orbit": {
+    "id": "gcat:D00872",
+    "name": "Chandrayaan-1",
+    "launched": "2008-10-22"
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "state": "MX",
+   "name": "Mexico",
+   "craft_beyond_earth_orbit": 5,
+   "first_satellite_owned": {
+    "id": "gcat:S15824",
+    "name": "Morelos 1",
+    "launched": "1985-06-17"
+   },
+   "first_beyond_earth_orbit": {
+    "id": "gcat:D01142",
+    "name": "Colmena 1",
+    "launched": "2024-01-08"
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "state": "RU",
+   "name": "Russia",
+   "craft_beyond_earth_orbit": 4,
+   "first_satellite_owned": {
+    "id": "gcat:S21844",
+    "name": "Kosmos-2175",
+    "launched": "1992-01-21"
+   },
+   "first_beyond_earth_orbit": {
+    "id": "gcat:D00715",
+    "name": "Interbol-1",
+    "launched": "1995-08-02"
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "state": "D",
+   "name": "Germany",
+   "craft_beyond_earth_orbit": 3,
+   "first_satellite_owned": {
+    "id": "gcat:S04221",
+    "name": "Azur",
+    "launched": "1969-11-08"
+   },
+   "first_beyond_earth_orbit": {
+    "id": "gcat:D00528",
+    "name": "Helios 1",
+    "launched": "1974-12-10"
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "state": "I-ESRO",
+   "name": "ESRO",
+   "craft_beyond_earth_orbit": 2,
+   "first_satellite_owned": {
+    "id": "gcat:S03233",
+    "name": "ESRO IIB",
+    "launched": "1968-05-17"
+   },
+   "first_beyond_earth_orbit": {
+    "id": "gcat:D00210",
+    "name": "HEOS 1",
+    "launched": "1968-12-05"
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "state": "UAE",
+   "name": "UAE",
+   "craft_beyond_earth_orbit": 2,
+   "first_satellite_owned": {
+    "id": "gcat:S26578",
+    "name": "Thuraya 1",
+    "launched": "2000-10-21"
+   },
+   "first_beyond_earth_orbit": {
+    "id": "gcat:D01027",
+    "name": "Misabar Al'Amal",
+    "launched": "2020-07-19"
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "state": "L",
+   "name": "Luxembourg",
+   "craft_beyond_earth_orbit": 2,
+   "first_satellite_owned": {
+    "id": "gcat:S19688",
+    "name": "Astra 1A",
+    "launched": "1988-12-11"
+   },
+   "first_beyond_earth_orbit": {
+    "id": "gcat:D00944",
+    "name": "4M",
+    "launched": "2014-10-23"
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "state": "F",
+   "name": "France",
+   "craft_beyond_earth_orbit": 2,
+   "first_satellite_owned": {
+    "id": "gcat:S01778",
+    "name": "Asterix",
+    "launched": "1965-11-26"
+   },
+   "first_beyond_earth_orbit": {
+    "id": "gcat:D01197",
+    "name": "Orbit Guard 2",
+    "launched": "2025-02-27"
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "state": "I",
+   "name": "Italy",
+   "craft_beyond_earth_orbit": 2,
+   "first_satellite_owned": {
+    "id": "gcat:S00957",
+    "name": "San Marco 1",
+    "launched": "1964-12-15"
+   },
+   "first_beyond_earth_orbit": {
+    "id": "gcat:D01091",
+    "name": "LICIACube",
+    "launched": "2021-11-24"
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "state": "UK",
+   "name": "UK",
+   "craft_beyond_earth_orbit": 1,
+   "first_satellite_owned": {
+    "id": "gcat:S00285",
+    "name": "Ariel 1",
+    "launched": "1962-04-26"
+   },
+   "first_beyond_earth_orbit": {
+    "id": "gcat:D00804",
+    "name": "Beagle 2",
+    "launched": "2003-06-02"
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "state": "CZ",
+   "name": "Czech Republic",
+   "craft_beyond_earth_orbit": 1,
+   "first_satellite_owned": {
+    "id": "gcat:S23646",
+    "name": "Magion-4",
+    "launched": "1995-08-02"
+   },
+   "first_beyond_earth_orbit": {
+    "id": "gcat:D00716",
+    "name": "Magion-4",
+    "launched": "1995-08-02"
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "state": "KR",
+   "name": "South Korea",
+   "craft_beyond_earth_orbit": 1,
+   "first_satellite_owned": {
+    "id": "gcat:S22077",
+    "name": "Kitsat-OSCAR-23",
+    "launched": "1992-08-10"
+   },
+   "first_beyond_earth_orbit": {
+    "id": "gcat:D01097",
+    "name": "Danuri",
+    "launched": "2022-08-04"
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "state": "IL",
+   "name": "Israel",
+   "craft_beyond_earth_orbit": 1,
+   "first_satellite_owned": {
+    "id": "gcat:S19519",
+    "name": "'Ofeq-1",
+    "launched": "1988-09-19"
+   },
+   "first_beyond_earth_orbit": {
+    "id": "gcat:D01020",
+    "name": "B'reshit",
+    "launched": "2019-02-22"
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "state": "PK",
+   "name": "Pakistan",
+   "craft_beyond_earth_orbit": 1,
+   "first_satellite_owned": {
+    "id": "gcat:S20685",
+    "name": "Badr",
+    "launched": "1990-07-16"
+   },
+   "first_beyond_earth_orbit": {
+    "id": "gcat:D01164",
+    "name": "ICUBE-Q",
+    "launched": "2024-05-03"
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "state": "UY",
+   "name": "Uruguay",
+   "craft_beyond_earth_orbit": 1,
+   "first_satellite_owned": {
+    "id": "gcat:S40034",
+    "name": "ANTELSAT",
+    "launched": "2014-06-19"
+   },
+   "first_beyond_earth_orbit": {
+    "id": "gcat:D01183",
+    "name": "Chimera GEO 1",
+    "launched": "2025-02-27"
+   },
+   "sources": [
+    "gcat"
+   ]
+  }
+ ]
+}

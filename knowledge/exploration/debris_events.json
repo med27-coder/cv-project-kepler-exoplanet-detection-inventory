@@ -1,0 +1,412 @@
+{
+ "generated": "2026-12-13",
+ "credit": "data from GCAT (J. McDowell, planet4589.org/space/gcat)",
+ "events": [
+  {
+   "tier": "S",
+   "kind": "anti-satellite test",
+   "object": "gcat:S25730",
+   "name": "Feng Yun 1C",
+   "state": "CN",
+   "launched": "1999-05-10",
+   "reentered": "2007-01-11",
+   "fragments_catalogued": 3533,
+   "fragments_in_orbit": 2309,
+   "odpo": {
+    "name": "FENGYUN 1C",
+    "cospar": "1999-025A",
+    "norad": "25730",
+    "date": "2007-01-11",
+    "cause": "Deliberate (HVI)",
+    "altitude_km": 860.0
+   },
+   "why": "China destroyed its own weather satellite Fengyun-1C with a missile: the largest debris cloud ever made.",
+   "review": "draft",
+   "sources": [
+    "gcat",
+    "nasa-odpo"
+   ]
+  },
+  {
+   "tier": "S",
+   "kind": "accidental collision",
+   "object": "gcat:S24946",
+   "name": "Iridium 33",
+   "state": "US",
+   "launched": "1997-09-14",
+   "reentered": "2009-02-10",
+   "fragments_catalogued": 656,
+   "fragments_in_orbit": 115,
+   "odpo": {
+    "name": "IRIDIUM 33",
+    "cospar": "1997-051C",
+    "norad": "24946",
+    "date": "2009-02-10",
+    "cause": "Collision",
+    "altitude_km": 788.597
+   },
+   "why": "The first accidental collision of two intact satellites: a working Iridium 33 and the derelict Kosmos-2251.",
+   "review": "draft",
+   "sources": [
+    "gcat",
+    "nasa-odpo"
+   ]
+  },
+  {
+   "tier": "S",
+   "kind": "accidental collision",
+   "object": "gcat:S22675",
+   "name": "Kosmos-2251",
+   "state": "RU",
+   "launched": "1993-06-16",
+   "reentered": "2009-02-10",
+   "fragments_catalogued": 1714,
+   "fragments_in_orbit": 606,
+   "odpo": {
+    "name": "COSMOS 2251",
+    "cospar": "1993-036A",
+    "norad": "22675",
+    "date": "2009-02-10",
+    "cause": "Collision",
+    "altitude_km": 788.597
+   },
+   "why": "The other half of the first accidental collision of two intact satellites.",
+   "review": "draft",
+   "sources": [
+    "gcat",
+    "nasa-odpo"
+   ]
+  },
+  {
+   "tier": "S",
+   "kind": "anti-satellite test",
+   "object": "gcat:S13552",
+   "name": "Kosmos-1408",
+   "state": "SU",
+   "launched": "1982-09-16",
+   "reentered": "2021-11-15",
+   "fragments_catalogued": 1806,
+   "fragments_in_orbit": 6,
+   "odpo": {
+    "name": "COSMOS 1408",
+    "cospar": "1982-092A",
+    "norad": "13552",
+    "date": "2021-11-15",
+    "cause": "Intentional Collision",
+    "altitude_km": 479.5
+   },
+   "why": "Russia destroyed its derelict satellite Kosmos-1408 with a missile; the crew of the International Space Station sheltered in their spacecraft as the cloud passed.",
+   "review": "draft",
+   "sources": [
+    "gcat",
+    "nasa-odpo"
+   ]
+  },
+  {
+   "tier": "S",
+   "kind": "first object",
+   "object": "gcat:S00001",
+   "name": "8K71PS No. M1-10 Stage 2",
+   "state": "SU",
+   "launched": "1957-10-04",
+   "reentered": "1957-12-01",
+   "fragments_catalogued": 0,
+   "fragments_in_orbit": 0,
+   "odpo": null,
+   "why": "The rocket stage that carried Sputnik 1 reached orbit too: the first piece of hardware in orbit that was not a working satellite.",
+   "review": "draft",
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "tier": "A",
+   "kind": "anti-satellite test",
+   "object": "gcat:S43947",
+   "name": "Microsat-R",
+   "state": "IN",
+   "launched": "2019-01-24",
+   "reentered": "2019-03-27",
+   "fragments_catalogued": 129,
+   "fragments_in_orbit": 0,
+   "odpo": {
+    "name": "MICROSAT-R",
+    "cospar": "2019-006A",
+    "norad": "43947",
+    "date": "2019-03-27",
+    "cause": "Deliberate Collision",
+    "altitude_km": 284.5
+   },
+   "why": "India's Mission Shakti test; done low, so its debris came down within a few years.",
+   "review": "draft",
+   "sources": [
+    "gcat",
+    "nasa-odpo"
+   ]
+  },
+  {
+   "tier": "A",
+   "kind": "deliberate destruction",
+   "object": "gcat:S29651",
+   "name": "USA 193",
+   "state": "US",
+   "launched": "2006-12-14",
+   "reentered": "2008-02-21",
+   "fragments_catalogued": 174,
+   "fragments_in_orbit": 0,
+   "odpo": {
+    "name": "USA 193",
+    "cospar": "2006-057A",
+    "norad": "29651",
+    "date": "2008-02-21",
+    "cause": "Deliberate (HVI)",
+    "altitude_km": 247.769
+   },
+   "why": "The United States destroyed its failed satellite USA 193 with a missile before it reentered.",
+   "review": "draft",
+   "sources": [
+    "gcat",
+    "nasa-odpo"
+   ]
+  },
+  {
+   "tier": "D",
+   "kind": "station ending",
+   "object": "gcat:S06633",
+   "name": "Skylab Orbital Workshop",
+   "state": "US",
+   "launched": "1973-05-14",
+   "reentered": "1979-07-11",
+   "fragments_catalogued": 0,
+   "fragments_in_orbit": 0,
+   "odpo": null,
+   "why": "Skylab fell back uncontrolled; pieces landed in Western Australia.",
+   "review": "draft",
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "tier": "D",
+   "kind": "station ending",
+   "object": "gcat:S16609",
+   "name": "Mir",
+   "state": "SU",
+   "launched": "1986-02-19",
+   "reentered": "2001-03-23",
+   "fragments_catalogued": 0,
+   "fragments_in_orbit": 0,
+   "odpo": null,
+   "why": "Mir was brought down on purpose over the South Pacific.",
+   "review": "draft",
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "tier": "D",
+   "kind": "station ending",
+   "object": "gcat:S37820",
+   "name": "Tiangong 1",
+   "state": "CN",
+   "launched": "2011-09-29",
+   "reentered": "2018-04-02",
+   "fragments_catalogued": 0,
+   "fragments_in_orbit": 0,
+   "odpo": null,
+   "why": "China's Tiangong 1 fell back uncontrolled over the South Pacific.",
+   "review": "draft",
+   "sources": [
+    "gcat"
+   ]
+  }
+ ],
+ "largest_other_breakups": [
+  {
+   "tier": "B",
+   "object": "gcat:S54236",
+   "name": "CZ-6A Y2 Stage 2",
+   "state": "CN",
+   "launched": "2022-11-11",
+   "fragments_catalogued": 800,
+   "fragments_in_orbit": 609,
+   "odpo": null,
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "tier": "B",
+   "object": "gcat:S23106",
+   "name": "Pegasus F05 Stage 4",
+   "state": "US",
+   "launched": "1994-05-19",
+   "fragments_catalogued": 753,
+   "fragments_in_orbit": 55,
+   "odpo": {
+    "name": "STEP II R/B",
+    "cospar": "1994-029B",
+    "norad": "23106",
+    "date": "1996-06-03",
+    "cause": "Propulsion",
+    "altitude_km": 625.0
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "tier": "B",
+   "object": "gcat:S60397",
+   "name": "CZ-6A Y21 Stage 2",
+   "state": "CN",
+   "launched": "2024-08-06",
+   "fragments_catalogued": 705,
+   "fragments_in_orbit": 571,
+   "odpo": null,
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "tier": "B",
+   "object": "gcat:S29247",
+   "name": "Kosmos-2421",
+   "state": "RU",
+   "launched": "2006-06-25",
+   "fragments_catalogued": 508,
+   "fragments_in_orbit": 0,
+   "odpo": {
+    "name": "COSMOS 2421",
+    "cospar": "2006-026A",
+    "norad": "29247",
+    "date": "2008-03-14",
+    "cause": "Unknown",
+    "altitude_km": 420.242
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "tier": "B",
+   "object": "gcat:S16615",
+   "name": "Ariane H8 V16",
+   "state": "F",
+   "launched": "1986-02-22",
+   "fragments_catalogued": 495,
+   "fragments_in_orbit": 21,
+   "odpo": {
+    "name": "SPOT 1 R/B",
+    "cospar": "1986-019C",
+    "norad": "16615",
+    "date": "1986-11-13",
+    "cause": "Propulsion",
+    "altitude_km": 805.0
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "tier": "B",
+   "object": "gcat:S12504",
+   "name": "Kosmos-1275",
+   "state": "SU",
+   "launched": "1981-06-04",
+   "fragments_catalogued": 478,
+   "fragments_in_orbit": 398,
+   "odpo": {
+    "name": "COSMOS 1275",
+    "cospar": "1981-053A",
+    "norad": "12504",
+    "date": "1981-07-24",
+    "cause": "Battery",
+    "altitude_km": 980.0
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "tier": "B",
+   "object": "gcat:S01822",
+   "name": "Transtage 4 main debris",
+   "state": "US",
+   "launched": "1965-10-15",
+   "fragments_catalogued": 470,
+   "fragments_in_orbit": 29,
+   "odpo": {
+    "name": "OV2-1/LCS 2 R/B",
+    "cospar": "1965-082DM",
+    "norad": "1822",
+    "date": "1965-10-15",
+    "cause": "Propulsion",
+    "altitude_km": 740.0
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "tier": "B",
+   "object": "gcat:S26536",
+   "name": "NOAA 16",
+   "state": "US",
+   "launched": "2000-09-21",
+   "fragments_catalogued": 457,
+   "fragments_in_orbit": 350,
+   "odpo": {
+    "name": "NOAA 16",
+    "cospar": "2000-055A",
+    "norad": "26536",
+    "date": "2015-11-25",
+    "cause": "Battery",
+    "altitude_km": 855.0
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "tier": "B",
+   "object": "gcat:S04367",
+   "name": "Agena D 6231",
+   "state": "US",
+   "launched": "1970-04-08",
+   "fragments_catalogued": 441,
+   "fragments_in_orbit": 263,
+   "odpo": {
+    "name": "NIMBUS 4 R/B",
+    "cospar": "1970-025C",
+    "norad": "4367",
+    "date": "1970-10-17",
+    "cause": "Unknown",
+    "altitude_km": 1075.0
+   },
+   "sources": [
+    "gcat"
+   ]
+  },
+  {
+   "tier": "B",
+   "object": "gcat:S26960",
+   "name": "PSLV-C3-PS4",
+   "state": "IN",
+   "launched": "2001-10-22",
+   "fragments_catalogued": 371,
+   "fragments_in_orbit": 31,
+   "odpo": {
+    "name": "TES R/B",
+    "cospar": "2001-049D",
+    "norad": "26960",
+    "date": "2001-12-19",
+    "cause": "Propulsion",
+    "altitude_km": 670.0
+   },
+   "sources": [
+    "gcat"
+   ]
+  }
+ ]
+}

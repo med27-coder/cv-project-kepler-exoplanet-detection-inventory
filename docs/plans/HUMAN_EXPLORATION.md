@@ -6,7 +6,8 @@ app's original goal, and which details work and which do not. They proposed east
 a country or a company and see its launch site through a window, with a building, a small vehicle carrying cargo or
 crew, the suits it flies, and the craft it is best known for, with facts. An advisor's note proposed a phased scope,
 a data model, images for each craft and a list of debris events. This plan takes those ideas, checks them against
-the sources and their licences, and orders the work. Nothing here is built yet.
+the sources and their licences, and orders the work. Built so far (13 Dec): the import pipeline, the image rules and
+the debris events, as data in `knowledge/exploration/`; nothing is on the page yet.
 
 ## The answer: it fits, if every craft answers one question
 
@@ -122,44 +123,140 @@ generated into `web/data/` like the others (never edited by hand). They hold six
 Size budget: a few hundred craft, about 40 programmes, about 60 sites and about 15 debris events. That fits in one
 lazily loaded file well under 200 KB, outside the 400 KB index.
 
-## Images to collect for each craft, and the rule for each
+## Image licensing and attribution (IM-1, decided 13 Dec)
 
-The project's image rule stays as it is. Only images whose licence allows it are copied (NASA, ESA Gaia ODbL, DSS2).
-Every other agency's images are **linked, never copied**, and the map's own pixel art is drawn from references
-(`pixel-art/references/`), as the rovers and Hubble were. The licences found:
+Images have two uses in this layer, and the rules differ for each:
 
-| Owner | Licence | What the map does |
-|---|---|---|
-| NASA (and JPL) | public domain, US government work. The NASA insignia ("meatball"), the logotype and crew mission patches are **not** free: their use is restricted by law (14 CFR 1221), and NASA's guidelines bar patches from most publications | copy photos and diagrams with credit. Never copy logos; link to patches rather than show them |
-| ESA | ESA copyright; some images CC BY-SA 3.0 IGO; Gaia's data ODbL | link (the project's existing rule) |
-| JAXA and ISAS | copyright; non-commercial use with credit ("ISAS/JAXA"); cropping or recolouring counts as modification and is restricted | link |
-| ISRO | its copyright page allows free reproduction, but its terms of use ask for permission; the two conflict | link until ISRO's position is clear |
-| CNSA | no general licence published; images released per news story, for news use | link |
-| Roscosmos | no clear reuse licence found | link; Soviet-era craft are often photographed in NASA's or museums' public-domain collections, use those |
-| SpaceX | Flickr licence has changed (CC BY-NC in 2015, then CC BY; now per photo) | link; check each photo's own licence before copying any |
+- **Shown**: the image itself appears in the map: in the easter-egg section's cards, the gallery or a craft's card.
+- **Reference**: the image is only looked at while drawing the map's own pixel version of a craft, a rocket, a suit
+  or a launch site. The pixel art is what players see.
 
-For each craft the map gathers up to six images, the same set the advisor proposed. The first one is required; the
-rest are kept where they exist:
+### Who owns what, and what each licence allows
 
-1. **The craft itself**: a photo before launch, or the agency's official illustration (required).
-2. **The launch**: the rocket on the pad or in flight.
-3. **The mission patch**: linked only (see above), for every agency.
-4. **Where it went**: the target as that craft saw it (Saturn from Cassini, Pluto from New Horizons).
-5. **Its best-known picture**: the picture the mission is remembered for (the Pale Blue Dot, the far side of the
-   Moon from Chang'e 4's rover, Ryugu from Hayabusa2).
-6. **How it works**: a labelled diagram of its instruments, power and antenna, where the agency publishes one.
+| Tier | Owner | Licence found | Shown | Used as reference |
+|---|---|---|---|---|
+| 1 | NASA and JPL photos, diagrams, renders | public domain (US government work) | copied, with the credit NASA gives ("NASA/JPL-Caltech") | yes; the reference may be committed in `pixel-art/references/` |
+| 1 | NASA insignia, logotype, crew mission patches | **not** public domain: restricted by 14 CFR 1221; patches barred from most publications | never copied: a link card only | never drawn: no logo or patch in the pixel art |
+| 2 | ESA | ESA copyright; some images CC BY-SA 3.0 IGO | link card (the project's rule since the gallery) | looked at only, kept out of git |
+| 2 | JAXA and ISAS | copyright, credit "ISAS/JAXA"; non-commercial use; cropping and recolouring restricted | link card | looked at only, kept out of git |
+| 2 | ISRO | its copyright page and its terms of use conflict | link card | looked at only, kept out of git |
+| 2 | CNSA | no general licence; images released for news use | link card | looked at only, kept out of git |
+| 2 | Roscosmos | no reuse licence found | link card; prefer NASA's or museums' public-domain photos of Soviet craft | looked at only, kept out of git |
+| 2 | SpaceX | per photo on Flickr (has changed over time) | link card, unless that photo's own page shows CC BY or CC0, then copied with its credit | per photo |
+| 3 | Artists' concepts (any agency) | copyright of the artist or institution, even for a mission's official art | link card, credit to the artist and institution | looked at only |
+| 4 | The map's own pixel art | the project's | shown, labelled as an interpretation | - |
 
-Each image record holds: `url`, `owner`, `credit` (the exact credit line the owner asks for), `licence`, `copied`
-(true only when the licence allows it), `retrieved`, and `alt` text. The gallery shows linked images as a card with
-the owner's name and a link, as it does for ESA today.
+The other free sources the project already uses keep their rules: ESA Gaia's data (ODbL), DSS2.
 
-For **debris**, the images are few and mostly NASA's, which is good for the map:
+### Drawing pixel art from a reference
 
-- impact damage on surfaces that came back from orbit: the Long Duration Exposure Facility's panels, Hubble's
-  returned solar arrays, Space Shuttle windows (NASA);
-- the ODPO's charts of the catalogued population over time (NASA);
-- ESA's renderings of the debris cloud (linked only);
-- for each debris event, the craft before it broke up, where a free photo exists.
+- A pixel craft is **redrawn**, not traced, downscaled or recoloured from one photo. Proportions and colours are
+  read from several references where they exist; `read_pixel_art` reads colours, it does not copy a picture.
+- References that may not be redistributed stay in a git-ignored folder (`data/interim/references/`) and are never
+  committed, served or shown. Only Tier 1 references go in `pixel-art/references/`, as today.
+- Each pixel image records what it is based on: the reference image ids, the facts it shows and their sources, the
+  script that drew it, its version and date. Its caption says so: "Pixel art by the Kepler Star Map, drawn from
+  photos by NASA and JAXA. An interpretation, not a photograph."
+- Before any pixel art is replaced, the current version goes to `pixel-art/archive/` (the project's rule).
+
+### What every shown image displays
+
+Credit (the exact line the owner asks for), source (with a link), licence, and the date it was retrieved. A linked
+image shows as a card with the owner's name, the credit and the link; a NASA image may show the picture itself. For
+example:
+
+    Credit: NASA/JPL-Caltech   Source: NASA Image and Video Library   Licence: public domain   Retrieved: 2026-12-13
+
+### The registry
+
+`knowledge/exploration/images.json` holds one record per image, checked on every import (`check_images`):
+
+| Field | Meaning |
+|---|---|
+| `id` | the map's id for the image, stable |
+| `subject` | the craft, event or world it shows (`gcat:D00578`, a debris event, a planet) |
+| `kind` | hero, mission-patch, launch, destination, discovery, diagram, historical; for events: event, breakup-diagram, orbit-map; or pixel-art |
+| `source_url`, `owner`, `credit`, `licence`, `retrieved` | required for every image |
+| `use` | show, reference, or show-and-reference |
+| `copied` | true only when the licence allows it; logos and crew patches never |
+| `restricted` | logo or crew-patch, when it is one |
+| `based_on`, `facts_from`, `renderer`, `generated` | required for pixel art |
+
+The import fails if any rule is broken; a test checks each rule.
+
+For each craft the map gathers up to six images: the craft itself (required), its launch, its mission patch (a link
+card only), where it went, its best-known picture (the Pale Blue Dot, the far side of the Moon from Chang'e 4's
+rover, Ryugu from Hayabusa2), and a labelled diagram where the agency publishes one. For **debris events** the
+images are few and mostly NASA's: impact damage on surfaces that came back from orbit (the Long Duration Exposure
+Facility, Hubble's returned solar arrays, Space Shuttle windows), the ODPO's charts of the catalogued population,
+and the craft before it broke up where a free photo exists. ESA's renderings of debris clouds are linked only.
+
+## The import pipeline (built, 13 Dec)
+
+`scripts/knowledge/import_exploration.py` writes `knowledge/exploration/`. Its stages:
+
+1. **Acquire**: GCAT's satellite, deep-space, lander and organisation catalogues, and NASA ODPO's fragmentation
+   history, into `data/raw/` (git-ignored). `manifest.json` records each file's URL, retrieval date, size, rows,
+   SHA-256 and GCAT's own "updated" stamp (the OS-3 practice).
+2. **Normalise**: GCAT dates to ISO, with a flag where GCAT marks a date or a position uncertain; state codes to
+   names; GCAT status codes to the words GCAT's documentation uses.
+3. **Select**: every payload GCAT lists beyond Earth orbit (471, from 20 countries and ESA), and 21 Earth-orbit
+   craft chosen for a stated reason (the first satellite of each launching country, the first person, woman and
+   spacewalk, the space stations, Hubble, CoRoT, WISE, CHEOPS, the first company-launched crew).
+4. **Cross-reference**: each record keeps every source's own identifier.
+5. **Images**: the registry is checked (above).
+
+**The gate**: every record is checked against its schema in `knowledge/schema/` (`craft`, `debris-event`, `image`) before anything is written, and one bad record refuses the whole import. The advisor proposed Pydantic models for this; the project already validates its knowledge records with JSON Schema (`kb.py`), which needs no new dependency and keeps one standard for every record. The gate caught its first problem on the first run: GCAT writes a mass of 0 when the mass is unknown, which the import now records as unknown. GCAT's trust level is `review`: an independent catalogue, so a person checks a value before a page shows it as a fact.
+
+**Source IDs** are the sources' own identifiers with a namespace: `gcat:D00578`, `cospar:1977-084A`, `norad:10321`,
+`nssdca:1977-084A`, `horizons:-31`. The advisor suggested numbers the map assigns (`NASA-NSSDCA-000001`); the plan
+does not, because such numbers depend on the order of an import, and a re-import could give an id a new meaning.
+The sources' own identifiers never change.
+
+**Deduplication**: records join only on an identifier (an NSSDCA id equal to the COSPAR id joins Voyager 1's five
+ids). A match on a name alone never joins: it goes to `review_queue.json` for a person. Today that queue holds 8
+items: the 7 ESA-led craft the map draws, which have no NSSDCA record, and BepiColombo, which GCAT lists under
+another name. Craft whose name another GCAT payload shares carry `shares_name_with` (311 of them; "Kepler" is also
+a Canadian company's satellites), so nothing downstream joins on names.
+
+## Debris: events, not objects (priorities decided 13 Dec)
+
+The map collects about 20 events and no individual fragments. Counts come from GCAT (each fragment's parent), and
+each event's date, cause and height from NASA ODPO's event page. The short reasons are the map's own words and are
+marked `draft` until a person reviews them.
+
+| Tier | Event | Catalogued fragments (GCAT, Dec 2026) | ODPO |
+|---|---|---|---|
+| S | Fengyun-1C, Chinese anti-satellite test | 3,533 (2,309 still in orbit) | 11 Jan 2007, deliberate, 860 km |
+| S | Iridium 33 and Kosmos-2251, the first accidental collision of two intact satellites | 656 + 1,714 | 10 Feb 2009, collision, 789 km |
+| S | Kosmos-1408, Russian anti-satellite test (the station's crew sheltered) | 1,806 (6 still in orbit) | 15 Nov 2021, intentional collision, 480 km |
+| S | Sputnik 1's rocket stage, the first hardware in orbit that was not a working satellite | - | - |
+| A | Mission Shakti (Microsat-R), Indian anti-satellite test | 129 (all reentered) | 27 Mar 2019, deliberate collision, 285 km |
+| A | USA 193, destroyed by a US missile | 174 (all reentered) | 21 Feb 2008, deliberate, 248 km |
+| B | the ten largest other breakups, chosen by the data (two Long March 6A upper stages, a Pegasus upper stage, NOAA 16...) | 371 to 800 each | where ODPO lists them |
+| D | Station endings: Skylab (1979), Mir (2001), Tiangong 1 (2018) | - | dates from GCAT |
+
+Left out: individual fragments, routine breakups, live positions. ISS avoidance manoeuvres are a candidate for
+tier S once a source lists them as data (ODPO's newsletters report them one by one).
+
+## How the data is organised (notebooks, and the advisor's repository layout)
+
+The advisor suggested notebooks by domain, then a new `observatory/` repository with collectors, a shared object
+schema and one pipeline. The project already has most of that, under other names, so it keeps its layout:
+
+| Advisor's idea | Already here |
+|---|---|
+| `data/raw`, never modified | `data/raw/` (git-ignored), with checksums in each manifest |
+| snapshots, "what changed and when" | `knowledge/snapshots/`, `knowledge/revisions/`, the monthly refresh pull request |
+| `sources.yaml`, trust tiers | `knowledge/sources/registry.json` (`auto`, `review`, `suggestion`) |
+| collectors by domain | `scripts/knowledge/` and `scripts/starmap/`: one script per domain (moons, craft facts, this import) |
+| validate, deduplicate, review | the schemas in `knowledge/schema/`, `knowledge/queue/`, this import's review queue |
+| publish profiles | the exporters to `web/data/`, the planet profile |
+| one object format | the knowledge schema (`planet.schema.json`); a shared `object` schema for craft and events is the next step, in the same folder |
+
+Notebooks stay what the advisor's last note says they should be: for exploring and checking, never the production
+path. Production code stays in scripts that CI lints, type-checks and tests. The site is static and reads generated
+files; a database would add a server without adding anything the players see.
 
 ## The easter eggs: launch sites through the window
 

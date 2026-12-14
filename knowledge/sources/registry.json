@@ -132,5 +132,25 @@
     "last_reviewed": "2026-12-13",
     "status": "active",
     "notes": "Each KOI star's Gaia DR3 source and RUWE, matched by position within 2 arcseconds (scripts/data/fetch_gaia_ruwe.py). Catalogue values, ODbL; a fixed release."
+  },
+  {
+    "id": "gcat",
+    "source_name": "GCAT: General Catalog of Artificial Space Objects (J. McDowell)",
+    "source_type": "mission-data",
+    "source_url": "https://planet4589.org/space/gcat/",
+    "trust_level": "review",
+    "last_reviewed": "2026-12-13",
+    "status": "active",
+    "notes": "Every object launched: payloads, stages and debris, with owners, dates and status; the craft beyond Earth orbit, the selected firsts, the countries' tables and the debris fragment counts (scripts/knowledge/import_exploration.py). CC-BY: credit 'data from GCAT (J. McDowell, planet4589.org/space/gcat)'. An independent catalogue, not an official archive: trust level review, so a person checks a GCAT value before it is shown as a fact on a page."
+  },
+  {
+    "id": "nasa-odpo",
+    "source_name": "NASA Orbital Debris Program Office, History of On-orbit Satellite Fragmentations (16th edition, 2022)",
+    "source_type": "nasa-archive",
+    "source_url": "https://orbitaldebris.jsc.nasa.gov/library/HOOSF_16e.pdf",
+    "trust_level": "auto",
+    "last_reviewed": "2026-12-13",
+    "status": "active",
+    "notes": "Each breakup's date, assessed cause and height, read from its event page (scripts/knowledge/import_exploration.py). US government work."
   }
 ]

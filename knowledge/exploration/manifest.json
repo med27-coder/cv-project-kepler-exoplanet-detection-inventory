@@ -1,0 +1,40 @@
+{
+ "gcat/satcat.tsv": {
+  "url": "https://planet4589.org/space/gcat/tsv/cat/satcat.tsv",
+  "retrieved": "2026-12-13",
+  "bytes": 19300966,
+  "sha256": "92a042d02897057a2ba4a1822127086606d7947570129c7167f00cf215da233c",
+  "rows": 69999,
+  "source_updated": "2026 Dec 14 0012:03"
+ },
+ "gcat/deepcat.tsv": {
+  "url": "https://planet4589.org/space/gcat/tsv/cat/deepcat.tsv",
+  "retrieved": "2026-12-13",
+  "bytes": 352230,
+  "sha256": "6f26a53600142bb6813acdc7837135785debf52c48238863f3cf28e70ed7f9d8",
+  "rows": 1244,
+  "source_updated": "2026 Dec 14 0012:06"
+ },
+ "gcat/landercat.tsv": {
+  "url": "https://planet4589.org/space/gcat/tsv/cat/landercat.tsv",
+  "retrieved": "2026-12-13",
+  "bytes": 72527,
+  "sha256": "9dc8ff74d1af77bd91714058209f385775b94139c8664b094eb08257e37f8fd2",
+  "rows": 469,
+  "source_updated": "2026 Dec 14 0012:28"
+ },
+ "gcat/orgs.tsv": {
+  "url": "https://planet4589.org/space/gcat/tsv/tables/orgs.tsv",
+  "retrieved": "2026-12-13",
+  "bytes": 712900,
+  "sha256": "385aca66496bd3fa0c348991caa28794157d4f0baaad7c6ed840b1d86c7f6f9c",
+  "rows": 4151,
+  "source_updated": "2026 Dec 14 0010:54"
+ },
+ "odpo/HOOSF_16e.pdf": {
+  "url": "https://orbitaldebris.jsc.nasa.gov/library/HOOSF_16e.pdf",
+  "retrieved": "2026-12-13",
+  "bytes": 5534195,
+  "sha256": "3c82039474625f321a1ed12556adbb8ea62ce149e1f052b8a41e81ba5914a61b"
+ }
+}
