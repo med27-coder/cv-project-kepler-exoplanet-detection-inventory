@@ -683,3 +683,16 @@ dialog#planet-view::backdrop { background: rgba(3, 5, 14, 0.8); }
 #planet-view .profile-facts th { text-align: left; font-weight: normal; color: var(--ink-2); padding-right: 12px; }
 #planet-view .unknown { color: var(--ink-2); font-style: italic; }
 #planet-view .profile-dossier img { vertical-align: middle; image-rendering: pixelated; }
+
+/* the landing's trophy shelf (49f-landing.js): showcase, badges, latest achievements */
+.landing-h { font-family: var(--pixel); font-size: 11px; color: var(--accent); font-weight: normal; margin: 16px 0 6px; }
+.landing-shelf { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin-bottom: 4px; }
+.landing-shelf > canvas { width: 32px; height: 32px; image-rendering: pixelated; }
+.landing-trophy { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 104px; padding: 6px 4px;
+  background: transparent; border: 1px solid #2b3566; color: inherit; cursor: pointer; text-align: center; font-size: 11px; }
+.landing-trophy:hover, .landing-trophy:focus-visible { border-color: var(--accent); }
+.landing-trophy canvas { width: 40px; height: 40px; image-rendering: pixelated; }
+.landing .landing-trophy { height: auto; box-shadow: none; }
+.landing-trophy span { font: 16px/1.1 var(--body); }
+.landing .landing-all { display: block; height: auto; margin-top: 12px; padding: 8px 12px; font-size: 10px; }
+.setting[hidden] { display: none; }   /* .setting's flex must not show a hidden setting (the final emblem) */

@@ -122,6 +122,10 @@
   // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
   // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
   const HISTORY = [
+    { v: '1.9.9.6.1', date: '14 Dec 2026', notes: [
+      'New: OPEN THE WELCOME SCREEN in Settings brings back the camp, now with your showcase trophies, badges and latest achievements. Click a trophy to see it in the Galleria.',
+      'Fixed: Settings no longer shows an option before you have earned it.',
+    ] },
     { v: '1.9.9.6', date: '14 Dec 2026', notes: [
       "New: the DISCOVERY TELESCOPES page (search TELESCOPES): every telescope in space that found planets, how many, and which of this map's worlds. A world's discovery credit opens its telescope.",
       'New: planet profiles add IF YOU COULD GO THERE: how heavy a backpack would feel, your age in its years, how its star looks in its sky and when its light left.',
@@ -8080,6 +8084,35 @@
       </div>`;
   }
 
+  // The trophy shelf: the showcase trophies the explorer pinned (up to three), their badges and their latest
+  // achievements. Each opens its place in the Galleria; nothing here is a secret the explorer has not earned.
+  function landingShelf() {
+    const showcase = progress.showcase.filter(id => progress.ach[id] && ACH.has(id)), badges = earnedBadges();
+    const latest = ACHIEVEMENTS.filter(a => progress.ach[a.id] && a.id !== 'star-gazer')
+      .sort((a, b) => String(progress.ach[b.id]).localeCompare(String(progress.ach[a.id]))).slice(0, 5);
+    if (!latest.length) return '';
+    const trophy = a => `<button type="button" class="landing-trophy" data-landing="trophy" data-id="${esc(a.id)}"
+        title="${esc(a.title)}"><canvas width="16" height="16" data-trophy="${esc(a.id)}" aria-hidden="true"></canvas>
+        <span>${esc(a.title)}</span></button>`;
+    return `<h3 class="landing-h">MY SHOWCASE</h3>
+      <div class="landing-shelf">${showcase.length ? showcase.map(id => trophy(ACH.get(id))).join('')
+        : '<p class="landing-small">Pin up to three trophies: open one in the Galleria and choose SHOW ON MY PROFILE.</p>'}</div>
+      ${badges.length ? `<h3 class="landing-h">BADGES</h3><div class="landing-shelf">${badges.map(g =>
+        `<canvas width="16" height="16" data-badge="${esc(g)}" title="${esc(BADGES[g].name)}"></canvas>`).join('')}</div>` : ''}
+      <h3 class="landing-h">LATEST ACHIEVEMENTS</h3>
+      <div class="landing-shelf">${latest.map(trophy).join('')}</div>
+      <button type="button" class="ghost landing-all" data-landing="achievements">ALL MY ACHIEVEMENTS</button>`;
+  }
+
+  // From the landing to the Galleria: its achievements, or one trophy's hologram.
+  function openFromLanding(id) {
+    closeLanding();
+    detailEgg = null;
+    galleryDialog.showModal();
+    showTab('ach');
+    if (id) openHologram(id);
+  }
+
   function landingMarkup() {
     return `<div class="landing-camp">
       <canvas class="landing-scene" width="${CAMP_W}" height="${CAMP_H}" aria-hidden="true"></canvas>
@@ -8111,6 +8144,7 @@
       <section class="landing-so-far">
         <h2>YOUR EXPLORER SO FAR</h2>
         ${landingStats()}
+        ${landingShelf()}
       </section>
       <section>
         <h2>WHY IT EXISTS</h2>
@@ -8150,8 +8184,9 @@
     paintIcons(box);
     paintRankArt(box);
     box.addEventListener('click', e => {
-      const act = e.target.closest('[data-landing]')?.dataset.landing;
-      if (act === 'play') startCampTilt(closeLanding);   // LC-004: the camera tilts up into the sky, then the map
+      const btn = e.target.closest('[data-landing]'), act = btn?.dataset.landing;
+      if (act === 'trophy' || act === 'achievements') openFromLanding(act === 'trophy' ? btn.dataset.id : null);
+      else if (act === 'play') startCampTilt(closeLanding);   // LC-004: the camera tilts up into the sky, then the map
       else if (act === 'tour') { closeLanding(); showTourStep(0); }
       else if (act === 'signin' || act === 'signup') landingAccount(box);
     });
@@ -8190,6 +8225,9 @@
     landingFirstVisit = isFirstVisit();
     if (landingFirstVisit || /[?&]landing\b/.test(location.search)) showLanding();
   });
+
+  // Settings: OPEN THE WELCOME SCREEN brings the camp back at any time, with the explorer's trophies.
+  document.getElementById('set-welcome').addEventListener('click', () => { galleryDialog.close(); showLanding(); });
 
   // ---------------------------------------------------------------- Captain's Log (the LOG tab)
   // The explorer's journal, built only from the dates the game already keeps (docs/plans/EXPLORER_JOURNEY.md B):

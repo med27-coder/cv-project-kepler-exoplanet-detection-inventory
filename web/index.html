@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://med27-coder.github.io/cv-project-kepler-exoplanet-detection-inventory/og.png">
   <meta property="og:url" content="https://med27-coder.github.io/cv-project-kepler-exoplanet-detection-inventory/">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=1.9.9.6">
+  <link rel="stylesheet" href="style.css?v=1.9.9.6.1">
 </head>
 <body>
   <canvas id="backdrop" aria-hidden="true"></canvas>
@@ -30,7 +30,7 @@
     <p class="loading-fact">Kepler itself launched on a Delta II rocket from Cape Canaveral on 7 March 2009, and spent
        the next nine years hunting planets.</p>
   </div>
-  <script src="loading.js?v=1.9.9.6"></script>
+  <script src="loading.js?v=1.9.9.6.1"></script>
   <header>
     <div class="header-right">
       <button type="button" id="rank" class="ghost rank" aria-haspopup="dialog">
@@ -183,6 +183,10 @@
     <section id="pane-tours" role="tabpanel" aria-labelledby="tab-tours" hidden></section>
     <section id="pane-log" role="tabpanel" aria-labelledby="tab-log" hidden></section>
     <section id="pane-set" role="tabpanel" aria-labelledby="tab-set" hidden>
+      <div class="setting-buttons">
+        <button type="button" id="set-welcome" class="ghost">OPEN THE WELCOME SCREEN</button>
+        <span class="status">The camp you first arrived at, with your trophies and achievements.</span>
+      </div>
       <label class="setting"><input type="checkbox" id="set-toasts" checked> Show pop-ups when you find something</label>
       <label class="setting">Background
         <select id="set-backdrop">
@@ -251,6 +255,6 @@
   <script src="data/earth.js"></script>
   <script src="data/gallery.js"></script>
   <script src="data/resolutions.js"></script>
-  <script src="starmap.js?v=1.9.9.6"></script>
+  <script src="starmap.js?v=1.9.9.6.1"></script>
 </body>
 </html>

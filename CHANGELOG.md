@@ -8,6 +8,17 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.6.1] - 2026-12-14
+
+### Added
+- **Welcome screen on demand:** Settings has OPEN THE WELCOME SCREEN, which reopens the landing camp
+  (`web/src/49f-landing.js`). Its "Your explorer so far" section now shows the explorer's showcase trophies (up to
+  three), badges and five latest achievements; a trophy opens its hologram in the Galleria, and ALL MY ACHIEVEMENTS
+  opens the tab.
+
+### Fixed
+- The final emblem setting showed for every explorer: `.setting`'s flex display overrode the `hidden` attribute.
+
 ## [1.9.9.6] - 2026-12-14
 
 The first steps of the human exploration plan (`docs/plans/HUMAN_EXPLORATION.md`): the telescopes that found the
@@ -517,6 +528,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.6.1]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.6.1
 [1.9.9.6]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.6
 [1.9.9.5]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.5
 [1.9.9.4]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.4

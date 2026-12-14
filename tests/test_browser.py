@@ -1507,3 +1507,25 @@ def test_launch_site_eggs(browser, site):
     assert page.evaluate('location.hash') == '#SpaceX'
     page.wait_for_timeout(300)
     assert not errors, errors
+
+
+def test_welcome_screen_from_settings(browser, site):
+    """Settings' OPEN THE WELCOME SCREEN brings back the camp, with the explorer's showcase trophies and latest
+    achievements; a trophy opens its hologram in the Galleria."""
+    errors = []
+    page = open_page(browser, site, errors)
+    page.evaluate("localStorage.setItem('starmap.progress.v1', JSON.stringify({eggs: {}, systems: [], toured: true,"
+                  " ach: {'first-light': '2026-12-01', 'star-hopper': '2026-12-10'}, showcase: ['star-hopper']}))")
+    page.reload()
+    page.click('#open-gallery')
+    page.click('#tab-set')
+    page.click('#set-welcome')
+    page.wait_for_selector('#landing')
+    shelf = page.locator('#landing .landing-so-far')
+    assert 'MY SHOWCASE' in shelf.inner_text() and 'LATEST ACHIEVEMENTS' in shelf.inner_text()
+    assert shelf.locator('.landing-trophy').count() == 3   # one pinned, two latest
+    shelf.locator('.landing-trophy').first.click()
+    page.wait_for_selector('#holo:not([hidden])')
+    assert page.locator('#landing').count() == 0 and page.locator('#tab-ach').get_attribute('aria-selected') == 'true'
+    page.wait_for_timeout(300)
+    assert not errors, errors
