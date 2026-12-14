@@ -189,8 +189,8 @@ def main():
         "ESA are under ESA's own terms, so they are linked here, not copied.\n\n"
         '| File | What it shows | Source | Credit | Date |\n|---|---|---|---|---|\n' + table + '\n\n'
         'JUICE and BepiColombo (ESA) have no image in the NASA library; their sprites follow ESA\'s published\n'
-        'designs ([JUICE](https://www.esa.int/Science_Exploration/Space_Science/Juice),\n'
-        '[BepiColombo](https://www.esa.int/Science_Exploration/Space_Science/BepiColombo)).\n',
+        'designs ([JUICE](https://www.esa.int/missions/about-us/directorates/science/juice),\n'
+        '[BepiColombo](https://www.esa.int/missions/about-us/directorates/science/bepicolombo)).\n',
         encoding='utf-8')
 
 

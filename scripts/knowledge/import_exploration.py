@@ -261,13 +261,14 @@ def build_craft(deep, sat, landercat, states, hco=None) -> list[dict]:
 
 # ------------------------------------------------------------------------------------------ 4. cross-reference
 def map_craft() -> list[dict]:
-    """The craft the map draws today: Horizons id and name (fetch_spacecraft.py), NSSDCA id (craft-facts.js)."""
+    """The craft the map draws today: Horizons id and name (fetch_spacecraft.py), NSSDCA id (craft-facts.js, eggs only)."""
     sys.path.insert(0, str(ROOT / 'scripts' / 'starmap'))
-    from fetch_spacecraft import SPACECRAFT
+    from fetch_spacecraft import OTHERS, SPACECRAFT
     facts_js = (ROOT / 'web' / 'data' / 'craft-facts.js').read_text(encoding='utf-8')
     facts = json.loads(facts_js[facts_js.index('{'):facts_js.rindex('}') + 1])['craft']
     return [{'horizons': h, 'name': name, 'nssdca': (facts.get(name) or {}).get('id')}
-            for h, name, *_ in SPACECRAFT]
+            for h, name, *_ in SPACECRAFT] + [   # HX-2's other explorers: no NSSDCA id yet, so a person confirms each
+        {'horizons': h, 'name': name, 'nssdca': None} for h, name, *_ in OTHERS]
 
 
 def norm(name: str | None) -> str:

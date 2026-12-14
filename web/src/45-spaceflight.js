@@ -24,7 +24,7 @@ const CRAFT_ALIASES = [
 const craftFocus = q => { const t = q.replace(/^the /i, ''); return CRAFT_ALIASES.find(([re]) => re.test(t))?.[1] ?? null; };
 const CRAFT_QUERY = { test: q => CRAFT_GENERAL.test(q) || craftFocus(q) != null };
 const ISS_QUERY = /^(the )?(iss|international space station|space station)$/i;
-const CRAFT_SPOT = '#e8f4ff', CRAFT_LABEL = '#9fd8ff';
+const CRAFT_SPOT = '#e8f4ff', CRAFT_LABEL = '#9fd8ff', CRAFT_OTHER = '#8fb0a0', CRAFT_SILENT = '#5a6478';
 
 let craftLoad = null;
 function loadCraft() {
@@ -84,7 +84,7 @@ const hiddenWhere = c => c.name.split(/[\s-]+/).filter(w => w.length >= 4 && !CO
 
 // Found spacecraft as blinking crosses with labels that don't overlap (nearer the Sun wins; a searched-for
 // spacecraft, `focus`, comes first and is drawn in yellow); the rest as flashing lights, no name.
-function drawCraft(sc, crafts, seconds, focus) {
+function drawCraft(sc, crafts, seconds, focus, others = []) {
   const boxes = [];
   const free = (x, y, w) => !boxes.some(b => x < b[0] + b[2] + 2 && x + w + 2 > b[0] && Math.abs(y - b[1]) < 7);
   const marsCrew = crafts.filter(c => c.where === 'orbiting Mars' && craftFound(c));
@@ -116,6 +116,36 @@ function drawCraft(sc, crafts, seconds, focus) {
       boxes.push([lx, ly, w]);
     }
   }
+  for (const c of others) {   // HX-2: more explorers, not easter eggs: a steady dim dot, named where there is room
+    const R = screenRadius(sc, c.r_au), a = c.lon * Math.PI / 180;
+    const x = Math.round(sc.cx + R * Math.cos(a)), y = Math.round(sc.cy + R * TILT * Math.sin(a));
+    if (x < -2 || x > SW + 2 || y < -2 || y > SH - STRIP) continue;
+    sctx.fillStyle = c.tracked ? CRAFT_OTHER : CRAFT_SILENT;
+    sctx.fillRect(x, y, 1, 1); sctx.fillRect(x + 1, y, 1, 1);
+    if (R < 40) continue;   // crowded near the Sun: a dot only, named once the explorer zooms in (screen pixels)
+    const w = textWidth(c.label), lx = x + 3, ly = y - 7;
+    if (lx + w < SW && ly > 0 && free(lx, ly, w)) {
+      pixelText(sctx, c.label, lx, ly, c.tracked ? CRAFT_OTHER : CRAFT_SILENT);
+      boxes.push([lx, ly, w]);
+    }
+  }
+}
+
+// HX-2: the explorers the map draws that are not easter eggs (data.others), always named. A retired or silent one is
+// where JPL's last trajectory predicts it, and says so.
+function otherCraftTable(data) {
+  const others = data.others || [];
+  if (!others.length) return '';
+  const rows = [...others].sort((a, b) => b.r_au - a.r_au).map(c => `<tr>
+      <td><a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.name)}</a></td>
+      <td>${esc(c.where)}${c.tracked ? '' : ' <span class="dim">(no longer tracked: where JPL predicts it)</span>'}</td>
+      <td class="num">${fmt(c.r_au, c.r_au < 10 ? 2 : 0)}</td><td class="num">${esc(c.launched)}</td><td>${esc(c.agency)}</td></tr>`).join('');
+  return `<h3 class="facts-title">MORE EXPLORERS ON THE MAP</h3>
+    <p>The dim dots: ${esc(fmt(others.length))} more craft where NASA JPL Horizons puts them, from every agency (the
+      grey ones are retired or silent). Every craft that ever left Earth orbit: search EXPLORERS.</p>
+    <div class="table-wrap other-craft"><table>
+      <thead><tr><th>Spacecraft</th><th>Where</th><th class="num">From the Sun (AU)</th><th class="num">Launched</th>
+        <th>Agency</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 // Top-left panel: the searched-for spacecraft's pixel art, or every spacecraft in turn (3 s each).
@@ -177,6 +207,7 @@ function showSpacecraft(updateHash = true, query = '') {
         data.rovers.some(r => r.name === focus) ? ' on Mars' : ''}, highlighted in the table, with its pixel art
         in the corner of the drawing.</p>` : ''}
       ${craftTable(data, focus)}
+      ${otherCraftTable(data)}
       <h3 class="facts-title">ON MARS</h3>
       <ul class="facts">${rovers}</ul>
       <div class="craft-records"></div>
@@ -205,8 +236,8 @@ function showSpacecraft(updateHash = true, query = '') {
       Object.assign(own, { label: focus.toUpperCase() });
       if (!gallery.includes(own)) gallery.push(own);
     }
-    sc.overlay = seconds => { drawCraft(sc, data.spacecraft, seconds, focus); drawCraftInset(gallery, focus, seconds); };
-    sc.reach = () => Math.max(...data.spacecraft.map(c => screenRadius(sc, c.r_au)));
+    sc.overlay = seconds => { drawCraft(sc, data.spacecraft, seconds, focus, data.others || []); drawCraftInset(gallery, focus, seconds); };
+    sc.reach = () => Math.max(...[...data.spacecraft, ...(data.others || [])].map(c => screenRadius(sc, c.r_au)));
     setScene(sc);
   }, () => { if (token === selectToken) info.innerHTML = '<p>Spacecraft positions could not be loaded; check your connection.</p>'; });
 }

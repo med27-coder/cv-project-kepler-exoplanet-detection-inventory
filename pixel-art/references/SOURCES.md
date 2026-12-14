@@ -83,8 +83,8 @@ ESA are under ESA's own terms, so they are linked here, not copied.
 | `solar-system/earth-blue-marble.jpg` | Blue Marble map, the source of the pixel Earth | [Visible Earth](https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57752/land_shallow_topo_2048.jpg) | NASA Goddard Space Flight Center / Visible Earth |  |
 
 JUICE and BepiColombo (ESA) have no image in the NASA library; their sprites follow ESA's published
-designs ([JUICE](https://www.esa.int/Science_Exploration/Space_Science/Juice),
-[BepiColombo](https://www.esa.int/Science_Exploration/Space_Science/BepiColombo)).
+designs ([JUICE](https://www.esa.int/missions/about-us/directorates/science/juice),
+[BepiColombo](https://www.esa.int/missions/about-us/directorates/science/bepicolombo)).
 
 ## Star data for the night sky
 

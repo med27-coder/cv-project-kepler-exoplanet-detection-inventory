@@ -391,7 +391,26 @@ Search EXPLORERS (or SPACE PROBES, DEEP SPACE PROBES). Not an easter egg: a refe
 - Every row is GCAT's, said on the page to be an independent catalogue not yet checked by a person. GCAT's
   deepcat end date (the end of a craft's Earth-centred phase, not of its mission) is not shown.
 - Tests: `test_explorers_data`, `test_explorers_beyond_earth_orbit`.
-- Still to come in HX-2: more craft drawn where Horizons puts them, and NSSDCA records beyond the map's 19 craft.
+- Still to come in HX-2: more craft drawn where Horizons puts them (built below), and NSSDCA records beyond the
+  map's 19 craft.
+
+## HX-2: more craft drawn by Horizons (built 14 Dec)
+
+- `fetch_spacecraft.py` has a second list, `OTHERS`: 12 craft from five agencies with a Horizons trajectory today,
+  written to `data/spacecraft.js` as `others` (with their Horizons id). Hayabusa2, Hope (Emirates Mars Mission),
+  Hera, STEREO-A, ACE, Wind and DSCOVR are tracked; Gaia, Spitzer, Ulysses, Pioneer 10 and Pioneer 11 are retired or
+  silent, so `tracked` is false and the page says the position is where JPL's last trajectory predicts it.
+- Left out on purpose: DART (destroyed at Dimorphos in 2022, though Horizons still answers for its id), Kepler (an
+  easter egg with its own page), Moon orbiters (Chandrayaan-2, Danuri: drawn on top of Earth at this scale), and
+  craft whose Horizons trajectory ends before today (MAVEN, Akatsuki, Rosetta, Cassini and others).
+- They are not easter eggs: the SPACECRAFT page draws them as steady dim dots (grey when no longer tracked), named
+  only away from the Sun where there is room, and lists them under MORE EXPLORERS ON THE MAP. The found count
+  still counts only the 19 easter-egg craft.
+- Their GCAT records are joined by name only, so all 12 wait in `review_queue.json` (20 items now) for a person
+  to confirm; until then EXPLORERS gives them no ON THE MAP link.
+- ESA moved its mission pages in 2026: the map's ESA links (Euclid, BepiColombo, JUICE, Mars Express, and Gaia
+  here) now use `esa.int/missions/about-us/directorates/science/...`, ExoMars its exploration site.
+- Tests: `test_spacecraft_snapshot` (the others), `test_more_explorers_on_the_spacecraft_map`.
 
 ## Rules this plan adds
 

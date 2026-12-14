@@ -129,6 +129,13 @@ def test_spacecraft_snapshot():
         assert c['earth_au'] > 0.005, c['name']               # nothing in Earth orbit (L1/L2 are ~0.01 AU)
         assert c['url'].startswith('https://') and 1950 < c['launched'] <= 2030
     assert {r['name'] for r in data['rovers']} >= {'Curiosity', 'Perseverance'}
+    # HX-2: more explorers drawn where Horizons puts them; not easter eggs, never one of the egg craft again
+    others = {c['name']: c for c in data['others']}
+    assert len(others) >= 10 and not set(others) & {c['name'] for c in data['spacecraft']}
+    assert others['Pioneer 10']['r_au'] > 100 and not others['Pioneer 10']['tracked'] and others['Hayabusa2']['tracked']
+    for c in others.values():
+        assert c['url'].startswith('https://') and c['horizons'].startswith('-') and 1950 < c['launched'] <= 2030
+        assert set(c['label']) <= set('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .-/?%:,'), c['label']   # the pixel font
 
 
 def test_ccd_footprint():

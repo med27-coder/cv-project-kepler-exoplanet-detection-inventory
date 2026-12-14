@@ -296,7 +296,7 @@ def test_spacecraft_and_iss_easter_eggs(browser, site):
     errors = []
     page = open_page(browser, site + '#Spacecraft', errors)
     page.wait_for_selector('#info table')
-    names = page.locator('#info tbody tr td:nth-child(2)').all_inner_texts()
+    names = page.locator('#info .table-wrap:not(.other-craft) tbody tr td:nth-child(2)').all_inner_texts()
     assert all(n == '??? · find it by name' for n in names) and len(names) >= 17   # nothing found yet: all hidden
     assert page.locator('#sys-title').inner_text() == 'SPACECRAFT'
     assert not page.locator('#sys-tools').is_hidden()        # zoom / FIT work on the frozen Solar System
@@ -312,7 +312,7 @@ def test_spacecraft_and_iss_easter_eggs(browser, site):
     assert 'Voyager' not in records                                # craft not found yet stay hidden
     page.goto(site + '#Spacecraft')                                # ...and it stays revealed
     page.wait_for_selector('#info table')
-    names = page.locator('#info tbody tr td:nth-child(2)').all_inner_texts()
+    names = page.locator('#info .table-wrap:not(.other-craft) tbody tr td:nth-child(2)').all_inner_texts()
     assert 'James Webb Space Telescope' in names and names.count('??? · find it by name') == len(names) - 1
     page.goto(site + '#ISS')
     page.wait_for_timeout(200)
@@ -1575,5 +1575,18 @@ def test_explorers_beyond_earth_orbit(browser, site):
     page.wait_for_selector('.explorers-list [data-craft="Voyager 1"]')
     page.click('.explorers-list [data-craft="Voyager 1"]')
     page.wait_for_function("() => document.getElementById('sys-title').textContent === 'VOYAGER 1'")
+    page.wait_for_timeout(300)
+    assert not errors, errors
+
+
+def test_more_explorers_on_the_spacecraft_map(browser, site):
+    """HX-2: the SPACECRAFT page also draws craft that are not easter eggs, named in their own table, with the
+    retired ones marked as JPL's prediction; the found count still counts only the easter eggs."""
+    errors = []
+    page = open_page(browser, site + '#Spacecraft', errors)
+    page.wait_for_selector('.other-craft table')
+    text = ' '.join(page.locator('#info').inner_text().split())
+    assert 'MORE EXPLORERS ON THE MAP' in text and 'Hayabusa2' in text and 'Pioneer 10' in text
+    assert 'no longer tracked: where JPL predicts it' in text and 'of 19 found' in text
     page.wait_for_timeout(300)
     assert not errors, errors
