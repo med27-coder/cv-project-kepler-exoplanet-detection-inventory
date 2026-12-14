@@ -365,7 +365,33 @@ The first craft of HX-2 drawn where NASA JPL calculates it is. Search ROADSTER, 
   nobody has seen the car since March 2018.
 - New sprite `roadster` (a new ink, `R`, its cherry red). Test: `test_roadster_on_its_orbit`.
 - Next in HX-2: every explorer beyond Earth orbit from GCAT and NSSDCA, drawn by Horizons where it has them, with a
-  filter by programme.
+  filter by programme (built below).
+
+## HX-2 continues: every explorer beyond Earth orbit (built 14 Dec)
+
+Search EXPLORERS (or SPACE PROBES, DEEP SPACE PROBES). Not an easter egg: a reference page, `web/src/47l-explorers.js`.
+
+- `import_exploration.py` now also reads GCAT's `hcocat.tsv` (each craft's phases round the Sun) and writes two new
+  fields on each craft beyond Earth orbit: `visits` (every destination in order with GCAT's arrival date: the
+  Moon or a Sun-Earth Lagrange point from deepcat, then each heliocentric leg's target; an Earth flyby is kept) and
+  `carried_by` (the craft it rode on, from GCAT's Parent). The craft schema has both.
+- `scripts/knowledge/export_explorers.py` writes `web/data/explorers.js` (46 KB, loaded only by the page): 341
+  explorers from 16 programmes, each once; the 121 craft that rode on them (Huygens on Cassini, Pragyan on Vikram
+  on Chandrayaan-3, sample capsules) listed under their carrier with where each landed. A later GCAT record with an
+  earlier one's name (Luna-16's return rocket leaving the Moon) is that craft's next phase, not another explorer.
+  The monthly refresh runs it.
+- The filter: by space programme (GCAT's state codes in its own country names) and by world (High Earth orbit, the
+  Moon, the Sun and its L1 and L2 points, each planet, small worlds, and beyond: Pluto, Arrokoth and the way out of
+  the Solar System). The drawing puts the worlds in a row out from the Sun with how many explorers went to each, and
+  a probe flies from Earth to the chosen one.
+- The 11 craft joined to the map's Horizons craft by identifier (COSPAR) open there (ON THE MAP) with their NASA
+  NSSDCA record; the 8 joined by name only wait in the review queue and get no link.
+- No spoilers: a craft that is itself an easter egg (the SPACECRAFT page's craft, the rovers, Kepler, the Roadster)
+  shows as ??? with its name's words blanked from its row until the explorer finds it, as the SPACECRAFT page does.
+- Every row is GCAT's, said on the page to be an independent catalogue not yet checked by a person. GCAT's
+  deepcat end date (the end of a craft's Earth-centred phase, not of its mission) is not shown.
+- Tests: `test_explorers_data`, `test_explorers_beyond_earth_orbit`.
+- Still to come in HX-2: more craft drawn where Horizons puts them, and NSSDCA records beyond the map's 19 craft.
 
 ## Rules this plan adds
 

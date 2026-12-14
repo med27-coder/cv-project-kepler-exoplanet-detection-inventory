@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13",
+ "generated": "2026-12-14",
  "credit": "data from GCAT (J. McDowell, planet4589.org/space/gcat)",
  "craft": [
   {
@@ -38,6 +38,11 @@
     "position_uncertain": false,
     "note": "Lunar impact probe, missed Moon"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -65,6 +70,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -103,6 +113,11 @@
     "position_uncertain": false,
     "note": "Lunar impact probe"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -130,6 +145,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -213,6 +233,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1961-05-20",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -280,6 +307,11 @@
     "position_uncertain": false,
     "note": "Ranger 3 service module"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -318,7 +350,13 @@
     "lon": null,
     "position_uncertain": false,
     "note": "Ranger 3 capsule, missed Moon"
-   }
+   },
+   "carried_by": "gcat:D00019",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00024",
@@ -357,6 +395,11 @@
     "position_uncertain": false,
     "note": "Service module"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -395,7 +438,13 @@
     "lon": -130.5,
     "position_uncertain": false,
     "note": "Ranger 4 capsule, off course and hit farside"
-   }
+   },
+   "carried_by": "gcat:D00024",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00028",
@@ -423,6 +472,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1962-12-12",
+     "date_uncertain": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -463,6 +519,11 @@
     "position_uncertain": false,
     "note": "Ranger 5 service module"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -501,7 +562,13 @@
     "lon": null,
     "position_uncertain": false,
     "note": "Ranger 5 capsule, missed Moon"
-   }
+   },
+   "carried_by": "gcat:D00030",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00033",
@@ -528,6 +595,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1963-06-18",
+     "date_uncertain": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -557,6 +631,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -596,7 +675,13 @@
     "lon": null,
     "position_uncertain": false,
     "note": "Lunar lander, missed Moon"
-   }
+   },
+   "carried_by": "gcat:D00036",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:S00595",
@@ -749,6 +834,11 @@
     "position_uncertain": false,
     "note": "Lunar impact probe, no data"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -778,6 +868,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1964-07-19",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -806,6 +903,15 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D00047",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1964-07-19",
+     "date_uncertain": false,
+     "attached": true
+    }
    ]
   },
   {
@@ -902,6 +1008,11 @@
     "position_uncertain": false,
     "note": "Lunar impact probe, returned images"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -991,6 +1102,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1965-07-12",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -1019,6 +1137,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1965-08-05",
+     "date_uncertain": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -1060,6 +1185,11 @@
     "position_uncertain": false,
     "note": "Lunar impact probe, returned images"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -1128,6 +1258,11 @@
     "position_uncertain": false,
     "note": "Lunar impact probe, returned images"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -1167,6 +1302,11 @@
     "position_uncertain": false,
     "note": "Service module"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -1203,7 +1343,13 @@
     "lon": -8.0,
     "position_uncertain": false,
     "note": "Lost attitude, crashed"
-   }
+   },
+   "carried_by": "gcat:D00065",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00069",
@@ -1298,7 +1444,8 @@
     "lon": null,
     "position_uncertain": false,
     "note": "Lunar lander, missed Moon"
-   }
+   },
+   "carried_by": "gcat:D00074"
   },
   {
    "id": "gcat:D00079",
@@ -1326,6 +1473,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -1452,6 +1604,11 @@
     "position_uncertain": false,
     "note": "Service module"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -1490,7 +1647,13 @@
     "lon": -49.0,
     "position_uncertain": false,
     "note": "No retro burn, crashed"
-   }
+   },
+   "carried_by": "gcat:D00083",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00088",
@@ -1518,6 +1681,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1966-02-26",
+     "date_uncertain": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -1558,6 +1728,13 @@
     "position_uncertain": false,
     "note": "Service module, attached to SA Veneri-3"
    },
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1966-02-28",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -1595,7 +1772,16 @@
     "lon": null,
     "position_uncertain": false,
     "note": "Contact lost before arrival, crashed"
-   }
+   },
+   "carried_by": "gcat:D00090",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1966-02-28",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:S01778",
@@ -1662,6 +1848,11 @@
     "position_uncertain": false,
     "note": "Service module"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -1700,7 +1891,13 @@
     "lon": -63.3,
     "position_uncertain": false,
     "note": "Retro burn late, crashed"
-   }
+   },
+   "carried_by": "gcat:D00093",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00098",
@@ -1769,6 +1966,11 @@
     "position_uncertain": false,
     "note": "Service module"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -1806,7 +2008,13 @@
     "lon": -63.8556,
     "position_uncertain": false,
     "note": "First survivable landing"
-   }
+   },
+   "carried_by": "gcat:D00100",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00105",
@@ -1845,6 +2053,11 @@
     "position_uncertain": false,
     "note": "Post-mission orbit decay"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -1885,6 +2098,11 @@
     "position_uncertain": false,
     "note": "First thruster landing"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -1913,6 +2131,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -1953,6 +2176,11 @@
     "position_uncertain": false,
     "note": "Deorbited at end of mission"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -2022,6 +2250,11 @@
     "position_uncertain": false,
     "note": "Post-mission orbit decay"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -2062,6 +2295,11 @@
     "position_uncertain": false,
     "note": "Propulsion failure, contact lost"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -2091,6 +2329,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -2160,7 +2403,12 @@
     "lon": 119.13,
     "position_uncertain": false,
     "note": "Deorbited at end of mission"
-   }
+   },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00140",
@@ -2200,6 +2448,11 @@
     "position_uncertain": false,
     "note": "Service module"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -2238,7 +2491,13 @@
     "lon": -62.05,
     "position_uncertain": false,
     "note": "Airbag lander"
-   }
+   },
+   "carried_by": "gcat:D00140",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00145",
@@ -2276,7 +2535,12 @@
     "lon": -92.7,
     "position_uncertain": false,
     "note": "Deorbited at end of mission"
-   }
+   },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00148",
@@ -2345,6 +2609,11 @@
     "position_uncertain": false,
     "note": "Visited later by Apollo 12"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -2439,7 +2708,12 @@
     "lon": -26.0,
     "position_uncertain": false,
     "note": "Post-mission orbit decay"
-   }
+   },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00156",
@@ -2508,6 +2782,13 @@
     "position_uncertain": false,
     "note": "Service module"
    },
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1967-10-17",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -2544,7 +2825,16 @@
     "lon": 38.0,
     "position_uncertain": false,
     "note": "Crushed during descent in atmosphere"
-   }
+   },
+   "carried_by": "gcat:D00161",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1967-10-17",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00164",
@@ -2573,6 +2863,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1967-10-18",
+     "date_uncertain": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -2614,6 +2911,11 @@
     "position_uncertain": false,
     "note": "Retro motor exploded"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -2642,6 +2944,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -2681,7 +2988,12 @@
     "lon": -83.04,
     "position_uncertain": false,
     "note": "Deorbited at end of mission"
-   }
+   },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00180",
@@ -2721,6 +3033,11 @@
     "position_uncertain": false,
     "note": "Successful"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -2761,6 +3078,11 @@
     "position_uncertain": false,
     "note": "Successful; made 3 m hop on Nov 17"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -2830,6 +3152,11 @@
     "position_uncertain": false,
     "note": "Successful"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -2928,6 +3255,11 @@
     "position_uncertain": false,
     "note": "Post-mission orbit decay"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -2956,6 +3288,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -3015,6 +3352,11 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -3073,6 +3415,11 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -3100,6 +3447,12 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D00215",
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -3140,6 +3493,13 @@
     "position_uncertain": false,
     "note": "Service module"
    },
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1969-05-15",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -3176,7 +3536,16 @@
     "lon": 18.0,
     "position_uncertain": false,
     "note": "Crushed during descent in atmosphere"
-   }
+   },
+   "carried_by": "gcat:D00230",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1969-05-15",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00233",
@@ -3216,6 +3585,13 @@
     "position_uncertain": false,
     "note": "Service module"
    },
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1969-05-16",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -3252,7 +3628,16 @@
     "lon": 23.0,
     "position_uncertain": false,
     "note": "Crushed during descent in atmosphere"
-   }
+   },
+   "carried_by": "gcat:D00233",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1969-05-16",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00236",
@@ -3281,6 +3666,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1969-07-30",
+     "date_uncertain": false
+    }
    ],
    "shares_name_with": 1
   },
@@ -3312,6 +3704,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1969-08-04",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -3340,6 +3739,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -3368,6 +3772,12 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D00244",
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -3493,6 +3903,11 @@
     "position_uncertain": false,
     "note": "Late ignition, crashed"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -3531,7 +3946,13 @@
     "lon": 60.0,
     "position_uncertain": false,
     "note": "Attached to Luna-15"
-   }
+   },
+   "carried_by": "gcat:D00263",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00269",
@@ -3567,7 +3988,13 @@
     "lon": 23.4333,
     "position_uncertain": false,
     "note": "Experiment package"
-   }
+   },
+   "carried_by": "gcat:D00271",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00270",
@@ -3603,7 +4030,13 @@
     "lon": 23.4333,
     "position_uncertain": false,
     "note": "Passive experiment"
-   }
+   },
+   "carried_by": "gcat:D00271",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00273",
@@ -3631,6 +4064,12 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D00274",
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -3670,6 +4109,11 @@
     "position_uncertain": false,
     "note": "Cabin and ascent vehicle, Apollo 11"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -3707,6 +4151,7 @@
     "position_uncertain": false,
     "note": "May still be in lunar orbit?"
    },
+   "carried_by": "gcat:D00271",
    "shares_name_with": 1
   },
   {
@@ -3736,6 +4181,11 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -3764,6 +4214,12 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D00293",
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -3802,7 +4258,12 @@
     "lon": -23.4216,
     "position_uncertain": false,
     "note": "Cabin and ascent vehicle, Apollo 12"
-   }
+   },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00299",
@@ -3838,7 +4299,13 @@
     "lon": -23.4216,
     "position_uncertain": false,
     "note": "Experiment package"
-   }
+   },
+   "carried_by": "gcat:D00300",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01055",
@@ -3874,7 +4341,8 @@
     "lon": -21.2,
     "position_uncertain": false,
     "note": "Empty ascent vehicle, deorbited"
-   }
+   },
+   "carried_by": "gcat:D00300"
   },
   {
    "id": "gcat:S04330",
@@ -3987,6 +4455,12 @@
    "sources": [
     "gcat"
    ],
+   "carried_by": "gcat:D00326",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -4013,6 +4487,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -4039,6 +4518,12 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D00327",
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -4107,6 +4592,13 @@
     "position_uncertain": false,
     "note": "Service module"
    },
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1970-12-13",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -4143,7 +4635,16 @@
     "lon": 351.0,
     "position_uncertain": false,
     "note": "First Venus landing"
-   }
+   },
+   "carried_by": "gcat:D00329",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1970-12-13",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00334",
@@ -4183,6 +4684,11 @@
     "position_uncertain": false,
     "note": "Lander for sample return craft"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -4221,7 +4727,13 @@
     "lon": 56.3638,
     "position_uncertain": false,
     "note": "Returned samples to Earth"
-   }
+   },
+   "carried_by": "gcat:D00338",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01059",
@@ -4247,7 +4759,8 @@
    "why": null,
    "sources": [
     "gcat"
-   ]
+   ],
+   "carried_by": "gcat:D01058"
   },
   {
    "id": "gcat:D00339",
@@ -4275,6 +4788,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -4316,6 +4834,11 @@
     "position_uncertain": false,
     "note": "Rover transport lander"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -4352,7 +4875,13 @@
     "lon": -35.0081,
     "position_uncertain": false,
     "note": "First robot rover"
-   }
+   },
+   "carried_by": "gcat:D00342",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00347",
@@ -4380,6 +4909,12 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D00348",
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -4418,7 +4953,12 @@
     "lon": -17.4719,
     "position_uncertain": false,
     "note": "Cabin and ascent vehicle, Apollo 14"
-   }
+   },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00354",
@@ -4454,7 +4994,13 @@
     "lon": -17.4777,
     "position_uncertain": false,
     "note": "Experiment package"
-   }
+   },
+   "carried_by": "gcat:D00348",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01060",
@@ -4490,7 +5036,8 @@
     "lon": -19.27,
     "position_uncertain": false,
     "note": "Empty ascent vehicle, deorbited"
-   }
+   },
+   "carried_by": "gcat:D00356"
   },
   {
    "id": "gcat:D00364",
@@ -4549,6 +5096,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1971-11-23",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -4589,6 +5143,15 @@
     "position_uncertain": false,
     "note": "Mars lander"
    },
+   "carried_by": "gcat:D00368",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1971-11-23",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -4626,7 +5189,16 @@
     "lon": -313.2,
     "position_uncertain": false,
     "note": "Hopper rover"
-   }
+   },
+   "carried_by": "gcat:D00369",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1971-11-23",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00375",
@@ -4655,6 +5227,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1971-11-30",
+     "date_uncertain": false
+    }
    ],
    "shares_name_with": 1
   },
@@ -4696,6 +5275,15 @@
     "position_uncertain": false,
     "note": "Mars lander, transmitted 110s"
    },
+   "carried_by": "gcat:D00375",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1971-11-30",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -4733,7 +5321,16 @@
     "lon": -157.977,
     "position_uncertain": false,
     "note": "Hopper rover"
-   }
+   },
+   "carried_by": "gcat:D00376",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1971-11-30",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00382",
@@ -4763,6 +5360,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1971-11-12",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -4791,6 +5395,12 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D00385",
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -4829,7 +5439,12 @@
     "lon": 3.6333,
     "position_uncertain": false,
     "note": "Cabin and ascent vehicle, Apollo 15"
-   }
+   },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00386",
@@ -4868,6 +5483,12 @@
     "position_uncertain": false,
     "note": "Post-mission orbital decay"
    },
+   "carried_by": "gcat:D00398",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -4904,7 +5525,13 @@
     "lon": 3.6285,
     "position_uncertain": false,
     "note": "Experiment package"
-   }
+   },
+   "carried_by": "gcat:D00388",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00394",
@@ -4940,7 +5567,13 @@
     "lon": 3.6333,
     "position_uncertain": false,
     "note": "Lunar Roving Vehicle"
-   }
+   },
+   "carried_by": "gcat:D00388",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01063",
@@ -4976,7 +5609,8 @@
     "lon": 0.267,
     "position_uncertain": false,
     "note": "Empty ascent vehicle, deorbited"
-   }
+   },
+   "carried_by": "gcat:D00388"
   },
   {
    "id": "gcat:D00405",
@@ -5016,6 +5650,11 @@
     "position_uncertain": false,
     "note": "Sample return mission, crashed."
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -5054,7 +5693,13 @@
     "lon": 56.5,
     "position_uncertain": false,
     "note": "Return vehicle, attached to Luna-18"
-   }
+   },
+   "carried_by": "gcat:D00410",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00411",
@@ -5094,6 +5739,11 @@
     "position_uncertain": false,
     "note": "Lunar orbiter; post-mission orbital decay"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -5191,6 +5841,12 @@
     "position_uncertain": false,
     "note": "Return capsule"
    },
+   "carried_by": "gcat:D00430",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -5231,6 +5887,11 @@
     "position_uncertain": false,
     "note": "Sample return lander"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -5259,6 +5920,7 @@
    "sources": [
     "gcat"
    ],
+   "carried_by": "gcat:D00430",
    "shares_name_with": 1
   },
   {
@@ -5287,6 +5949,18 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Jupiter",
+     "date": "1973-10-01",
+     "date_uncertain": false
+    },
+    {
+     "to": "SSE",
+     "date": null,
+     "date_uncertain": false
+    }
    ],
    "shares_name_with": 1
   },
@@ -5328,6 +6002,13 @@
     "position_uncertain": false,
     "note": "Service module"
    },
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1972-07-20",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -5366,7 +6047,16 @@
     "lon": 335.25,
     "position_uncertain": false,
     "note": "Venus lander"
-   }
+   },
+   "carried_by": "gcat:D00434",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1972-07-20",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00438",
@@ -5424,6 +6114,12 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D00442",
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -5462,7 +6158,12 @@
     "lon": 15.5011,
     "position_uncertain": false,
     "note": "Cabin and ascent vehicle, Apollo 16"
-   }
+   },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00443",
@@ -5501,6 +6202,12 @@
     "position_uncertain": false,
     "note": "Orbiter; post-mission orbital decay"
    },
+   "carried_by": "gcat:D00460",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -5537,7 +6244,13 @@
     "lon": 15.5011,
     "position_uncertain": false,
     "note": "Rover"
-   }
+   },
+   "carried_by": "gcat:D00450",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00456",
@@ -5573,7 +6286,13 @@
     "lon": 15.4986,
     "position_uncertain": false,
     "note": "Experiment package"
-   }
+   },
+   "carried_by": "gcat:D00450",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01068",
@@ -5609,7 +6328,8 @@
     "lon": null,
     "position_uncertain": false,
     "note": "Post-mission orbital decay"
-   }
+   },
+   "carried_by": "gcat:D00450"
   },
   {
    "id": "gcat:D00462",
@@ -5696,6 +6416,12 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D00464",
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -5735,6 +6461,11 @@
     "position_uncertain": false,
     "note": "Cabin and ascent stage, Apollo 17"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 2
   },
   {
@@ -5771,7 +6502,13 @@
     "lon": 30.7723,
     "position_uncertain": false,
     "note": "Rover"
-   }
+   },
+   "carried_by": "gcat:D00465",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00471",
@@ -5807,7 +6544,13 @@
     "lon": 30.7655,
     "position_uncertain": false,
     "note": "Experiment package"
-   }
+   },
+   "carried_by": "gcat:D00465",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01071",
@@ -5844,6 +6587,7 @@
     "position_uncertain": false,
     "note": "Empty ascent vehicle, deorbited"
    },
+   "carried_by": "gcat:D00465",
    "shares_name_with": 2
   },
   {
@@ -5884,6 +6628,11 @@
     "position_uncertain": false,
     "note": "Rover transport lander"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -5920,7 +6669,13 @@
     "lon": 30.9221,
     "position_uncertain": false,
     "note": "Rover"
-   }
+   },
+   "carried_by": "gcat:D00482",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00487",
@@ -5979,6 +6734,23 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Jupiter",
+     "date": "1974-10-03",
+     "date_uncertain": false
+    },
+    {
+     "to": "Saturn",
+     "date": "1979-06-07",
+     "date_uncertain": true
+    },
+    {
+     "to": "SSE",
+     "date": null,
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -6036,6 +6808,11 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -6065,6 +6842,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1974-02-08",
+     "date_uncertain": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -6096,6 +6880,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1974-02-11",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -6125,6 +6916,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1974-03-07",
+     "date_uncertain": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -6166,6 +6964,15 @@
     "position_uncertain": false,
     "note": "Mars lander, contact lost on landing"
    },
+   "carried_by": "gcat:D00501",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1974-03-07",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -6196,6 +7003,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1974-03-04",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -6225,6 +7039,15 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D00507",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1974-03-04",
+     "date_uncertain": true,
+     "attached": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -6285,6 +7108,18 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1974-02-04",
+     "date_uncertain": false
+    },
+    {
+     "to": "Mercury",
+     "date": "1974-03-29",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -6325,6 +7160,11 @@
     "position_uncertain": false,
     "note": "Orbiter; post-mission orbital decay"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -6365,6 +7205,11 @@
     "position_uncertain": false,
     "note": "Sample return attempt, lander damaged on touchdown"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -6402,7 +7247,13 @@
     "lon": 62.1511,
     "position_uncertain": false,
     "note": "Sample capsule"
-   }
+   },
+   "carried_by": "gcat:D00526",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00528",
@@ -6461,6 +7312,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1975-10-18",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -6501,6 +7359,15 @@
     "position_uncertain": false,
     "note": "Venus lander"
    },
+   "carried_by": "gcat:D00534",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1975-10-18",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -6530,6 +7397,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1975-10-21",
+     "date_uncertain": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -6571,6 +7445,15 @@
     "position_uncertain": false,
     "note": "Venus lander"
    },
+   "carried_by": "gcat:D00539",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1975-10-21",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -6599,6 +7482,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1976-06-17",
+     "date_uncertain": false
+    }
    ],
    "shares_name_with": 1
   },
@@ -6639,6 +7529,15 @@
     "position_uncertain": false,
     "note": "Mars lander"
    },
+   "carried_by": "gcat:D00544",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1976-06-17",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -6667,6 +7566,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1976-08-02",
+     "date_uncertain": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -6707,6 +7613,15 @@
     "position_uncertain": false,
     "note": "Mars lander"
    },
+   "carried_by": "gcat:D00551",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1976-08-02",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -6806,6 +7721,11 @@
     "position_uncertain": false,
     "note": "Sample return lander"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -6846,6 +7766,12 @@
     "position_uncertain": false,
     "note": "Sample capsule"
    },
+   "carried_by": "gcat:D00571",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -6874,6 +7800,7 @@
    "sources": [
     "gcat"
    ],
+   "carried_by": "gcat:D01074",
    "shares_name_with": 1
   },
   {
@@ -6935,6 +7862,33 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Jupiter",
+     "date": "1979-04-30",
+     "date_uncertain": true
+    },
+    {
+     "to": "Saturn",
+     "date": "1981-06-18",
+     "date_uncertain": true
+    },
+    {
+     "to": "Uranus",
+     "date": "1985-12-01",
+     "date_uncertain": true
+    },
+    {
+     "to": "Neptune",
+     "date": "1989-06-06",
+     "date_uncertain": true
+    },
+    {
+     "to": "SSE",
+     "date": null,
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -6965,6 +7919,23 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Jupiter",
+     "date": "1979-01-12",
+     "date_uncertain": true
+    },
+    {
+     "to": "Saturn",
+     "date": "1980-09-25",
+     "date_uncertain": true
+    },
+    {
+     "to": "SSE",
+     "date": null,
+     "date_uncertain": false
+    }
    ],
    "shares_name_with": 1
   },
@@ -7035,6 +8006,13 @@
     "position_uncertain": false,
     "note": "Orbit lowered to reentry"
    },
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1978-12-01",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -7074,6 +8052,13 @@
     "position_uncertain": false,
     "note": "Released entry probes"
    },
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1978-12-07",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -7113,6 +8098,14 @@
     "position_uncertain": false,
     "note": "LOS at touchdown"
    },
+   "carried_by": "gcat:D00588",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1978-12-07",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -7152,6 +8145,14 @@
     "position_uncertain": false,
     "note": "LOS at touchdown"
    },
+   "carried_by": "gcat:D00588",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1978-12-07",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -7191,6 +8192,14 @@
     "position_uncertain": false,
     "note": "Venus probe"
    },
+   "carried_by": "gcat:D00588",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1978-12-07",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -7230,6 +8239,14 @@
     "position_uncertain": false,
     "note": "LOS at touchdown"
    },
+   "carried_by": "gcat:D00588",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1978-12-07",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -7258,6 +8275,16 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "SEL1"
+    },
+    {
+     "to": "Earth",
+     "date": "2014-07-31",
+     "date_uncertain": false
+    }
    ],
    "shares_name_with": 1
   },
@@ -7288,6 +8315,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1978-12-22",
+     "date_uncertain": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -7329,6 +8363,15 @@
     "position_uncertain": false,
     "note": "Venus lander"
    },
+   "carried_by": "gcat:D00608",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1978-12-22",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -7358,6 +8401,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1978-12-18",
+     "date_uncertain": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -7399,6 +8449,15 @@
     "position_uncertain": false,
     "note": "Venus lander"
    },
+   "carried_by": "gcat:D00613",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1978-12-18",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -7517,6 +8576,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1982-02-26",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -7557,6 +8623,15 @@
     "position_uncertain": false,
     "note": "Venus lander"
    },
+   "carried_by": "gcat:D00624",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1982-02-26",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -7586,6 +8661,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1982-03-02",
+     "date_uncertain": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -7627,6 +8709,15 @@
     "position_uncertain": false,
     "note": "Venus lander"
    },
+   "carried_by": "gcat:D00629",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1982-03-02",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -7716,6 +8807,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1983-10-07",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -7745,6 +8843,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1983-10-11",
+     "date_uncertain": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -7806,6 +8911,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1985-06-07",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -7846,6 +8958,15 @@
     "position_uncertain": false,
     "note": "Venus lander"
    },
+   "carried_by": "gcat:D00650",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1985-06-07",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -7886,6 +9007,15 @@
     "position_uncertain": false,
     "note": "Venus balloon"
    },
+   "carried_by": "gcat:D00652",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1985-06-07",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -7915,6 +9045,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1985-06-11",
+     "date_uncertain": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -7956,6 +9093,15 @@
     "position_uncertain": false,
     "note": "Venus lander"
    },
+   "carried_by": "gcat:D00656",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1985-06-11",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -7996,6 +9142,15 @@
     "position_uncertain": false,
     "note": "Venus balloon"
    },
+   "carried_by": "gcat:D00658",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1985-06-11",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -8024,6 +9179,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "1992-01-02",
+     "date_uncertain": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -8084,6 +9246,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "1999-06-26",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -8112,6 +9281,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "1992-08-20",
+     "date_uncertain": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -8171,6 +9347,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1989-01-21",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -8208,7 +9391,16 @@
     "lon": null,
     "position_uncertain": false,
     "note": "Phobos lander, carrier missed Mars system"
-   }
+   },
+   "carried_by": "gcat:D00670",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1989-01-21",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00673",
@@ -8237,6 +9429,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1989-01-24",
+     "date_uncertain": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -8275,7 +9474,16 @@
     "lon": null,
     "position_uncertain": false,
     "note": "Phobos lander, carrier failed in Mars orbit"
-   }
+   },
+   "carried_by": "gcat:D00673",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1989-01-24",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00676",
@@ -8312,7 +9520,16 @@
     "lon": null,
     "position_uncertain": false,
     "note": "Phobos lander, carrier failed in Mars orbit"
-   }
+   },
+   "carried_by": "gcat:D00673",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1989-01-24",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:S19519",
@@ -8381,6 +9598,13 @@
     "position_uncertain": false,
     "note": "Deorbited at end of mission"
    },
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1990-08-08",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -8421,6 +9645,38 @@
     "position_uncertain": false,
     "note": "Deorbited at end of mission"
    },
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1990-02-08",
+     "date_uncertain": false
+    },
+    {
+     "to": "Earth",
+     "date": "1990-12-06",
+     "date_uncertain": true
+    },
+    {
+     "to": "(951) Gaspra",
+     "date": "1991-10-29",
+     "date_uncertain": true
+    },
+    {
+     "to": "Earth",
+     "date": "1992-12-06",
+     "date_uncertain": false
+    },
+    {
+     "to": "(243) Ida",
+     "date": "1993-08-28",
+     "date_uncertain": true
+    },
+    {
+     "to": "Jupiter",
+     "date": "1995-09-10",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -8457,7 +9713,45 @@
     "lon": -4.9,
     "position_uncertain": false,
     "note": "Entry probe"
-   }
+   },
+   "carried_by": "gcat:D00680",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1990-02-08",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "Earth",
+     "date": "1990-12-06",
+     "date_uncertain": true,
+     "attached": true
+    },
+    {
+     "to": "(951) Gaspra",
+     "date": "1991-10-29",
+     "date_uncertain": true,
+     "attached": true
+    },
+    {
+     "to": "Earth",
+     "date": "1992-12-06",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "(243) Ida",
+     "date": "1993-08-28",
+     "date_uncertain": true,
+     "attached": true
+    },
+    {
+     "to": "Jupiter",
+     "date": "1995-09-10",
+     "date_uncertain": true
+    }
+   ]
   },
   {
    "id": "gcat:D00687",
@@ -8526,6 +9820,11 @@
     "position_uncertain": false,
     "note": "Orbital decay"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -8554,6 +9853,12 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D00693",
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 2
   },
@@ -8612,6 +9917,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Jupiter",
+     "date": "1991-12-28",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -8640,6 +9952,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -8670,6 +9987,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1993-08-19",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -8699,6 +10023,11 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -8727,6 +10056,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -8816,6 +10150,11 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "SEL1"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -8855,6 +10194,23 @@
     "position_uncertain": false,
     "note": "Eros orbiter, not designed for landng"
    },
+   "visits": [
+    {
+     "to": "(253) Mathilde",
+     "date": "1997-06-27",
+     "date_uncertain": false
+    },
+    {
+     "to": "Earth",
+     "date": "1998-01-20",
+     "date_uncertain": false
+    },
+    {
+     "to": "(433) Eros",
+     "date": "2000-02-11",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -8884,6 +10240,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1997-09-07",
+     "date_uncertain": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -8925,6 +10288,15 @@
     "position_uncertain": false,
     "note": "Mars lander, delivered rover"
    },
+   "carried_by": "gcat:D00729",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1997-07-02",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -8962,7 +10334,14 @@
     "lon": -33.55,
     "position_uncertain": false,
     "note": "Component"
-   }
+   },
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1997-07-02",
+     "date_uncertain": false
+    }
+   ]
   },
   {
    "id": "gcat:D00734",
@@ -8999,7 +10378,16 @@
     "lon": -33.55,
     "position_uncertain": false,
     "note": "Rover"
-   }
+   },
+   "carried_by": "gcat:D00727",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1997-07-02",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00735",
@@ -9027,6 +10415,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "SEL1"
+    }
    ],
    "shares_name_with": 1
   },
@@ -9068,6 +10461,28 @@
     "position_uncertain": true,
     "note": "Deorbited at end of mission"
    },
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1998-04-24",
+     "date_uncertain": false
+    },
+    {
+     "to": "Earth",
+     "date": "1999-08-17",
+     "date_uncertain": false
+    },
+    {
+     "to": "Jupiter",
+     "date": "2000-11-05",
+     "date_uncertain": true
+    },
+    {
+     "to": "Saturn",
+     "date": "2004-02-20",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -9105,6 +10520,33 @@
     "position_uncertain": false,
     "note": "Titan lander"
    },
+   "carried_by": "gcat:D00738",
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "1998-04-24",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "Earth",
+     "date": "1999-08-17",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "Jupiter",
+     "date": "2000-11-05",
+     "date_uncertain": true,
+     "attached": true
+    },
+    {
+     "to": "Saturn",
+     "date": "2004-02-20",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -9133,6 +10575,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -9172,6 +10619,11 @@
     "position_uncertain": false,
     "note": "Deorbit at end of mission"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -9210,7 +10662,13 @@
     "lon": 42.1,
     "position_uncertain": false,
     "note": "Attached to LP"
-   }
+   },
+   "carried_by": "gcat:D00747",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00751",
@@ -9238,6 +10696,21 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    },
+    {
+     "to": "Earth",
+     "date": "2002-12-16",
+     "date_uncertain": true
+    },
+    {
+     "to": "Mars",
+     "date": "2003-12-09",
+     "date_uncertain": false
+    }
    ],
    "shares_name_with": 1
   },
@@ -9268,6 +10741,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Braille",
+     "date": "1999-07-29",
+     "date_uncertain": false
+    }
    ],
    "shares_name_with": 1
   },
@@ -9336,6 +10816,13 @@
     "position_uncertain": false,
     "note": "Orbit insertion failed, destroyed in atmosphere?"
    },
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1999-09-19",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -9375,6 +10862,15 @@
     "position_uncertain": false,
     "note": "Lander, crashed"
    },
+   "carried_by": "gcat:D00763",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1999-12-01",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -9411,7 +10907,16 @@
     "lon": -210.0,
     "position_uncertain": false,
     "note": "Penetrator probe"
-   }
+   },
+   "carried_by": "gcat:D00763",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1999-12-01",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00767",
@@ -9447,7 +10952,16 @@
     "lon": -210.0,
     "position_uncertain": false,
     "note": "Penetrator probe"
-   }
+   },
+   "carried_by": "gcat:D00763",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "1999-12-01",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00770",
@@ -9475,6 +10989,28 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "2001-01-12",
+     "date_uncertain": false
+    },
+    {
+     "to": "81P/Wild 2",
+     "date": "2004-01-02",
+     "date_uncertain": false
+    },
+    {
+     "to": "Earth",
+     "date": "2006-01-12",
+     "date_uncertain": false
+    },
+    {
+     "to": "9P/Tempel 1",
+     "date": "2011-02-15",
+     "date_uncertain": false
+    }
    ],
    "shares_name_with": 1
   },
@@ -9504,6 +11040,27 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D00770",
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "2001-01-12",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "81P/Wild 2",
+     "date": "2004-01-02",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "Earth",
+     "date": "2006-01-12",
+     "date_uncertain": false,
+     "attached": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -9536,6 +11093,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2001-10-20",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -9564,6 +11128,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -9595,6 +11164,11 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "SEL1"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -9624,6 +11198,12 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D00782",
+   "visits": [
+    {
+     "to": "SEL1"
+    }
    ],
    "shares_name_with": 1
   },
@@ -9723,6 +11303,23 @@
     "position_uncertain": false,
     "note": "Sampling touch-and-go"
    },
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "2004-05-15",
+     "date_uncertain": true
+    },
+    {
+     "to": "Itokawa",
+     "date": "2005-09-11",
+     "date_uncertain": true
+    },
+    {
+     "to": "Earth",
+     "date": "2010-06-10",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -9759,7 +11356,22 @@
     "lon": null,
     "position_uncertain": false,
     "note": "Hopper lander, contact lost, may have impacted"
-   }
+   },
+   "carried_by": "gcat:D00793",
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "2004-05-15",
+     "date_uncertain": true,
+     "attached": true
+    },
+    {
+     "to": "Itokawa",
+     "date": "2005-09-11",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00801",
@@ -9795,7 +11407,28 @@
     "lon": null,
     "position_uncertain": false,
     "note": "Attached to Hayabusa"
-   }
+   },
+   "carried_by": "gcat:D00793",
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "2004-05-15",
+     "date_uncertain": true,
+     "attached": true
+    },
+    {
+     "to": "Itokawa",
+     "date": "2005-09-11",
+     "date_uncertain": true,
+     "attached": true
+    },
+    {
+     "to": "Earth",
+     "date": "2010-06-10",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00802",
@@ -9823,6 +11456,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2003-12-20",
+     "date_uncertain": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -9861,7 +11501,15 @@
     "lon": 90.4295,
     "position_uncertain": false,
     "note": "No contact during entry"
-   }
+   },
+   "carried_by": "gcat:D00802",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2003-12-20",
+     "date_uncertain": true
+    }
+   ]
   },
   {
    "id": "gcat:D00807",
@@ -9901,6 +11549,15 @@
     "position_uncertain": false,
     "note": "Mars rover"
    },
+   "carried_by": "gcat:D00812",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2003-12-30",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -9938,7 +11595,16 @@
     "lon": 175.4785,
     "position_uncertain": false,
     "note": "Lander delivered rover to surface"
-   }
+   },
+   "carried_by": "gcat:D00809",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2003-12-30",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00815",
@@ -9978,6 +11644,15 @@
     "position_uncertain": false,
     "note": "Mars rover"
    },
+   "carried_by": "gcat:D00820",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2004-01-20",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -10015,7 +11690,16 @@
     "lon": 354.4742,
     "position_uncertain": false,
     "note": "ander delivered rover to surface"
-   }
+   },
+   "carried_by": "gcat:D00817",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2004-01-20",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00824",
@@ -10084,6 +11768,11 @@
     "position_uncertain": false,
     "note": "Deorbited at end of mission"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -10151,6 +11840,43 @@
     "position_uncertain": false,
     "note": "Descent to 67P at end of mission"
    },
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "2005-02-28",
+     "date_uncertain": false
+    },
+    {
+     "to": "Mars",
+     "date": "2007-02-23",
+     "date_uncertain": false
+    },
+    {
+     "to": "Earth",
+     "date": "2007-11-12",
+     "date_uncertain": false
+    },
+    {
+     "to": "Steins",
+     "date": "2008-09-05",
+     "date_uncertain": false
+    },
+    {
+     "to": "Earth",
+     "date": "2009-11-11",
+     "date_uncertain": false
+    },
+    {
+     "to": "Lutetia",
+     "date": "2010-07-10",
+     "date_uncertain": false
+    },
+    {
+     "to": "67P/",
+     "date": "2014-08-02",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -10187,7 +11913,52 @@
     "lon": null,
     "position_uncertain": false,
     "note": "Landed on comet 67P"
-   }
+   },
+   "carried_by": "gcat:D00826",
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "2005-02-28",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "Mars",
+     "date": "2007-02-23",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "Earth",
+     "date": "2007-11-12",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "Steins",
+     "date": "2008-09-05",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "Earth",
+     "date": "2009-11-11",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "Lutetia",
+     "date": "2010-07-10",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "67P/",
+     "date": "2014-08-02",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00830",
@@ -10226,6 +11997,23 @@
     "position_uncertain": false,
     "note": "Deorbited at end of mission"
    },
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "2005-07-29",
+     "date_uncertain": false
+    },
+    {
+     "to": "Venus",
+     "date": "2006-10-23",
+     "date_uncertain": false
+    },
+    {
+     "to": "Mercury",
+     "date": "2008-01-14",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -10254,6 +12042,18 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "9P/Tempel 1",
+     "date": "2005-07-04",
+     "date_uncertain": false
+    },
+    {
+     "to": "Earth",
+     "date": "2007-12-27",
+     "date_uncertain": false
+    }
    ],
    "shares_name_with": 1
   },
@@ -10291,7 +12091,15 @@
     "lon": null,
     "position_uncertain": false,
     "note": "Comet impact experiment"
-   }
+   },
+   "carried_by": "gcat:D00834",
+   "visits": [
+    {
+     "to": "9P/Tempel 1",
+     "date": "2005-07-04",
+     "date_uncertain": false
+    }
+   ]
   },
   {
    "id": "gcat:D00839",
@@ -10322,6 +12130,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2006-03-06",
+     "date_uncertain": false
+    }
    ],
    "shares_name_with": 1
   },
@@ -10362,6 +12177,13 @@
     "position_uncertain": false,
     "note": "Orbital decay after end of mission"
    },
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "2006-04-08",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -10394,6 +12216,23 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Jupiter",
+     "date": "2007-01-27",
+     "date_uncertain": true
+    },
+    {
+     "to": "Pluto",
+     "date": "2015-07-08",
+     "date_uncertain": false
+    },
+    {
+     "to": "Arrokoth",
+     "date": "2019-01-01",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -10423,6 +12262,11 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -10451,6 +12295,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -10537,6 +12386,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -10577,6 +12431,13 @@
     "position_uncertain": false,
     "note": "Mars lander"
    },
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2008-05-21",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 3
   },
   {
@@ -10616,6 +12477,11 @@
     "position_uncertain": false,
     "note": "Deorbited at end of mission"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -10655,6 +12521,12 @@
     "position_uncertain": false,
     "note": "Orbital decay at end of mission"
    },
+   "carried_by": "gcat:D00860",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -10694,6 +12566,12 @@
     "position_uncertain": false,
     "note": "Orbital decay after end of mission"
    },
+   "carried_by": "gcat:D00860",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -10723,6 +12601,23 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2009-02-13",
+     "date_uncertain": false
+    },
+    {
+     "to": "Vesta",
+     "date": "2011-06-27",
+     "date_uncertain": false
+    },
+    {
+     "to": "Ceres",
+     "date": "2015-01-26",
+     "date_uncertain": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -10763,6 +12658,11 @@
     "position_uncertain": false,
     "note": "Deorbited at end of mission"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -10821,6 +12721,11 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -10857,7 +12762,13 @@
     "lon": -122.93,
     "position_uncertain": false,
     "note": "Impactor ejected from Ch1 orbiter"
-   }
+   },
+   "carried_by": "gcat:D00872",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:S33506",
@@ -10943,6 +12854,11 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "SEL2"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -10972,6 +12888,11 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "SEL2"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -11000,6 +12921,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -11040,6 +12966,12 @@
     "position_uncertain": false,
     "note": "Impactor mission"
    },
+   "carried_by": "gcat:D00887",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -11097,6 +13029,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "2010-12-03",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -11125,6 +13064,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "2010-12-05",
+     "date_uncertain": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -11155,6 +13101,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "2010-12-05",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -11181,7 +13134,8 @@
    "why": null,
    "sources": [
     "gcat"
-   ]
+   ],
+   "carried_by": "gcat:D00892"
   },
   {
    "id": "gcat:D00901",
@@ -11207,7 +13161,8 @@
    "why": null,
    "sources": [
     "gcat"
-   ]
+   ],
+   "carried_by": "gcat:D00892"
   },
   {
    "id": "gcat:D00902",
@@ -11235,6 +13190,16 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    },
+    {
+     "to": "Toutatis",
+     "date": "2012-12-13",
+     "date_uncertain": false
+    }
    ],
    "shares_name_with": 1
   },
@@ -11298,6 +13263,18 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "2013-10-08",
+     "date_uncertain": false
+    },
+    {
+     "to": "Jupiter",
+     "date": "2016-04-05",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -11338,6 +13315,11 @@
     "position_uncertain": false,
     "note": "Deorbited at end of mission"
    },
+   "visits": [
+    {
+     "to": "SEL1"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -11378,6 +13360,11 @@
     "position_uncertain": false,
     "note": "Deorbited at end of mission"
    },
+   "visits": [
+    {
+     "to": "SEL1"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -11446,6 +13433,15 @@
     "position_uncertain": false,
     "note": "Rover, still active"
    },
+   "carried_by": "gcat:D00923",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2012-08-02",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -11513,6 +13509,11 @@
     "position_uncertain": false,
     "note": "Deorbited at end of mission"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -11542,6 +13543,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2014-09-20",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -11570,6 +13578,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2014-09-18",
+     "date_uncertain": false
+    }
    ],
    "shares_name_with": 1
   },
@@ -11610,6 +13625,11 @@
     "position_uncertain": false,
     "note": "Lander"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -11646,7 +13666,13 @@
     "lon": -19.5116,
     "position_uncertain": false,
     "note": "Rover"
-   }
+   },
+   "carried_by": "gcat:D00934",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00937",
@@ -11674,6 +13700,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "SEL2"
+    }
    ],
    "shares_name_with": 1
   },
@@ -11703,6 +13734,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -11729,6 +13765,12 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D00941",
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -11756,6 +13798,12 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D00942",
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -11795,6 +13843,28 @@
     "position_uncertain": false,
     "note": "Touch-and-go sampling landing"
    },
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "2015-11-29",
+     "date_uncertain": false
+    },
+    {
+     "to": "Ryugu",
+     "date": "2018-06-21",
+     "date_uncertain": false
+    },
+    {
+     "to": "Earth",
+     "date": "2020-12-01",
+     "date_uncertain": false
+    },
+    {
+     "to": "Torifune",
+     "date": "2026-07-05",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -11909,6 +13979,27 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D00945",
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "2015-11-29",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "Ryugu",
+     "date": "2018-06-21",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "Earth",
+     "date": "2020-12-01",
+     "date_uncertain": false,
+     "attached": true
+    }
    ]
   },
   {
@@ -11945,7 +14036,22 @@
     "lon": null,
     "position_uncertain": false,
     "note": "Hopper rover"
-   }
+   },
+   "carried_by": "gcat:D00951",
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "2015-11-29",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "Ryugu",
+     "date": "2018-06-21",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00954",
@@ -11981,7 +14087,22 @@
     "lon": null,
     "position_uncertain": false,
     "note": "Hopper rover"
-   }
+   },
+   "carried_by": "gcat:D00951",
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "2015-11-29",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "Ryugu",
+     "date": "2018-06-21",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00955",
@@ -12017,7 +14138,22 @@
     "lon": null,
     "position_uncertain": false,
     "note": "Hopper rover, failed?"
-   }
+   },
+   "carried_by": "gcat:D00952",
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "2015-11-29",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "Ryugu",
+     "date": "2018-06-21",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00956",
@@ -12053,7 +14189,22 @@
     "lon": 317.16,
     "position_uncertain": false,
     "note": "Lander"
-   }
+   },
+   "carried_by": "gcat:D00945",
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "2015-11-29",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "Ryugu",
+     "date": "2018-06-21",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00965",
@@ -12081,6 +14232,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "SEL1"
+    }
    ],
    "shares_name_with": 1
   },
@@ -12227,6 +14383,11 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "SEL1"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -12255,6 +14416,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2016-10-16",
+     "date_uncertain": false
+    }
    ],
    "shares_name_with": 1
   },
@@ -12292,7 +14460,16 @@
     "lon": 353.79,
     "position_uncertain": false,
     "note": "Mars lander, crashed"
-   }
+   },
+   "carried_by": "gcat:D00969",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2016-10-16",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00975",
@@ -12333,6 +14510,23 @@
     "position_uncertain": false,
     "note": "Sample return touch-and-go"
    },
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "2017-09-19",
+     "date_uncertain": false
+    },
+    {
+     "to": "Bennu",
+     "date": "2018-12-01",
+     "date_uncertain": true
+    },
+    {
+     "to": "Earth",
+     "date": "2023-09-21",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -12369,7 +14563,28 @@
     "lon": 43.0,
     "position_uncertain": false,
     "note": "Sample return capsule, attached to O-REx"
-   }
+   },
+   "carried_by": "gcat:D00975",
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "2017-09-19",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "Bennu",
+     "date": "2018-12-01",
+     "date_uncertain": true,
+     "attached": true
+    },
+    {
+     "to": "Earth",
+     "date": "2023-09-21",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D00993",
@@ -12398,6 +14613,7 @@
    "sources": [
     "gcat"
    ],
+   "carried_by": "gcat:D00992",
    "shares_name_with": 1
   },
   {
@@ -12426,6 +14642,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -12467,6 +14688,13 @@
     "position_uncertain": false,
     "note": "Mars lander"
    },
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2018-11-22",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -12497,6 +14725,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2018-11-22",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -12526,6 +14761,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2018-11-22",
+     "date_uncertain": false
+    }
    ],
    "shares_name_with": 1
   },
@@ -12565,7 +14807,16 @@
     "lon": 135.6,
     "position_uncertain": false,
     "note": "Component"
-   }
+   },
+   "carried_by": "gcat:D00997",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2018-11-22",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D01005",
@@ -12593,6 +14844,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -12623,6 +14879,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -12664,6 +14925,11 @@
     "position_uncertain": false,
     "note": "Orbital decay after end of mission"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -12695,6 +14961,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "2018-10-02",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -12724,6 +14997,27 @@
    "sources": [
     "gcat"
    ],
+   "carried_by": "gcat:D01013",
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "2020-04-06",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "Venus",
+     "date": "2020-10-13",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "Mercury",
+     "date": "2021-10-01",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -12751,6 +15045,27 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D01015",
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "2020-04-06",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "Venus",
+     "date": "2020-10-13",
+     "date_uncertain": false,
+     "attached": true
+    },
+    {
+     "to": "Mercury",
+     "date": "2021-10-01",
+     "date_uncertain": false,
+     "attached": true
+    }
    ]
   },
   {
@@ -12790,6 +15105,11 @@
     "position_uncertain": false,
     "note": "Lander, delivered rover"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -12826,7 +15146,13 @@
     "lon": 177.589,
     "position_uncertain": false,
     "note": "Rover"
-   }
+   },
+   "carried_by": "gcat:D01017",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01020",
@@ -12865,6 +15191,11 @@
     "position_uncertain": false,
     "note": "Lander, crashed"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -12893,6 +15224,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "SEL2"
+    }
    ],
    "shares_name_with": 1
   },
@@ -12930,7 +15266,13 @@
     "lon": 22.784,
     "position_uncertain": false,
     "note": "Lander, crashed"
-   }
+   },
+   "carried_by": "gcat:D01023",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D00186",
@@ -12966,7 +15308,13 @@
     "lon": 22.784,
     "position_uncertain": false,
     "note": "Rover, destroyed aboard Vikram"
-   }
+   },
+   "carried_by": "gcat:D00185",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01023",
@@ -12994,6 +15342,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -13052,6 +15405,23 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Venus",
+     "date": "2020-12-26",
+     "date_uncertain": false
+    },
+    {
+     "to": "Earth",
+     "date": "2021-11-25",
+     "date_uncertain": false
+    },
+    {
+     "to": "Venus",
+     "date": "2022-09-03",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -13109,6 +15479,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2021-02-05",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -13138,6 +15515,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2021-02-05",
+     "date_uncertain": true
+    }
    ],
    "shares_name_with": 1
   },
@@ -13176,7 +15560,16 @@
     "lon": 109.925,
     "position_uncertain": false,
     "note": "Lander"
-   }
+   },
+   "carried_by": "gcat:D01030",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2021-02-05",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D01032",
@@ -13213,7 +15606,16 @@
     "lon": 109.925,
     "position_uncertain": false,
     "note": "Rover"
-   }
+   },
+   "carried_by": "gcat:D01031",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2021-02-05",
+     "date_uncertain": true,
+     "attached": true
+    }
+   ]
   },
   {
    "id": "gcat:D01038",
@@ -13253,6 +15655,15 @@
     "position_uncertain": false,
     "note": "Lander"
    },
+   "carried_by": "gcat:D01037",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2021-02-14",
+     "date_uncertain": false,
+     "attached": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -13281,6 +15692,15 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D01038",
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2021-02-14",
+     "date_uncertain": false,
+     "attached": true
+    }
    ]
   },
   {
@@ -13309,6 +15729,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -13347,7 +15772,13 @@
     "lon": -51.9161,
     "position_uncertain": false,
     "note": "Lander for sample return"
-   }
+   },
+   "carried_by": "gcat:D01050",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01048",
@@ -13384,7 +15815,13 @@
     "lon": -51.9161,
     "position_uncertain": false,
     "note": "Sample return ascent vehicle"
-   }
+   },
+   "carried_by": "gcat:D01047",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01049",
@@ -13411,6 +15848,12 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D01045",
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -13448,7 +15891,8 @@
     "lon": 0.0,
     "position_uncertain": false,
     "note": "Deorbited at end of mission"
-   }
+   },
+   "carried_by": "gcat:D01047"
   },
   {
    "id": "gcat:D01087",
@@ -13479,6 +15923,13 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "2022-10-13",
+     "date_uncertain": false
+    }
    ],
    "shares_name_with": 1
   },
@@ -13520,6 +15971,13 @@
     "position_uncertain": false,
     "note": "Impact mission"
    },
+   "visits": [
+    {
+     "to": "Didymos",
+     "date": "2022-09-26",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 2
   },
   {
@@ -13548,6 +16006,14 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D01089",
+   "visits": [
+    {
+     "to": "Didymos",
+     "date": "2022-09-26",
+     "date_uncertain": false
+    }
    ]
   },
   {
@@ -13579,6 +16045,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "SEL2"
+    }
    ],
    "shares_name_with": 1
   },
@@ -13638,6 +16109,11 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "SEL1"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -13666,6 +16142,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "SEL1"
+    }
    ],
    "shares_name_with": 1
   },
@@ -13696,6 +16177,11 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -13724,6 +16210,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -13762,7 +16253,12 @@
     "lon": null,
     "position_uncertain": false,
     "note": "Lunar lander, failed en route, no landing"
-   }
+   },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01108",
@@ -13790,6 +16286,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -13817,6 +16318,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -13844,6 +16350,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -13872,6 +16383,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -13899,6 +16415,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -13926,6 +16447,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -13953,6 +16479,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -13980,6 +16511,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -14019,6 +16555,11 @@
     "position_uncertain": false,
     "note": "Lander, crashed"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -14084,7 +16625,13 @@
     "lon": 44.094,
     "position_uncertain": false,
     "note": "Rover, destroyed at impact"
-   }
+   },
+   "carried_by": "gcat:D01116",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01120",
@@ -14120,7 +16667,13 @@
     "lon": 44.094,
     "position_uncertain": false,
     "note": "Roller rover, destroyed at impact"
-   }
+   },
+   "carried_by": "gcat:D01116",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01121",
@@ -14148,6 +16701,23 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Earth",
+     "date": "2024-08-15",
+     "date_uncertain": false
+    },
+    {
+     "to": "Venus",
+     "date": "2025-08-29",
+     "date_uncertain": false
+    },
+    {
+     "to": "Earth",
+     "date": "2026-09-26",
+     "date_uncertain": false
+    }
    ],
    "shares_name_with": 1
   },
@@ -14178,6 +16748,11 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "SEL2"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -14206,6 +16781,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -14246,6 +16826,12 @@
     "position_uncertain": false,
     "note": "Lander"
    },
+   "carried_by": "gcat:D01125",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -14282,7 +16868,13 @@
     "lon": 32.3189,
     "position_uncertain": false,
     "note": "Rover"
-   }
+   },
+   "carried_by": "gcat:D01125",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01128",
@@ -14321,6 +16913,11 @@
     "position_uncertain": false,
     "note": "Lander, accidental deorbit"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -14349,6 +16946,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "SEL1"
+    }
    ],
    "shares_name_with": 1
   },
@@ -14390,6 +16992,11 @@
     "position_uncertain": false,
     "note": "Lander"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -14426,7 +17033,13 @@
     "lon": 25.2508,
     "position_uncertain": false,
     "note": "Hopper rover"
-   }
+   },
+   "carried_by": "gcat:D01131",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01133",
@@ -14462,7 +17075,13 @@
     "lon": 25.2508,
     "position_uncertain": false,
     "note": "Roller rover"
-   }
+   },
+   "carried_by": "gcat:D01131",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01135",
@@ -14560,7 +17179,8 @@
    "why": null,
    "sources": [
     "gcat"
-   ]
+   ],
+   "carried_by": "gcat:D01138"
   },
   {
    "id": "gcat:D01141",
@@ -14588,7 +17208,8 @@
    "why": null,
    "sources": [
     "gcat"
-   ]
+   ],
+   "carried_by": "gcat:D01139"
   },
   {
    "id": "gcat:D01142",
@@ -14625,7 +17246,8 @@
     "lon": null,
     "position_uncertain": false,
     "note": "Robot swarm, missed Moon"
-   }
+   },
+   "carried_by": "gcat:D01139"
   },
   {
    "id": "gcat:D01143",
@@ -14662,7 +17284,8 @@
     "lon": null,
     "position_uncertain": false,
     "note": "Robot swarm, missed Moon"
-   }
+   },
+   "carried_by": "gcat:D01139"
   },
   {
    "id": "gcat:D01144",
@@ -14699,7 +17322,8 @@
     "lon": null,
     "position_uncertain": false,
     "note": "Robot swarm, missed Moon"
-   }
+   },
+   "carried_by": "gcat:D01139"
   },
   {
    "id": "gcat:D01145",
@@ -14736,7 +17360,8 @@
     "lon": null,
     "position_uncertain": false,
     "note": "Robot swarm, missed Moon"
-   }
+   },
+   "carried_by": "gcat:D01139"
   },
   {
    "id": "gcat:D01146",
@@ -14773,7 +17398,8 @@
     "lon": null,
     "position_uncertain": false,
     "note": "Robot swarm, missed Moon"
-   }
+   },
+   "carried_by": "gcat:D01139"
   },
   {
    "id": "gcat:D01147",
@@ -14801,6 +17427,7 @@
    "sources": [
     "gcat"
    ],
+   "carried_by": "gcat:D01139",
    "shares_name_with": 3
   },
   {
@@ -14839,7 +17466,12 @@
     "lon": 1.44,
     "position_uncertain": false,
     "note": "Lander, toppled"
-   }
+   },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01151",
@@ -14876,7 +17508,13 @@
     "lon": 1.44,
     "position_uncertain": false,
     "note": "Ejected from lander, no data"
-   }
+   },
+   "carried_by": "gcat:D01149",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01156",
@@ -14905,6 +17543,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -14935,6 +17578,11 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -14963,6 +17611,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -14993,6 +17646,11 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -15021,6 +17679,12 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D01154",
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -15051,6 +17715,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -15089,7 +17758,13 @@
     "lon": -153.9852,
     "position_uncertain": false,
     "note": "Lander"
-   }
+   },
+   "carried_by": "gcat:D01162",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01160",
@@ -15126,7 +17801,13 @@
     "lon": -153.9852,
     "position_uncertain": false,
     "note": "Sample return ascent vehicle"
-   }
+   },
+   "carried_by": "gcat:D01159",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01161",
@@ -15153,6 +17834,12 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D01158",
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -15182,6 +17869,12 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D01158",
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -15220,7 +17913,13 @@
     "lon": -153.9852,
     "position_uncertain": false,
     "note": "Ejected camera package"
-   }
+   },
+   "carried_by": "gcat:D01159",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01166",
@@ -15257,7 +17956,8 @@
     "lon": 180.0,
     "position_uncertain": false,
     "note": "Deorbited at end of mission"
-   }
+   },
+   "carried_by": "gcat:D01159"
   },
   {
    "id": "gcat:D01168",
@@ -15286,6 +17986,7 @@
    "sources": [
     "gcat"
    ],
+   "carried_by": "gcat:D01169",
    "shares_name_with": 1
   },
   {
@@ -15315,6 +18016,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Didymos",
+     "date": "2026-10-30",
+     "date_uncertain": false
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -15341,7 +18049,8 @@
    "why": null,
    "sources": [
     "gcat"
-   ]
+   ],
+   "carried_by": "gcat:D01170"
   },
   {
    "id": "gcat:D01173",
@@ -15367,7 +18076,8 @@
    "why": null,
    "sources": [
     "gcat"
-   ]
+   ],
+   "carried_by": "gcat:D01170"
   },
   {
    "id": "gcat:D01174",
@@ -15395,6 +18105,18 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Mars",
+     "date": "2025-02-28",
+     "date_uncertain": false
+    },
+    {
+     "to": "Earth",
+     "date": "2026-12-02",
+     "date_uncertain": false
+    }
    ],
    "shares_name_with": 1
   },
@@ -15435,6 +18157,11 @@
     "position_uncertain": false,
     "note": "Lunar lander, crashed"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -15474,6 +18201,11 @@
     "position_uncertain": false,
     "note": "Lander"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -15500,6 +18232,12 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D01176",
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -15539,6 +18277,11 @@
     "position_uncertain": false,
     "note": "Lander, toppled"
    },
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -15567,6 +18310,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 2
   },
@@ -15598,6 +18346,11 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -15626,6 +18379,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ],
    "shares_name_with": 1
   },
@@ -15664,6 +18422,12 @@
     "position_uncertain": false,
     "note": "Rover, not deployed"
    },
+   "carried_by": "gcat:D01180",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 2
   },
   {
@@ -15700,7 +18464,13 @@
     "lon": -29.1957,
     "position_uncertain": false,
     "note": "Rover, not deployed"
-   }
+   },
+   "carried_by": "gcat:D01180",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01188",
@@ -15736,7 +18506,13 @@
     "lon": -29.1957,
     "position_uncertain": false,
     "note": "Rover, not deployed"
-   }
+   },
+   "carried_by": "gcat:D01180",
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ]
   },
   {
    "id": "gcat:D01197",
@@ -15762,6 +18538,12 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "carried_by": "gcat:D01183",
+   "visits": [
+    {
+     "to": "Luna"
+    }
    ]
   },
   {
@@ -15791,6 +18573,13 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Kamo'oalewa",
+     "date": "2026-07-04",
+     "date_uncertain": true
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -15818,7 +18607,8 @@
    "why": null,
    "sources": [
     "gcat"
-   ]
+   ],
+   "carried_by": "gcat:D01189"
   },
   {
    "id": "gcat:D01193",
@@ -15847,6 +18637,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "SEL1"
+    }
    ],
    "shares_name_with": 1
   },
@@ -15878,6 +18673,11 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "SEL1"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -15906,6 +18706,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "SEL1"
+    }
    ],
    "shares_name_with": 1
   },
@@ -15996,6 +18801,7 @@
    "sources": [
     "gcat"
    ],
+   "carried_by": "gcat:D01200",
    "shares_name_with": 1
   },
   {
@@ -16025,6 +18831,11 @@
    "sources": [
     "gcat"
    ],
+   "visits": [
+    {
+     "to": "Luna"
+    }
+   ],
    "shares_name_with": 1
   },
   {
@@ -16053,6 +18864,11 @@
    "why": null,
    "sources": [
     "gcat"
+   ],
+   "visits": [
+    {
+     "to": "SEL2"
+    }
    ]
   },
   {
@@ -16107,7 +18923,8 @@
    "why": null,
    "sources": [
     "gcat"
-   ]
+   ],
+   "carried_by": "gcat:D01240"
   },
   {
    "id": "gcat:D01242",
@@ -16133,7 +18950,8 @@
    "why": null,
    "sources": [
     "gcat"
-   ]
+   ],
+   "carried_by": "gcat:D01240"
   },
   {
    "id": "gcat:D01243",
@@ -16159,7 +18977,8 @@
    "why": null,
    "sources": [
     "gcat"
-   ]
+   ],
+   "carried_by": "gcat:D01240"
   },
   {
    "id": "gcat:D01244",
@@ -16186,7 +19005,8 @@
    "why": null,
    "sources": [
     "gcat"
-   ]
+   ],
+   "carried_by": "gcat:D01241"
   }
  ]
 }

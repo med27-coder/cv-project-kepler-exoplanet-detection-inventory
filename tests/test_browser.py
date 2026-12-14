@@ -1551,3 +1551,29 @@ def test_roadster_on_its_orbit(browser, site):
     page.wait_for_function("() => document.getElementById('sys-title').textContent === 'CAPE CANAVERAL AND STARBASE'")
     page.wait_for_timeout(300)
     assert not errors, errors
+
+
+def test_explorers_beyond_earth_orbit(browser, site):
+    """HX-2: EXPLORERS lists every craft beyond Earth orbit with a filter by programme and by world; a craft that is
+    an easter egg keeps its name hidden until it is found, and ON THE MAP opens a found one where Horizons puts it."""
+    errors = []
+    page = open_page(browser, site + '#Explorers', errors)
+    page.wait_for_function("() => document.getElementById('sys-title').textContent === 'EXPLORERS'")
+    page.wait_for_selector('.explorers-list li')
+    text = ' '.join(page.locator('#info').inner_text().split())
+    assert 'space programmes' in text and 'Cassini' in text and 'Huygens (landed on Titan)' in text
+    assert 'Voyager 1' not in text and '???' in text   # not found yet: hidden
+    page.select_option('.explorers-programme', 'J')
+    page.select_option('.explorers-world', 'Small worlds')
+    rows = page.locator('.explorers-list li').all_inner_texts()
+    assert rows and all('Japan' in r for r in rows) and any('Itokawa' in r for r in rows), rows
+    page.evaluate("document.getElementById('query').value = 'Voyager 1';"
+                  "document.getElementById('search').requestSubmit()")
+    page.wait_for_function("() => document.getElementById('sys-title').textContent === 'VOYAGER 1'")
+    page.evaluate("document.getElementById('query').value = 'deep space probes';"
+                  "document.getElementById('search').requestSubmit()")
+    page.wait_for_selector('.explorers-list [data-craft="Voyager 1"]')
+    page.click('.explorers-list [data-craft="Voyager 1"]')
+    page.wait_for_function("() => document.getElementById('sys-title').textContent === 'VOYAGER 1'")
+    page.wait_for_timeout(300)
+    assert not errors, errors

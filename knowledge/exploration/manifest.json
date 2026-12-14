@@ -36,5 +36,13 @@
   "retrieved": "2026-12-13",
   "bytes": 5534195,
   "sha256": "3c82039474625f321a1ed12556adbb8ea62ce149e1f052b8a41e81ba5914a61b"
+ },
+ "gcat/hcocat.tsv": {
+  "url": "https://planet4589.org/space/gcat/tsv/cat/hcocat.tsv",
+  "retrieved": "2026-12-14",
+  "bytes": 272768,
+  "sha256": "262093de16fea6de34e75accc2376ecb2b6777374be4d6c8e553cc328deb7b6a",
+  "rows": 999,
+  "source_updated": "2026 Dec 14 0012:06"
  }
 }

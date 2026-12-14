@@ -277,3 +277,19 @@ def test_roadster_data():
     assert 0.9 < data['now']['sun_au'] < 1.8
     assert any(e['body'] == 'Mars' and e['date'] == '2020-10-07' for e in data['encounters'])
     assert all(e['min_au'] <= e['au'] <= e['max_au'] for e in data['encounters'])
+
+
+def test_explorers_data():
+    """HX-2: every explorer beyond Earth orbit, from GCAT: each top-level craft once, what it carried under it, where
+    it went in order, and the map's Horizons craft joined only on identifiers."""
+    text = (ROOT / 'web' / 'data' / 'explorers.js').read_text(encoding='utf-8')
+    data = json.loads(text[text.index('=') + 1:].strip().rstrip(';'))
+    explorers = {e['n']: e for e in data['explorers']}
+    assert len(explorers) > 300 and len(data['programmes']) > 10 and 'GCAT' in data['credit']
+    assert [p for p, *_ in data['programmes'][:2]] == ['US', 'SU']
+    assert [w for w, _ in explorers['Voyager 2']['to']][:4] == ['Jupiter', 'Saturn', 'Uranus', 'Neptune']
+    assert explorers['Voyager 2']['h'] == 'Voyager 2' and explorers['Voyager 2']['r'].endswith('1977-076A')
+    assert ['Huygens', 'Titan'] in explorers['Cassini']['c'] and 'Huygens' not in explorers
+    assert explorers['Curiosity']['l'][0] == 'Mars' and 'Mars' in explorers['Curiosity']['g']
+    assert sum(e['n'] == 'Luna-16 VA' for e in data['explorers']) <= 1   # a later phase is not another explorer
+    assert all(e['g'] and set(e['g']) <= set(data['groups']) for e in data['explorers'])

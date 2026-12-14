@@ -297,6 +297,7 @@ function lookup(query, updateHash = true) {
   if (ISS_QUERY.test(q)) { showISS(updateHash); unlockEgg('iss'); return; }
   if (KEPLER_QUERY.test(q)) { showKepler(updateHash); unlockEgg('kepler'); return; }
   if (TELESCOPES_QUERY.test(q)) { showTelescopes(updateHash, q); return; }   // 47i-telescopes.js (not an egg)
+  if (EXPLORERS_QUERY.test(q)) { showExplorers(updateHash); return; }   // 47l-explorers.js (not an egg)
   if (CRAFT_QUERY.test(q)) {
     showSpacecraft(updateHash, q);
     unlockEgg(eggForQuery(q));

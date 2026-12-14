@@ -41,6 +41,7 @@ GCAT = 'https://planet4589.org/space/gcat/tsv/'
 FILES = {  # local path -> URL
     'gcat/satcat.tsv': GCAT + 'cat/satcat.tsv',
     'gcat/deepcat.tsv': GCAT + 'cat/deepcat.tsv',
+    'gcat/hcocat.tsv': GCAT + 'cat/hcocat.tsv',
     'gcat/landercat.tsv': GCAT + 'cat/landercat.tsv',
     'gcat/orgs.tsv': GCAT + 'tables/orgs.tsv',
     'odpo/HOOSF_16e.pdf': 'https://orbitaldebris.jsc.nasa.gov/library/HOOSF_16e.pdf',
@@ -204,7 +205,29 @@ def craft_record(row, states: dict, where: str, landers: dict, reason: str | Non
     return rec
 
 
-def build_craft(deep, sat, landercat, states) -> list[dict]:
+# deepcat destinations that are places (the Moon, the Sun-Earth Lagrange points); its others are HCO (on to the
+# Sun, where hcocat takes over), a parent's id, where a capsule came down on Earth, or codes not yet explained here.
+DEEP_PLACES = {'Luna', 'SEL1', 'SEL2'}
+JCAT_ID = re.compile(r'^[A-Z]\d{5}$')
+
+
+def visits(deep_row, hco_rows) -> list[dict]:
+    """Where a craft went, in order: its Earth-centred phase's place, then each heliocentric leg's destination."""
+    out: list[dict] = []
+    if deep_row.Dest in DEEP_PLACES:
+        out.append({'to': deep_row.Dest})
+    for r in hco_rows:
+        if not r.Dest or r.Dest == 'HCO' or (out and out[-1]['to'] == r.Dest):
+            continue   # cruising round the Sun, or another phase at the same target (Rosetta at 67P)
+        when, unc = iso_date(r.DDate)
+        leg = {'to': r.Dest, 'date': when, 'date_uncertain': unc}
+        if r.Status == 'EAO':
+            leg['attached'] = True
+        out.append(leg)
+    return out
+
+
+def build_craft(deep, sat, landercat, states, hco=None) -> list[dict]:
     landers = {}
     for r in landercat.itertuples():
         when, unc = iso_date(r.LandDate)
@@ -212,8 +235,19 @@ def build_craft(deep, sat, landercat, states) -> list[dict]:
                            'lat': number(r.Lat), 'lon': number(r.Lon),
                            'position_uncertain': any(str(v).endswith('?') for v in (r.Lat, r.Lon)),
                            'note': r.Comment}
-    out = [craft_record(r, states, 'beyond Earth orbit', landers, None)
-           for r in deep[deep.Type.str.startswith('P')].itertuples()]
+    legs: dict[str, list] = {}
+    if hco is not None:
+        for r in hco.itertuples():
+            legs.setdefault(r.JCAT, []).append(r)
+    out = []
+    for r in deep[deep.Type.str.startswith('P')].itertuples():
+        rec = craft_record(r, states, 'beyond Earth orbit', landers, None)
+        if r.Parent and JCAT_ID.match(r.Parent):
+            rec['carried_by'] = f'gcat:{r.Parent}'
+        went = visits(r, legs.get(r.JCAT, []))
+        if went:
+            rec['visits'] = went
+        out.append(rec)
     deep_cospar = {c['ids'].get('cospar') for c in out}
     for r in sat[sat.JCAT.isin(SELECTED)].itertuples():
         if cospar(r.Piece) in deep_cospar:
@@ -396,7 +430,7 @@ def main(argv=None) -> None:
     manifest = acquire(args.refresh)
     sat, deep, landercat = read_gcat('satcat'), read_gcat('deepcat'), read_gcat('landercat')
     states = state_names(read_gcat('orgs'))
-    craft = build_craft(deep, sat, landercat, states)
+    craft = build_craft(deep, sat, landercat, states, read_gcat('hcocat'))
     queue = cross_reference(craft, sat)
     events, largest = build_debris(sat, odpo_events())
     programmes = build_programmes(craft, sat, states)

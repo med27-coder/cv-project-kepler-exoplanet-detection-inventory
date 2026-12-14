@@ -94,6 +94,26 @@
         "null"
       ]
     },
+    "carried_by": {
+      "description": "GCAT id of the craft this one rode on (a lander on its orbiter), as GCAT's Parent gives it.",
+      "type": "string",
+      "pattern": "^gcat:[A-Z]\\d{5}$"
+    },
+    "visits": {
+      "description": "Where it went, in order: each destination of its phases in GCAT's deepcat and hcocat (a flyby, an orbit or a landing), with GCAT's arrival date where it gives one.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["to"],
+        "properties": {
+          "to": {"type": "string", "minLength": 1},
+          "date": {"type": ["string", "null"], "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"},
+          "date_uncertain": {"type": "boolean"},
+          "attached": {"type": "boolean"}
+        }
+      }
+    },
     "mass_kg": {
       "type": [
         "number",
