@@ -122,6 +122,9 @@
   // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
   // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
   const HISTORY = [
+    { v: '1.9.9.7', date: '14 Dec 2026', notes: [
+      'New: a new easter egg, drawn where NASA calculates it is today, with its close passes to come.',
+    ] },
     { v: '1.9.9.6.1', date: '14 Dec 2026', notes: [
       'New: OPEN THE WELCOME SCREEN in Settings brings back the camp, now with your showcase trophies, badges and latest achievements. Click a trophy to see it in the Galleria.',
       'Fixed: Settings no longer shows an option before you have earned it.',
@@ -2529,6 +2532,7 @@
     if (HUBBLE_QUERY.test(q)) { showHubble(updateHash); unlockEgg('hubble'); return; }   // 47f-hubble.js
     if (HAILMARY_QUERY.test(q)) { unlockEgg('hailmary'); showTauCeti(updateHash); return; }   // 47g-tauceti.js
     if (TAUCETI_QUERY.test(q)) { showTauCeti(updateHash); return; }
+    if (ROADSTER_QUERY.test(q)) { showRoadster(updateHash); unlockEgg('roadster'); return; }   // 47k-roadster.js
     const site = launchSiteFor(q);   // the launch sites through the window (47j-launch-sites.js)
     if (site) { showLaunchSite(site, updateHash); unlockEgg(LAUNCH_SITES[site].egg); return; }
     const model = modelFor(q);   // Star Gazer and Colossus, the two models (48d-models.js)
@@ -2955,6 +2959,7 @@
     r: '#b0663a',                                                                       // Martian dust
     b: '#1e2f6e',                                                                       // solar cell grid lines
     v: '#6a5a86',                                                                       // Webb's sunshield, underside
+    R: '#c8102e',                                                                       // the Roadster's cherry red
     x: '#2a2a30', e: '#9fd8ff', E: '#4a8fd6', o: '#ff9a3c', O: '#ff5a2a',                             // black (shields, RTGs, wheels), thruster glow
   };
 
@@ -3322,6 +3327,14 @@
       '.m..m...m..m.',
       'm...m...m...m',
       'l...l...l...l',
+    ],
+    roadster: [   // the Tesla Roadster (HX-2): the red car, its windscreen, Starman in his white suit at the wheel
+      '.......ww.......',
+      '.......wk.......',
+      '...RRRRwweRR....',
+      '..RRRRRRRRRRRRR.',
+      '.RRRRRRRRRRRRRRR',
+      '..xx.......xx...',
     ],
     dragon: [   // Crew Dragon: the white capsule, its dark band, the trunk with its black solar cells
       '.....l.....',
@@ -5123,7 +5136,7 @@
     },
     spacex: {
       egg: 'site-spacex', hash: 'SpaceX', title: 'CAPE CANAVERAL AND STARBASE', who: 'SpaceX',
-      place: 'Launch Complex 39A in Florida, and Starbase in Texas', query: /^(the )?(spacex|space x|starbase|falcon 9|falcon heavy|tesla|roadster|starman)$/i,
+      place: 'Launch Complex 39A in Florida, and Starbase in Texas', query: /^(the )?(spacex|space x|starbase|falcon 9|falcon heavy)$/i,
       sky: ['#2f6fc4', '#a7d0f2'], far: '#2d6aa8', sea: true, ground: '#c9b98a', road: '#9a9a8a',
       building: { w: 24, h: 20, wall: '#eef2f8', trim: '#454b5e' }, rocket: 'falcon9', vehicle: 'tesla',
       pad: { kind: 'gantry', w: 5, colour: '#2a2a30' },
@@ -5324,6 +5337,96 @@
     if (updateHash) history.replaceState(null, '', '#' + encodeURIComponent(s.hash));
   }
 
+  // ---------------------------------------------------------------- easter egg: the Tesla Roadster on its orbit (HX-2)
+  // Search ROADSTER, STARMAN or TESLA: the car the first Falcon Heavy sent round the Sun in 2018, where NASA JPL's
+  // Horizons puts it today, drawn with Earth's and Mars's orbits; its path since launch replays, lap by lap.
+  // docs/plans/HUMAN_EXPLORATION.md. Data: web/data/roadster.js (scripts/knowledge/fetch_roadster.py), loaded on
+  // demand. Telescopes last saw the car in March 2018: every later position is JPL's prediction, and the card says so.
+  const ROADSTER_QUERY = /^(the )?((tesla )?roadster|starman|tesla|elon'?s (car|roadster)|car in space)$/i;
+
+  let roadsterLoad = null, roadsterData = null;
+  function loadRoadster() {
+    if (!roadsterLoad) {
+      roadsterLoad = loadScript('data/roadster.js').then(() => (roadsterData = window.STARMAP_ROADSTER));
+      roadsterLoad.catch(() => { roadsterLoad = null; });
+    }
+    return roadsterLoad;
+  }
+
+  const auKm = au => `${fmt(au * 149.6, au < 0.1 ? 1 : 0)} million km`;
+
+  // The Sun, Earth's and Mars's orbits, the car's path (every lap since 2018) and the three where they are today.
+  // The replay runs a glint along the path from launch to today, with the year on the strip.
+  function drawRoadsterScene(seconds) {
+    const d = roadsterData, h = SH - STRIP;
+    sctx.fillStyle = '#070b1a'; sctx.fillRect(0, 0, SW, SH);
+    if (!d) { pixelText(sctx, 'LOADING', Math.round((SW - textWidth('LOADING')) / 2), Math.round(h / 2), '#9aa6d6'); return; }
+    const k = (h / 2 - 8) / 1.72, cx = Math.round(SW / 2), cy = Math.round(h / 2);
+    const at = ([x, y]) => [Math.round(cx + x * k), Math.round(cy - y * k)];
+    const dots = (pts, colour, every = 1) => {
+      sctx.fillStyle = colour;
+      pts.forEach((p, i) => { if (i % every === 0) { const [x, y] = at(p); sctx.fillRect(x, y, 1, 1); } });
+    };
+    dots(d.earth, '#2f4f8a'); dots(d.mars, '#7a3a2a'); dots(d.path, '#5a1a24');
+    disc(sctx, cx, cy, 4, '#ffd34d'); disc(sctx, cx - 1, cy - 1, 2, '#fff1b0');   // the Sun
+    const [ex, ey] = at(d.earth_now), [mx, my] = at(d.mars_now);
+    disc(sctx, ex, ey, 2, '#4a8fd6'); disc(sctx, mx, my, 2, '#d0603a');
+    pixelText(sctx, 'EARTH', ex + 4, ey - 2, '#9fd8ff');
+    pixelText(sctx, 'MARS', mx + 4, my - 2, '#ffb08a');
+    const [rx, ry] = at(d.now.xy);   // the car today
+    craftSprite(sctx, 'roadster', rx - 8, ry - 7, 1);
+    pixelText(sctx, 'ROADSTER', rx + 10, ry - 4, '#ff8a8a');
+    let label = `${d.now.date.slice(0, 4)} - ${fmt(d.now.sun_au, 2)} AU FROM THE SUN`;
+    if (!REDUCED_MOTION) {   // the replay: launch to today in 14 seconds, then a pause on today
+      const f = Math.min(1, (seconds % 18) / 14), i = Math.floor(f * (d.path.length - 1));
+      const [gx, gy] = at(d.path[i]);
+      sctx.fillStyle = '#fff3c4'; sctx.fillRect(gx - 1, gy, 3, 1); sctx.fillRect(gx, gy - 1, 1, 3);
+      if (f < 1) label = `${2018 + Math.floor((38 + i * 5) / 365.25)} - ITS PATH SINCE LAUNCH`;   // points 5 days apart from 8 Feb
+    }
+    sctx.fillStyle = '#0b1024'; sctx.fillRect(0, SH - STRIP, SW, STRIP);
+    pixelText(sctx, label, Math.round((SW - textWidth(label)) / 2), SH - STRIP + 8, '#ffd34d');
+  }
+
+  function showRoadster(updateHash = true) {
+    selected = null;
+    const token = ++selectToken;
+    title.textContent = 'THE TESLA ROADSTER';
+    info.innerHTML = '<p class="status">Loading…</p>';
+    if (updateHash) history.replaceState(null, '', '#Roadster');
+    setScene({ custom: seconds => drawRoadsterScene(seconds) });
+    loadRoadster().then(d => {
+      if (token !== selectToken) return;
+      const now = d.now, a = (d.perihelion_au + d.aphelion_au) / 2, days = Math.round(365.25 * a ** 1.5);
+      const passes = d.encounters.filter(e => e.body !== 'Moon').map(e => {
+        const past = e.date <= now.date, wide = e.max_au - e.min_au > 0.01;
+        return `<li><b>${esc(e.body)}, ${esc(niceDate(e.date))}</b>: ${past ? 'passed' : 'will pass'} ${esc(auKm(e.au))}
+          away${wide ? ` (somewhere from ${esc(fmt(e.min_au * 149.6, 1))} to ${esc(auKm(e.max_au))})` : ''}</li>`;
+      }).join('');
+      info.innerHTML = `
+        <p class="big">★ THE TESLA ROADSTER ★</p>
+        <p>On 6 February 2018 the first Falcon Heavy carried a red Tesla Roadster into space, with a mannequin in a
+           spacesuit, Starman, at the wheel. It was a test payload, and it never came back: the car goes round the Sun
+           between Earth's orbit and Mars's, from ${esc(fmt(d.perihelion_au, 2))} to ${esc(fmt(d.aphelion_au, 2))} AU.
+           One lap takes about ${esc(fmt(days))} days (Kepler's third law, from JPL's numbers).</p>
+        <h3 class="facts-title">TODAY (${esc(niceDate(now.date))})</h3>
+        <ul class="facts">
+          <li>${esc(fmt(now.earth_km / 1e6, 1))} million km from Earth: its light takes ${esc(fmt(now.light_min, 1))} minutes to reach us.</li>
+          <li>${esc(fmt(now.sun_au, 2))} AU from the Sun, ${esc(fmt(now.mars_au, 2))} AU from Mars.</li>
+          <li>${esc(d.laps)} laps of the Sun completed since launch.</li>
+        </ul>
+        <h3 class="facts-title">CLOSE PASSES</h3>
+        <ul class="facts">${passes}</ul>
+        <p>Nobody has seen it since March 2018. Telescopes followed it for six weeks (${esc(d.observations)}
+           measurements, ${esc(niceDate(d.observed_from))} to ${esc(niceDate(d.observed_to))}), and JPL calculates every
+           position since from those. That is why the passes further ahead come with wider ranges: JPL's range is where
+           the car could be, given what was measured.</p>
+        <p>Source: <a href="${esc(d.link)}" target="_blank" rel="noopener noreferrer">NASA JPL Horizons ↗</a>, object
+           -143205, trajectory solution ${esc(d.solution)}, read ${esc(niceDate(d.retrieved))}. It left from the pad Apollo 11
+           used: search SPACEX for the launch site.</p>
+        <p class="note">Pixel art by the Kepler Star Map: an impression, not a photograph · you found an easter egg!</p>`;
+    }, () => { if (token === selectToken) info.innerHTML = '<p>The Roadster could not be loaded; check your connection.</p>'; });
+  }
+
   // ---------------------------------------------------------------- Galleria: the easter-egg game
   // The ⚙ button opens the Galleria. Every easter egg starts as a black silhouette with a question mark,
   // its name blanked out and a clue underneath; typing the right name in the search bar finds it: the
@@ -5453,6 +5556,9 @@
     { id: 'sojourner', name: 'Sojourner', kind: 'craft', art: 'sojourner', ref: 'pathfinder', query: 'Sojourner', toast: 'FIRST WHEELS ON MARS',
       clue: 'The first wheels on another planet: I rolled off my lander on 4 July 1997, no bigger than a microwave oven.',
       story: 'Mars Pathfinder landed in Ares Vallis on 4 July 1997, bouncing in on airbags, and its little rover Sojourner became the first to drive on another planet. Planned for a week, it worked for 83 sols, studying rocks named after cartoon characters. In The Martian, the stranded astronaut digs up Pathfinder and uses it to talk to Earth.' },
+    { id: 'roadster', name: 'Roadster', kind: 'roadster', art: 'roadster', ref: null, query: 'Roadster', toast: 'DONT PANIC',
+      clue: 'A red car with a dummy at the wheel, going round the Sun since 2018. Nobody has seen me since that March.',
+      story: 'The first Falcon Heavy, on 6 February 2018, carried a Tesla Roadster with a mannequin called Starman into an orbit around the Sun that crosses the orbit of Mars. Telescopes followed it for six weeks; since then NASA JPL has calculated where it is, and the map draws it there.' },
     // The launch sites through the window (47j-launch-sites.js): search a space programme by name.
     { id: 'site-nasa', name: 'NASA', kind: 'site', site: 'nasa', ref: null, query: 'NASA', toast: 'WE CHOOSE TO GO',
       clue: 'Search the American space agency to look out over the pad where Apollo 11 left for the Moon.',
@@ -6724,7 +6830,13 @@
       fun: ['Falcon 9 boosters land on drone ships at sea named after spaceships from Iain M. Banks\'s novels, such as Of Course I Still Love You.',
             'Starman\'s car played David Bowie\'s "Space Oddity" on its stereo as it left Earth.',
             'The first Falcon 9 booster to land now stands on display outside SpaceX\'s headquarters in California.'],
-      why: 'The first company to fly astronauts to the space station, and the one whose landing boosters changed how rockets are built. Typing Tesla brings you here too.',
+      why: 'The first company to fly astronauts to the space station, and the one whose landing boosters changed how rockets are built. The car its first Falcon Heavy carried is still out there, too.',
+    },
+    roadster: {
+      fun: ['The car\'s dashboard screen read DON\'T PANIC!, after The Hitchhiker\'s Guide to the Galaxy.',
+            'A small plaque on the mount carries the names of more than 6,000 SpaceX employees.',
+            'A data disc on board holds Isaac Asimov\'s Foundation novels.'],
+      why: 'The most unusual thing people have sent round the Sun, and the plan\'s first craft drawn where NASA JPL calculates it is. It also shows what a prediction is: the car has not been seen since 2018, so every position after that is worked out, just like the map\'s predictions about planets.',
     },
   };
 

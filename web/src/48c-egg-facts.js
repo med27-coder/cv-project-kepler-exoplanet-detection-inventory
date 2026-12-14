@@ -271,7 +271,13 @@ const EGG_FACTS = {
     fun: ['Falcon 9 boosters land on drone ships at sea named after spaceships from Iain M. Banks\'s novels, such as Of Course I Still Love You.',
           'Starman\'s car played David Bowie\'s "Space Oddity" on its stereo as it left Earth.',
           'The first Falcon 9 booster to land now stands on display outside SpaceX\'s headquarters in California.'],
-    why: 'The first company to fly astronauts to the space station, and the one whose landing boosters changed how rockets are built. Typing Tesla brings you here too.',
+    why: 'The first company to fly astronauts to the space station, and the one whose landing boosters changed how rockets are built. The car its first Falcon Heavy carried is still out there, too.',
+  },
+  roadster: {
+    fun: ['The car\'s dashboard screen read DON\'T PANIC!, after The Hitchhiker\'s Guide to the Galaxy.',
+          'A small plaque on the mount carries the names of more than 6,000 SpaceX employees.',
+          'A data disc on board holds Isaac Asimov\'s Foundation novels.'],
+    why: 'The most unusual thing people have sent round the Sun, and the plan\'s first craft drawn where NASA JPL calculates it is. It also shows what a prediction is: the car has not been seen since 2018, so every position after that is worked out, just like the map\'s predictions about planets.',
   },
 };
 

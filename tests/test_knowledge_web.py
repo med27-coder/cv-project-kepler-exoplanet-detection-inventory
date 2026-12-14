@@ -264,3 +264,16 @@ def test_discovery_telescopes_data():
     import export_telescopes
     for _, _, _, facility, *_ in export_telescopes.TELESCOPES:
         assert f"'{facility}'" in src, f'47i-telescopes.js does not know the facility {facility}'
+
+
+def test_roadster_data():
+    """HX-2: the Roadster's file holds JPL's record (solution, observations, close passes with their ranges), a path
+    since launch and today's position, all from Horizons."""
+    text = (ROOT / 'web' / 'data' / 'roadster.js').read_text(encoding='utf-8')
+    data = json.loads(text[text.index('=') + 1:].strip().rstrip(';'))
+    assert data['source'].startswith('NASA JPL Horizons') and data['observations'] > 300
+    assert 0.9 < data['perihelion_au'] < data['aphelion_au'] < 1.8
+    assert len(data['path']) > 500 and data['laps'] >= 5
+    assert 0.9 < data['now']['sun_au'] < 1.8
+    assert any(e['body'] == 'Mars' and e['date'] == '2020-10-07' for e in data['encounters'])
+    assert all(e['min_au'] <= e['au'] <= e['max_au'] for e in data['encounters'])

@@ -127,6 +127,9 @@ const EGGS = [
   { id: 'sojourner', name: 'Sojourner', kind: 'craft', art: 'sojourner', ref: 'pathfinder', query: 'Sojourner', toast: 'FIRST WHEELS ON MARS',
     clue: 'The first wheels on another planet: I rolled off my lander on 4 July 1997, no bigger than a microwave oven.',
     story: 'Mars Pathfinder landed in Ares Vallis on 4 July 1997, bouncing in on airbags, and its little rover Sojourner became the first to drive on another planet. Planned for a week, it worked for 83 sols, studying rocks named after cartoon characters. In The Martian, the stranded astronaut digs up Pathfinder and uses it to talk to Earth.' },
+  { id: 'roadster', name: 'Roadster', kind: 'roadster', art: 'roadster', ref: null, query: 'Roadster', toast: 'DONT PANIC',
+    clue: 'A red car with a dummy at the wheel, going round the Sun since 2018. Nobody has seen me since that March.',
+    story: 'The first Falcon Heavy, on 6 February 2018, carried a Tesla Roadster with a mannequin called Starman into an orbit around the Sun that crosses the orbit of Mars. Telescopes followed it for six weeks; since then NASA JPL has calculated where it is, and the map draws it there.' },
   // The launch sites through the window (47j-launch-sites.js): search a space programme by name.
   { id: 'site-nasa', name: 'NASA', kind: 'site', site: 'nasa', ref: null, query: 'NASA', toast: 'WE CHOOSE TO GO',
     clue: 'Search the American space agency to look out over the pad where Apollo 11 left for the Moon.',

@@ -8,6 +8,17 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.7] - 2026-12-14
+
+### Added
+- **HX-2 begins** (`docs/plans/HUMAN_EXPLORATION.md`): a new easter egg (spoilers in `docs/star-map/EASTER_EGGS.md`),
+  the first craft drawn where NASA JPL's Horizons calculates it is: its path since launch, today's distances, its
+  close passes with JPL's uncertainty ranges, and the caveat that it has not been observed since 2018
+  (`scripts/knowledge/fetch_roadster.py` -> `web/data/roadster.js`, run by the monthly refresh). New sprite and ink.
+
+### Changed
+- The SpaceX launch site answers to SpaceX, Starbase, Falcon 9 and Falcon Heavy (its egg id is unchanged).
+
 ## [1.9.9.6.1] - 2026-12-14
 
 ### Added
@@ -528,6 +539,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.7]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.7
 [1.9.9.6.1]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.6.1
 [1.9.9.6]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.6
 [1.9.9.5]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.5

@@ -353,7 +353,7 @@ def test_galleria_game(browser, site):
     page.evaluate("localStorage.clear()")
     page.reload()
     page.click('#open-gallery')
-    assert page.locator('.egg-card').count() == 45   # 38, then the seven launch sites (HX-4)
+    assert page.locator('.egg-card').count() == 46   # 38, the seven launch sites (HX-4), the Roadster (HX-2)
     assert page.locator('.egg-card.found').count() == 0
     page.click('#gallery-close')
     page.fill('#query', 'lucy')
@@ -1498,7 +1498,7 @@ def test_launch_site_eggs(browser, site):
     page.wait_for_function("() => document.getElementById('sys-title').textContent === 'KENNEDY SPACE CENTER'")
     assert 'Apollo 11' in page.locator('#info').inner_text()
     for query, title in [('Baikonur', 'BAIKONUR COSMODROME'), ('china', 'JIUQUAN'), ('European Space Agency', 'KOUROU, FRENCH GUIANA'),
-                         ('ISRO', 'SATISH DHAWAN SPACE CENTRE'), ('Japan', 'TANEGASHIMA SPACE CENTER'), ('Tesla', 'CAPE CANAVERAL AND STARBASE')]:
+                         ('ISRO', 'SATISH DHAWAN SPACE CENTRE'), ('Japan', 'TANEGASHIMA SPACE CENTER'), ('Falcon 9', 'CAPE CANAVERAL AND STARBASE')]:
         page.evaluate(f"document.getElementById('query').value = {query!r};"
                       "document.getElementById('search').requestSubmit()")
         page.wait_for_function(f"() => document.getElementById('sys-title').textContent === {title!r}")
@@ -1527,5 +1527,27 @@ def test_welcome_screen_from_settings(browser, site):
     shelf.locator('.landing-trophy').first.click()
     page.wait_for_selector('#holo:not([hidden])')
     assert page.locator('#landing').count() == 0 and page.locator('#tab-ach').get_attribute('aria-selected') == 'true'
+    page.wait_for_timeout(300)
+    assert not errors, errors
+
+
+def test_roadster_on_its_orbit(browser, site):
+    """HX-2: ROADSTER (or STARMAN, TESLA) shows the car where JPL calculates it is, with its close passes and the
+    caveat that nobody has seen it since 2018; it unlocks its easter egg, and SpaceX still opens the launch site."""
+    errors = []
+    page = open_page(browser, site + '#Roadster', errors)
+    page.wait_for_function("() => document.getElementById('sys-title').textContent === 'THE TESLA ROADSTER'")
+    page.wait_for_selector('#info .facts')
+    text = ' '.join(page.locator('#info').inner_text().split())
+    assert 'million km from Earth' in text and 'laps of the Sun' in text and 'Mars, 22 Apr 2035' in text
+    assert 'Nobody has seen it since March 2018' in text and 'Horizons' in text
+    eggs = page.evaluate("Object.keys(JSON.parse(localStorage.getItem('starmap.progress.v1')).eggs)")
+    assert 'roadster' in eggs, eggs
+    page.evaluate("document.getElementById('query').value = 'starman';"
+                  "document.getElementById('search').requestSubmit()")
+    page.wait_for_function("() => location.hash === '#Roadster'")
+    page.evaluate("document.getElementById('query').value = 'SpaceX';"
+                  "document.getElementById('search').requestSubmit()")
+    page.wait_for_function("() => document.getElementById('sys-title').textContent === 'CAPE CANAVERAL AND STARBASE'")
     page.wait_for_timeout(300)
     assert not errors, errors

@@ -118,7 +118,7 @@ const LAUNCH_SITES = {
   },
   spacex: {
     egg: 'site-spacex', hash: 'SpaceX', title: 'CAPE CANAVERAL AND STARBASE', who: 'SpaceX',
-    place: 'Launch Complex 39A in Florida, and Starbase in Texas', query: /^(the )?(spacex|space x|starbase|falcon 9|falcon heavy|tesla|roadster|starman)$/i,
+    place: 'Launch Complex 39A in Florida, and Starbase in Texas', query: /^(the )?(spacex|space x|starbase|falcon 9|falcon heavy)$/i,
     sky: ['#2f6fc4', '#a7d0f2'], far: '#2d6aa8', sea: true, ground: '#c9b98a', road: '#9a9a8a',
     building: { w: 24, h: 20, wall: '#eef2f8', trim: '#454b5e' }, rocket: 'falcon9', vehicle: 'tesla',
     pad: { kind: 'gantry', w: 5, colour: '#2a2a30' },

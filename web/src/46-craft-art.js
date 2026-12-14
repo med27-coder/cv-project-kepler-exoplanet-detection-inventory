@@ -13,6 +13,7 @@ const CRAFT_INK = {
   r: '#b0663a',                                                                       // Martian dust
   b: '#1e2f6e',                                                                       // solar cell grid lines
   v: '#6a5a86',                                                                       // Webb's sunshield, underside
+  R: '#c8102e',                                                                       // the Roadster's cherry red
   x: '#2a2a30', e: '#9fd8ff', E: '#4a8fd6', o: '#ff9a3c', O: '#ff5a2a',                             // black (shields, RTGs, wheels), thruster glow
 };
 
@@ -380,6 +381,14 @@ const CRAFT_ART = {
     '.m..m...m..m.',
     'm...m...m...m',
     'l...l...l...l',
+  ],
+  roadster: [   // the Tesla Roadster (HX-2): the red car, its windscreen, Starman in his white suit at the wheel
+    '.......ww.......',
+    '.......wk.......',
+    '...RRRRwweRR....',
+    '..RRRRRRRRRRRRR.',
+    '.RRRRRRRRRRRRRRR',
+    '..xx.......xx...',
   ],
   dragon: [   // Crew Dragon: the white capsule, its dark band, the trunk with its black solar cells
     '.....l.....',

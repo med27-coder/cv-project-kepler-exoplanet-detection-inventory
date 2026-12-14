@@ -284,6 +284,7 @@ function lookup(query, updateHash = true) {
   if (HUBBLE_QUERY.test(q)) { showHubble(updateHash); unlockEgg('hubble'); return; }   // 47f-hubble.js
   if (HAILMARY_QUERY.test(q)) { unlockEgg('hailmary'); showTauCeti(updateHash); return; }   // 47g-tauceti.js
   if (TAUCETI_QUERY.test(q)) { showTauCeti(updateHash); return; }
+  if (ROADSTER_QUERY.test(q)) { showRoadster(updateHash); unlockEgg('roadster'); return; }   // 47k-roadster.js
   const site = launchSiteFor(q);   // the launch sites through the window (47j-launch-sites.js)
   if (site) { showLaunchSite(site, updateHash); unlockEgg(LAUNCH_SITES[site].egg); return; }
   const model = modelFor(q);   // Star Gazer and Colossus, the two models (48d-models.js)

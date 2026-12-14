@@ -58,6 +58,8 @@ jobs:
         run: python scripts/knowledge/fetch_craft_facts.py
       - name: The discovery telescopes, NASA's planet counts and their records (web/data/telescopes.js, HX-1)
         run: python scripts/knowledge/export_telescopes.py
+      - name: The Tesla Roadster on its orbit (NASA JPL Horizons)
+        run: python scripts/knowledge/fetch_roadster.py
       - name: Check the prediction scoreboard
         run: |
           if ls results/scoreboard/scores_*.csv >/dev/null 2>&1; then python scripts/pipeline/scoreboard.py check; fi

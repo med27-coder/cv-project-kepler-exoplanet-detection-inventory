@@ -344,9 +344,28 @@ example NASA, Roscosmos, Russia, Baikonur, CNSA, China, ESA, Europe, ISRO, India
   suits (plain white).
 - **Cards:** five facts from each site, what the programme does with others, and a link to its own site. Every egg
   has its `48c-egg-facts` entry. The Galleria card shows the scene in small, and only the rocket while unfound.
-- **Tesla and Roadster** open the SpaceX egg for now. The car on its orbit around the Sun waits for HX-2's Horizons
-  data; the egg's id will not change when it moves.
-- Test: `test_launch_site_eggs` (browser); the Galleria now has 45 eggs.
+- **Tesla and Roadster** opened the SpaceX egg until HX-2 (below); they now find the car itself. `site-spacex` keeps
+  its id and answers to SpaceX, Starbase, Falcon 9 and Falcon Heavy.
+- Test: `test_launch_site_eggs` (browser).
+
+## HX-2 begins: the Tesla Roadster on its orbit (built 14 Dec)
+
+The first craft of HX-2 drawn where NASA JPL calculates it is. Search ROADSTER, STARMAN or TESLA (egg `roadster`).
+
+- `scripts/knowledge/fetch_roadster.py` asks Horizons for object -143205: its path every 5 days since launch (647
+  points on 14 Dec), its position today, Earth's and Mars's orbits, and JPL's record of it (trajectory solution 11, a
+  fit to 374 measurements from 8 Feb to 19 Mar 2018; perihelion 0.99 AU, aphelion about 1.67 AU; the close-approach
+  table with each pass's 3-sigma range). Written to `web/data/roadster.js`, loaded only when the egg opens; the
+  monthly refresh runs it.
+- The scene draws the Sun, Earth's and Mars's orbits, every lap of the car's path, the three where they are today,
+  and a glint replaying the path from launch to today with the year on the strip.
+- The card gives today's distances, the laps completed (5 on 14 Dec, counted from Horizons' positions), one lap's
+  length from Kepler's third law with JPL's numbers (about 560 days), every close pass with its range where the
+  range is wide (Mars, 22 Apr 2035: 2.4 million km, anywhere from 0.76 to 4.2 million), and the plain caveat that
+  nobody has seen the car since March 2018.
+- New sprite `roadster` (a new ink, `R`, its cherry red). Test: `test_roadster_on_its_orbit`.
+- Next in HX-2: every explorer beyond Earth orbit from GCAT and NSSDCA, drawn by Horizons where it has them, with a
+  filter by programme.
 
 ## Rules this plan adds
 
