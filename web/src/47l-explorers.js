@@ -42,7 +42,7 @@ const explorerBlank = (text, egg) => !egg ? text : String(egg.name).split(/[\s-]
 const explorerState = { programme: '', world: '', groups: {} };
 
 function explorerRow(e, names) {
-  const egg = (e.h && !craftFoundByName(e.h) ? EGG.get(craftEggId(e.h)) || { name: e.h } : null)
+  const egg = (e.h && !e.k && !craftFoundByName(e.h) ? EGG.get(craftEggId(e.h)) || { name: e.h } : null)
     || explorerSecret(e.n) || explorerSecret(e.o);
   const blank = text => esc(explorerBlank(text, egg));
   const who = blank(names[e.s] || e.s || 'unknown');
@@ -55,9 +55,11 @@ function explorerRow(e, names) {
   }).join(', ');
   const name = egg ? `??? <span class="dim">(an easter egg: search its name to find it)</span>`
     : `${esc(e.n)}${e.o ? ` <span class="dim">(${esc(e.o)})</span>` : ''}`;
-  const open = e.h && !egg ? ` <button type="button" class="linkish" data-craft="${esc(e.h)}">ON THE MAP</button>` : '';
+  const open = e.h && !egg ? ` <button type="button" class="linkish" data-craft="${esc(e.k ? 'Spacecraft' : e.h)}">ON THE MAP</button>` : '';
   const record = e.r && !egg ? ` · <a href="${esc(e.r)}" target="_blank" rel="noopener noreferrer">NASA record</a>` : '';
-  return `<li><b>${name}</b> · ${who} · launched ${esc(e.y || '?')}${open}${record}
+  const [vehicle, site, mass] = e.v || [];
+  const launch = [vehicle && `on a ${blank(vehicle)}`, site && `from ${blank(site)}`, mass && blank(mass)].filter(Boolean);
+  return `<li><b>${name}</b> · ${who} · launched ${esc(e.y || '?')}${launch.length ? ` ${launch.join(' ')}` : ''}${open}${record}
     ${trail ? `<br>${trail}` : ''}${landed}${carried ? `<br>Carried: ${carried}` : ''}</li>`;
 }
 
@@ -100,7 +102,8 @@ function showExplorers(updateHash = true) {
       <ul class="facts explorers-list"></ul>
       <p class="note">Records: ${esc(data.credit)}, read ${esc(data.generated)}; an independent catalogue, not yet checked
         by a person. GCAT counts a craft's trip in phases: a flyby of Earth on the way out is listed, and the date is
-        when it reached each world. NASA records: NASA NSSDCA. ON THE MAP opens a craft the map draws where NASA JPL
+        when it reached each world. Launch vehicle, site and mass: ${data.nasa ? `${esc(data.nasa.source)}, read
+        ${esc(data.nasa.retrieved)}` : 'NASA NSSDCA'}, where its record's launch date agrees with GCAT's. ON THE MAP opens a craft the map draws where NASA JPL
         Horizons puts it today. Also try SPACECRAFT, TELESCOPES and ROADSTER.</p>`;
     const programme = info.querySelector('.explorers-programme'), world = info.querySelector('.explorers-world');
     programme.addEventListener('change', () => { explorerState.programme = programme.value; renderExplorers(data); });

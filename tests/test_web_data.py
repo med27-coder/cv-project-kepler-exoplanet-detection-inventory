@@ -255,6 +255,7 @@ def test_legends_use_real_open_achievements_once():
     ids = set(re.findall(r"\bid: '([\w-]+)'", ach))
     secret = set(re.findall(r"\bid: '([\w-]+)'[^\n]*secret: true", ach))
     legends = (WEB / 'src' / '49k-legends.js').read_text(encoding='utf-8')
+    legends = legends[:legends.index('const LEGEND_BODY')]   # the figures' shapes follow; only LEGENDS here
     blocks = legends.split("{ id: '")[1:]
     assert len(blocks) == 3
     used = []

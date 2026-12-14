@@ -60,6 +60,8 @@ jobs:
         run: python scripts/knowledge/export_telescopes.py
       - name: The Tesla Roadster on its orbit (NASA JPL Horizons)
         run: python scripts/knowledge/fetch_roadster.py
+      - name: NASA's NSSDCA record for each new explorer, joined by COSPAR id (knowledge/exploration/nssdca.json, HX-2)
+        run: python scripts/knowledge/fetch_explorer_records.py   # only ids not yet saved; --refresh asks again
       - name: Every explorer beyond Earth orbit, from the GCAT records in knowledge/exploration (web/data/explorers.js, HX-2)
         run: python scripts/knowledge/export_explorers.py
       - name: Check the prediction scoreboard

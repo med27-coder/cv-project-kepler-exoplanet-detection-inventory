@@ -1,0 +1,1750 @@
+{
+ "source": "NASA NSSDCA Master Catalog (nssdc.gsfc.nasa.gov/nmc), joined to GCAT by COSPAR id",
+ "retrieved": "2026-12-14",
+ "records": {
+  "1963-046A": {
+   "title": "IMP-A",
+   "launched": "1963-11-27",
+   "vehicle": "Thor-Delta",
+   "site": "Cape Canaveral, United States",
+   "mass": "138 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1963-046A"
+  },
+  "1964-007A": {
+   "title": "Ranger 6",
+   "launched": "1964-01-30",
+   "vehicle": "Atlas-Agena B",
+   "site": "Cape Canaveral, United States",
+   "mass": "381 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1964-007A"
+  },
+  "1964-041A": {
+   "title": "Ranger 7",
+   "launched": "1964-07-28",
+   "vehicle": "Atlas-Agena B",
+   "site": "Cape Canaveral, United States",
+   "mass": "365.7 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1964-041A"
+  },
+  "1964-054A": {
+   "title": "OGO 1",
+   "launched": "1964-09-05",
+   "vehicle": "Atlas-Agena B",
+   "site": "Cape Canaveral, United States",
+   "mass": "487.2 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1964-054A"
+  },
+  "1964-073A": {
+   "title": "Mariner 3",
+   "launched": "1964-11-05",
+   "vehicle": "Atlas-Agena D",
+   "site": "Cape Canaveral, United States",
+   "mass": "260.8 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1964-073A"
+  },
+  "1964-077A": {
+   "title": "Mariner 4",
+   "launched": "1964-11-28",
+   "vehicle": "Atlas-Agena D",
+   "site": "Cape Canaveral, United States",
+   "mass": "260.68 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1964-077A"
+  },
+  "1965-010A": {
+   "title": "Ranger 8",
+   "launched": "1965-02-17",
+   "vehicle": "Atlas-Agena B",
+   "site": "Cape Canaveral, United States",
+   "mass": "367 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1965-010A"
+  },
+  "1965-023A": {
+   "title": "Ranger 9",
+   "launched": "1965-03-21",
+   "vehicle": "Atlas-Agena B",
+   "site": "Cape Canaveral, United States",
+   "mass": "367 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1965-023A"
+  },
+  "1965-042A": {
+   "title": "IMP-C",
+   "launched": "1965-05-29",
+   "vehicle": "Thor-Delta",
+   "site": "Cape Canaveral, United States",
+   "mass": "59 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1965-042A"
+  },
+  "1965-064A": {
+   "title": "Atlas Centaur 6",
+   "launched": "1965-08-11",
+   "vehicle": "Atlas-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "952.6 kg",
+   "agencies": [
+    "NASA-Office of Manned Space Flight (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1965-064A"
+  },
+  "1965-105A": {
+   "title": "Pioneer 6",
+   "launched": "1965-12-16",
+   "vehicle": "Delta",
+   "site": "Cape Canaveral, United States",
+   "mass": "146 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1965-105A"
+  },
+  "1966-045A": {
+   "title": "Surveyor 1",
+   "launched": "1966-05-30",
+   "vehicle": "Atlas-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "294.3 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1966-045A"
+  },
+  "1966-058A": {
+   "title": "Explorer 33",
+   "launched": "1966-07-01",
+   "vehicle": "Delta",
+   "site": "Cape Canaveral, United States",
+   "mass": "93.4 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1966-058A"
+  },
+  "1966-073A": {
+   "title": "Lunar Orbiter 1",
+   "launched": "1966-08-10",
+   "vehicle": "Atlas-Agena D",
+   "site": "Cape Canaveral, United States",
+   "mass": "385.6 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1966-073A"
+  },
+  "1966-075A": {
+   "title": "Pioneer 7",
+   "launched": "1966-08-17",
+   "vehicle": "Delta",
+   "site": "Cape Canaveral, United States",
+   "mass": "138 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1966-075A"
+  },
+  "1966-084A": {
+   "title": "Surveyor 2",
+   "launched": "1966-09-20",
+   "vehicle": "Atlas-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "292 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1966-084A"
+  },
+  "1966-095A": {
+   "title": "Atlas Centaur 9",
+   "launched": "1966-10-26",
+   "vehicle": "Atlas-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "952.6 kg",
+   "agencies": [
+    "NASA-Office of Manned Space Flight (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1966-095A"
+  },
+  "1966-100A": {
+   "title": "Lunar Orbiter 2",
+   "launched": "1966-11-06",
+   "vehicle": "Atlas-Agena D",
+   "site": "Cape Canaveral, United States",
+   "mass": "385.6 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1966-100A"
+  },
+  "1967-008A": {
+   "title": "Lunar Orbiter 3",
+   "launched": "1967-02-05",
+   "vehicle": "Atlas-Agena D",
+   "site": "Cape Canaveral, United States",
+   "mass": "385.6 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-008A"
+  },
+  "1967-035A": {
+   "title": "Surveyor 3",
+   "launched": "1967-04-17",
+   "vehicle": "Atlas-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "296 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-035A"
+  },
+  "1967-041A": {
+   "title": "Lunar Orbiter 4",
+   "launched": "1967-05-04",
+   "vehicle": "Atlas-Agena D",
+   "site": "Cape Canaveral, United States",
+   "mass": "385.6 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-041A"
+  },
+  "1967-051A": {
+   "title": "IMP-F",
+   "launched": "1967-05-24",
+   "vehicle": "Delta",
+   "site": "Vandenberg AFB, United States",
+   "mass": "163 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-051A"
+  },
+  "1967-060A": {
+   "title": "Mariner 5",
+   "launched": "1967-06-14",
+   "vehicle": "Atlas-Agena D",
+   "site": "Cape Canaveral, United States",
+   "mass": "244.9 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-060A"
+  },
+  "1967-068A": {
+   "title": "Surveyor 4",
+   "launched": "1967-07-14",
+   "vehicle": "Atlas-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "283 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-068A"
+  },
+  "1967-070A": {
+   "title": "Explorer 35",
+   "launched": "1967-07-19",
+   "vehicle": "Thrust Augmented Delta",
+   "site": "Cape Canaveral, United States",
+   "mass": "93.5 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-070A"
+  },
+  "1967-075A": {
+   "title": "Lunar Orbiter 5",
+   "launched": "1967-08-01",
+   "vehicle": "Atlas-Agena D",
+   "site": "Cape Canaveral, United States",
+   "mass": "385.6 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-075A"
+  },
+  "1967-084A": {
+   "title": "Surveyor 5",
+   "launched": "1967-09-08",
+   "vehicle": "Atlas-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "303 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-084A"
+  },
+  "1967-112A": {
+   "title": "Surveyor 6",
+   "launched": "1967-11-07",
+   "vehicle": "Atlas-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "299.6 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-112A"
+  },
+  "1967-123A": {
+   "title": "Pioneer 8",
+   "launched": "1967-12-13",
+   "vehicle": "Delta",
+   "site": "Cape Canaveral, United States",
+   "mass": "146 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-123A"
+  },
+  "1968-001A": {
+   "title": "Surveyor 7",
+   "launched": "1968-01-07",
+   "vehicle": "Atlas-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "305.7 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1968-001A"
+  },
+  "1968-014A": {
+   "title": "OGO 5",
+   "launched": "1968-03-04",
+   "vehicle": "Atlas-Agena D",
+   "site": "Cape Canaveral, United States",
+   "mass": "611 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1968-014A"
+  },
+  "1968-100A": {
+   "title": "Pioneer 9",
+   "launched": "1968-11-08",
+   "vehicle": "Delta",
+   "site": "Cape Canaveral, United States",
+   "mass": "147 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1968-100A"
+  },
+  "1968-118A": {
+   "title": "Apollo 8",
+   "launched": "1968-12-21",
+   "vehicle": "Saturn 5",
+   "site": "Cape Canaveral, United States",
+   "mass": "28817 kg",
+   "agencies": [
+    "NASA-Office of Manned Space Flight (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1968-118A"
+  },
+  "1969-014A": {
+   "title": "Mariner 6",
+   "launched": "1969-02-25",
+   "vehicle": "Atlas-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "411.8 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-014A"
+  },
+  "1969-030A": {
+   "title": "Mariner 7",
+   "launched": "1969-03-27",
+   "vehicle": "Atlas-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "411.8 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-030A"
+  },
+  "1969-043A": {
+   "title": "Apollo 10",
+   "launched": "1969-05-18",
+   "vehicle": "Saturn 5",
+   "site": "Cape Canaveral, United States",
+   "mass": "28834 kg",
+   "agencies": [
+    "NASA-Office of Manned Space Flight (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-043A"
+  },
+  "1969-053A": {
+   "title": "IMP-G",
+   "launched": "1969-06-21",
+   "vehicle": "Delta",
+   "site": "Vandenberg AFB, United States",
+   "mass": "175 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-053A"
+  },
+  "1969-059A": {
+   "title": "Apollo 11 Command and Service Module (CSM)",
+   "launched": "1969-07-16",
+   "vehicle": "Saturn 5",
+   "site": "Cape Canaveral, United States",
+   "mass": "28801 kg",
+   "agencies": [
+    "NASA-Office of Manned Space Flight (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-059A"
+  },
+  "1969-059C": {
+   "title": "Apollo 11 Lunar Module / EASEP",
+   "launched": "1969-07-16",
+   "vehicle": "Saturn 5",
+   "site": "Cape Canaveral, United States",
+   "mass": "15103 kg",
+   "agencies": [
+    "NASA-Office of Manned Space Flight (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-059C"
+  },
+  "1969-099A": {
+   "title": "Apollo 12 Command and Service Module (CSM)",
+   "launched": "1969-11-14",
+   "vehicle": "Saturn 5",
+   "site": "Cape Canaveral, United States",
+   "mass": "28790 kg",
+   "agencies": [
+    "NASA-Office of Manned Space Flight (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-099A"
+  },
+  "1969-099C": {
+   "title": "Apollo 12 Lunar Module / ALSEP",
+   "launched": "1969-11-14",
+   "vehicle": "Saturn 5",
+   "site": "Cape Canaveral, United States",
+   "mass": "15235 kg",
+   "agencies": [
+    "NASA-Office of Manned Space Flight (United States)",
+    "NASA-Office of Space Science (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-099C"
+  },
+  "1970-029A": {
+   "title": "Apollo 13 Command and Service Module (CSM)",
+   "launched": "1970-04-11",
+   "vehicle": "Saturn 5",
+   "site": "Cape Canaveral, United States",
+   "mass": "28945 kg",
+   "agencies": [
+    "NASA-Office of Manned Space Flight (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1970-029A"
+  },
+  "1971-008A": {
+   "title": "Apollo 14 Command and Service Module (CSM)",
+   "launched": "1971-01-31",
+   "vehicle": "Saturn 5",
+   "site": "Cape Canaveral, United States",
+   "mass": "29229 kg",
+   "agencies": [
+    "NASA-Office of Manned Space Flight (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-008A"
+  },
+  "1971-008C": {
+   "title": "Apollo 14 Lunar Module /ALSEP",
+   "launched": "1971-01-31",
+   "vehicle": "Saturn 5",
+   "site": "Cape Canaveral, United States",
+   "mass": "15264 kg",
+   "agencies": [
+    "NASA-Office of Manned Space Flight (United States)",
+    "NASA-Office of Space Science (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-008C"
+  },
+  "1971-019A": {
+   "title": "IMP-I",
+   "launched": "1971-03-13",
+   "vehicle": "Delta",
+   "site": "Cape Canaveral, United States",
+   "mass": "635 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-019A"
+  },
+  "1971-051A": {
+   "title": "Mariner 9",
+   "launched": "1971-05-30",
+   "vehicle": "Atlas-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "558.8 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-051A"
+  },
+  "1971-063A": {
+   "title": "Apollo 15 Command and Service Module (CSM)",
+   "launched": "1971-07-26",
+   "vehicle": "Saturn 5",
+   "site": "Cape Canaveral, United States",
+   "mass": "30371 kg",
+   "agencies": [
+    "NASA-Office of Manned Space Flight (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-063A"
+  },
+  "1971-063C": {
+   "title": "Apollo 15 Lunar Module /ALSEP",
+   "launched": "1971-07-26",
+   "vehicle": "Saturn 5",
+   "site": "Cape Canaveral, United States",
+   "mass": "16430 kg",
+   "agencies": [
+    "NASA-Office of Space Science (United States)",
+    "NASA-Office of Manned Space Flight (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-063C"
+  },
+  "1971-063D": {
+   "title": "Apollo 15 Subsatellite",
+   "launched": "1971-08-04",
+   "vehicle": "Saturn 5",
+   "site": "Cape Canaveral, United States",
+   "mass": "36.3 kg",
+   "agencies": [
+    "NASA-Office of Manned Space Flight (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-063D"
+  },
+  "1972-012A": {
+   "title": "Pioneer 10",
+   "launched": "1972-03-03",
+   "vehicle": "Atlas-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "258 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1972-012A"
+  },
+  "1972-031A": {
+   "title": "Apollo 16 Command and Service Module (CSM)",
+   "launched": "1972-04-16",
+   "vehicle": "Saturn 5",
+   "site": "Cape Canaveral, United States",
+   "mass": "30354 kg",
+   "agencies": [
+    "NASA-Office of Manned Space Flight (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1972-031A"
+  },
+  "1972-031C": {
+   "title": "Apollo 16 Lunar Module /ALSEP",
+   "launched": "1972-04-16",
+   "vehicle": "Saturn 5",
+   "site": "Cape Canaveral, United States",
+   "mass": "16445 kg",
+   "agencies": [
+    "NASA-Office of Space Science (United States)",
+    "NASA-Office of Manned Space Flight (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1972-031C"
+  },
+  "1972-031D": {
+   "title": "Apollo 16 Subsatellite",
+   "launched": "1972-04-24",
+   "vehicle": "Saturn 5",
+   "site": "Cape Canaveral, United States",
+   "mass": "36.3 kg",
+   "agencies": [
+    "NASA-Office of Manned Space Flight (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1972-031D"
+  },
+  "1972-073A": {
+   "title": "IMP-H",
+   "launched": "1972-09-23",
+   "vehicle": "Delta",
+   "site": "Cape Canaveral, United States",
+   "mass": "390 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1972-073A"
+  },
+  "1972-096A": {
+   "title": "Apollo 17 Command and Service Module (CSM)",
+   "launched": "1972-12-07",
+   "vehicle": "Saturn 5",
+   "site": "Cape Canaveral, United States",
+   "mass": "30320 kg",
+   "agencies": [
+    "NASA-Office of Manned Space Flight (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1972-096A"
+  },
+  "1972-096C": {
+   "title": "Apollo 17 Lunar Module /ALSEP",
+   "launched": "1972-12-07",
+   "vehicle": "Saturn 5",
+   "site": "Cape Canaveral, United States",
+   "mass": "16456 kg",
+   "agencies": [
+    "NASA-Office of Space Science (United States)",
+    "NASA-Office of Manned Space Flight (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1972-096C"
+  },
+  "1973-019A": {
+   "title": "Pioneer 11",
+   "launched": "1973-04-06",
+   "vehicle": "Atlas-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "259 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1973-019A"
+  },
+  "1973-039A": {
+   "title": "RAE-B",
+   "launched": "1973-06-10",
+   "vehicle": "Delta",
+   "site": "Cape Canaveral, United States",
+   "mass": "328 kg",
+   "agencies": [
+    "NASA-Office of Space Science (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1973-039A"
+  },
+  "1973-078A": {
+   "title": "IMP-J",
+   "launched": "1973-10-26",
+   "vehicle": "Delta",
+   "site": "Cape Canaveral, United States",
+   "mass": "371 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1973-078A"
+  },
+  "1973-085A": {
+   "title": "Mariner 10",
+   "launched": "1973-11-03",
+   "vehicle": "Atlas-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "473.9 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1973-085A"
+  },
+  "1975-075A": {
+   "title": "Viking 1 Orbiter",
+   "launched": "1975-08-20",
+   "vehicle": "Titan IIIE-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "883 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1975-075A"
+  },
+  "1975-075C": {
+   "title": "Viking 1 Lander",
+   "launched": "1975-08-20",
+   "vehicle": "Titan IIIE-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "572 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1975-075C"
+  },
+  "1975-083A": {
+   "title": "Viking 2 Orbiter",
+   "launched": "1975-09-09",
+   "vehicle": "Titan IIIE-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "883 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1975-083A"
+  },
+  "1975-083C": {
+   "title": "Viking 2 Lander",
+   "launched": "1975-09-09",
+   "vehicle": "Titan IIIE-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "572 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1975-083C"
+  },
+  "1977-076A": {
+   "title": "Voyager 2",
+   "launched": "1977-08-20",
+   "vehicle": "Titan IIIE-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "721.9 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1977-076A"
+  },
+  "1977-084A": {
+   "title": "Voyager 1",
+   "launched": "1977-09-05",
+   "vehicle": "Titan IIIE-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "721.9 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1977-084A"
+  },
+  "1978-051A": {
+   "title": "Pioneer Venus Orbiter",
+   "launched": "1978-05-20",
+   "vehicle": "Atlas-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "374 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1978-051A"
+  },
+  "1978-078A": {
+   "title": "Pioneer Venus Probe Bus",
+   "launched": "1978-08-08",
+   "vehicle": "Atlas-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "380 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1978-078A"
+  },
+  "1978-078D": {
+   "title": "Pioneer Venus Large Probe",
+   "launched": "1978-08-08",
+   "vehicle": "Atlas-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "300 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1978-078D"
+  },
+  "1978-078E": {
+   "title": "Pioneer Venus Small Probe (North)",
+   "launched": "1978-08-08",
+   "vehicle": "Atlas-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "75 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1978-078E"
+  },
+  "1978-078F": {
+   "title": "Pioneer Venus Small Probe (Night)",
+   "launched": "1978-08-08",
+   "vehicle": "Atlas-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "75 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1978-078F"
+  },
+  "1978-078G": {
+   "title": "Pioneer Venus Small Probe (Day)",
+   "launched": "1978-08-08",
+   "vehicle": "Atlas-Centaur",
+   "site": "Cape Canaveral, United States",
+   "mass": "75 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1978-078G"
+  },
+  "1978-079A": {
+   "title": "ISEE 3",
+   "launched": "1978-08-12",
+   "vehicle": "Delta",
+   "site": "Cape Canaveral, United States",
+   "mass": "390 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1978-079A"
+  },
+  "1994-071A": {
+   "title": "Wind",
+   "launched": "1994-11-01",
+   "vehicle": "Delta II 7925",
+   "site": "Cape Canaveral, United States",
+   "mass": "1250 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1994-071A"
+  },
+  "1996-008A": {
+   "title": "NEAR Shoemaker",
+   "launched": "1996-02-17",
+   "vehicle": "Delta II 7925",
+   "site": "Cape Canaveral, United States",
+   "mass": "487 kg",
+   "agencies": [
+    "NASA-Office of Space Science Applications (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1996-008A"
+  },
+  "1996-062A": {
+   "title": "Mars Global Surveyor",
+   "launched": "1996-11-07",
+   "vehicle": "Delta II 7925",
+   "site": "Cape Canaveral, United States",
+   "mass": "1030.5 kg",
+   "agencies": [
+    "NASA-Office of Space Science (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1996-062A"
+  },
+  "1996-068A": {
+   "title": "Mars Pathfinder",
+   "launched": "1996-12-04",
+   "vehicle": "Delta II 7925",
+   "site": "Cape Canaveral, United States",
+   "mass": "463 kg",
+   "agencies": [
+    "NASA-Office of Space Science (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1996-068A"
+  },
+  "1997-045A": {
+   "title": "ACE",
+   "launched": "1997-08-25",
+   "vehicle": "Delta II 7920",
+   "site": "Cape Canaveral, United States",
+   "mass": "596 kg",
+   "agencies": [
+    "NASA-Office of Space Science (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1997-045A"
+  },
+  "1998-001A": {
+   "title": "Lunar Prospector",
+   "launched": "1998-01-07",
+   "vehicle": "Athena 2",
+   "site": "Cape Canaveral, United States",
+   "mass": "158.7 kg",
+   "agencies": [
+    "NASA-Office of Space Science (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1998-001A"
+  },
+  "1998-061A": {
+   "title": "Deep Space 1",
+   "launched": "1998-10-24",
+   "vehicle": "Delta II 7326",
+   "site": "Cape Canaveral, United States",
+   "mass": "373.7 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1998-061A"
+  },
+  "1998-073A": {
+   "title": "Mars Climate Orbiter",
+   "launched": "1998-12-11",
+   "vehicle": "Delta II 7425",
+   "site": "Cape Canaveral, United States",
+   "mass": "338 kg",
+   "agencies": [
+    "NASA-Office of Space Science (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1998-073A"
+  },
+  "1999-001A": {
+   "title": "Mars Polar Lander",
+   "launched": "1999-01-03",
+   "vehicle": "Delta II 7425",
+   "site": "Cape Canaveral, United States",
+   "mass": "290 kg",
+   "agencies": [
+    "NASA-Office of Space Science (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1999-001A"
+  },
+  "1999-003A": {
+   "title": "Stardust/NExT",
+   "launched": "1999-02-07",
+   "vehicle": "Delta II 7426",
+   "site": "Cape Canaveral, United States",
+   "mass": "300 kg",
+   "agencies": [
+    "NASA-Office of Space Science (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1999-003A"
+  },
+  "1999-003D": {
+   "title": "Stardust Sample Return Capsule",
+   "launched": "1999-02-07",
+   "vehicle": "Delta II 7426",
+   "site": "Cape Canaveral, United States",
+   "mass": "46 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1999-003D"
+  },
+  "2001-013A": {
+   "title": "2001 Mars Odyssey",
+   "launched": "2001-04-07",
+   "vehicle": "Delta II 7425",
+   "site": "Cape Canaveral, United States",
+   "mass": "376.3 kg",
+   "agencies": [
+    "NASA-Office of Space Science (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2001-013A"
+  },
+  "2001-027A": {
+   "title": "WMAP",
+   "launched": "2001-06-30",
+   "vehicle": "Delta II",
+   "site": "Cape Canaveral, United States",
+   "mass": "840 kg",
+   "agencies": [
+    "NASA-Office of Space Science (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2001-027A"
+  },
+  "2001-034A": {
+   "title": "Genesis",
+   "launched": "2001-08-08",
+   "vehicle": "Delta II 7326",
+   "site": "Cape Canaveral, United States",
+   "mass": "494 kg",
+   "agencies": [
+    "NASA-Office of Space Science (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2001-034A"
+  },
+  "2001-034D": {
+   "title": "Genesis Sample Collection and Return Capsule",
+   "launched": "2001-08-08",
+   "vehicle": "Delta II 7326",
+   "site": "Cape Canaveral, United States",
+   "mass": "225 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2001-034D"
+  },
+  "2002-034A": {
+   "title": "CONTOUR",
+   "launched": "2002-07-03",
+   "vehicle": "Delta II 7425",
+   "site": "Cape Canaveral, United States",
+   "mass": "328 kg",
+   "agencies": [
+    "NASA-Office of Space Science (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2002-034A"
+  },
+  "2003-027A": {
+   "title": "Spirit",
+   "launched": "2003-06-10",
+   "vehicle": "Delta II 7925",
+   "site": "Cape Canaveral, United States",
+   "mass": "185 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2003-027A"
+  },
+  "2003-032A": {
+   "title": "Opportunity",
+   "launched": "2003-07-08",
+   "vehicle": "Delta II 7925",
+   "site": "Cape Canaveral, United States",
+   "mass": "185 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2003-032A"
+  },
+  "2003-038A": {
+   "title": "Spitzer Space Telescope",
+   "launched": "2003-08-25",
+   "vehicle": "Delta 7920H ELV",
+   "site": "Cape Canaveral, United States",
+   "mass": "865 kg",
+   "agencies": [
+    "NASA-Office of Space Science (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2003-038A"
+  },
+  "2004-030A": {
+   "title": "MESSENGER",
+   "launched": "2004-08-03",
+   "vehicle": "Delta II 7925",
+   "site": "Cape Canaveral, United States",
+   "mass": "485.2 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2004-030A"
+  },
+  "2005-001A": {
+   "title": "Deep Impact/EPOXI",
+   "launched": "2005-01-12",
+   "vehicle": "Delta II",
+   "site": "Cape Canaveral, United States",
+   "mass": "650 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2005-001A"
+  },
+  "2005-029A": {
+   "title": "Mars Reconnaissance Orbiter",
+   "launched": "2005-08-12",
+   "vehicle": "Atlas V 401",
+   "site": "Cape Canaveral, United States",
+   "mass": "1031 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2005-029A"
+  },
+  "2006-001A": {
+   "title": "New Horizons Pluto Kuiper Belt Flyby",
+   "launched": "2006-01-19",
+   "vehicle": "Atlas V",
+   "site": "Cape Canaveral, United States",
+   "mass": "385 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2006-001A"
+  },
+  "2006-047A": {
+   "title": "STEREO A",
+   "launched": "2006-10-26",
+   "vehicle": "Delta II",
+   "site": "Cape Canaveral, United States",
+   "mass": "620 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2006-047A"
+  },
+  "2006-047B": {
+   "title": "STEREO B",
+   "launched": "2006-10-26",
+   "vehicle": "Delta II",
+   "site": "Cape Canaveral, United States",
+   "mass": "620 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2006-047B"
+  },
+  "2007-004B": {
+   "title": "THEMIS-B (ARTEMIS-P1)",
+   "launched": "2007-02-17",
+   "vehicle": "Delta II 7925",
+   "site": "Cape Canaveral, United States",
+   "mass": "77 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2007-004B"
+  },
+  "2007-004C": {
+   "title": "THEMIS-C (ARTEMIS-P2)",
+   "launched": "2007-02-17",
+   "vehicle": "Delta II 7925",
+   "site": "Cape Canaveral, United States",
+   "mass": "77 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2007-004C"
+  },
+  "2007-034A": {
+   "title": "Phoenix Mars Lander",
+   "launched": "2007-08-04",
+   "vehicle": "Delta II",
+   "site": "Cape Canaveral, United States",
+   "mass": null,
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2007-034A"
+  },
+  "2007-043A": {
+   "title": "Dawn",
+   "launched": "2007-09-27",
+   "vehicle": "Delta II 7925",
+   "site": "Cape Canaveral, United States",
+   "mass": "725 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2007-043A"
+  },
+  "2008-051A": {
+   "title": "IBEX",
+   "launched": "2008-10-19",
+   "vehicle": "Pegasus XL",
+   "site": "Kwajalein, Republic of the Marshall Islands",
+   "mass": "80 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2008-051A"
+  },
+  "2009-011A": {
+   "title": "Kepler",
+   "launched": "2009-03-07",
+   "vehicle": "Delta II",
+   "site": "Cape Canaveral, United States",
+   "mass": "1052 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2009-011A"
+  },
+  "2009-031A": {
+   "title": "Lunar Reconnaissance Orbiter (LRO)",
+   "launched": "2009-06-18",
+   "vehicle": "Atlas V 401",
+   "site": "Cape Canaveral, United States",
+   "mass": "500 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2009-031A"
+  },
+  "2009-031B": {
+   "title": "Lunar Crater Observation and Sensing Satellite (LCROSS)",
+   "launched": "2009-06-18",
+   "vehicle": "Atlas V 401",
+   "site": "Cape Canaveral, United States",
+   "mass": "534 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2009-031B"
+  },
+  "2011-040A": {
+   "title": "Juno",
+   "launched": "2011-08-05",
+   "vehicle": "Atlas V",
+   "site": "Cape Canaveral, United States",
+   "mass": "1500 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2011-040A"
+  },
+  "2011-046A": {
+   "title": "Gravity Recovery And Interior Laboratory-A (GRAIL)",
+   "launched": "2011-09-10",
+   "vehicle": "Delta II",
+   "site": "Cape Canaveral, United States",
+   "mass": "132.6 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2011-046A"
+  },
+  "2011-046B": {
+   "title": "Gravity Recovery And Interior Laboratory-B (GRAIL)",
+   "launched": "2011-09-10",
+   "vehicle": "Delta II",
+   "site": "Cape Canaveral, United States",
+   "mass": "132.6 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2011-046B"
+  },
+  "2011-070A": {
+   "title": "Mars Science Laboratory (MSL)",
+   "launched": "2011-11-26",
+   "vehicle": "Atlas V",
+   "site": "Cape Canaveral, United States",
+   "mass": "750 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2011-070A"
+  },
+  "2013-047A": {
+   "title": "Lunar Atmosphere and Dust Environment Explorer (LADEE)",
+   "launched": "2013-09-07",
+   "vehicle": "Minotaur 5",
+   "site": "Wallops Island, United States",
+   "mass": "248.2 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2013-047A"
+  },
+  "2013-063A": {
+   "title": "Mars Atmosphere and Volatile EvolutioN (MAVEN)",
+   "launched": "2013-11-18",
+   "vehicle": "Atlas V 401",
+   "site": "Cape Canaveral, United States",
+   "mass": null,
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2013-063A"
+  },
+  "2015-011A": {
+   "title": "Magnetospheric Multiscale 1 (MMS)",
+   "launched": "2015-03-13",
+   "vehicle": "Atlas V",
+   "site": "Cape Canaveral, United States",
+   "mass": "1250 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2015-011A"
+  },
+  "2015-011B": {
+   "title": "Magnetospheric Multiscale 2 (MMS)",
+   "launched": "2015-03-13",
+   "vehicle": "Atlas V",
+   "site": "Cape Canaveral, United States",
+   "mass": "1250 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2015-011B"
+  },
+  "2015-011C": {
+   "title": "Magnetospheric Multiscale 3 (MMS)",
+   "launched": "2015-03-13",
+   "vehicle": "Atlas V",
+   "site": "Cape Canaveral, United States",
+   "mass": "1250 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2015-011C"
+  },
+  "2015-011D": {
+   "title": "Magnetospheric Multiscale 4 (MMS)",
+   "launched": "2015-03-13",
+   "vehicle": "Atlas V",
+   "site": "Cape Canaveral, United States",
+   "mass": "1250 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2015-011D"
+  },
+  "2016-055A": {
+   "title": "OSIRIS-REx",
+   "launched": "2016-09-08",
+   "vehicle": "Atlas V",
+   "site": "Cape Canaveral, United States",
+   "mass": "1528 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2016-055A"
+  },
+  "2018-038A": {
+   "title": "Transiting Exoplanet Survey Satellite",
+   "launched": "2018-04-18",
+   "vehicle": "Falcon 9 Full Thrust",
+   "site": "Cape Canaveral, United States",
+   "mass": null,
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2018-038A"
+  },
+  "2018-042A": {
+   "title": "InSight",
+   "launched": "2018-05-05",
+   "vehicle": "Atlas V 401",
+   "site": "Vandenberg AFB, United States",
+   "mass": "360 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2018-042A"
+  },
+  "2018-042B": {
+   "title": "MARCO-A",
+   "launched": "2018-05-05",
+   "vehicle": "Atlas V 401",
+   "site": "Vandenberg AFB, United States",
+   "mass": null,
+   "agencies": [
+    "NASA Jet Proplusion Laboratory (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2018-042B"
+  },
+  "2018-042C": {
+   "title": "MARCO-B",
+   "launched": "2018-05-05",
+   "vehicle": "Atlas V 401",
+   "site": "Vandenberg AFB, United States",
+   "mass": null,
+   "agencies": [
+    "NASA Jet Proplusion Laboratory (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2018-042C"
+  },
+  "2018-065A": {
+   "title": "Parker Solar Probe",
+   "launched": "2018-08-12",
+   "vehicle": "Delta IV",
+   "site": "Cape Canaveral, United States",
+   "mass": "685 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2018-065A"
+  },
+  "2020-052A": {
+   "title": "MARS 2020",
+   "launched": "2020-07-30",
+   "vehicle": "Atlas V",
+   "site": "Cape Canaveral, United States",
+   "mass": "1050 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2020-052A"
+  },
+  "2021-093A": {
+   "title": "Lucy",
+   "launched": "2021-10-16",
+   "vehicle": "Atlas V 401",
+   "site": "Cape Canaveral, United States",
+   "mass": "821 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2021-093A"
+  },
+  "2021-110A": {
+   "title": "Double Asteroid Redirection Test",
+   "launched": "2021-11-24",
+   "vehicle": "Falcon 9",
+   "site": "Vandenberg AFB, United States",
+   "mass": "670 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2021-110A"
+  },
+  "2021-130A": {
+   "title": "James Webb Space Telescope",
+   "launched": "2021-12-25",
+   "vehicle": "Ariane 5",
+   "site": "Kourou, French Guiana",
+   "mass": "6500 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2021-130A"
+  },
+  "2022-070A": {
+   "title": "CAPSTONE",
+   "launched": "2022-06-28",
+   "vehicle": "Electron",
+   "site": "Mahia Peninsula, New Zealand",
+   "mass": "25 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2022-070A"
+  },
+  "2022-156A": {
+   "title": "Artemis 1",
+   "launched": "2022-11-16",
+   "vehicle": "SLS Block 1 Crew",
+   "site": "Cape Canaveral, United States",
+   "mass": null,
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2022-156A"
+  },
+  "2022-156C": {
+   "title": "Lunar Ice Cube",
+   "launched": "2022-11-16",
+   "vehicle": "SLS Block 1 Crew",
+   "site": "Cape Canaveral, United States",
+   "mass": "14 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2022-156C"
+  },
+  "2022-156H": {
+   "title": "NEA Scout",
+   "launched": "2022-11-16",
+   "vehicle": "SLS Block 1 Crew",
+   "site": "Cape Canaveral, United States",
+   "mass": "14 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2022-156H"
+  },
+  "2022-156J": {
+   "title": "LunaH-Map",
+   "launched": "2022-11-16",
+   "vehicle": "SLS Block 1 Crew",
+   "site": "Cape Canaveral, United States",
+   "mass": "14 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2022-156J"
+  },
+  "2022-168B": {
+   "title": "Lunar Flashlight",
+   "launched": "2022-12-11",
+   "vehicle": "Falcon 9 Full Thrust",
+   "site": "Cape Canaveral, United States",
+   "mass": "14 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2022-168B"
+  },
+  "2023-157A": {
+   "title": "Psyche",
+   "launched": "2023-10-13",
+   "vehicle": "Falcon 9 Heavy",
+   "site": "Cape Canaveral, United States",
+   "mass": "1400 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2023-157A"
+  },
+  "2025-010A": {
+   "title": "Blue Ghost Mission 1 (Firefly)",
+   "launched": "2025-01-15",
+   "vehicle": "Falcon 9",
+   "site": "Cape Canaveral, United States",
+   "mass": null,
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2025-010A"
+  },
+  "2025-038C": {
+   "title": "Lunar Trailblazer",
+   "launched": "2025-02-27",
+   "vehicle": "Falcon 9",
+   "site": "Cape Canaveral, United States",
+   "mass": "200 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2025-038C"
+  },
+  "2025-215A": {
+   "title": "Interstellar Mapping and Acceleration Probe",
+   "launched": "2025-09-24",
+   "vehicle": "Falcon 9 Full Thrust",
+   "site": "Cape Canaveral, United States",
+   "mass": "797 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2025-215A"
+  },
+  "2025-215C": {
+   "title": "Carruthers Geocorona Observatory",
+   "launched": null,
+   "vehicle": "Falcon 9 Full Thrust",
+   "site": "Cape Canaveral, United States",
+   "mass": null,
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2025-215C"
+  },
+  "2025-260A": {
+   "title": "Escapade Blue",
+   "launched": "2025-11-13",
+   "vehicle": "New Glenn",
+   "site": "Cape Canaveral, United States",
+   "mass": "209 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2025-260A"
+  },
+  "2025-260B": {
+   "title": "Escapade Gold",
+   "launched": "2025-11-13",
+   "vehicle": "New Glenn",
+   "site": "Cape Canaveral, United States",
+   "mass": "209 kg",
+   "agencies": [
+    "National Aeronautics and Space Administration (United States)"
+   ],
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2025-260B"
+  }
+ },
+ "unanswered": [
+  "1963-008A",
+  "1963-008B",
+  "1963-039A",
+  "1963-039C",
+  "1964-016D",
+  "1964-040A",
+  "1964-040B",
+  "1964-078C",
+  "1965-036A",
+  "1965-044A",
+  "1965-056A",
+  "1965-058A",
+  "1965-058B",
+  "1965-077A",
+  "1965-091A",
+  "1965-092A",
+  "1965-099A",
+  "1966-006A",
+  "1966-027A",
+  "1966-078A",
+  "1966-094A",
+  "1966-116A",
+  "1967-021A",
+  "1967-040A",
+  "1967-040B",
+  "1967-058A",
+  "1968-013A",
+  "1968-027A",
+  "1968-076A",
+  "1968-101A",
+  "1968-109A",
+  "1969-001A",
+  "1969-002A",
+  "1969-043D",
+  "1969-046D",
+  "1969-046E",
+  "1969-058A",
+  "1969-067A",
+  "1970-027A",
+  "1970-027B",
+  "1970-060A",
+  "1970-072A",
+  "1970-088A",
+  "1970-095A",
+  "1971-045A",
+  "1971-045D",
+  "1971-049A",
+  "1971-049E",
+  "1971-073A",
+  "1971-082A",
+  "1972-005A",
+  "1972-007A",
+  "1972-007E",
+  "1972-021A",
+  "1972-029A",
+  "1972-046A",
+  "1973-001A",
+  "1973-009A",
+  "1973-047A",
+  "1973-049A",
+  "1973-052A",
+  "1973-052D",
+  "1973-053A",
+  "1973-053D",
+  "1974-037A",
+  "1974-084A",
+  "1974-097A",
+  "1975-050A",
+  "1975-050D",
+  "1975-054A",
+  "1975-054D",
+  "1975-122A",
+  "1976-003A",
+  "1976-081A",
+  "1976-081E",
+  "1976-112A",
+  "1977-093A",
+  "1978-084A",
+  "1978-084C",
+  "1978-086A",
+  "1978-086C",
+  "1978-101A",
+  "1980-103A",
+  "1981-106A",
+  "1981-106D",
+  "1981-110A",
+  "1981-110D",
+  "1983-020A",
+  "1983-051A",
+  "1983-053A",
+  "1983-054A",
+  "1983-067A",
+  "1984-125A",
+  "1984-125E",
+  "1984-125F",
+  "1984-128A",
+  "1984-128E",
+  "1984-128F",
+  "1985-001A",
+  "1985-033A",
+  "1985-056A",
+  "1985-073A",
+  "1988-058A",
+  "1988-059A",
+  "1989-033B",
+  "1989-084B",
+  "1989-096A",
+  "1990-007A",
+  "1990-007B",
+  "1990-090B",
+  "1992-044A",
+  "1992-063A",
+  "1994-004A",
+  "1995-039A",
+  "1995-039F",
+  "1995-065A",
+  "1997-061A",
+  "1997-086A",
+  "1998-041A",
+  "2002-048A",
+  "2003-019A",
+  "2003-022A",
+  "2003-043C",
+  "2004-006A",
+  "2005-045A",
+  "2007-039A",
+  "2007-039B",
+  "2007-039C",
+  "2007-051A",
+  "2008-052A",
+  "2009-026A",
+  "2009-026B",
+  "2010-020D",
+  "2010-020E",
+  "2010-020F",
+  "2010-050A",
+  "2011-037A",
+  "2013-060A",
+  "2013-070A",
+  "2013-074A",
+  "2014-065A",
+  "2014-076A",
+  "2014-076B",
+  "2014-076C",
+  "2014-076D",
+  "2015-007A",
+  "2015-070A",
+  "2016-017A",
+  "2018-017A",
+  "2018-045A",
+  "2018-045B",
+  "2018-045C",
+  "2018-080A",
+  "2018-080C",
+  "2018-103A",
+  "2019-009B",
+  "2019-040A",
+  "2019-042A",
+  "2020-010A",
+  "2020-047A",
+  "2020-049A",
+  "2020-087A",
+  "2021-110C",
+  "2022-094A",
+  "2022-156D",
+  "2022-156E",
+  "2022-156F",
+  "2022-156G",
+  "2022-156K",
+  "2022-156L",
+  "2022-156M",
+  "2022-168A",
+  "2023-053A",
+  "2023-092A",
+  "2023-098A",
+  "2023-098C",
+  "2023-118A",
+  "2023-132A",
+  "2023-137D",
+  "2024-006A",
+  "2024-006B",
+  "2024-030A",
+  "2024-030C",
+  "2024-048A",
+  "2024-048D",
+  "2024-051A",
+  "2024-051C",
+  "2024-051D",
+  "2024-083A",
+  "2024-083C",
+  "2024-179A",
+  "2024-180A",
+  "2024-182A",
+  "2025-010B",
+  "2025-038A",
+  "2025-038B",
+  "2025-038D",
+  "2025-114A",
+  "2025-215B",
+  "2025-260C",
+  "2026-069A",
+  "2026-199A",
+  "2026-236A"
+ ],
+ "launch_date_differs": [
+  "1971-063D",
+  "1972-031D",
+  "2025-215C"
+ ]
+}

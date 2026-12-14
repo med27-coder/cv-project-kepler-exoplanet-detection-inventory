@@ -267,8 +267,8 @@ def map_craft() -> list[dict]:
     facts_js = (ROOT / 'web' / 'data' / 'craft-facts.js').read_text(encoding='utf-8')
     facts = json.loads(facts_js[facts_js.index('{'):facts_js.rindex('}') + 1])['craft']
     return [{'horizons': h, 'name': name, 'nssdca': (facts.get(name) or {}).get('id')}
-            for h, name, *_ in SPACECRAFT] + [   # HX-2's other explorers: no NSSDCA id yet, so a person confirms each
-        {'horizons': h, 'name': name, 'nssdca': None} for h, name, *_ in OTHERS]
+            for h, name, *_ in SPACECRAFT] + [   # HX-2's other explorers: joined where NASA's catalogue has a record
+        {'horizons': h, 'name': name, 'nssdca': (facts.get(name) or {}).get('id')} for h, name, *_ in OTHERS]
 
 
 def norm(name: str | None) -> str:

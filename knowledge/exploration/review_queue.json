@@ -122,42 +122,6 @@
    "why": "name match only: a person confirms before the ids are joined"
   },
   {
-   "map_craft": "STEREO-A",
-   "horizons": "-234",
-   "candidates": [
-    {
-     "id": "gcat:D00848",
-     "name": "STEREO A",
-     "launched": "2006-10-26"
-    }
-   ],
-   "why": "name match only: a person confirms before the ids are joined"
-  },
-  {
-   "map_craft": "ACE",
-   "horizons": "-92",
-   "candidates": [
-    {
-     "id": "gcat:D00735",
-     "name": "ACE",
-     "launched": "1997-08-25"
-    }
-   ],
-   "why": "name match only: a person confirms before the ids are joined"
-  },
-  {
-   "map_craft": "Wind",
-   "horizons": "-8",
-   "candidates": [
-    {
-     "id": "gcat:D00710",
-     "name": "Wind",
-     "launched": "1994-11-01"
-    }
-   ],
-   "why": "name match only: a person confirms before the ids are joined"
-  },
-  {
    "map_craft": "DSCOVR",
    "horizons": "-78",
    "candidates": [
@@ -182,18 +146,6 @@
    "why": "name match only: a person confirms before the ids are joined"
   },
   {
-   "map_craft": "Spitzer Space Telescope",
-   "horizons": "-79",
-   "candidates": [
-    {
-     "id": "gcat:D00824",
-     "name": "Spitzer Space Telescope",
-     "launched": "2003-08-25"
-    }
-   ],
-   "why": "name match only: a person confirms before the ids are joined"
-  },
-  {
    "map_craft": "Ulysses",
    "horizons": "-55",
    "candidates": [
@@ -201,30 +153,6 @@
      "id": "gcat:D00697",
      "name": "Ulysses",
      "launched": "1990-10-06"
-    }
-   ],
-   "why": "name match only: a person confirms before the ids are joined"
-  },
-  {
-   "map_craft": "Pioneer 10",
-   "horizons": "-23",
-   "candidates": [
-    {
-     "id": "gcat:D00431",
-     "name": "Pioneer 10",
-     "launched": "1972-03-03"
-    }
-   ],
-   "why": "name match only: a person confirms before the ids are joined"
-  },
-  {
-   "map_craft": "Pioneer 11",
-   "horizons": "-24",
-   "candidates": [
-    {
-     "id": "gcat:D00489",
-     "name": "Pioneer 11",
-     "launched": "1973-04-06"
     }
    ],
    "why": "name match only: a person confirms before the ids are joined"

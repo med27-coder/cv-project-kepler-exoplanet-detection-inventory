@@ -5944,7 +5944,9 @@
    "ids": {
     "gcat": "D00431",
     "cospar": "1972-012A",
-    "norad": "05860"
+    "norad": "05860",
+    "nssdca": "1972-012A",
+    "horizons": "-23"
    },
    "why": null,
    "sources": [
@@ -6728,7 +6730,9 @@
    "ids": {
     "gcat": "D00489",
     "cospar": "1973-019A",
-    "norad": "06421"
+    "norad": "06421",
+    "nssdca": "1973-019A",
+    "horizons": "-24"
    },
    "why": null,
    "sources": [
@@ -10051,7 +10055,9 @@
    "ids": {
     "gcat": "D00710",
     "cospar": "1994-071A",
-    "norad": "23333"
+    "norad": "23333",
+    "nssdca": "1994-071A",
+    "horizons": "-8"
    },
    "why": null,
    "sources": [
@@ -10410,7 +10416,9 @@
    "ids": {
     "gcat": "D00735",
     "cospar": "1997-045A",
-    "norad": "24912"
+    "norad": "24912",
+    "nssdca": "1997-045A",
+    "horizons": "-92"
    },
    "why": null,
    "sources": [
@@ -11723,7 +11731,9 @@
    "ids": {
     "gcat": "D00824",
     "cospar": "2003-038A",
-    "norad": "27871"
+    "norad": "27871",
+    "nssdca": "2003-038A",
+    "horizons": "-79"
    },
    "why": null,
    "sources": [
@@ -12256,7 +12266,9 @@
    "ids": {
     "gcat": "D00848",
     "cospar": "2006-047A",
-    "norad": "29510"
+    "norad": "29510",
+    "nssdca": "2006-047A",
+    "horizons": "-234"
    },
    "why": null,
    "sources": [

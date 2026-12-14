@@ -412,6 +412,22 @@ Search EXPLORERS (or SPACE PROBES, DEEP SPACE PROBES). Not an easter egg: a refe
   here) now use `esa.int/missions/about-us/directorates/science/...`, ExoMars its exploration site.
 - Tests: `test_spacecraft_snapshot` (the others), `test_more_explorers_on_the_spacecraft_map`.
 
+## HX-2: NASA's records for the explorers (built 14 Dec)
+
+- `scripts/knowledge/fetch_explorer_records.py` asks NASA's NSSDCA Master Catalog for the record of every craft
+  beyond Earth orbit that GCAT gives a COSPAR id (357 ids), joined on that id, never on a name. Kept: title, launch
+  date, vehicle, site, mass and funding agencies, in `knowledge/exploration/nssdca.json`; no people (the SPACECRAFT
+  page's records credit the teams). A record whose launch date differs from GCAT's is listed for a person and not
+  shown. The catalogue answers some ids with an error page every time (many Soviet probes, Hayabusa2, Gaia,
+  DSCOVR, Hope, Hera, Ulysses on 14 Dec): those are listed as `unanswered`, never guessed, and asked again only
+  with `--refresh`. The monthly refresh fetches only new ids.
+- EXPLORERS rows show the launch vehicle, site and mass and link the NASA record.
+- `fetch_craft_facts.py` now also holds the records of six of the map's other explorers (Pioneer 10 and 11,
+  STEREO-A, ACE, Wind, Spitzer), so the import joins them to GCAT by identifier: on EXPLORERS their ON THE MAP
+  opens the SPACECRAFT page (they are not easter eggs, so their names always show).
+- Tests: `test_explorer_records_join_on_identifiers`, and `test_explorers_data` and
+  `test_explorers_beyond_earth_orbit` check the records on the page.
+
 ## Rules this plan adds
 
 1. A craft is collected only if it explored beyond Earth orbit, observed the map's worlds, or holds a first. A plain

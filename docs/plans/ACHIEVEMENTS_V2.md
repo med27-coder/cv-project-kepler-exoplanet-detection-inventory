@@ -281,8 +281,11 @@ First drafts, chosen by Claude for the user to change (these were open in sectio
   EXPERIMENT as its head, SKEPTIC, COIN FLIP, DOUBLE TROUBLE, LAVA WORLD, MIND THE GAP.
 - **The Explorer** (11 stars, gold): a person on the ground, pointing up at one bright star, TRUE STAR GAZER. Its
   stars are everyday achievements (DAILY SKY, WARDROBE, TWO SUNS, SKY WATCH, EASTER EGGS): the journey itself.
-- Reveal: 3 lit stars (`LEGEND_REVEAL`). The stick-figure outlines are placeholders until legend art is drawn from
-  the concept art; the full ending sequence (section 8) is still to build.
+- Reveal: 3 lit stars (`LEGEND_REVEAL`). Since 14 December 2026 each revealed legend also has its figure, as in the
+  concept art (`pixel-art/concepts/local/draft_star_gazer_legend.png`): a dark body in its own colour behind the
+  lines, built from its own stars so it moves with them (`LEGEND_BODY` and `drawLegendBody` in
+  `web/src/49k-legends.js`: limbs, head, Star Gazer's telescope and chart, Colossus's chest and the giant worlds).
+  The full ending sequence (section 8) is still to build.
 
 ### 11.1 Colossus's pose (the user's choice, 30 November 2026)
 

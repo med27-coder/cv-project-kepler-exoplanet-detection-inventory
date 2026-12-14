@@ -266,7 +266,7 @@ person; nothing is invented.**
   `knowledge/exploration/`).
 - **The explorers beyond Earth orbit** (v1.9.9.8, HX-2). Search EXPLORERS for every craft from every country
   that left Earth orbit (341 from 16 space programmes, and 121 more that rode on them), each with the worlds it
-  went to in order and where it landed, filtered by programme and by world; search ROADSTER for the Tesla on its
+  went to in order, where it landed, and its launch from NASA's NSSDCA records, filtered by programme and by world; search ROADSTER for the Tesla on its
   orbit from NASA JPL Horizons; the SPACECRAFT map also draws 12 more craft from five agencies, the Pioneers
   among them (v1.9.9.9; `export_explorers.py`, `fetch_roadster.py`, `fetch_spacecraft.py`).
 - **The welcome screen** (v1.9.9.6.1). New explorers arrive at a campsite under Kepler's sky; anyone can return to

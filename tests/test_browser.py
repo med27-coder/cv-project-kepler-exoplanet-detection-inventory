@@ -1573,6 +1573,8 @@ def test_explorers_beyond_earth_orbit(browser, site):
     page.evaluate("document.getElementById('query').value = 'deep space probes';"
                   "document.getElementById('search').requestSubmit()")
     page.wait_for_selector('.explorers-list [data-craft="Voyager 1"]')
+    pioneer = page.locator('.explorers-list li', has_text='Pioneer 10').first.inner_text()
+    assert 'Atlas' in pioneer and 'NASA record' in pioneer and 'ON THE MAP' in pioneer   # not an egg: always named
     page.click('.explorers-list [data-craft="Voyager 1"]')
     page.wait_for_function("() => document.getElementById('sys-title').textContent === 'VOYAGER 1'")
     page.wait_for_timeout(300)
@@ -1589,4 +1591,26 @@ def test_more_explorers_on_the_spacecraft_map(browser, site):
     assert 'MORE EXPLORERS ON THE MAP' in text and 'Hayabusa2' in text and 'Pioneer 10' in text
     assert 'no longer tracked: where JPL predicts it' in text and 'of 19 found' in text
     page.wait_for_timeout(300)
+    assert not errors, errors
+
+
+def test_legend_figures(browser, site):
+    """The legends' figures (49k-legends.js LEGEND_BODY): a revealed legend draws its body behind its lines, in its
+    own colour; a legend not yet revealed draws no body, so nothing is given away."""
+    errors = []
+    page = open_page(browser, site, errors)
+    body = "(() => { const d = document.getElementById('sky-canvas').getContext('2d').getImageData(0, 0, 320, 180).data;"\
+        " let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] === 0x1d && d[i + 1] === 0x37 && d[i + 2] === 0x70) n++;"\
+        " return n; })()"   # pixels in Star Gazer's tint
+    for ach, want in (({'meet-star-gazer': '2026-09-01'}, False),
+                      ({'meet-star-gazer': '2026-09-01', 'believer': '2026-09-02', 'census': '2026-09-03'}, True)):
+        page.evaluate("s => localStorage.setItem('starmap.progress.v1', JSON.stringify(s))",
+                      {'toured': True, 'toasts': False, 'ach': ach})
+        page.reload()
+        page.wait_for_function("() => document.getElementById('rank-count').textContent.includes('%')")
+        page.click('#rank')
+        page.click('#tab-sky')
+        page.click('[data-mode="legends"]')
+        page.wait_for_selector('#sky-canvas')
+        assert (page.evaluate(body) > 200) is want, ach
     assert not errors, errors

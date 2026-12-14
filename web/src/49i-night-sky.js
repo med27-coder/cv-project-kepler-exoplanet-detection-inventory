@@ -151,6 +151,7 @@ function drawChapter(canvas, layer, fig, rows, opt = {}) {
   ctx.fillStyle = skyInk.bg; ctx.fillRect(0, 0, SKY_W, SKY_H);
   const box = Math.min(SKY_W, SKY_H) - 36, ox = (SKY_W - box) / 2, oy = (SKY_H - box) / 2;
   const at = s => [ox + s.x * box, oy + s.y * box];
+  if (lines && opt.body) opt.body(ctx, at, box);   // a legend's figure, behind its lines (49k-legends.js)
   const byHip = new Map(rows.filter(starOf).map(r => [starOf(r).hip, r]));
   const complete = rows.every(r => r.date);
   const isLit = s => complete || Boolean(byHip.get(s.hip)?.date);

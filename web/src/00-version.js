@@ -6,6 +6,10 @@
 // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
 // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
 const HISTORY = [
+  { v: '1.9.9.9.1', date: '14 Dec 2026', notes: [
+    "New: EXPLORERS shows each craft's rocket, launch site and mass from NASA's records, where NASA has one.",
+    'New: the legends in your night sky now show their figures once you reveal them.',
+  ] },
   { v: '1.9.9.9', date: '14 Dec 2026', notes: [
     'New: twelve more spacecraft on the SPACECRAFT map, from five space agencies, drawn where NASA calculates they are today, including the Pioneers on their way out of the Solar System.',
     'Fixed: links to ESA mission pages work again.',
@@ -113,7 +117,7 @@ const HISTORY = [
   ] },
   { v: '1.9.3', date: '18 Oct 2026', notes: [
     'New: the Hubble Space Telescope can be found now, circling the Earth.',
-    'Fixed: clearer wording in a Galleria fun fact.',
+    'Fixed: small improvements to the Galleria fun facts.',
   ] },
   { v: '1.9.2', date: '18 Oct 2026', notes: [
     'Fixed: a star still loading could replace the page you had moved on to.',

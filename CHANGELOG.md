@@ -8,6 +8,22 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.9.1] - 2026-12-14
+
+### Added
+- **HX-2: NASA's records for the explorers.** `scripts/knowledge/fetch_explorer_records.py` joins NASA's NSSDCA
+  Master Catalog to GCAT by COSPAR id (never by name) for every craft beyond Earth orbit:
+  `knowledge/exploration/nssdca.json` (139 records; 203 ids the catalogue answers with an error page, listed and
+  never guessed; 3 whose launch date differs from GCAT's, set aside). EXPLORERS rows show the launch vehicle, site
+  and mass and link the record. The monthly refresh fetches only new ids.
+- Six of the map's other explorers (Pioneer 10 and 11, STEREO-A, ACE, Wind, Spitzer) have their NASA records, so
+  the import joins them by identifier and EXPLORERS opens them on the SPACECRAFT map; the review queue drops to 14.
+- **Legend figures** (`docs/plans/ACHIEVEMENTS_V2.md`): a revealed legend in the NIGHT SKY draws its figure behind
+  its lines, from the concept art (`LEGEND_BODY` in `web/src/49k-legends.js`).
+
+### Changed
+- The antenna's 1.9.3 note now reads "small improvements to the Galleria fun facts".
+
 ## [1.9.9.9] - 2026-12-14
 
 ### Added
@@ -566,6 +582,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.9.1]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.1
 [1.9.9.9]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9
 [1.9.9.8]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.8
 [1.9.9.7]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.7

@@ -61,6 +61,47 @@ function legendLine(id) {   // for the star's details
   const shown = legendShown(l.leg, legendLit(l.leg));
   return shown ? `IN THE LEGEND OF ${l.leg.name}: ${l.star.part}.` : l.leg.final ? 'PART OF THE FINAL LEGEND.' : `PART OF A LEGEND NOT YET SEEN (${l.leg.name}).`;
 }
+// Each legend's figure, from the concept art (pixel-art/concepts/local/draft_star_gazer_legend.png): a dark body in
+// its own colour behind the lines, built from its stars so it moves with them. limbs: [star, star, width];
+// heads and worlds: [star, radius]; boxes: [star, star] (a rectangle, e.g. the star chart). Widths are fractions
+// of the figure's box. Shown only once the legend is revealed, so it spoils nothing.
+const LEGEND_BODY = {
+  'star-gazer': { tint: '#1d3770', heads: [[0, 0.065]],
+    limbs: [[0, 1, 0.06], [1, 2, 0.13], [2, 3, 0.07], [2, 4, 0.07], [1, 5, 0.06], [5, 6, 0.055], [7, 8, 0.045],
+      [1, 9, 0.055], [9, 10, 0.04]], boxes: [[10, 11]] },
+  colossus: { tint: '#4e3816', heads: [[0, 0.07]], worlds: [[9, 0.08], [11, 0.065]], torso: [1, 2, 3],
+    limbs: [[0, 2, 0.07], [1, 2, 0.1], [1, 3, 0.11], [2, 3, 0.11], [3, 4, 0.09], [4, 5, 0.07], [3, 6, 0.09],
+      [6, 7, 0.07], [2, 8, 0.06], [1, 10, 0.06]] },
+  explorer: { tint: '#403a1c', heads: [[0, 0.055]],
+    limbs: [[0, 1, 0.05], [1, 2, 0.1], [2, 3, 0.065], [2, 4, 0.065], [1, 5, 0.045], [5, 6, 0.04], [1, 7, 0.045],
+      [9, 10, 0.03]] },
+};
+
+function drawLegendBody(ctx, leg, at, box) {
+  const body = LEGEND_BODY[leg.id];
+  if (!body) return;
+  const p = i => at(leg.stars[i]);
+  ctx.save();
+  ctx.globalAlpha = 1;   // opaque, so limbs that cross do not darken
+  ctx.fillStyle = ctx.strokeStyle = body.tint;
+  ctx.lineCap = 'round';
+  for (const [i, j, w] of body.limbs) {
+    ctx.lineWidth = Math.max(2, w * box);
+    ctx.beginPath(); ctx.moveTo(...p(i)); ctx.lineTo(...p(j)); ctx.stroke();
+  }
+  if (body.torso) {   // a chest, not a triangle of lines
+    ctx.beginPath(); body.torso.forEach((i, k) => (k ? ctx.lineTo(...p(i)) : ctx.moveTo(...p(i)))); ctx.fill();
+  }
+  for (const [i, r] of body.heads || []) { ctx.beginPath(); ctx.arc(...p(i), r * box, 0, 2 * Math.PI); ctx.fill(); }
+  for (const [i, j] of body.boxes || []) {
+    const [x1, y1] = p(i), [x2, y2] = p(j), w = 0.07 * box;
+    ctx.fillRect(Math.min(x1, x2) - w / 2, Math.min(y1, y2), Math.abs(x2 - x1) + w, Math.abs(y2 - y1));
+  }
+  ctx.globalAlpha = 0.55;   // the giant worlds Colossus hunts: lighter, their own colour
+  ctx.fillStyle = '#7a5a2a';
+  for (const [i, r] of body.worlds || []) { ctx.beginPath(); ctx.arc(...p(i), r * box, 0, 2 * Math.PI); ctx.fill(); }
+  ctx.restore();
+}
 
 let skyLegend = 'star-gazer';
 function drawLegends(pane, reg, redraw) {
@@ -87,7 +128,8 @@ function drawLegends(pane, reg, redraw) {
         <span>${esc(legendTitle(x.leg, x.shown))}</span><small>${x.lit} / ${x.rows.length} STARS${x.shown ? '' : ' · NOT YET SEEN'}</small></button>`).join('')}
     </div>`;
   drawChapter(pane.querySelector('#sky-canvas'), pane.querySelector('.sky-stars'), v.leg, v.rows,
-              { starOf: r => r.lstar, lines: v.shown, ink: v.leg.ink, grow: v.leg.grow, label: r => r.lstar.part });
+              { starOf: r => r.lstar, lines: v.shown, ink: v.leg.ink, grow: v.leg.grow, label: r => r.lstar.part,
+                body: (ctx, at, box) => drawLegendBody(ctx, v.leg, at, box) });
   pane.querySelectorAll('[data-legend]').forEach(b => b.addEventListener('click', () => {
     skyLegend = b.dataset.legend;
     redraw();

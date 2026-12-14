@@ -122,6 +122,10 @@
   // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
   // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
   const HISTORY = [
+    { v: '1.9.9.9.1', date: '14 Dec 2026', notes: [
+      "New: EXPLORERS shows each craft's rocket, launch site and mass from NASA's records, where NASA has one.",
+      'New: the legends in your night sky now show their figures once you reveal them.',
+    ] },
     { v: '1.9.9.9', date: '14 Dec 2026', notes: [
       'New: twelve more spacecraft on the SPACECRAFT map, from five space agencies, drawn where NASA calculates they are today, including the Pioneers on their way out of the Solar System.',
       'Fixed: links to ESA mission pages work again.',
@@ -229,7 +233,7 @@
     ] },
     { v: '1.9.3', date: '18 Oct 2026', notes: [
       'New: the Hubble Space Telescope can be found now, circling the Earth.',
-      'Fixed: clearer wording in a Galleria fun fact.',
+      'Fixed: small improvements to the Galleria fun facts.',
     ] },
     { v: '1.9.2', date: '18 Oct 2026', notes: [
       'Fixed: a star still loading could replace the page you had moved on to.',
@@ -5510,7 +5514,7 @@
   const explorerState = { programme: '', world: '', groups: {} };
 
   function explorerRow(e, names) {
-    const egg = (e.h && !craftFoundByName(e.h) ? EGG.get(craftEggId(e.h)) || { name: e.h } : null)
+    const egg = (e.h && !e.k && !craftFoundByName(e.h) ? EGG.get(craftEggId(e.h)) || { name: e.h } : null)
       || explorerSecret(e.n) || explorerSecret(e.o);
     const blank = text => esc(explorerBlank(text, egg));
     const who = blank(names[e.s] || e.s || 'unknown');
@@ -5523,9 +5527,11 @@
     }).join(', ');
     const name = egg ? `??? <span class="dim">(an easter egg: search its name to find it)</span>`
       : `${esc(e.n)}${e.o ? ` <span class="dim">(${esc(e.o)})</span>` : ''}`;
-    const open = e.h && !egg ? ` <button type="button" class="linkish" data-craft="${esc(e.h)}">ON THE MAP</button>` : '';
+    const open = e.h && !egg ? ` <button type="button" class="linkish" data-craft="${esc(e.k ? 'Spacecraft' : e.h)}">ON THE MAP</button>` : '';
     const record = e.r && !egg ? ` · <a href="${esc(e.r)}" target="_blank" rel="noopener noreferrer">NASA record</a>` : '';
-    return `<li><b>${name}</b> · ${who} · launched ${esc(e.y || '?')}${open}${record}
+    const [vehicle, site, mass] = e.v || [];
+    const launch = [vehicle && `on a ${blank(vehicle)}`, site && `from ${blank(site)}`, mass && blank(mass)].filter(Boolean);
+    return `<li><b>${name}</b> · ${who} · launched ${esc(e.y || '?')}${launch.length ? ` ${launch.join(' ')}` : ''}${open}${record}
       ${trail ? `<br>${trail}` : ''}${landed}${carried ? `<br>Carried: ${carried}` : ''}</li>`;
   }
 
@@ -5568,7 +5574,8 @@
         <ul class="facts explorers-list"></ul>
         <p class="note">Records: ${esc(data.credit)}, read ${esc(data.generated)}; an independent catalogue, not yet checked
           by a person. GCAT counts a craft's trip in phases: a flyby of Earth on the way out is listed, and the date is
-          when it reached each world. NASA records: NASA NSSDCA. ON THE MAP opens a craft the map draws where NASA JPL
+          when it reached each world. Launch vehicle, site and mass: ${data.nasa ? `${esc(data.nasa.source)}, read
+          ${esc(data.nasa.retrieved)}` : 'NASA NSSDCA'}, where its record's launch date agrees with GCAT's. ON THE MAP opens a craft the map draws where NASA JPL
           Horizons puts it today. Also try SPACECRAFT, TELESCOPES and ROADSTER.</p>`;
       const programme = info.querySelector('.explorers-programme'), world = info.querySelector('.explorers-world');
       programme.addEventListener('change', () => { explorerState.programme = programme.value; renderExplorers(data); });
@@ -8916,6 +8923,7 @@
     ctx.fillStyle = skyInk.bg; ctx.fillRect(0, 0, SKY_W, SKY_H);
     const box = Math.min(SKY_W, SKY_H) - 36, ox = (SKY_W - box) / 2, oy = (SKY_H - box) / 2;
     const at = s => [ox + s.x * box, oy + s.y * box];
+    if (lines && opt.body) opt.body(ctx, at, box);   // a legend's figure, behind its lines (49k-legends.js)
     const byHip = new Map(rows.filter(starOf).map(r => [starOf(r).hip, r]));
     const complete = rows.every(r => r.date);
     const isLit = s => complete || Boolean(byHip.get(s.hip)?.date);
@@ -9075,6 +9083,47 @@
     const shown = legendShown(l.leg, legendLit(l.leg));
     return shown ? `IN THE LEGEND OF ${l.leg.name}: ${l.star.part}.` : l.leg.final ? 'PART OF THE FINAL LEGEND.' : `PART OF A LEGEND NOT YET SEEN (${l.leg.name}).`;
   }
+  // Each legend's figure, from the concept art (pixel-art/concepts/local/draft_star_gazer_legend.png): a dark body in
+  // its own colour behind the lines, built from its stars so it moves with them. limbs: [star, star, width];
+  // heads and worlds: [star, radius]; boxes: [star, star] (a rectangle, e.g. the star chart). Widths are fractions
+  // of the figure's box. Shown only once the legend is revealed, so it spoils nothing.
+  const LEGEND_BODY = {
+    'star-gazer': { tint: '#1d3770', heads: [[0, 0.065]],
+      limbs: [[0, 1, 0.06], [1, 2, 0.13], [2, 3, 0.07], [2, 4, 0.07], [1, 5, 0.06], [5, 6, 0.055], [7, 8, 0.045],
+        [1, 9, 0.055], [9, 10, 0.04]], boxes: [[10, 11]] },
+    colossus: { tint: '#4e3816', heads: [[0, 0.07]], worlds: [[9, 0.08], [11, 0.065]], torso: [1, 2, 3],
+      limbs: [[0, 2, 0.07], [1, 2, 0.1], [1, 3, 0.11], [2, 3, 0.11], [3, 4, 0.09], [4, 5, 0.07], [3, 6, 0.09],
+        [6, 7, 0.07], [2, 8, 0.06], [1, 10, 0.06]] },
+    explorer: { tint: '#403a1c', heads: [[0, 0.055]],
+      limbs: [[0, 1, 0.05], [1, 2, 0.1], [2, 3, 0.065], [2, 4, 0.065], [1, 5, 0.045], [5, 6, 0.04], [1, 7, 0.045],
+        [9, 10, 0.03]] },
+  };
+
+  function drawLegendBody(ctx, leg, at, box) {
+    const body = LEGEND_BODY[leg.id];
+    if (!body) return;
+    const p = i => at(leg.stars[i]);
+    ctx.save();
+    ctx.globalAlpha = 1;   // opaque, so limbs that cross do not darken
+    ctx.fillStyle = ctx.strokeStyle = body.tint;
+    ctx.lineCap = 'round';
+    for (const [i, j, w] of body.limbs) {
+      ctx.lineWidth = Math.max(2, w * box);
+      ctx.beginPath(); ctx.moveTo(...p(i)); ctx.lineTo(...p(j)); ctx.stroke();
+    }
+    if (body.torso) {   // a chest, not a triangle of lines
+      ctx.beginPath(); body.torso.forEach((i, k) => (k ? ctx.lineTo(...p(i)) : ctx.moveTo(...p(i)))); ctx.fill();
+    }
+    for (const [i, r] of body.heads || []) { ctx.beginPath(); ctx.arc(...p(i), r * box, 0, 2 * Math.PI); ctx.fill(); }
+    for (const [i, j] of body.boxes || []) {
+      const [x1, y1] = p(i), [x2, y2] = p(j), w = 0.07 * box;
+      ctx.fillRect(Math.min(x1, x2) - w / 2, Math.min(y1, y2), Math.abs(x2 - x1) + w, Math.abs(y2 - y1));
+    }
+    ctx.globalAlpha = 0.55;   // the giant worlds Colossus hunts: lighter, their own colour
+    ctx.fillStyle = '#7a5a2a';
+    for (const [i, r] of body.worlds || []) { ctx.beginPath(); ctx.arc(...p(i), r * box, 0, 2 * Math.PI); ctx.fill(); }
+    ctx.restore();
+  }
 
   let skyLegend = 'star-gazer';
   function drawLegends(pane, reg, redraw) {
@@ -9101,7 +9150,8 @@
           <span>${esc(legendTitle(x.leg, x.shown))}</span><small>${x.lit} / ${x.rows.length} STARS${x.shown ? '' : ' · NOT YET SEEN'}</small></button>`).join('')}
       </div>`;
     drawChapter(pane.querySelector('#sky-canvas'), pane.querySelector('.sky-stars'), v.leg, v.rows,
-                { starOf: r => r.lstar, lines: v.shown, ink: v.leg.ink, grow: v.leg.grow, label: r => r.lstar.part });
+                { starOf: r => r.lstar, lines: v.shown, ink: v.leg.ink, grow: v.leg.grow, label: r => r.lstar.part,
+                  body: (ctx, at, box) => drawLegendBody(ctx, v.leg, at, box) });
     pane.querySelectorAll('[data-legend]').forEach(b => b.addEventListener('click', () => {
       skyLegend = b.dataset.legend;
       redraw();

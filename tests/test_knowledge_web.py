@@ -293,3 +293,20 @@ def test_explorers_data():
     assert explorers['Curiosity']['l'][0] == 'Mars' and 'Mars' in explorers['Curiosity']['g']
     assert sum(e['n'] == 'Luna-16 VA' for e in data['explorers']) <= 1   # a later phase is not another explorer
     assert all(e['g'] and set(e['g']) <= set(data['groups']) for e in data['explorers'])
+    # NASA's NSSDCA records, joined on the COSPAR id; the map's non-egg craft are marked (k) and open the map
+    assert data['nasa']['source'].startswith('NASA NSSDCA') and explorers['Voyager 2']['r'].endswith('1977-076A')
+    assert 'Titan' in explorers['Voyager 2']['v'][0] and sum('v' in e for e in data['explorers']) > 100
+    assert explorers['Pioneer 10']['h'] == 'Pioneer 10' and explorers['Pioneer 10']['k'] == 1
+    assert 'k' not in explorers['Voyager 2']
+
+
+def test_explorer_records_join_on_identifiers():
+    """HX-2: every NSSDCA record is keyed by a COSPAR id GCAT gives, and one whose launch date differs from GCAT's is
+    never shown; no people's names are kept in it."""
+    nasa = json.loads((ROOT / 'knowledge' / 'exploration' / 'nssdca.json').read_text(encoding='utf-8'))
+    craft = json.loads((ROOT / 'knowledge' / 'exploration' / 'craft.json').read_text(encoding='utf-8'))['craft']
+    cospar = {c['ids'].get('cospar'): c['launched'] for c in craft if c['where'] == 'beyond Earth orbit'}
+    assert set(nasa['records']) <= set(cospar) and not set(nasa['records']) & set(nasa['unanswered'])
+    for k, r in nasa['records'].items():
+        assert r['url'].endswith(k) and 'people' not in r
+        assert r['launched'] == cospar[k] or k in nasa['launch_date_differs'], k
