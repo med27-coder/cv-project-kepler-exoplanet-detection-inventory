@@ -121,4 +121,23 @@ folds exists). Nothing in sections 3 to 6 changes in substance; three details ar
    unmasked and lose part of their depth. Changing the mask would be a further change to the pipeline, not
    registered; it is left for a later version.
 
-A power table for the Gaia-cut giant set will be added here before any training, as was done for 3a.
+4. **Power on the Gaia-cut giant set** (`scripts/experiments/power_analysis.py colossus3b`, run 2026-12-13, before
+   any 3b training; Star Gazer 3's seed-42 out-of-fold scores, 1,000 simulations). Gaia radii exist for 6,767 of the
+   7,586 labelled KOIs; the cut moves 121 KOIs into the giant set and 41 out. The set holds 2,649 KOIs, 189 confirmed
+   planets on 178 stars; Star Gazer 3 finds 83.1% of them at a 1.0% false-positive rate.
+
+   Primary 1, chance of a pass by the true recall gain (points), if Colossus 3b also loses some of Star Gazer's finds:
+
+   | Finds lost | +1 | +2 | +3 | +5 | +7 | +10 |
+   |---|---|---|---|---|---|---|
+   | none | 0.12 | 0.53 | 0.85 | 0.99 | 1.00 | 1.00 |
+   | 2% | 0.09 | 0.21 | 0.39 | 0.73 | 0.94 | 1.00 |
+   | 5% | 0.05 | 0.11 | 0.22 | 0.49 | 0.77 | 0.97 |
+
+   Primary 2 (non-inferiority, margin -0.2 points), chance of a pass by the true accuracy difference, with 1% / 2% of
+   KOIs discordant: -0.2: 0.03 / 0.03; -0.1: 0.15 / 0.09; 0: 0.41 / 0.21; +0.1: 0.74 / 0.43; +0.2: 0.94 / 0.68.
+
+   Read plainly: a gain of 3 points or less is likely to come out inconclusive unless 3b keeps nearly every find
+   Star Gazer makes, and a model exactly as accurate as Star Gazer passes non-inferiority less than half the time.
+   An inconclusive result is therefore the expected outcome for a small real gain, not evidence against it. The
+   registered tests and thresholds are unchanged.

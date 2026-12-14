@@ -169,6 +169,45 @@ def colossus3a() -> dict:
     }
 
 
+def colossus3b() -> dict:
+    """Colossus 3b (registration section 9): the same simulation on the giant set cut by Gaia radii (Berger 2020)."""
+    if not V3_OOF.exists():
+        sys.exit('colossus3b needs results/v3/cv_oof.npz: unlock it with scripts/tools/secure_artifacts.py.')
+    sys.path.insert(0, str(ROOT / 'src'))
+    sys.path.insert(0, str(ROOT / 'scripts' / 'pipeline'))
+    from colossus3b_cv import gaia_table
+
+    from kepler_cnn import giants as G
+    from kepler_cnn.star_gazer import load_catalog
+
+    v3 = np.load(V3_OOF, allow_pickle=False)
+    table = load_catalog().drop_duplicates('kepoi_name').set_index('kepoi_name').loc[list(v3['names'])].reset_index()
+    table_g, n_gaia = gaia_table(table)
+    prad_t, prad_g = table.koi_prad.to_numpy(dtype=float), table_g.koi_prad.to_numpy(dtype=float)
+    y, p3, stars = v3['y'], v3['p_hybrid'], star_of(v3['names'])
+    giant, giant_t = G.is_giant(prad_g), G.is_giant(prad_t)
+    yg, p3g, sg = y[giant], p3[giant], stars[giant]
+    fpr3 = float(np.mean(p3g[yg == 0] >= 0.5))
+    found3 = p3g[yg == 1] >= 0.5
+    effects = (0.01, 0.02, 0.03, 0.05, 0.07, 0.10)
+    giant_power = {f'loses {round(100 * lose)}% of its finds': [simulate_giant_power(found3, sg[yg == 1], e, lose)
+                                                              for e in effects] for lose in (0.0, 0.02, 0.05)}
+    ni_power = {f'{round(100 * disc)}% of KOIs discordant': [simulate_noninferiority_power(len(y), stars, disc, d)
+                                                         for d in (-0.002, -0.001, 0.0, 0.001, 0.002)]
+                for disc in (0.01, 0.02)}
+    return {
+        'kois_with_gaia_radii': n_gaia, 'giant_planets': int(yg.sum()), 'giant_kois': int(giant.sum()),
+        'stars_with_giant_planets': len(set(sg[yg == 1])),
+        'giant_kois_entering_with_gaia': int((giant & ~giant_t).sum()),
+        'giant_kois_leaving_with_gaia': int((~giant & giant_t).sum()),
+        'star_gazer_3_giant_recall': float(found3.mean()), 'star_gazer_3_giant_fpr': fpr3,
+        'primary_1_giants': giant_power, 'primary_2_noninferiority': ni_power,
+        'note': 'Star Gazer 3 seed-42 out-of-fold scores on the Gaia-cut giant set. The discordance between Colossus '
+                '3b and Star Gazer 3 is unknown before training, so non-inferiority is simulated at 1% and 2% of '
+                'KOIs. Training randomness is not simulated.',
+    }
+
+
 # ---------------------------------------------------------------------------------------------------- kestrel
 def recall_table(found: np.ndarray, groups: dict[str, np.ndarray]) -> list[dict]:
     rows = []
@@ -250,7 +289,7 @@ def nomad_verdict(positives: int, negatives: int, candidate_events: int, feature
     return 'do not proceed'
 
 
-STUDIES = {'colossus3a': colossus3a, 'kestrel': kestrel, 'nomad': nomad}
+STUDIES = {'colossus3a': colossus3a, 'colossus3b': colossus3b, 'kestrel': kestrel, 'nomad': nomad}
 
 
 def main() -> None:
