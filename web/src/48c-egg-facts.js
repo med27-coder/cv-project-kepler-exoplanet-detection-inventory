@@ -231,6 +231,48 @@ const EGG_FACTS = {
           'The rover\'s name came from a 12-year-old\'s essay about Sojourner Truth, chosen from about 3,500 entries.'],
     why: 'Where every Mars rover began. In The Martian, the stranded astronaut drives out to dig up Pathfinder and uses it as his radio to Earth, so it now sits outside the Hab on the Martian farm too.',
   },
+  'site-nasa': {
+    fun: ['The Vehicle Assembly Building is so big that, on humid days, clouds can form near its ceiling.',
+          'Its flag, painted on the side, is 64 metres tall; each star is about 1.8 metres across.',
+          'The crawler-transporters are among the largest self-powered land vehicles ever built, and each weighs about 2,700 tonnes.'],
+    why: 'The map is full of craft; this is where they start. NASA\'s Florida spaceport is where people left for the Moon, and where the Space Shuttles flew.',
+  },
+  'site-russia': {
+    fun: ['Before his flight, Gagarin stopped the bus to the pad to relieve himself on its wheel; cosmonauts have kept the tradition since.',
+          '"Poyekhali!" ("Let\'s go!") was what Gagarin said as his rocket lifted off.',
+          'The Soyuz family of rockets has flown more times than any other in history.'],
+    why: 'Where the space age began: the first satellite and the first person in space both left from one pad here.',
+  },
+  'site-china': {
+    fun: ['Dong Fang Hong 1, China\'s first satellite, is still in orbit, more than 50 years later.',
+          'Chang\'e is the goddess of the Moon in Chinese legend, and Yutu, the jade rabbit, her companion.',
+          'Wenchang, China\'s newest launch site, is on a tropical island, Hainan, close to the equator.'],
+    why: 'China\'s programme went from its first astronaut in 2003 to its own space station and samples from the Moon\'s far side in about twenty years.',
+  },
+  'site-esa': {
+    fun: ['Rockets launched near the equator get a free push from Earth\'s spin of about 460 metres a second.',
+          'Ariane 5 flew 117 times from here, from 1996 to 2023.',
+          'Europe\'s Spaceport launched the James Webb Space Telescope, whose pictures the map uses for many worlds.'],
+    why: 'Europe\'s door to space: Gaia, which measured the stars on this map, also left from Kourou.',
+  },
+  'site-india': {
+    fun: ['Mangalyaan reached Mars for less money than some Hollywood films about space cost to make.',
+          'Chandrayaan means "Moon craft" in Sanskrit; Vikram is named after Vikram Sarabhai, the father of India\'s space programme.',
+          'India\'s early rocket parts were famously carried on bicycles and bullock carts in the 1960s and 70s.'],
+    why: 'India\'s agency shows how much a careful programme can do: Mars on the first try and a landing near the Moon\'s south pole.',
+  },
+  'site-japan': {
+    fun: ['Hayabusa2 fired a copper bullet into Ryugu to make a small crater and collect material from beneath its surface.',
+          'Ryugu is named after the undersea palace in a Japanese folk tale, where a fisherman brings back a treasure box.',
+          'SLIM landed upside down on its nose, but still sent pictures home and woke up after the lunar night.'],
+    why: 'Japan brought home the first pieces of asteroids, which hold dust from the time the Sun\'s planets formed.',
+  },
+  'site-spacex': {
+    fun: ['Falcon 9 boosters land on drone ships at sea named after spaceships from Iain M. Banks\'s novels, such as Of Course I Still Love You.',
+          'Starman\'s car played David Bowie\'s "Space Oddity" on its stereo as it left Earth.',
+          'The first Falcon 9 booster to land now stands on display outside SpaceX\'s headquarters in California.'],
+    why: 'The first company to fly astronauts to the space station, and the one whose landing boosters changed how rockets are built. Typing Tesla brings you here too.',
+  },
 };
 
 function eggFactsHtml(egg) {

@@ -127,6 +127,28 @@ const EGGS = [
   { id: 'sojourner', name: 'Sojourner', kind: 'craft', art: 'sojourner', ref: 'pathfinder', query: 'Sojourner', toast: 'FIRST WHEELS ON MARS',
     clue: 'The first wheels on another planet: I rolled off my lander on 4 July 1997, no bigger than a microwave oven.',
     story: 'Mars Pathfinder landed in Ares Vallis on 4 July 1997, bouncing in on airbags, and its little rover Sojourner became the first to drive on another planet. Planned for a week, it worked for 83 sols, studying rocks named after cartoon characters. In The Martian, the stranded astronaut digs up Pathfinder and uses it to talk to Earth.' },
+  // The launch sites through the window (47j-launch-sites.js): search a space programme by name.
+  { id: 'site-nasa', name: 'NASA', kind: 'site', site: 'nasa', ref: null, query: 'NASA', toast: 'WE CHOOSE TO GO',
+    clue: 'Search the American space agency to look out over the pad where Apollo 11 left for the Moon.',
+    story: 'NASA, the United States\' space agency since 1958, launches from the Kennedy Space Center in Florida. Its astronauts walked on the Moon from 1969 to 1972, its Space Shuttles flew from 1981 to 2011, and its probes have visited every planet. Through the window: the Vehicle Assembly Building, the crawler-transporter, and the Space Launch System on its pad.' },
+  { id: 'site-russia', name: 'Roscosmos', kind: 'site', site: 'russia', ref: null, query: 'Roscosmos', toast: 'POYEKHALI',
+    clue: 'Search the agency of the country that launched the first satellite and the first person into space.',
+    story: 'The Soviet Union launched Sputnik 1, the first satellite, in 1957 and Yuri Gagarin, the first person in space, in 1961, both from Baikonur in Kazakhstan. Roscosmos, Russia\'s space agency today, still flies crews from the same cosmodrome on Soyuz rockets, which reach the pad lying down on a train.' },
+  { id: 'site-china', name: 'CNSA', kind: 'site', site: 'china', ref: null, query: 'CNSA', toast: 'FAR SIDE PIONEERS',
+    clue: 'Search the space agency of the country that first landed on the far side of the Moon.',
+    story: 'China launched its first satellite in 1970 and its first astronaut, Yang Liwei, in 2003, both from Jiuquan in the Gobi desert. Its Chang\'e probes made the first landing on the Moon\'s far side in 2019 and brought back the first samples from there in 2024, and its crews live aboard their own space station, Tiangong.' },
+  { id: 'site-esa', name: 'ESA', kind: 'site', site: 'esa', ref: null, query: 'ESA', toast: 'BONNE CHANCE',
+    clue: 'Search Europe\'s space agency to visit its spaceport near the equator, in South America.',
+    story: 'ESA, the European Space Agency, joins more than twenty countries. It launches from Europe\'s Spaceport in Kourou, French Guiana, close to the equator: the James Webb Space Telescope, Rosetta and JUICE all left from there. Through the window stands Ariane 6, Europe\'s newest rocket.' },
+  { id: 'site-india', name: 'ISRO', kind: 'site', site: 'india', ref: null, query: 'ISRO', toast: 'TOUCHDOWN NEAR THE POLE',
+    clue: 'Search the space agency that first landed near the Moon\'s south pole, and reached Mars on its first try.',
+    story: 'ISRO, the Indian Space Research Organisation, launches from Sriharikota, an island on India\'s east coast. Its Mars Orbiter Mission reached Mars on the first try in 2014, and in 2023 Chandrayaan-3 landed near the Moon\'s south pole, the first craft to land in that region.' },
+  { id: 'site-japan', name: 'JAXA', kind: 'site', site: 'japan', ref: null, query: 'JAXA', toast: 'SAMPLES FROM AN ASTEROID',
+    clue: 'Search the space agency that twice brought pieces of an asteroid back to Earth.',
+    story: 'JAXA, the Japan Aerospace Exploration Agency, launches from Tanegashima, an island in the far south of Japan. Its Hayabusa probes brought back samples of two asteroids, Itokawa and Ryugu, and in 2024 its SLIM lander set down on the Moon within about 100 metres of its target.' },
+  { id: 'site-spacex', name: 'SpaceX', kind: 'site', site: 'spacex', ref: null, query: 'SpaceX', toast: 'THE BOOSTER CAME BACK',
+    clue: 'Search the company whose rocket boosters fly back and land, and whose crews ride to the pad in electric cars.',
+    story: 'SpaceX, an American company founded in 2002, builds the Falcon 9, whose first stages land and fly again, and the Crew Dragon, which has carried astronauts to the International Space Station since 2020. In 2018 its first Falcon Heavy sent a red electric sports car past the Moon and into an orbit around the Sun.' },
 ];
 const EGG = new Map(EGGS.map(e => [e.id, e]));
 const CRAFT_EGGS = EGGS.filter(e => e.kind === 'craft' && e.id !== 'iss').length;
@@ -549,6 +571,8 @@ function drawEggArt(canvas, egg, t, silhouette) {
     drawMartianBase(ctx, w, h, t, 0.75);
   } else if (egg.kind === 'dwarf') {
     dwarfBody(ctx, cx, cy, Math.floor(h / 3), DWARFS[egg.id], -0.8, -0.6, t * 2);
+  } else if (egg.kind === 'site') {
+    drawLaunchSite(ctx, w, h, t, egg.site, false, silhouette);
   } else if (egg.kind === 'kepler') {
     const px = Math.max(1, Math.min(Math.floor((w - 4) / KEPLER_W), Math.floor((h - 4) / KEPLER_H)));
     keplerSprite(ctx, cx - Math.floor(KEPLER_W * px / 2), cy - Math.floor(KEPLER_H * px / 2), px, silhouette ? null : (t / 3) % 1);

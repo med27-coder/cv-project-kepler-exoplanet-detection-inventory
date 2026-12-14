@@ -30,7 +30,7 @@ bar finds it:
   (an official NASA photo, credited; ESA-credited pictures are linked instead) and a short history.
   The Solar System's card adds a strip of real photos of the Sun, every planet and the Moon.
 
-38 eggs: the Solar System, Martian Man (a farm on Mars, a nod to The Martian), the five dwarf planets (Pluto, Ceres, Haumea, Makemake, Eris), Kepler, the ISS, Hubble, the Hail Mary (a nod to Project Hail Mary: `tau ceti` shows the real system with the ship as a glint by candidate e; `hail mary` finds it), Voyager 1, Voyager 2, New Horizons, Webb, Euclid, SOHO, Parker Solar
+45 eggs: seven launch sites seen through a window (search a space programme: NASA, Roscosmos, CNSA, ESA, ISRO, JAXA, SpaceX, or its country or site; `web/src/47j-launch-sites.js`), the Solar System, Martian Man (a farm on Mars, a nod to The Martian), the five dwarf planets (Pluto, Ceres, Haumea, Makemake, Eris), Kepler, the ISS, Hubble, the Hail Mary (a nod to Project Hail Mary: `tau ceti` shows the real system with the ship as a glint by candidate e; `hail mary` finds it), Voyager 1, Voyager 2, New Horizons, Webb, Euclid, SOHO, Parker Solar
 Probe, Solar Orbiter, BepiColombo, Juno, Europa Clipper, JUICE, Lucy, Psyche, OSIRIS-APEX, MRO, Mars
 Odyssey, Mars Express, ExoMars, Curiosity, Perseverance, Sojourner, Spirit, Opportunity, Zhurong, and on the Moon Lunokhod 1 and Yutu-2 (clues and stories: `EGGS` in
 `web/src/48-gallery.js`).

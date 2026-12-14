@@ -350,6 +350,48 @@ const CRAFT_ART = {
     'cCcC.cCcC....sws......cCcC.cCcC',
     'CcCc.CcCc.....w.......CcCc.CcCc',
   ],
+  // The launch-site eggs (47j-launch-sites.js): one craft each programme is known for, simple shapes only.
+  sputnik: [   // Sputnik 1: a polished sphere trailing four long whip antennas
+    '.lwl............',
+    'lwwsl...........',
+    'lwssm...........',
+    '.lsmmm..........',
+    '..m.m.mmm.......',
+    '...m.m...mmmm...',
+    '....m.mm.....mmm',
+    '.....m..mmmm....',
+  ],
+  hayabusa2: [   // Hayabusa2: a gold box between two solar wings, its dish on top, the sampler horn below
+    '........lwl........',
+    '.......lwwwl.......',
+    'PpPpPpPyyyyyPpPpPpP',
+    'PpPpPpPgggggPpPpPpP',
+    '.......GGGGG.......',
+    '.........m.........',
+    '.........m.........',
+    '.........l.........',
+  ],
+  vikram: [   // Chandrayaan-3's Vikram lander: a gold box on four legs, a solar panel on its side
+    '.....lwl.....',
+    '..yyyyyyyyy..',
+    '..gggggggggP.',
+    '..GGGGGGGGGp.',
+    '..ggggggggg..',
+    '.m..m...m..m.',
+    'm...m...m...m',
+    'l...l...l...l',
+  ],
+  dragon: [   // Crew Dragon: the white capsule, its dark band, the trunk with its solar cells
+    '.....l.....',
+    '....lwl....',
+    '...wwwwl...',
+    '..wwwwwwl..',
+    '.wwwwwwwwl.',
+    '.kkkkkkkkk.',
+    '.wwwwwwwww.',
+    '.wwPPPPPww.',
+    '.wwwwwwwww.',
+  ],
 };
 
 // Spacecraft name (data/spacecraft.js, rovers) -> sprite.

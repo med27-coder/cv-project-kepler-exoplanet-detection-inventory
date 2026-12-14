@@ -36,7 +36,7 @@ New here? Open the **[Kepler Star Map](https://med27-coder.github.io/cv-project-
 
 1. **Visit a system.** Click any pixel, or search `Kepler-90`: eight planets orbit, and the light curve dips as each one crosses its star.
 2. **Make a call.** Open a candidate and say planet or not. NASA's future ruling scores you, and Star Gazer.
-3. **Find a hidden world.** The gear button opens the Galleria: 38 easter eggs wait as silhouettes with clues.
+3. **Find a hidden world.** The gear button opens the Galleria: 45 easter eggs wait as silhouettes with clues.
 4. **Take a tour.** The TOURS tab has ten guided routes and a new expedition every day.
 5. **Watch your night sky.** Each of the 85 achievements lights a star in a real constellation.
 
@@ -70,7 +70,7 @@ New here? Open the **[Kepler Star Map](https://med27-coder.github.io/cv-project-
 
 | Explore | Predict | Discover | Learn |
 |:---:|:---:|:---:|:---:|
-| **3,600+ star systems**<br><sub>4,800+ planets and candidates, every one Kepler found</sub> | **Your calls on candidates**<br><sub>scored when NASA rules, next to Star Gazer's</sub> | **38 easter eggs, 85 achievements**<br><sub>tours, daily expeditions, a night sky that grows</sub> | **A research dossier on every world**<br><sub>its history paper by paper, related worlds, every fact sourced</sub> |
+| **3,600+ star systems**<br><sub>4,800+ planets and candidates, every one Kepler found</sub> | **Your calls on candidates**<br><sub>scored when NASA rules, next to Star Gazer's</sub> | **45 easter eggs, 85 achievements**<br><sub>tours, daily expeditions, a night sky that grows</sub> | **A research dossier on every world**<br><sub>its history paper by paper, related worlds, every fact sourced</sub> |
 
 **The model behind it:** Star Gazer reaches **97.1% ± 0.4** accuracy in 5-fold cross-validation on held-out stars
 (test split: AUC **0.994**, ensemble accuracy 97.23%). Progress stays in your browser: no accounts, no tracking.

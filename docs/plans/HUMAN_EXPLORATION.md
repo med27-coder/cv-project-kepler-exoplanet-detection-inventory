@@ -315,6 +315,30 @@ easter egg: Kepler and Hubble keep their own eggs, and JWST stays on the spacecr
 - The monthly refresh runs the export after the craft facts. Tests: `test_discovery_telescopes` (browser),
   `test_discovery_telescopes_data`.
 
+## HX-4 The launch-site eggs: first round built (14 Dec)
+
+Seven eggs, one per programme in the first round: `site-nasa` (Kennedy Space Center), `site-russia` (Baikonur),
+`site-china` (Jiuquan), `site-esa` (Kourou), `site-india` (Sriharikota), `site-japan` (Tanegashima) and
+`site-spacex` (Cape Canaveral and Starbase). Search the agency, its abbreviation, its country or its site (for
+example NASA, Roscosmos, Russia, Baikonur, CNSA, China, ESA, Europe, ISRO, India, JAXA, Japan, SpaceX, Tesla).
+`web/src/47j-launch-sites.js` holds the scenes and cards.
+
+- **The window:** a sky and ground for the site (sea at the coastal ones), the assembly building, the rocket on its
+  pad beside its tower, a vehicle driving back and forth (NASA's crawler-transporter, the Soyuz train, trucks, a
+  bus, and the white car SpaceX crews ride to the pad), crew where the programme flies its own, and the craft it is
+  known for drifting overhead (Voyager 1, Sputnik 1, Yutu-2, JUICE, Vikram, Hayabusa2, Crew Dragon; the four new
+  sprites are in `46-craft-art.js`). No logos and no flags.
+- **Colours** are only those the map is sure of: SLS's orange core stage, Falcon 9's black bands, the Sokol suits'
+  blue trim, the orange suits NASA made for Orion. Everything else is plain white and grey. **Not yet done:** the
+  plan's step of reading colours off reference photos with `read_pixel_art` and drafting in `pixel-art/concepts/`.
+  This first round was drawn from known shapes; checking it against photos comes next, and any redraw archives
+  these sprites first.
+- **Cards:** five facts from each site, what the programme does with others, and a link to its own site. Every egg
+  has its `48c-egg-facts` entry. The Galleria card shows the scene in small, and only the rocket while unfound.
+- **Tesla and Roadster** open the SpaceX egg for now. The car on its orbit around the Sun waits for HX-2's Horizons
+  data; the egg's id will not change when it moves.
+- Test: `test_launch_site_eggs` (browser); the Galleria now has 45 eggs.
+
 ## Rules this plan adds
 
 1. A craft is collected only if it explored beyond Earth orbit, observed the map's worlds, or holds a first. A plain

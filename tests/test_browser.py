@@ -353,7 +353,7 @@ def test_galleria_game(browser, site):
     page.evaluate("localStorage.clear()")
     page.reload()
     page.click('#open-gallery')
-    assert page.locator('.egg-card').count() == 38
+    assert page.locator('.egg-card').count() == 45   # 38, then the seven launch sites (HX-4)
     assert page.locator('.egg-card.found').count() == 0
     page.click('#gallery-close')
     page.fill('#query', 'lucy')
@@ -1487,5 +1487,23 @@ def test_discovery_telescopes(browser, site):
     page.wait_for_function("() => document.getElementById('sys-title').textContent === 'KEPLER-4'")
     page.goto(site + '#Kepler')
     page.wait_for_function("() => document.getElementById('sys-title').textContent === 'THE KEPLER SPACE TELESCOPE'")
+    page.wait_for_timeout(300)
+    assert not errors, errors
+
+
+def test_launch_site_eggs(browser, site):
+    """HX-4: searching a space programme looks out of a window at its launch site and unlocks its easter egg."""
+    errors = []
+    page = open_page(browser, site + '#NASA', errors)
+    page.wait_for_function("() => document.getElementById('sys-title').textContent === 'KENNEDY SPACE CENTER'")
+    assert 'Apollo 11' in page.locator('#info').inner_text()
+    for query, title in [('Baikonur', 'BAIKONUR COSMODROME'), ('china', 'JIUQUAN'), ('European Space Agency', 'KOUROU, FRENCH GUIANA'),
+                         ('ISRO', 'SATISH DHAWAN SPACE CENTRE'), ('Japan', 'TANEGASHIMA SPACE CENTER'), ('Tesla', 'CAPE CANAVERAL AND STARBASE')]:
+        page.evaluate(f"document.getElementById('query').value = {query!r};"
+                      "document.getElementById('search').requestSubmit()")
+        page.wait_for_function(f"() => document.getElementById('sys-title').textContent === {title!r}")
+    eggs = page.evaluate("Object.keys(JSON.parse(localStorage.getItem('starmap.progress.v1')).eggs)")
+    assert {'site-nasa', 'site-russia', 'site-china', 'site-esa', 'site-india', 'site-japan', 'site-spacex'} <= set(eggs), eggs
+    assert page.evaluate('location.hash') == '#SpaceX'
     page.wait_for_timeout(300)
     assert not errors, errors
