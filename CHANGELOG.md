@@ -8,6 +8,20 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.9] - 2026-12-14
+
+### Added
+- **HX-2: more craft drawn by Horizons** (`docs/plans/HUMAN_EXPLORATION.md`). The SPACECRAFT page draws 12 more
+  craft where NASA JPL Horizons puts them: Hayabusa2, Hope (Emirates Mars Mission), Hera, STEREO-A, ACE, Wind and
+  DSCOVR, and the retired or silent Gaia, Spitzer, Ulysses, Pioneer 10 and Pioneer 11 (shown as JPL's predicted
+  position, and said so). They are not easter eggs: steady dim dots, named away from the Sun, and their own table,
+  MORE EXPLORERS ON THE MAP; the found count still counts the 19 easter-egg craft (`fetch_spacecraft.py`'s
+  `OTHERS` -> `data/spacecraft.js` `others`). Their GCAT records wait in the exploration review queue.
+
+### Fixed
+- ESA moved its mission pages: the links for Euclid, BepiColombo, JUICE, Mars Express and ExoMars returned 404 and
+  now point to the new pages.
+
 ## [1.9.9.8] - 2026-12-14
 
 ### Added
@@ -552,6 +566,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.9]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9
 [1.9.9.8]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.8
 [1.9.9.7]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.7
 [1.9.9.6.1]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.6.1
