@@ -222,7 +222,7 @@ function homeFacts() {
       link(`${NASA_SCIENCE}solar-system/oort-cloud/`, 'NASA: Oort Cloud'),
       link(`${NASA_SCIENCE}mission/voyager/`, 'NASA: Voyager'),
       link('https://ssd.jpl.nasa.gov/', 'JPL Solar System Dynamics'),
-      link('https://iauarchive.eso.org/public/naming/', 'IAU: naming'),
+      link('https://www.iau.org/IAU/IAU/Astronomy-FAQs/FAQs.aspx', 'IAU: how objects are named (FAQ)'),
     ].join(' · ')}</p>`;
 }
 
