@@ -329,10 +329,19 @@ example NASA, Roscosmos, Russia, Baikonur, CNSA, China, ESA, Europe, ISRO, India
   known for drifting overhead (Voyager 1, Sputnik 1, Yutu-2, JUICE, Vikram, Hayabusa2, Crew Dragon; the four new
   sprites are in `46-craft-art.js`). No logos and no flags.
 - **Colours** are only those the map is sure of: SLS's orange core stage, Falcon 9's black bands, the Sokol suits'
-  blue trim, the orange suits NASA made for Orion. Everything else is plain white and grey. **Not yet done:** the
-  plan's step of reading colours off reference photos with `read_pixel_art` and drafting in `pixel-art/concepts/`.
-  This first round was drawn from known shapes; checking it against photos comes next, and any redraw archives
-  these sprites first.
+  blue trim, the orange suits NASA made for Orion. Everything else is plain white and grey.
+- **Checked against reference photos (14 Dec).** The first drawing (archived in `pixel-art/archive/`) was redrawn
+  after photos from NASA's image library (public domain: Artemis I at pad 39B, the VAB, the crawler, Soyuz
+  rollouts and launches at Baikonur, Sokol and Orion suits, Crew-1 at 39A, Crew Dragon, Sputnik) and, for the
+  others, Wikimedia Commons thumbnails looked at only, never stored in the repository (H3 at Tanegashima and its
+  pads, LVM3 at Sriharikota, Long March 2F at Jiuquan, Ariane 5 at Kourou, models of Hayabusa2, Vikram). What
+  changed: H3's stages are orange-tan under a white fairing; each pad has its own structures (NASA's grey mobile
+  launcher on its platform, Jiuquan's blue service tower, Soyuz's orange support arms, 39A's near-black crew tower,
+  lightning masts at Kourou and Sriharikota with LVM3's orange swing arms, red and white masts at Tanegashima); the
+  VAB's dark side panels and pale door; the crawler's yellow handrails; the Soyuz train's blue-green locomotive;
+  blue trim on the Orion suits; two dishes on Hayabusa2; black solar cells on Crew Dragon's trunk; a dark panel on
+  Vikram. Still unchecked for lack of a photo: Ariane 6 itself (drawn white, as Ariane 5 is) and China's crew
+  suits (plain white).
 - **Cards:** five facts from each site, what the programme does with others, and a link to its own site. Every egg
   has its `48c-egg-facts` entry. The Galleria card shows the scene in small, and only the rocket while unfound.
 - **Tesla and Roadster** open the SpaceX egg for now. The car on its orbit around the Sun waits for HX-2's Horizons

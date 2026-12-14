@@ -361,9 +361,9 @@ const CRAFT_ART = {
     '....m.mm.....mmm',
     '.....m..mmmm....',
   ],
-  hayabusa2: [   // Hayabusa2: a gold box between two solar wings, its dish on top, the sampler horn below
-    '........lwl........',
-    '.......lwwwl.......',
+  hayabusa2: [   // Hayabusa2: a gold box between two solar wings, two dish antennas on top, the sampler horn below
+    '.......lw.wl.......',
+    '......lwwlwwl......',
     'PpPpPpPyyyyyPpPpPpP',
     'PpPpPpPgggggPpPpPpP',
     '.......GGGGG.......',
@@ -374,14 +374,14 @@ const CRAFT_ART = {
   vikram: [   // Chandrayaan-3's Vikram lander: a gold box on four legs, a solar panel on its side
     '.....lwl.....',
     '..yyyyyyyyy..',
-    '..gggggggggP.',
-    '..GGGGGGGGGp.',
+    '..gggggggggN.',
+    '..GGGGGGGGGn.',
     '..ggggggggg..',
     '.m..m...m..m.',
     'm...m...m...m',
     'l...l...l...l',
   ],
-  dragon: [   // Crew Dragon: the white capsule, its dark band, the trunk with its solar cells
+  dragon: [   // Crew Dragon: the white capsule, its dark band, the trunk with its black solar cells
     '.....l.....',
     '....lwl....',
     '...wwwwl...',
@@ -389,7 +389,7 @@ const CRAFT_ART = {
     '.wwwwwwwwl.',
     '.kkkkkkkkk.',
     '.wwwwwwwww.',
-    '.wwPPPPPww.',
+    '.wwkkkkkww.',
     '.wwwwwwwww.',
   ],
 };

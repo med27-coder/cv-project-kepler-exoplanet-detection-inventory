@@ -3294,9 +3294,9 @@
       '....m.mm.....mmm',
       '.....m..mmmm....',
     ],
-    hayabusa2: [   // Hayabusa2: a gold box between two solar wings, its dish on top, the sampler horn below
-      '........lwl........',
-      '.......lwwwl.......',
+    hayabusa2: [   // Hayabusa2: a gold box between two solar wings, two dish antennas on top, the sampler horn below
+      '.......lw.wl.......',
+      '......lwwlwwl......',
       'PpPpPpPyyyyyPpPpPpP',
       'PpPpPpPgggggPpPpPpP',
       '.......GGGGG.......',
@@ -3307,14 +3307,14 @@
     vikram: [   // Chandrayaan-3's Vikram lander: a gold box on four legs, a solar panel on its side
       '.....lwl.....',
       '..yyyyyyyyy..',
-      '..gggggggggP.',
-      '..GGGGGGGGGp.',
+      '..gggggggggN.',
+      '..GGGGGGGGGn.',
       '..ggggggggg..',
       '.m..m...m..m.',
       'm...m...m...m',
       'l...l...l...l',
     ],
-    dragon: [   // Crew Dragon: the white capsule, its dark band, the trunk with its solar cells
+    dragon: [   // Crew Dragon: the white capsule, its dark band, the trunk with its black solar cells
       '.....l.....',
       '....lwl....',
       '...wwwwl...',
@@ -3322,7 +3322,7 @@
       '.wwwwwwwwl.',
       '.kkkkkkkkk.',
       '.wwwwwwwww.',
-      '.wwPPPPPww.',
+      '.wwkkkkkww.',
       '.wwwwwwwww.',
     ],
   };
@@ -5006,8 +5006,9 @@
       egg: 'site-nasa', hash: 'NASA', title: 'KENNEDY SPACE CENTER', who: 'NASA', place: 'Merritt Island, Florida, United States',
       query: /^(the )?(nasa|kennedy( space cent(er|re))?|ksc)$/i,
       sky: ['#2f6fc4', '#a7d0f2'], far: '#2d6aa8', sea: true, ground: '#6f8f4a', road: '#9a9a8a',
-      building: { w: 22, h: 30, wall: '#d6dae2', trim: '#7d8596' }, rocket: 'sls', vehicle: 'crawler',
-      crew: { suit: '#ff8a2a', trim: '#eef2f8' }, craft: 'voyager', craftName: 'Voyager 1',
+      building: { w: 22, h: 30, wall: '#e6e8ec', trim: '#5b6170', side: '#6b7180' }, rocket: 'sls', vehicle: 'crawler',
+      pad: { kind: 'gantry', w: 6, colour: '#9aa0aa', platform: true },
+      crew: { suit: '#ff8a2a', trim: '#2f4fae' }, craft: 'voyager', craftName: 'Voyager 1',
       window: 'NASA\'s Space Launch System on its pad, the Vehicle Assembly Building, the crawler-transporter heading back for the next rocket, and a crew in the orange launch suits NASA made for its Orion spacecraft.',
       facts: [
         'Apollo 11 left for the Moon from Launch Complex 39A here on 16 July 1969.',
@@ -5024,6 +5025,7 @@
       place: 'the steppe of Kazakhstan', query: /^(the )?(roscosmos|baikonur( cosmodrome)?|soviet( union)?( space program(me)?)?|ussr|russia|russian space agency)$/i,
       sky: ['#4a7fc0', '#cfe0ee'], far: '#b9a77c', sea: false, ground: '#c2ad7a', road: '#8f8160',
       building: { w: 26, h: 18, wall: '#cfd3cf', trim: '#7d8596' }, rocket: 'soyuz', vehicle: 'train',
+      pad: { kind: 'arms', colour: '#c8703c' },
       crew: { suit: '#eef2f8', trim: '#3a6fd0' }, craft: 'sputnik', craftName: 'Sputnik 1',
       window: 'A Soyuz rocket riding to the pad lying down on a train, another standing ready, and a crew in white Sokol suits with blue trim.',
       facts: [
@@ -5041,6 +5043,7 @@
       place: 'the Gobi desert, Inner Mongolia, China', query: /^(the )?(cnsa|cmsa|china national space administration|chinese space (agency|program(me)?)|china|jiuquan|wenchang)$/i,
       sky: ['#3f78c8', '#d6e6f2'], far: '#cdb98d', sea: false, ground: '#d7c393', road: '#9c8a64',
       building: { w: 18, h: 32, wall: '#e2e5ea', trim: '#8a92a3' }, rocket: 'lm2f', vehicle: 'bus',
+      pad: { kind: 'gantry', w: 6, colour: '#3d7fd0' },
       crew: { suit: '#eef2f8', trim: '#454b5e' }, craft: 'yutu2', craftName: 'Yutu-2',
       window: 'A Long March 2F, the rocket that carries China\'s crews, the tall building where it is put together standing up, and a crew on their way to the pad.',
       facts: [
@@ -5059,6 +5062,7 @@
       query: /^(the )?(esa|european space agency|europe|kourou|europe'?s spaceport|guiana space cent(er|re))$/i,
       sky: ['#3a7ac2', '#bfe0ee'], far: '#2b7a4b', sea: true, ground: '#3f8a4e', road: '#8d9a84',
       building: { w: 20, h: 26, wall: '#e6e8ec', trim: '#7d8596' }, rocket: 'ariane6', vehicle: 'truck',
+      pad: { kind: 'masts', colour: '#9aa0aa' },
       crew: null, craft: 'juice', craftName: 'JUICE',
       window: 'An Ariane 6 on its pad at the edge of the rainforest, and a truck carrying a satellite in its container to the assembly building.',
       facts: [
@@ -5077,6 +5081,7 @@
       query: /^(the )?(isro|indian space research organi[sz]ation|india|sriharikota|satish dhawan( space cent(er|re))?)$/i,
       sky: ['#3d80c8', '#cde6f0'], far: '#2f7bb0', sea: true, ground: '#7da35a', road: '#a59c7e',
       building: { w: 18, h: 28, wall: '#e8e6e0', trim: '#7d8596' }, rocket: 'lvm3', vehicle: 'truck',
+      pad: { kind: 'masts', colour: '#8a8f98', arms: '#e0812e' },
       crew: null, craft: 'vikram', craftName: 'Vikram, Chandrayaan-3\'s lander',
       window: 'An LVM3, India\'s heaviest rocket, by the sea, and a truck bringing a satellite to the pad.',
       facts: [
@@ -5094,6 +5099,7 @@
       place: 'Tanegashima, an island in the far south of Japan', query: /^(the )?(jaxa|japan( aerospace exploration agency)?|tanegashima( space cent(er|re))?)$/i,
       sky: ['#3a7cc6', '#c7e2f2'], far: '#2a6fb2', sea: true, ground: '#5d9a52', road: '#9aa08a',
       building: { w: 18, h: 30, wall: '#eceef2', trim: '#7d8596' }, rocket: 'h3', vehicle: 'truck',
+      pad: { kind: 'masts', colour: '#eef2f8', stripe: '#d0402f' },
       crew: null, craft: 'hayabusa2', craftName: 'Hayabusa2',
       window: 'An H3 rocket on its pad on the island\'s coast, and a truck carrying a satellite between the buildings.',
       facts: [
@@ -5111,6 +5117,7 @@
       place: 'Launch Complex 39A in Florida, and Starbase in Texas', query: /^(the )?(spacex|space x|starbase|falcon 9|falcon heavy|tesla|roadster|starman)$/i,
       sky: ['#2f6fc4', '#a7d0f2'], far: '#2d6aa8', sea: true, ground: '#c9b98a', road: '#9a9a8a',
       building: { w: 24, h: 20, wall: '#eef2f8', trim: '#454b5e' }, rocket: 'falcon9', vehicle: 'tesla',
+      pad: { kind: 'gantry', w: 5, colour: '#2a2a30' },
       crew: { suit: '#eef2f8', trim: '#151a2c' }, craft: 'dragon', craftName: 'Crew Dragon',
       window: 'A Falcon 9 with a Crew Dragon on top, and a white electric car driving the crew, in their white and black suits, to the pad.',
       facts: [
@@ -5132,14 +5139,14 @@
     soyuz: { tower: 3, body: [[4, 7, '#eef2f8'], [4, 6, '#b8bfcc'], [4, 18, '#d6dae2']], booster: [2, 13, '#d6dae2'], cone: true },
     lm2f: { tower: 4, body: [[4, 8, '#eef2f8'], [4, 8, '#e6e9ee'], [4, 18, '#eef2f8']], booster: [2, 12, '#e6e9ee'], cone: true },
     ariane6: { tower: 0, body: [[3, 2, '#eef2f8'], [5, 8, '#eef2f8'], [5, 26, '#e6e9ee']], booster: [2, 14, '#eef2f8'] },
-    lvm3: { tower: 0, body: [[4, 2, '#eef2f8'], [6, 7, '#eef2f8'], [4, 26, '#e6e9ee']], booster: [3, 17, '#b8bfcc'], cone: true },
-    h3: { tower: 0, body: [[3, 2, '#eef2f8'], [5, 8, '#eef2f8'], [5, 1, '#7d8596'], [5, 27, '#e6e9ee']], booster: null },
+    lvm3: { tower: 0, body: [[4, 2, '#eef2f8'], [6, 7, '#eef2f8'], [4, 26, '#e6e9ee']], booster: [3, 17, '#d6dae2'], cone: true },
+    h3: { tower: 0, body: [[3, 2, '#eef2f8'], [5, 8, '#eef2f8'], [5, 1, '#7d8596'], [5, 8, '#d98a46'], [5, 1, '#b86a30'], [5, 18, '#d98a46']], booster: null },
     falcon9: { tower: 0, body: [[4, 4, '#eef2f8'], [4, 1, '#151a2c'], [4, 3, '#eef2f8'], [4, 8, '#eef2f8'], [4, 2, '#151a2c'], [4, 26, '#eef2f8']], booster: null, legs: true },
   };
   // Vehicles, in sprite rows with CRAFT_INK letters; the rocket on the train is drawn lying down.
   const LAUNCH_VEHICLES = {
-    crawler: ['mmmmmmmmmmmmmm', 'mllllllllllllm', 'dxdxdxdxdxdxdx'],
-    train: ['.....wwwwwwwwwwwwwwwwlm', '.....sssssssssssssssss.', 'dd..mmmmmmmmmmmmmmmmmm.', 'ddd.mmmmmmmmmmmmmmmmmm.', '.x..x...x.......x...x..'],
+    crawler: ['y.y.y.y.y.y.y.', 'yyyyyyyyyyyyyy', 'mmmmmmmmmmmmmm', 'mllllllllllllm', 'dxdxdxdxdxdxdx'],
+    train: ['......wwwwwwwwwwwwwwwwlm', '.PPP..sssssssssssssssss.', 'OpPP.mmmmmmmmmmmmmmmmmm.', 'OpPP.mmmmmmmmmmmmmmmmmm.', '.x.x.x...x.......x...x..'],
     bus: ['.wwwwwwwww', 'wEwEwEwEww', 'wwwwwwwwww', '.xx....xx.'],
     truck: ['lllll.www.', 'lllll.wEww', 'lllllwwwww', '.xx....xx.'],
     tesla: ['..wwwww..', '.wEEwEEw.', 'wwwwwwwww', '.xx...xx.'],
@@ -5193,6 +5200,46 @@
     }
   }
 
+  // Each pad's own structures, as its photos show them. gantry: a lattice tower beside the rocket with an access arm
+  // near the top (NASA's mobile launcher, grey; Jiuquan's service tower, blue; 39A's crew tower, near black). arms:
+  // Soyuz's support arms closing round it (orange). masts: lattice lightning towers either side (red and white at
+  // Tanegashima), with orange swing arms on one side at Sriharikota.
+  function drawLaunchPad(ctx, pad, rx, road, H, px, rocket) {
+    const coreW = rocket.body[rocket.body.length - 1][0], half = Math.ceil(coreW * px / 2) + (rocket.booster ? rocket.booster[0] * px : 0);
+    const lattice = (x, top, width, colour, stripe) => {
+      for (let y = top; y < road; y += px) {
+        const band = Math.floor((y - top) / (4 * px));
+        ctx.fillStyle = stripe && band % 2 ? stripe : colour;
+        ctx.fillRect(x, y, px, px); ctx.fillRect(x + width - px, y, px, px);   // the two legs
+        if (((y - top) / px) % 3 === 0) ctx.fillRect(x, y, width, px);       // cross bars
+      }
+    };
+    if (pad.kind === 'gantry') {
+      const gw = pad.w * px, gx = rx + half + 2 * px, top = road - H - 3 * px;
+      lattice(gx, top, gw, pad.colour);
+      ctx.fillStyle = pad.colour;
+      ctx.fillRect(gx + px, top, gw - 2 * px, 2 * px);   // the tower's top
+      ctx.fillRect(rx + Math.ceil(coreW * px / 2), road - Math.round(H * 0.82), gx - rx - Math.ceil(coreW * px / 2), px);   // the access arm
+    } else if (pad.kind === 'arms') {
+      ctx.fillStyle = pad.colour;
+      const reach = Math.round(H * 0.45), spread = half + 6 * px;
+      for (let k = 0; k <= reach; k += px) {   // two trusses leaning in from the ground to the rocket's waist
+        const off = Math.round(spread - (spread - half) * (k / reach));
+        ctx.fillRect(rx - off - px, road - k, 2 * px, px);
+        ctx.fillRect(rx + off - px, road - k, 2 * px, px);
+      }
+    } else {
+      const gap = half + 8 * px, top = road - H - 5 * px;
+      lattice(rx - gap - 3 * px, top, 3 * px, pad.colour, pad.stripe);
+      lattice(rx + gap, top, 3 * px, pad.colour, pad.stripe);
+      if (pad.arms) {   // swing arms from an umbilical tower on the right
+        ctx.fillStyle = '#7d8596'; ctx.fillRect(rx + half + 3 * px, road - Math.round(H * 0.8), px, Math.round(H * 0.8));
+        ctx.fillStyle = pad.arms;
+        for (const f of [0.3, 0.5, 0.7]) ctx.fillRect(rx + Math.ceil(coreW * px / 2), road - Math.round(H * f), half - Math.ceil(coreW * px / 2) + 4 * px, px);
+      }
+    }
+  }
+
   // The window view. `full` is the egg's own scene (a window frame, the site's name on the strip); without it, the
   // Galleria card. `silhouette` (an unfound card) draws only the rocket, so the card shows a shape, not a block.
   function drawLaunchSite(ctx, w, h, t, key, full = false, silhouette = false) {
@@ -5216,17 +5263,22 @@
     }
     ctx.fillStyle = s.ground; ctx.fillRect(0, horizon, w, usable - horizon);
     ctx.fillStyle = s.road; ctx.fillRect(0, road, w, Math.max(1, px));
-    const b = s.building, bx = Math.round(w * 0.06);   // the assembly building, its bands and tall door
+    const b = s.building, bx = Math.round(w * 0.06);   // the assembly building
     const bw = Math.min(b.w * px, Math.round(w * 0.22)), bh = Math.min(b.h * px, Math.round((road - 2) * 0.8));
     ctx.fillStyle = b.wall; ctx.fillRect(bx, road - bh, bw, bh);
-    ctx.fillStyle = b.trim;
-    for (let y = road - bh + 2 * px; y < road - 2 * px; y += 4 * px) ctx.fillRect(bx, y, bw, 1);
-    ctx.fillStyle = '#454b5e'; ctx.fillRect(bx + Math.floor(bw / 3), road - Math.round(bh * 0.7), Math.ceil(bw / 3), Math.round(bh * 0.7));
-    const H = drawLaunchRocket(ctx, rx, road, px, v, s.rocket);   // the pad: the rocket and its tower
-    const tx = rx + 5 * px, top = road - H - 2 * px;
-    ctx.fillStyle = '#7d8596';
-    ctx.fillRect(tx + px, top, px, road - top);
-    for (let y = top; y < road; y += 3 * px) ctx.fillRect(tx, y, 3 * px, 1);
+    if (b.side) {   // the VAB: dark grey panels down its side, a tall pale door with a dark frame (NASA's photos)
+      ctx.fillStyle = b.side; ctx.fillRect(bx + bw - Math.ceil(bw / 4), road - bh, Math.ceil(bw / 4), bh);
+      ctx.fillStyle = b.trim; ctx.fillRect(bx + Math.floor(bw / 4) - 1, road - Math.round(bh * 0.8) - 1, Math.ceil(bw / 3) + 2, Math.round(bh * 0.8) + 1);
+      ctx.fillStyle = '#c9ced6'; ctx.fillRect(bx + Math.floor(bw / 4), road - Math.round(bh * 0.8), Math.ceil(bw / 3), Math.round(bh * 0.8));
+    } else {   // a hangar: bands and a tall dark door
+      ctx.fillStyle = b.trim;
+      for (let y = road - bh + 2 * px; y < road - 2 * px; y += 4 * px) ctx.fillRect(bx, y, bw, 1);
+      ctx.fillStyle = '#454b5e'; ctx.fillRect(bx + Math.floor(bw / 3), road - Math.round(bh * 0.7), Math.ceil(bw / 3), Math.round(bh * 0.7));
+    }
+    const lift = s.pad.platform ? 3 * px : 0;   // the pad: a launch platform, the rocket, its own towers
+    if (lift) { ctx.fillStyle = '#7d8596'; ctx.fillRect(rx - 9 * px, road - lift, 18 * px, lift); }
+    const H = drawLaunchRocket(ctx, rx, road - lift, px, v, s.rocket) + lift;
+    drawLaunchPad(ctx, s.pad, rx, road, H, px, LAUNCH_ROCKETS[s.rocket]);
     const rows = LAUNCH_VEHICLES[s.vehicle], vw = rows[0].length * px;   // the vehicle, back and forth
     const from = bx + bw + (s.crew && full ? 14 : 2) * px, span = Math.max(0, rx - 8 * px - vw - from);   // past the crew
     const cycle = REDUCED_MOTION ? 0.25 : (t / 14) % 1, there = cycle < 0.5 ? cycle * 2 : 2 - cycle * 2;
