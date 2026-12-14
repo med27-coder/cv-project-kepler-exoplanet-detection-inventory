@@ -8,6 +8,35 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.6] - 2026-12-14
+
+The first steps of the human exploration plan (`docs/plans/HUMAN_EXPLORATION.md`): the telescopes that found the
+map's worlds, and the places journeys to space begin.
+
+### Added
+- **Discovery telescopes (HX-1):** search TELESCOPES (or TESS, Gaia, CoRoT, CHEOPS, K2, Spitzer, WISE) for the ten
+  telescopes in space that NASA's archive credits with planets: their confirmed planets, years and methods, their
+  launch record (NASA NSSDCA, or GCAT where NSSDCA has none, said so on the card) and the map's worlds each found
+  (Kepler: 2,741). A world's discovery credit has an "about this telescope" button
+  (`scripts/knowledge/export_telescopes.py` -> `web/data/telescopes.js`).
+- **Seven easter eggs (HX-4)**, each a scene with facts and a link to its source; drawn from known shapes, then
+  checked against reference photos (NASA's image library; others looked at only, never stored). Spoilers in
+  `docs/star-map/EASTER_EGGS.md`. Four new spacecraft sprites.
+- **IF YOU COULD GO THERE** on planet profiles: gravity, the length of its year and your age there, temperature with
+  its caveat, its star in its sky, how many Earths fit inside, when its light left; each line tagged KNOWN,
+  ESTIMATE or LIMIT, worked out from NASA's values.
+- **Human exploration data (not shown yet):** `scripts/knowledge/import_exploration.py` imports 492 craft from GCAT
+  (J. McDowell, CC-BY), major debris events dated from NASA ODPO, and an image registry with licence rules, all
+  gated by JSON schemas (`knowledge/exploration/`).
+
+### Fixed
+- NASA gives 97 Kepler planets' masses only as bounds; the map read them as measurements. The table now shows < or
+  >, the profile says "at most", and no density or gravity is computed from a bound.
+
+### Changed
+- Colossus 3b (research): pre-registered, with its pilots, power table and runner; training waits on the review of
+  19 label conflicts.
+
 ## [1.9.9.5] - 2026-12-13
 
 More of what NASA makes public, each fact with its source (`docs/plans/OBSERVATORY_SOURCES.md`, OS-5 to OS-7), and
@@ -488,6 +517,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.6]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.6
 [1.9.9.5]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.5
 [1.9.9.4]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.4
 [1.9.9.3]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.3

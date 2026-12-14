@@ -122,6 +122,11 @@
   // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
   // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
   const HISTORY = [
+    { v: '1.9.9.6', date: '14 Dec 2026', notes: [
+      "New: the DISCOVERY TELESCOPES page (search TELESCOPES): every telescope in space that found planets, how many, and which of this map's worlds. A world's discovery credit opens its telescope.",
+      'New: planet profiles add IF YOU COULD GO THERE: how heavy a backpack would feel, your age in its years, how its star looks in its sky and when its light left.',
+      'New: seven new easter eggs to find in the Galleria.',
+    ] },
     { v: '1.9.9.5', date: '13 Dec 2026', notes: [
       'New: every world now shows which missions observed it: the quarters Kepler watched it, the sectors TESS saw it again, and its star in Gaia.',
       "New: spacecraft you find now carry NASA's mission record: launch date, rocket, mass, and the team who ran them.",
