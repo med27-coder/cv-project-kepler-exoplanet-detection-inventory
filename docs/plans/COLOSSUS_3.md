@@ -117,5 +117,9 @@ model is registered first ([../star-gazer/MODELS.md](../star-gazer/MODELS.md), s
   look like 6-to-30-Earth-radii transits (30 needed). **Not earned**: no extra binary negatives in 3b. (It also
   corrects phase 4's count: 123 of its 165 had no measured morphology.)
 
+**Owner's decision (14 December 2026):** the 3b scope is approved (Gaia radii, the Gaia-cut giant set,
+timing-corrected folding), and TESS giants are split off into **Colossus 3c**, registered separately, so each gain
+can be traced to its source. Registration (committed 14 Dec, before any 3b code or training): [COLOSSUS_3B_PREREGISTRATION.md](../star-gazer/COLOSSUS_3B_PREREGISTRATION.md).
+
 The order puts the no-training audits (2 to 4) before the expensive work (5, 7), and every new feature or data source
 earns its place in a measured pilot before it reaches a registration.
