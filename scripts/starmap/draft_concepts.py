@@ -440,7 +440,7 @@ def hail_mary(t):
     return f
 
 
-# ---- page background: a pixel night sky (docs/plans/BACKGROUND.md)
+# ---- page background: a pixel night sky (docs/plans/done/BACKGROUND.md)
 BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
 SKY_BANDS = ['#070b1a', '#0a1230', '#0d1d40', '#10294f', '#12385e', '#14506e', '#17707f', '#1fa0a8']
 

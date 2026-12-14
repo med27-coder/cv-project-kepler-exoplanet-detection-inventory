@@ -305,7 +305,7 @@
   // tail and a faint blue ion tail, both pointing away from the Sun, off to the left) or a dark tumbling asteroid.
   // Rarely, after a while, a flying saucer zooms past, and 2 times in 5 an asteroid tumbles by behind it (WHAT WAS
   // THAT?). Click one while it's on screen to catch it (SKY WATCH achievements). Designs and science:
-  // docs/plans/SKY_EVENTS_DRAFTS.md, concept art pixel-art/concepts/draft_{comet_v3,asteroid_v2,ufo_space_*}.gif.
+  // docs/plans/done/SKY_EVENTS_DRAFTS.md, concept art pixel-art/concepts/draft_{comet_v3,asteroid_v2,ufo_space_*}.gif.
   // Drawn on the map's own frames (~8 fps, 10-map.js calls drawSkyEvent), so it stops when the page is idle or
   // hidden; never with reduced motion or the animation off; half as often in battery-saver mode.
   const SKY_MIN_S = 180, SKY_MAX_S = 360, UFO_AFTER_S = 600, UFO_CHANCE = 0.08, UFO_ROCK_CHANCE = 0.4;
@@ -2815,7 +2815,7 @@
     pixelText(sctx, 'ORBIT 92 MIN', 4, SH - 9, '#5a6a8a');
   }
 
-  // Meteors seen from orbit (docs/plans/SKY_EVENTS_DRAFTS.md, version A): over the night side, the thin green airglow
+  // Meteors seen from orbit (docs/plans/done/SKY_EVENTS_DRAFTS.md, version A): over the night side, the thin green airglow
   // (oxygen glowing 90-100 km up) hugs the edge of the Earth, and now and then a meteor burns through it, 80-120 km up:
   // a green-white head (magnesium, nickel), a trail cooling to yellow (sodium) and red (the air itself), a last flare,
   // and a green train that lingers. Click one while it burns to catch it: METEOR CATCHER at ten.
@@ -6315,7 +6315,7 @@
   // On any candidate's case file a visitor can call it, PLANET or NOT A PLANET. When NASA later confirms it
   // or rules it a false positive (data/resolutions.js, recorded by each monthly export with the date it was
   // first seen), the call is scored, but only if NASA ruled after the call was made. Calls are kept in this
-  // browser with the rest of the progress (and in the backup file). docs/plans/TATOOINE_AND_PROPHET.md
+  // browser with the rest of the progress (and in the backup file). docs/plans/done/TATOOINE_AND_PROPHET.md
   const RULINGS = window.STARMAP_RESOLUTIONS || { since: null, resolved: {} };
   const KOI_ID = /^K\d{5}\.\d{2}$/;
 
@@ -9491,7 +9491,7 @@
   fromHash();
 
   // ---------------------------------------------------------------- page background: a pixel night sky
-  // A fixed canvas behind the whole page (docs/plans/BACKGROUND.md; concept pixel-art/concepts/draft_background.gif):
+  // A fixed canvas behind the whole page (docs/plans/done/BACKGROUND.md; concept pixel-art/concepts/draft_background.gif):
   // a dithered navy-to-teal sky, twinkling stars, a bright blue star, the odd shooting star, three layers of
   // drifting clouds and a tree line. Drawn small (about 320 pixels wide) and scaled up, so it stays crisp and
   // cheap; the parts that never change are drawn once per window size. It moves with the main animation loop
@@ -9592,7 +9592,7 @@
     bctx.drawImage(treeLayer, 0, 0);
   }
 
-  // A meteor seen from the ground (docs/plans/SKY_EVENTS_DRAFTS.md, version B, after photos of the 2021 Perseids), now
+  // A meteor seen from the ground (docs/plans/done/SKY_EVENTS_DRAFTS.md, version B, after photos of the 2021 Perseids), now
   // and then rather than on a beat: a green-white head, a trail cooling from yellow to orange and red, a last flare, and
   // a faint green train that lingers a moment after it is gone. Each one picks its own place, angle and length.
   const METEOR_EVERY = 31, METEOR_BURN = 0.9, METEOR_TRAIN = 1.8;   // seconds

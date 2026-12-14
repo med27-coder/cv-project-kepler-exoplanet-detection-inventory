@@ -2,7 +2,7 @@
 // On any candidate's case file a visitor can call it, PLANET or NOT A PLANET. When NASA later confirms it
 // or rules it a false positive (data/resolutions.js, recorded by each monthly export with the date it was
 // first seen), the call is scored, but only if NASA ruled after the call was made. Calls are kept in this
-// browser with the rest of the progress (and in the backup file). docs/plans/TATOOINE_AND_PROPHET.md
+// browser with the rest of the progress (and in the backup file). docs/plans/done/TATOOINE_AND_PROPHET.md
 const RULINGS = window.STARMAP_RESOLUTIONS || { since: null, resolved: {} };
 const KOI_ID = /^K\d{5}\.\d{2}$/;
 

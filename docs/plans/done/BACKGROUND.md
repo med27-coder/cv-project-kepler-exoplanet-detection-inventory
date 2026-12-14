@@ -5,7 +5,7 @@ The user wants the page's plain dark-purple background (`--bg: #070b1a` on `body
 pixel-art night sky, inspired by a screenshot they shared (someone else's art: inspiration only, never copied
 or committed). Concept: `pixel-art/concepts/draft_background.gif` (`scripts/starmap/draft_concepts.py`, `background()`).
 
-![concept](../../pixel-art/concepts/draft_background.gif)
+![concept](../../../pixel-art/concepts/draft_background.gif)
 
 ## What it looks like (top to bottom)
 

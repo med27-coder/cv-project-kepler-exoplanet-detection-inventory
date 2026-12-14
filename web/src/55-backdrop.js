@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------- page background: a pixel night sky
-// A fixed canvas behind the whole page (docs/plans/BACKGROUND.md; concept pixel-art/concepts/draft_background.gif):
+// A fixed canvas behind the whole page (docs/plans/done/BACKGROUND.md; concept pixel-art/concepts/draft_background.gif):
 // a dithered navy-to-teal sky, twinkling stars, a bright blue star, the odd shooting star, three layers of
 // drifting clouds and a tree line. Drawn small (about 320 pixels wide) and scaled up, so it stays crisp and
 // cheap; the parts that never change are drawn once per window size. It moves with the main animation loop
@@ -100,7 +100,7 @@ function drawBackdrop(now, force = false) {   // from the animation loop (~8 fps
   bctx.drawImage(treeLayer, 0, 0);
 }
 
-// A meteor seen from the ground (docs/plans/SKY_EVENTS_DRAFTS.md, version B, after photos of the 2021 Perseids), now
+// A meteor seen from the ground (docs/plans/done/SKY_EVENTS_DRAFTS.md, version B, after photos of the 2021 Perseids), now
 // and then rather than on a beat: a green-white head, a trail cooling from yellow to orange and red, a last flare, and
 // a faint green train that lingers a moment after it is gone. Each one picks its own place, angle and length.
 const METEOR_EVERY = 31, METEOR_BURN = 0.9, METEOR_TRAIN = 1.8;   // seconds

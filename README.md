@@ -252,6 +252,20 @@ person; nothing is invented.**
   measured and what is not, what the numbers say it is made of, every name it goes by and who gave it, and the
   discovery credit: the facility, telescope, instrument, method and discovery paper, as NASA's archive records them
   (`web/src/30c-planet.js`, `fetch_history.py`). BACK returns to the system; the arrows step through its planets.
+  IF YOU COULD GO THERE says what its numbers would feel like (gravity, your age in its years, its star in its
+  sky, when its light left), each line tagged KNOWN, ESTIMATE or LIMIT; a mass NASA gives only as a bound is never
+  read as a measurement.
+- **The discovery telescopes** (v1.9.9.6, [Human Exploration](docs/plans/HUMAN_EXPLORATION.md) HX-1). Search
+  TELESCOPES for the ten telescopes in space that found planets (Kepler, K2, TESS, CoRoT, Gaia, Hubble, Spitzer,
+  CHEOPS, JWST, WISE): NASA's count of their planets, their launch record, and the map's worlds each found. A
+  world's discovery credit opens its telescope (`scripts/knowledge/export_telescopes.py`).
+- **The space programmes** (HX-4, building). Seven easter eggs show where journeys to space begin, drawn from
+  reference photos (NASA's images copied; others only looked at), with facts from each agency. Behind them, a data
+  layer of 492 spacecraft from GCAT (J. McDowell, CC-BY), major debris events dated by NASA's Orbital Debris
+  Program Office, and an image registry that copies only freely licensed pictures (`import_exploration.py` ->
+  `knowledge/exploration/`).
+- **The welcome screen** (v1.9.9.6.1). New explorers arrive at a campsite under Kepler's sky; anyone can return to
+  it from Settings (OPEN THE WELCOME SCREEN) to see their showcase trophies, badges and latest achievements.
 - **Tours, expeditions and the Research Journal** (v1.9.9.3). Ten guided tours, each a stated rule over the
   map's data, and a daily expedition the same for everyone (`export_tours.py`); the Research Journal, a public
   scoreboard of each model's dated predictions, the explorer's own, and the 51 debates, settled only by NASA's
@@ -661,9 +675,9 @@ cv-project-kepler-exoplanet-detection-inventory/
     ├── README.md                 ← Index of all docs
     ├── star-gazer/               ← The model: V3 audit, data analysis, experiments; V4 (Colossus) pre-registrations and results
     ├── star-map/                 ← The site: data dictionary, easter eggs (spoilers), the game's design, roadmap
-    ├── plans/                    ← Plans for upcoming features (plans/README.md is the planner)
+    ├── plans/                    ← Plans for upcoming features (plans/README.md is the planner); built ones in plans/done/
     ├── media/                    ← README banner, screenshots and link previews (generated)
-    ├── IMPROVEMENTS.md           ← Project-wide backlog
+    ├── archive/                  ← Older notes kept for the record (the October hand-off and backlog)
     └── presentation/             ← Portfolio slides (.pptx) and the PDF
 ```
 

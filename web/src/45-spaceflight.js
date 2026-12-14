@@ -261,7 +261,7 @@ function drawISS(seconds) {
   pixelText(sctx, 'ORBIT 92 MIN', 4, SH - 9, '#5a6a8a');
 }
 
-// Meteors seen from orbit (docs/plans/SKY_EVENTS_DRAFTS.md, version A): over the night side, the thin green airglow
+// Meteors seen from orbit (docs/plans/done/SKY_EVENTS_DRAFTS.md, version A): over the night side, the thin green airglow
 // (oxygen glowing 90-100 km up) hugs the edge of the Earth, and now and then a meteor burns through it, 80-120 km up:
 // a green-white head (magnesium, nickel), a trail cooling to yellow (sodium) and red (the air itself), a last flare,
 // and a green train that lingers. Click one while it burns to catch it: METEOR CATCHER at ten.

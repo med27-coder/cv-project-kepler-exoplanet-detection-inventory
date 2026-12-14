@@ -3,7 +3,7 @@
 // tail and a faint blue ion tail, both pointing away from the Sun, off to the left) or a dark tumbling asteroid.
 // Rarely, after a while, a flying saucer zooms past, and 2 times in 5 an asteroid tumbles by behind it (WHAT WAS
 // THAT?). Click one while it's on screen to catch it (SKY WATCH achievements). Designs and science:
-// docs/plans/SKY_EVENTS_DRAFTS.md, concept art pixel-art/concepts/draft_{comet_v3,asteroid_v2,ufo_space_*}.gif.
+// docs/plans/done/SKY_EVENTS_DRAFTS.md, concept art pixel-art/concepts/draft_{comet_v3,asteroid_v2,ufo_space_*}.gif.
 // Drawn on the map's own frames (~8 fps, 10-map.js calls drawSkyEvent), so it stops when the page is idle or
 // hidden; never with reduced motion or the animation off; half as often in battery-saver mode.
 const SKY_MIN_S = 180, SKY_MAX_S = 360, UFO_AFTER_S = 600, UFO_CHANCE = 0.08, UFO_ROCK_CHANCE = 0.4;

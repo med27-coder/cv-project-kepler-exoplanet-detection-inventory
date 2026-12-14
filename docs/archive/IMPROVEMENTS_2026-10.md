@@ -1,7 +1,7 @@
 # 🛠️ Improvement notes
 
 A backlog of what could make Star Gazer and the Kepler Star Map better. These are ideas, not commitments.
-The star map's feature roadmap lives in [STARMAP_PLAN.md](star-map/STARMAP_PLAN.md). This file covers the
+The star map's feature roadmap lives in [STARMAP_PLAN.md](../star-map/STARMAP_PLAN.md). This file covers the
 whole project: data and model, pixel art and UX, performance, security, encryption, code quality
 and testing.
 
@@ -95,7 +95,7 @@ Already done (October 2026): 30 fps cap, pausing when off-screen or idle, static
 
 ## 5. Security
 
-The current measures are listed in [SECURITY.md](../SECURITY.md): strict CSP, escaping, a clickjacking guard, SHA-pinned actions, CodeQL, pip-audit and Dependabot.
+The current measures are listed in [SECURITY.md](../../SECURITY.md): strict CSP, escaping, a clickjacking guard, SHA-pinned actions, CodeQL, pip-audit and Dependabot.
 
 | | Idea | Why | Effort |
 |---|---|---|---|

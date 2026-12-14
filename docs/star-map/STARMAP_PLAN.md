@@ -1,6 +1,7 @@
 # 🗺️ Star Map: roadmap
 
-> Project-wide improvement notes (data, security, encryption, code quality, testing): [IMPROVEMENTS.md](../IMPROVEMENTS.md).
+> What's next lives in the planner, [plans/README.md](../plans/README.md); the October backlog of project-wide
+> improvement notes is archived in [IMPROVEMENTS_2026-10.md](../archive/IMPROVEMENTS_2026-10.md).
 
 **Goal:** a public web page with a pixelated map of the Kepler field. Visitors type a star system (or click a pixel) and the system pops up as small pixel art: the star, its planets and their orbits. Some systems are fully drawn; the rest show a *"Soon to cross the stars"* message until they are added.
 
