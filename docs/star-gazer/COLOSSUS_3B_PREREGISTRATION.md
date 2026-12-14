@@ -106,4 +106,19 @@ for the ablations; rebuilding the 266 timing-corrected views needs the light cur
 
 ## 9. Changes after registration
 
-(None yet. A power table for the Gaia-cut giant set will be added here before any training, as was done for 3a.)
+**14 December 2026, while writing the code, before any training** (no 3b network trained, no result of the seed-2028
+folds exists). Nothing in sections 3 to 6 changes in substance; three details are recorded:
+
+1. **260 KOIs, not 266.** Holczer et al.'s table 5 has 266 rows but 260 distinct KOIs (6 are listed twice, once per
+   fitted timing model). The correction covers those 260; the rule (the catalogue's own list) is unchanged.
+2. **Which measurements count.** The catalogue's ReadMe notes could not be reached (VizieR's main site is down; data
+   from its Harvard mirror). An O-C counts only when it is finite, carries no flag (`f_O-C`) and is not marked an
+   outlier (`Out` = 0): 17,280 of the 19,650 transits. Each measured mid-time is the catalogue's expected time plus
+   its O-C (`tn` is BJD - 2454900), and the offset is taken against the KOI table's own ephemeris, the one the views
+   fold with. For Kepler-9 b that ephemeris drifts by up to 1.7 days over the mission, which the correction removes.
+3. **A stated limitation.** As section 3 says, only the folding changes: the detrending still masks each KOI at its
+   fixed ephemeris, so where that ephemeris drifts by more than a transit's width, some transits are detrended
+   unmasked and lose part of their depth. Changing the mask would be a further change to the pipeline, not
+   registered; it is left for a later version.
+
+A power table for the Gaia-cut giant set will be added here before any training, as was done for 3a.

@@ -151,3 +151,42 @@ def test_candidate_build_keeps_separate_logs():
     labelled, candidates = views.log_paths(False), views.log_paths(True)
     assert labelled == (views.VIEWS_FAILED, views.VIEWS_SKIPPED)
     assert not set(labelled) & set(candidates)
+
+
+def test_timing_offsets_map_each_transit_and_default_to_zero():
+    """Each cadence gets its own transit's measured offset; transits without a measurement get none."""
+    measured = [T0 + 0.02, T0 + 2 * PERIOD - 0.03]          # transits 0 and 2 measured, 1 not
+    off = views.timing_offsets([0, 1, 2, 2], PERIOD, T0, measured)
+    assert np.allclose(off, [0.02, 0.0, -0.03, -0.03])
+
+
+def ttv_quarters(amplitude_d=0.06, depth=1e-3, seed=1):
+    """A planet whose transits swing early and late (a timing variation of +-amplitude), and its true mid-times."""
+    rng = np.random.default_rng(seed)
+    epochs = np.arange(0, 40)
+    mids = T0 + epochs * PERIOD + amplitude_d * np.sin(2 * np.pi * epochs / 7)
+    quarters = []
+    for q in range(4):
+        t = np.arange(q * 93.0, q * 93.0 + 90.0, CADENCE)
+        dip = np.zeros(len(t))
+        for m in mids:
+            dip[np.abs(t - m) < DUR_H / 48] = depth
+        flux = 1000.0 * (1 - dip + rng.normal(0, 1e-4, len(t)))
+        quarters.append((t, flux, 500.0 + rng.normal(0, 2e-6, len(t)), 300.0 + rng.normal(0, 2e-6, len(t))))
+    return quarters, mids
+
+
+def test_timing_corrected_views_are_sharper_and_default_is_unchanged():
+    quarters, mids = ttv_quarters()
+    lc = views.prepare_lightcurve(quarters, [(PERIOD, T0, DUR_H)])
+    koi = [('K1', PERIOD, T0, DUR_H)]
+    fixed, _ = views.views_for_lightcurve(lc, koi)
+    same, _ = views.views_for_lightcurve(lc, koi, timings={'K2': mids})   # another KOI's timings: no effect
+    timed, _ = views.views_for_lightcurve(lc, koi, timings={'K1': mids})
+    for key in views.VIEW_KEYS:
+        assert np.array_equal(fixed['K1'][key], same['K1'][key])
+    # Both views are normalised to a minimum of -1, so depth cannot tell them apart; flatness can. The blurred fold's
+    # bottom slopes up towards the transit's edges; folded at the measured times it is a flat box.
+    half = int(0.45 * DUR_H / (2 * views.LOCAL_HALF_WIDTH * DUR_H) * views.LOCAL_BINS)
+    core = slice(views.LOCAL_BINS // 2 - half, views.LOCAL_BINS // 2 + half + 1)
+    assert timed['K1']['local_view'][core].std() < 0.6 * fixed['K1']['local_view'][core].std()

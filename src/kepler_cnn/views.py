@@ -189,11 +189,26 @@ def prepare_lightcurve(quarters, all_transits):
     return tuple(a[keep][order] for a in (t, f, cc, cr))
 
 
-def views_for_lightcurve(lc, kois):
+def timing_offsets(n, period, t0, measured):
+    """Each cadence's offset (days) from its own transit's measured mid-time (Colossus 3b).
+
+    n:        each cadence's transit number on the fixed ephemeris (period, t0)
+    measured: measured mid-times (BKJD) of single transits, e.g. Holczer et al. 2016
+    A transit without a measurement gets no offset (the fixed ephemeris).
+    """
+    measured = np.asarray(measured, dtype=float)
+    epochs = np.round((measured - t0) / period)
+    by_epoch = dict(zip(epochs.tolist(), (measured - (t0 + epochs * period)).tolist(), strict=True))
+    return np.array([by_epoch.get(k, 0.0) for k in np.asarray(n, dtype=float).tolist()])
+
+
+def views_for_lightcurve(lc, kois, timings=None):
     """Build {kepoi_name: {view_key: array}} and {kepoi_name: reason} for skipped KOIs.
 
-    lc:   (time, flux, cen_col, cen_row) from prepare_lightcurve
-    kois: (kepoi_name, period [d], t0 [BKJD], duration [h]) tuples to fold
+    lc:      (time, flux, cen_col, cen_row) from prepare_lightcurve
+    kois:    (kepoi_name, period [d], t0 [BKJD], duration [h]) tuples to fold
+    timings: optional {kepoi_name: measured mid-times (BKJD)}; each listed KOI is folded at its transits' measured
+             times instead of the fixed ephemeris (timing-corrected views, Colossus 3b). None keeps the usual views.
     """
     time, flux, cc, cr = lc
     out, skipped = {}, {}
@@ -207,6 +222,8 @@ def views_for_lightcurve(lc, kois):
             continue
         n = np.floor((time - t0) / period + 0.5)
         t = time - t0 - n * period              # phase in days, transit at 0
+        if timings and name in timings:
+            t = t - timing_offsets(n, period, t0, timings[name])
         order = np.argsort(t)
         t, f, c1, c2, n = t[order], flux[order], cc[order], cr[order], n[order]
 
