@@ -103,11 +103,19 @@ model is registered first ([../star-gazer/MODELS.md](../star-gazer/MODELS.md), s
 | 1 | **Colossus 3a**: calibration, no class weights | run 13 Dec: not adopted ([results](../star-gazer/COLOSSUS_3A_RESULTS.md)) | yes (registered) |
 | 2 | **Giant failure inventory**: each missed giant with its views, saliency, Gaia radius and NASA's flags; one line of cause each | **done 13 Dec**: [GIANT_FAILURES.md](../star-gazer/GIANT_FAILURES.md) (40 missed on either split, 25 on both; grazing and over-20-radii giants stand out; leads: hot Jupiters' own light, timing variations; reading the views is left for a person) | no |
 | 3 | **Gaia-uniform radii and the hand-off**: re-cut the giant set by Gaia radius; how many KOIs move, how the 6 to 10 blend changes | **done 13 Dec**: [GAIA_RADII_AUDIT.md](../star-gazer/GAIA_RADII_AUDIT.md) (giants' table radii run 26% small for false positives, not for planets: use Gaia radii in 3b, and train on the Gaia-cut set) | no |
-| 4 | **Villanova eclipsing binaries** (about 2,900 Kepler binaries): overlap with the KOI false positives, how many new negatives they add, whether their labels agree with NASA's | **done 13 Dec**: [BINARY_NEGATIVE_AUDIT.md](../star-gazer/BINARY_NEGATIVE_AUDIT.md) (92% of period-matched KOIs are false positives; 60 confirmed planets conflict, 19 giants, 7 of them among the missed; about 165 detached non-KOI binaries are useful negatives) | no |
-| 5 | **Difference-image pilot** (200 KOIs from Kepler's pixel files): does the location of the dimming separate binaries the views cannot? | pilot report, then a 3b registration if it does | pilot: no |
+| 4 | **Villanova eclipsing binaries** (about 2,900 Kepler binaries): overlap with the KOI false positives, how many new negatives they add, whether their labels agree with NASA's | **done 13 Dec**: [BINARY_NEGATIVE_AUDIT.md](../star-gazer/BINARY_NEGATIVE_AUDIT.md) (92% of period-matched KOIs are false positives; 60 confirmed planets conflict, 19 giants, 7 of them among the missed; about 165 detached non-KOI binaries are useful negatives; corrected below: 40 measured, 2 giant-like) | no |
+| 5 | **Difference-image pilot** (200 KOIs from Kepler's pixel files): does the location of the dimming separate binaries the views cannot? | **done 13 Dec**: [DIFF_IMAGE_PILOT.md](../star-gazer/DIFF_IMAGE_PILOT.md) (not earned: the method agrees with NASA's offsets, but adds nothing to Star Gazer, gain -0.003 (-0.012 to +0.006); the remaining giant false positives dim on target; dropped from 3b) | pilot: no |
 | 6 | **Gaia binarity** (RUWE, the non-single-star catalogue; `scripts/data/fetch_gaia_ruwe.py` exists): a companion flag | added to the 3b candidate features | no |
 | 7 | **More confirmed giants**: TESS planets confirmed by follow-up (hot Jupiters), with their label quality, and stars seen by both missions kept on one side of every split | `TESS_GIANTS_AUDIT.md` | no |
 | 8 | **Colossus 3b**: the features and data the phases above justify, plus injected giant transits, each change measured separately | registration, then run | yes (registered) |
+
+**Two more pilots (13 December 2026)**, from the phase 2 and 4 leads, each with its rule fixed before the run:
+- [TIMING_PILOT.md](../star-gazer/TIMING_PILOT.md): transit-timing variations smear the views of 54% of the missed
+  giants against 15% of caught ones (10 against 4 counting only scatters over 30 minutes). **Earned**: 3b includes
+  timing-corrected folding with published transit times (Holczer et al. 2016), as its own measured change.
+- [BINARY_DEPTH_PILOT.md](../star-gazer/BINARY_DEPTH_PILOT.md): only 2 of the 40 measured detached non-KOI binaries
+  look like 6-to-30-Earth-radii transits (30 needed). **Not earned**: no extra binary negatives in 3b. (It also
+  corrects phase 4's count: 123 of its 165 had no measured morphology.)
 
 The order puts the no-training audits (2 to 4) before the expensive work (5, 7), and every new feature or data source
 earns its place in a measured pilot before it reaches a registration.

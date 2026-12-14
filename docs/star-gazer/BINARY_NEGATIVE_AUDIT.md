@@ -45,12 +45,12 @@ disagrees with them**.
 
 | Morphology (0 detached, 1 contact) | Binaries |
 |---|---|
-| detached (under 0.5) | 165 |
+| detached (under 0.5) | 165 (correction, 13 Dec: 123 of these have no measured morphology; 40 are measured detached, see [BINARY_DEPTH_PILOT.md](BINARY_DEPTH_PILOT.md)) |
 | semi-detached (0.5 to 0.7) | 157 |
 | contact or ellipsoidal (0.7 and up) | 876 |
 
 828 of them have periods under a day. Most are easy negatives, plainly binaries, unlike the giant false positives
-Star Gazer confuses with planets (grazing, deep, detached). **About 165 detached binaries are the useful ones.** Their
+Star Gazer confuses with planets (grazing, deep, detached). **About 165 detached binaries are the useful ones** (corrected: 40 with a measured morphology, and the pilot found only 2 giant-like; [BINARY_DEPTH_PILOT.md](BINARY_DEPTH_PILOT.md)). Their
 eclipse depths are not in the catalogue, so how many would look giant-sized can only be learned by building their
 views. Adding them also changes the class balance the models learned, which a registration would have to handle.
 
