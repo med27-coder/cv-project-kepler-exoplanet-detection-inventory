@@ -6,6 +6,9 @@
 // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
 // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
 const HISTORY = [
+  { v: '1.9.9.8', date: '14 Dec 2026', notes: [
+    'New: search EXPLORERS for every spacecraft from every country that has left Earth orbit, where each one went and what it carried, with a filter by space programme and by world.',
+  ] },
   { v: '1.9.9.7', date: '14 Dec 2026', notes: [
     'New: a new easter egg, drawn where NASA calculates it is today, with its close passes to come.',
   ] },

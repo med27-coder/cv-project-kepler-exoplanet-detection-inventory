@@ -264,7 +264,7 @@ person; nothing is invented.**
   layer of 492 spacecraft from GCAT (J. McDowell, CC-BY), major debris events dated by NASA's Orbital Debris
   Program Office, and an image registry that copies only freely licensed pictures (`import_exploration.py` ->
   `knowledge/exploration/`).
-- **The explorers beyond Earth orbit** (HX-2, building). Search EXPLORERS for every craft from every country
+- **The explorers beyond Earth orbit** (v1.9.9.8, HX-2). Search EXPLORERS for every craft from every country
   that left Earth orbit (341 from 16 space programmes, and 121 more that rode on them), each with the worlds it
   went to in order and where it landed, filtered by programme and by world; search ROADSTER for the Tesla on its
   orbit from NASA JPL Horizons (`export_explorers.py`, `fetch_roadster.py`).

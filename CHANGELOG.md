@@ -8,6 +8,19 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.8] - 2026-12-14
+
+### Added
+- **HX-2: every explorer beyond Earth orbit** (`docs/plans/HUMAN_EXPLORATION.md`). Search EXPLORERS (or SPACE
+  PROBES): 341 craft from 16 space programmes, each with the worlds it went to in order and their dates, where it
+  landed, and the 121 craft it carried (landers, rovers, probes, sample capsules), filtered by programme and by
+  world; the drawing counts the explorers at each world. Craft joined to the map's Horizons craft by identifier open
+  there, with their NASA NSSDCA record. A craft that is an easter egg stays hidden until found
+  (`web/src/47l-explorers.js`; `scripts/knowledge/export_explorers.py` -> `web/data/explorers.js`, run by the
+  monthly refresh).
+- The exploration import reads GCAT's `hcocat.tsv`: each craft beyond Earth orbit gains `visits` and `carried_by`
+  (both in the craft schema).
+
 ## [1.9.9.7] - 2026-12-14
 
 ### Added
@@ -539,6 +552,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.8]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.8
 [1.9.9.7]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.7
 [1.9.9.6.1]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.6.1
 [1.9.9.6]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.6
