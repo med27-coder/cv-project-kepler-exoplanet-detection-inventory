@@ -90,7 +90,8 @@ function statusText(p) {
 function planetTable(detail) {
   const rows = detail.planets.map(p => {
     const cls = `${planetClass(p.teq)} ${STATUSES.has(p.status) ? p.status : ''}`;
-    const mass = p.mass == null ? '-' : (p.mass_kind === 'estimated' ? '~' : '') + fmt(p.mass, 1);
+    const mark = { estimated: '~', 'upper limit': '<', 'lower limit': '>' }[p.mass_kind] || '';
+    const mass = p.mass == null ? '-' : mark + fmt(p.mass, 1);
     const tess = p.toi ? ` <abbr class="badge" title="Seen again by NASA's TESS mission as ${esc(p.toi)}">TESS</abbr>` : '';
     const ecc = p.ecc >= 0.1 ? ` <abbr class="badge" title="Oval orbit: eccentricity ${fmt(p.ecc, 2)}">e ${fmt(p.ecc, 2)}</abbr>` : '';
     return `

@@ -1526,7 +1526,8 @@
   function planetTable(detail) {
     const rows = detail.planets.map(p => {
       const cls = `${planetClass(p.teq)} ${STATUSES.has(p.status) ? p.status : ''}`;
-      const mass = p.mass == null ? '-' : (p.mass_kind === 'estimated' ? '~' : '') + fmt(p.mass, 1);
+      const mark = { estimated: '~', 'upper limit': '<', 'lower limit': '>' }[p.mass_kind] || '';
+      const mass = p.mass == null ? '-' : mark + fmt(p.mass, 1);
       const tess = p.toi ? ` <abbr class="badge" title="Seen again by NASA's TESS mission as ${esc(p.toi)}">TESS</abbr>` : '';
       const ecc = p.ecc >= 0.1 ? ` <abbr class="badge" title="Oval orbit: eccentricity ${fmt(p.ecc, 2)}">e ${fmt(p.ecc, 2)}</abbr>` : '';
       return `
@@ -1929,6 +1930,79 @@
              evidence: 'radius only', confidence: 'SIZE ONLY', refs: r < 4 ? ['rogers', 'fulton'] : [] };
   }
 
+  // IF YOU COULD GO THERE: what its numbers would feel like, worked out from NASA's values in front of the reader.
+  // Each line says how sure it is: KNOWN (arithmetic on measured values), ESTIMATE (a value NASA itself estimated, such
+  // as a mass from size alone, or a temperature that ignores the atmosphere) or LIKELY (a general rule, with its source).
+  // Never a guess beyond them, and never "habitable" or "life" (knowledge/README.md).
+  const VISIT_REFS = {
+    venus: ['NASA Venus fact sheet', 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html'],
+    voyager: ['NASA: Voyager 1 travels about 17 km each second', 'https://science.nasa.gov/mission/voyager/'],
+  };
+  const KM_PER_PC = 3.0857e13, VOYAGER_KM_S = 17, SECONDS_PER_YEAR = 3.156e7;
+  function starColourWord(teff) {
+    if (teff == null) return '';
+    return teff < 3900 ? 'a red' : teff < 5200 ? 'an orange' : teff < 6000 ? 'a yellow-white, Sun-like' : 'a white, hotter-than-the-Sun';
+  }
+  function lightLeft(ly, now) {
+    const year = Math.round(now - ly);
+    if (ly < 2000) return `around the year ${year}`;
+    if (ly < 12000) return `around ${fmt(-year)} BC${ly > PYRAMID_LY ? ', before the Great Pyramid of Giza was built' : ''}`;
+    return `about ${fmt(Math.round(ly / 1000))} thousand years ago`;
+  }
+  function worldVisit(p, detail) {
+    const lines = [];
+    const add = (tag, text, ref) => lines.push({ tag, text, ref });
+    const gasGiant = p.radius != null && p.radius >= 6;
+    // Gravity: mass over radius squared, in Earth units.
+    if (p.mass != null && p.radius != null && p.mass_kind === 'upper limit') {
+      add('LIMIT', `Gravity: at most ${fmt(p.mass / p.radius ** 2, 1)} times Earth's. Its mass is only known to be below ${fmt(p.mass, 1)} Earth masses, so the real pull could be much weaker.`);
+    } else if (p.mass != null && p.radius != null && p.mass_kind !== 'lower limit') {
+      const g = p.mass / p.radius ** 2, est = p.mass_kind === 'estimated';
+      const where = gasGiant ? 'at the top of its clouds (a planet this big has no solid ground there)' : 'on its surface';
+      const feel = g >= 1.15 ? `Everything would feel ${fmt(g, 1)} times as heavy: a 10 kg backpack would feel like ${fmt(10 * g)} kg, and a jump that lifts you 50 cm on Earth would lift you ${fmt(50 / g)} cm.${g >= 2.5 ? ' Walking would be hard work; rolling might be easier.' : ''}`
+        : g <= 0.85 ? `You would feel light: ${fmt(g, 2)} times your Earth weight. A jump that lifts you 50 cm on Earth would lift you ${fmt(50 / g)} cm.`
+          : `About the same as on Earth (${fmt(g, 2)} times).`;
+      add(est ? 'ESTIMATE' : 'KNOWN', `Gravity ${where}: ${feel}${est ? ' (Its mass is estimated from its size, not measured.)' : ''}`);
+    }
+    // The year: its orbital period.
+    if (p.period != null) {
+      const hours = p.period * 24;
+      const length = hours < 48 ? `${fmt(hours, 1)} hours` : `${fmt(p.period, p.period < 10 ? 1 : 0)} Earth days`;
+      const age = 12 * 365.25 / p.period;
+      add('KNOWN', `A year here lasts ${length}. ${age >= 1 ? `Someone 12 years old on Earth would be ${fmt(age)} in its years${hours < 48 ? `: a birthday every ${fmt(hours, 1)} hours` : ''}.`
+        : `Someone 12 years old on Earth would not have had a first birthday here yet: one year lasts ${fmt(p.period / 365.25, 1)} Earth years.`}`);
+    }
+    // Temperature, with the honest caveat: an atmosphere changes everything (Venus).
+    if (p.teq != null) {
+      const c = p.teq - 273;
+      const like = c >= 1538 ? 'hot enough to melt iron (1,538 °C)' : c >= 660 ? 'hot enough to melt aluminium (660 °C)'
+        : c >= 327 ? 'hot enough to melt lead (327 °C)' : c >= 100 ? 'hotter than boiling water'
+          : c >= 0 ? 'between the freezing and boiling points of water' : c >= -78 ? 'below freezing'
+            : c >= -196 ? 'colder than dry ice (-78 °C)' : 'colder than liquid nitrogen (-196 °C)';
+      add('ESTIMATE', `About ${fmt(c)} °C if it had no atmosphere: ${like}. An atmosphere can change this a lot: Venus would be about -40 °C by the same sum, but its thick air keeps its surface at 464 °C.`, 'venus');
+    }
+    // Its star in the sky: apparent width (star radius over distance, in Sun-from-Earth units) and colour.
+    if (detail.srad != null && p.sma != null && !detail.home) {
+      const wide = detail.srad / p.sma;
+      const size = wide >= 1.3 ? `${fmt(wide, 1)} times as wide as the Sun looks from Earth` : wide <= 0.77 ? `${fmt(1 / wide, 1)} times smaller than the Sun looks from Earth` : 'about as wide as the Sun looks from Earth';
+      add('KNOWN', `In its sky, ${starColourWord(detail.teff) || 'its'} star would look ${size}${p.insol != null ? `, shining ${p.insol >= 10 ? fmt(p.insol) : fmt(p.insol, 2)} times as strongly as the Sun on Earth` : ''}.`);
+    }
+    // Size: how many Earths would fit inside.
+    if (p.radius != null && p.radius >= 1.3) add('KNOWN', `About ${fmt(p.radius ** 3)} Earths would fit inside it${p.radius >= 6 ? ` (Jupiter holds about 1,400)` : ''}.`);
+    // The trip: light-travel time and Voyager 1's speed.
+    if (detail.dist_pc != null && !detail.home) {
+      const ly = detail.dist_pc * LY_PER_PC, yrs = detail.dist_pc * KM_PER_PC / (VOYAGER_KM_S * SECONDS_PER_YEAR);
+      add('KNOWN', `It is about ${fmt(ly)} light-years away: the starlight reaching us tonight left it ${lightLeft(ly, new Date().getFullYear())}. Voyager 1, our fastest-travelling probe leaving the Solar System, would need about ${fmt(Math.round(yrs / 1e6))} million years to get there.`, 'voyager');
+    }
+    if (!lines.length) return '';
+    const ref = k => `<a href="${esc(VISIT_REFS[k][1])}" target="_blank" rel="noopener noreferrer">${esc(VISIT_REFS[k][0])}</a>`;
+    return `<h3 class="facts-title">IF YOU COULD GO THERE</h3><ul class="facts">${lines.map(l =>
+      `<li>${esc(l.text)} <span class="badge">${esc(l.tag)}</span>${l.ref ? ` <span class="note">(${ref(l.ref)})</span>` : ''}</li>`).join('')}</ul>
+      <p class="note">Worked out from the measured values above (NASA Exoplanet Archive, Kepler). KNOWN: arithmetic on measured
+        values. ESTIMATE: it rests on a value NASA estimated, or on a temperature that ignores the atmosphere. LIMIT: NASA's
+        table gives only a bound.</p>`;
+  }
+
   // The picture: a lit sphere on a 120-pixel canvas, drawn with the map's own planet looks (20-system.js).
   function drawProfilePlanet(canvas, p) {
     const ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height;
@@ -2026,8 +2100,9 @@
 
   function profileRows(p) {
     const v = (x, d, unit = '') => (x == null ? '<span class="unknown">unknown</span>' : `${esc(fmt(x, d))}${unit}`);
-    const mass = p.mass == null ? v(null) : `${p.mass_kind === 'estimated' ? '~' : ''}${esc(fmt(p.mass, 2))} x Earth's${
-      p.mass_kind === 'estimated' ? ' (estimated from its size, not measured)' : ''}`;
+    const how = { estimated: ['~', ' (estimated from its size, not measured)'], 'upper limit': ['at most ', ' (an upper limit: not yet measured exactly)'],
+      'lower limit': ['at least ', ' (a lower limit: not yet measured exactly)'] }[p.mass_kind] || ['', ''];
+    const mass = p.mass == null ? v(null) : `${how[0]}${esc(fmt(p.mass, 2))} x Earth's${how[1]}`;
     return [
       ['Size', v(p.radius, 2, " x Earth's")], ['Mass', mass], ['Year', v(p.period, 2, ' days')],
       ['Distance from its star', v(p.sma, 3, ' AU')], ['Temperature', v(p.teq, 0, ' K (if it had no atmosphere)')],
@@ -2063,6 +2138,7 @@
       <h3 class="facts-title">WHAT IT IS MADE OF</h3>
       <p>${esc(comp.text)} <span class="badge">${esc(comp.confidence)}</span></p>
       <p class="note">From: ${esc(comp.evidence)}${refs.length ? ` · ${refs.join(' · ')}` : ''}. A rule from the numbers, not reviewed by a person yet.</p>
+      ${worldVisit(p, detail)}
       ${p.url ? `<p><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${p.art ? 'NASA: its page' : "NASA's record of it"}</a></p>` : ''}
       <div class="profile-dossier"><p class="status"><img src="loading-still.png" width="40" height="44" alt=""> Loading its ${detail.home ? 'moons' : 'dossier'}...</p></div>`;
     drawProfilePlanet(profileDialog.querySelector('canvas'), p);

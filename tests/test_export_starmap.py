@@ -184,3 +184,13 @@ def test_leaderboard_skips_red_flags(export):
     board = export.leaderboard(systems)
     assert [r['system'] for r in board['top']] == ['A']
     assert board['hz'][0]['system'] == 'A' and board['top'][0]['score'] == 0.925
+
+
+def test_mass_limits_are_never_measurements(export):
+    """NASA's table gives some masses only as a bound (Kepler-22 b: at most 9.1 Earth masses, pl_bmasselim 1): such a
+    mass is marked as a limit, so the page never turns it into a density or a gravity as if it were measured."""
+    base = {'pl_bmasse': 9.1, 'pl_bmassprov': 'Mass', 'disc_year': 2011}
+    assert export._extra_fields({**base, 'pl_bmasselim': 1})['mass_kind'] == 'upper limit'
+    assert export._extra_fields({**base, 'pl_bmasselim': -1})['mass_kind'] == 'lower limit'
+    assert export._extra_fields({**base, 'pl_bmasselim': 0})['mass_kind'] == 'measured'
+    assert export._extra_fields({**base, 'pl_bmasselim': float('nan')})['mass_kind'] == 'measured'

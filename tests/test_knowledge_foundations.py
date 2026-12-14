@@ -173,13 +173,14 @@ def test_similar_worlds_by_each_value(mods):
     engines = mods[1]
     me = world('Me b', 1.0, 1.0, 365, teff=5700, mass=1.0, mass_kind='measured')
     others = [world('Twin b', 1.05, 5, 30, teff=4000), world('Year b', 3, 0.1, 360, teff=6500),
-              world('Sib c', 1.0, 1.0, 365, system='Me', teff=5700), world('Heavy b', 9, 9, 9, mass=1.1, teff=5000),
+              world('Sib c', 1.0, 1.0, 365, system='Me', teff=5700), world('Heavy b', 9, 9, 9, mass=1.1, mass_kind='measured', teff=5000),
+              world('Bound b', 9, 9, 9, mass=1.0, mass_kind='upper limit', teff=5000),
               world('Guess b', 9, 9, 9, mass=1.0, mass_kind='estimated', teff=3000),
               world('Star1 b', 9, 9, 9, system='Star1', teff=5710), world('Star1 c', 9, 9, 9, system='Star1', teff=5710)]
     sims = engines.similar_by(me, others, n=2)
     assert sims['radius'][0] == 'Twin b' and 'Sib c' not in sims['radius']          # never its own system
     assert sims['orbit'][0] == 'Year b'
-    assert sims['mass'] == ['Heavy b']                                               # measured masses only
+    assert sims['mass'] == ['Heavy b']                          # measured masses only (no estimate, no bound)
     assert sims['star'] == ['Star1 b', 'Heavy b']                                    # one planet per star
     assert engines.most_similar(me, others, n=1) == ['Sib c']
 

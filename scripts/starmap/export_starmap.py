@@ -42,12 +42,12 @@ COLOSSUS = C.PROJECT_ROOT / 'results' / 'v3_public' / 'colossus_scores.csv'
 # masses, distances, discovery year, and planets found by other methods (RV, TTV).
 # Hosts are matched to KOI stars by position (names differ: Kepler-90 is "KOI-351" there).
 PLANETS_URL = ('https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+'
-               'pl_name,hostname,ra,dec,discoverymethod,disc_year,sy_dist,pl_bmasse,pl_bmassprov,'
+               'pl_name,hostname,ra,dec,discoverymethod,disc_year,sy_dist,pl_bmasse,pl_bmassprov,pl_bmasselim,'
                'pl_orbper,pl_orbsmax,pl_rade,pl_eqt,pl_orbeccen,pl_orblper,pl_insol,sy_snum,st_spectype,'
                'disc_facility,cb_flag,st_teff,st_rad,st_mass,sy_kepmag'
                '+from+pscomppars+where+ra+between+279+and+303+and+dec+between+35+and+54&format=csv')
 PLANET_COLUMNS = {'pl_orbeccen', 'pl_orblper', 'pl_insol', 'sy_snum', 'st_spectype',   # newest additions (re-download if missing)
-                  'disc_facility', 'cb_flag', 'st_teff', 'st_rad', 'st_mass', 'sy_kepmag'}
+                  'disc_facility', 'cb_flag', 'st_teff', 'st_rad', 'st_mass', 'sy_kepmag', 'pl_bmasselim'}
 # Kepler IDs of hosts NASA names differently or that have no KOI (Kepler-16, the "Tatooine", has none):
 # NASA's Kepler planet names table, then the Kepler star table by position for the rest.
 KEPLERNAMES = C.RAW_DIR / 'keplernames.csv'
@@ -247,7 +247,11 @@ def _extra_fields(ps):
     out = {}
     if pd.notna(ps['pl_bmasse']):
         out['mass'] = round(float(ps['pl_bmasse']), 2)   # Earth masses
-        out['mass_kind'] = 'measured' if ps['pl_bmassprov'] in MEASURED_MASS else 'estimated'
+        limit = ps.get('pl_bmasselim')
+        if pd.notna(limit) and limit != 0:   # NASA's table gives only a bound (Kepler-22 b: at most 9.1)
+            out['mass_kind'] = 'upper limit' if limit > 0 else 'lower limit'
+        else:
+            out['mass_kind'] = 'measured' if ps['pl_bmassprov'] in MEASURED_MASS else 'estimated'
     if pd.notna(ps['disc_year']):
         out['year'] = int(ps['disc_year'])
     if pd.notna(ps.get('pl_orbeccen')) and 0 < ps['pl_orbeccen'] < 1:

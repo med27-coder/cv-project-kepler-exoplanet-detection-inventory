@@ -1364,6 +1364,11 @@ def test_planet_profile_opens_steps_and_goes_back(browser, site):
     assert 'KOI-571.05' in text and 'KIC 8120608' in text           # OS-2: its names, and who gave them
     assert 'OBSERVED BY, MISSION BY MISSION' in text and '17 quarters' in text   # OS-6: each mission's own record
     assert 'Gaia DR3 source 2079000330051813376' in text
+    # IF YOU COULD GO THERE: NASA's numbers made tangible, each line tagged with how sure it is
+    visit = ' '.join(text.split())
+    assert 'IF YOU COULD GO THERE' in visit and 'A year here lasts 130 Earth days' in visit
+    assert '(Its mass is estimated from its size, not measured.) ESTIMATE' in visit
+    assert 'colder than dry ice' in visit and 'Voyager 1' in visit and 'habitable' not in visit.lower()
     page.click('#profile-next')                                     # wraps round to the system's first planet
     assert page.locator('#planet-view-title').inner_text() == 'Kepler-186 b'
     page.wait_for_function("() => new URLSearchParams(location.hash.split('?')[1] || '').get('planet') === 'Kepler-186 b'")
@@ -1375,6 +1380,12 @@ def test_planet_profile_opens_steps_and_goes_back(browser, site):
     page.wait_for_function("() => document.getElementById('planet-view').open")
     assert page.locator('#planet-view-title').inner_text() == 'Kepler-442 b'
     page.keyboard.press('Escape')
+    page.goto(site + '#Kepler-22?planet=Kepler-22%20b')                 # a mass that is only an upper limit
+    page.wait_for_function("() => document.getElementById('planet-view').open")
+    limit = ' '.join(view.inner_text().split())
+    assert 'at most 9.1 x Earth' in limit and 'Gravity: at most 1.7 times' in limit and 'LIMIT' in limit
+    assert 'Density' not in limit                                        # a bound never gives a density
+    page.keyboard.press('Escape')
     page.goto(site + '#KOI-5?planet=K00005.01')                          # OS-6: TESS saw it again
     page.wait_for_selector('#planet-view .kb-world')
     tess = ' '.join(view.inner_text().split())
@@ -1384,6 +1395,7 @@ def test_planet_profile_opens_steps_and_goes_back(browser, site):
     page.goto(site + '#Sun')
     page.click('[data-profile="Saturn"]')
     assert 'PIXEL ART drawn from NASA' in view.inner_text() and 'Density 0.6' in view.inner_text()
+    assert 'would not have had a first birthday here yet' in ' '.join(view.inner_text().split())
     page.wait_for_selector('#planet-view .profile-dossier .facts')      # OS-4: its moons, from NASA JPL
     moons = view.inner_text()
     assert 'Titan' in moons and 'found 1655 by C. Huygens' in moons and 'NASA JPL Solar System Dynamics' in moons

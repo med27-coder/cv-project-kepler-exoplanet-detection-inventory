@@ -55,7 +55,7 @@ def esi(p: dict) -> float | None:
 
 
 def _measured_mass(p: dict) -> float | None:
-    return p['mass'] if _pos(p.get('mass')) and p.get('mass_kind') != 'estimated' else None
+    return p['mass'] if _pos(p.get('mass')) and p.get('mass_kind') == 'measured' else None
 
 
 def _value(p: dict, field: str) -> float | None:
