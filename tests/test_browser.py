@@ -1460,3 +1460,32 @@ def test_research_journal(browser, site):
     assert 'NASA has ruled on 1 of these candidates' in text and '1 right · 0 wrong' in text
     assert 'FALSE POSITIVE · 3 Dec 2026 · Star Gazer called it' in text and 'KOI-64: called right' in text
     assert not errors, errors
+
+
+def test_discovery_telescopes(browser, site):
+    """HX-1: the TELESCOPES page lists every telescope in space that found planets, with NASA's counts and this map's
+    record; TESS opens its own card; a world's discovery credit opens its telescope; Kepler keeps its easter egg."""
+    errors = []
+    page = open_page(browser, site + '#Telescopes', errors)
+    page.wait_for_function("() => document.getElementById('sys-title').textContent === 'DISCOVERY TELESCOPES'")
+    page.wait_for_selector('#telescope-kepler[open]')
+    text = ' '.join(page.locator('#info').inner_text().split())
+    for name in ('Kepler', 'TESS', 'CoRoT', 'Gaia', 'Hubble Space Telescope', 'James Webb Space Telescope', 'CHEOPS'):
+        assert name in text, name
+    kepler = ' '.join(page.locator('#telescope-kepler').inner_text().split())
+    assert 'NASA NSSDCA record 2009-011A' in kepler and 'Kepler-4 b' in kepler and "of this map's worlds" in kepler
+    assert 'not yet checked by a person' in page.locator('#telescope-hubble').text_content()   # GCAT, said plainly
+    page.goto(site + '#TESS')
+    page.wait_for_selector('#telescope-tess[open]')
+    assert "None of this map's worlds" in page.locator('#telescope-tess').inner_text()
+    page.goto(site + '#Kepler-442')
+    page.wait_for_selector('.kb-slot [data-telescope]')
+    page.locator('.kb-slot [data-telescope]').first.click()
+    page.wait_for_selector('#telescope-kepler[open]')
+    assert page.evaluate('location.hash') == '#Telescopes'
+    page.locator('#telescope-kepler [data-world]').first.click()  # a world it found opens its system
+    page.wait_for_function("() => document.getElementById('sys-title').textContent === 'KEPLER-4'")
+    page.goto(site + '#Kepler')
+    page.wait_for_function("() => document.getElementById('sys-title').textContent === 'THE KEPLER SPACE TELESCOPE'")
+    page.wait_for_timeout(300)
+    assert not errors, errors

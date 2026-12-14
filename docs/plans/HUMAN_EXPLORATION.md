@@ -297,6 +297,24 @@ Each phase ships on its own and is visible to players before the next starts:
 | HX-5 | **Orbit and debris**: the census card and about 15 debris events (Fengyun-1C, 2007; Iridium 33 and Cosmos 2251, 2009; Cosmos 1408, 2021; and others from the ODPO history) | a "crowded orbit" card on the Earth view |
 | HX-6 | **Images for each craft**, the six kinds, copied or linked by licence | the gallery and each craft's card |
 
+## HX-1 The discovery telescopes: built (14 Dec)
+
+The owner chose HX-1 first, then the launch-site eggs. Search TELESCOPES (or TESS, Gaia, CoRoT, CHEOPS, K2, Spitzer,
+WISE) for the page; a world's discovery credit has an "about this telescope" button. It is a reference page, not an
+easter egg: Kepler and Hubble keep their own eggs, and JWST stays on the spacecraft page.
+
+- `scripts/knowledge/export_telescopes.py` writes `web/data/telescopes.js` (loaded only on this page) for the ten
+  telescopes that NASA's archive credits with planets found from space: Kepler, K2, TESS, CoRoT, Gaia, Hubble,
+  Spitzer, CHEOPS, JWST and WISE. For each: its confirmed planets, years and methods (one archive query), its launch
+  (NASA's NSSDCA record for Kepler, K2, TESS, Spitzer, JWST and WISE; GCAT for CoRoT, Gaia, Hubble and CHEOPS, which
+  have no NSSDCA record, said on the card to be not yet checked by a person), and what it did for this map: the
+  worlds NASA credits to it (Kepler: 2,741, with the first eight it announced, each a link) and how many it observed
+  (Kepler, TESS, Gaia from OS-6). The others found no map world; the card says why: every star here is in Kepler's
+  field.
+- The drawing shows a transit: a planet crosses its star and the light curve dips as it passes.
+- The monthly refresh runs the export after the craft facts. Tests: `test_discovery_telescopes` (browser),
+  `test_discovery_telescopes_data`.
+
 ## Rules this plan adds
 
 1. A craft is collected only if it explored beyond Earth orbit, observed the map's worlds, or holds a first. A plain

@@ -54,7 +54,9 @@ function knowledgeCredit(cr) {
   const [method, facility, telescope, instrument, locale, month, paper] = cr;
   const kit = [telescope, instrument].filter(Boolean).map(esc).join(', ');
   const where = locale === 'Space' ? 'from space' : locale === 'Ground' ? 'from the ground' : '';
-  const found = facility ? `Found by <b>${esc(facility)}</b>${kit ? ` (${kit})` : ''}${where ? `, ${where}` : ''}` : 'Found';
+  const scope = TELESCOPE_BY_FACILITY[facility]   // a telescope in space: its card on the TELESCOPES page (HX-1)
+    ? ` <button type="button" class="linkish" data-telescope="${esc(facility)}">about this telescope</button>` : '';
+  const found = facility ? `Found by <b>${esc(facility)}</b>${kit ? ` (${kit})` : ''}${where ? `, ${where}` : ''}${scope}` : 'Found';
   const how = method ? ` by the ${esc(String(method).toLowerCase())} method` : '';
   const pub = paper ? ` Announced in ${knowledgeRef(paper)}${month ? ` (${esc(month)})` : ''}.` : '';
   const when = KNOWLEDGE_RETRIEVED ? `, read ${esc(KNOWLEDGE_RETRIEVED)}` : '';
@@ -158,6 +160,7 @@ function fillKnowledge(s, detail) {
     const first = worlds.findIndex(([, e]) => e.why);   // open the first world that has a reason to matter
     slot.innerHTML = `<h3 class="facts-title">RESEARCH DOSSIERS</h3>
       ${worlds.map(([name, e], i) => knowledgeWorld(name, e, i === Math.max(first, 0))).join('')}`;
+    slot.querySelectorAll('[data-telescope]').forEach(b => b.addEventListener('click', () => showTelescopes(true, b.dataset.telescope)));
     slot.querySelectorAll('[data-world]').forEach(b => {   // the list's buttons and the graph's nodes
       b.addEventListener('click', () => lookup(b.dataset.world));
       if (b.tagName !== 'BUTTON') b.addEventListener('keydown', ev => {

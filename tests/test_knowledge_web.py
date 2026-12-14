@@ -244,3 +244,23 @@ def test_microlensing_inventory_says_what_it_is_not():
         row = dict(zip(doc['columns'], p, strict=True))
         assert row['name'] and row['host'] and row['facility'] and 1990 < row['year'] <= 2100, row['name']
         assert row['paper_url'] is None or row['paper_url'].startswith('https://'), row['name']
+
+
+def test_discovery_telescopes_data():
+    """HX-1: web/data/telescopes.js holds every telescope the page knows, with NASA's counts, a launch from NSSDCA or
+    GCAT, and the map's own credit; the page's facility names match the archive's."""
+    text = (ROOT / 'web' / 'data' / 'telescopes.js').read_text(encoding='utf-8')
+    data = json.loads(text[text.index('{'):text.rindex('}') + 1])
+    assert re.fullmatch(r'\d{4}-\d{2}-\d{2}', data['retrieved']) and data['credit_gcat'].startswith('data from GCAT')
+    keys = [t['key'] for t in data['telescopes']]
+    assert keys[0] == 'kepler' and {'tess', 'gaia', 'hubble', 'jwst', 'cheops', 'corot'} <= set(keys)
+    for t in data['telescopes']:
+        assert t['archive']['planets'] > 0 and t['url'].startswith('https://')
+        assert t['record'] or t['gcat'], f"{t['key']}: no launch record from NSSDCA or GCAT"
+    kepler = data['telescopes'][0]
+    assert kepler['map']['found'] > 2000 and kepler['record']['id'] == '2009-011A'
+    src = (ROOT / 'web' / 'src' / '47i-telescopes.js').read_text(encoding='utf-8')
+    sys.path.insert(0, str(ROOT / 'scripts' / 'knowledge'))
+    import export_telescopes
+    for _, _, _, facility, *_ in export_telescopes.TELESCOPES:
+        assert f"'{facility}'" in src, f'47i-telescopes.js does not know the facility {facility}'
