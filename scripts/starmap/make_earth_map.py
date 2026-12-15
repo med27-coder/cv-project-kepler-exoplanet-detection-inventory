@@ -19,7 +19,9 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'web' / 'data' / 'earth.js'
-SOURCE = 'https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57752/land_shallow_topo_2048.jpg'
+# NASA retired Visible Earth (eoimages.gsfc.nasa.gov stopped answering in 2026); the Internet Archive kept the
+# exact file, so the map still rebuilds from the same bytes.
+SOURCE = 'https://web.archive.org/web/20250707001811id_/https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57752/land_shallow_topo_2048.jpg'
 CREDIT = 'NASA Visible Earth: Blue Marble (land surface, shallow water and shaded topography), public domain'
 W, H = 128, 64
 

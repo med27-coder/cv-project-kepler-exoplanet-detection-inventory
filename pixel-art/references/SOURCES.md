@@ -80,7 +80,7 @@ ESA are under ESA's own terms, so they are linked here, not copied.
 | `trophies/red-dwarf-trappist.jpg` | TRAPPIST-1, a red dwarf and its seven worlds, to scale with Jupiter's moons | [PIA22096](https://images.nasa.gov/details/PIA22096) | NASA/JPL-Caltech | 2018-02-05 |
 | `trophies/brown-dwarf.jpg` | A brown dwarf, too small to be a star, with banded weather (artist concept) | [PIA21752](https://images.nasa.gov/details/PIA21752) | NASA/JPL-Caltech | 2017-08-17 |
 | `trophies/two-suns-kepler-16.jpg` | Kepler-16 b, where the sun sets twice (artist concept) | [PIA14724](https://images.nasa.gov/details/PIA14724) | NASA/JPL-Caltech | 2011-09-15 |
-| `solar-system/earth-blue-marble.jpg` | Blue Marble map, the source of the pixel Earth | [Visible Earth](https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57752/land_shallow_topo_2048.jpg) | NASA Goddard Space Flight Center / Visible Earth |  |
+| `solar-system/earth-blue-marble.jpg` | Blue Marble map, the source of the pixel Earth | [Visible Earth, archived copy](https://web.archive.org/web/20250707001811id_/https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57752/land_shallow_topo_2048.jpg) | NASA Goddard Space Flight Center / Visible Earth |  |
 
 JUICE and BepiColombo (ESA) have no image in the NASA library; their sprites follow ESA's published
 designs ([JUICE](https://www.esa.int/missions/about-us/directorates/science/juice),

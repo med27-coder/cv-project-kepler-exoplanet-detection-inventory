@@ -118,7 +118,7 @@ CROP = {'venus': (0, 0, 0.49, 1)}
 WEB_FOLDERS = {'spacecraft', 'solar-system', 'martian'}   # the Galleria's photos; 'stars' are concept references only
 EXTRA = [   # not in the NASA library search: (folder, file, URL, credit, what it shows)
     ('solar-system', 'earth-blue-marble',
-     'https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57752/land_shallow_topo_2048.jpg',
+     'https://web.archive.org/web/20250707001811id_/https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57752/land_shallow_topo_2048.jpg',   # Visible Earth retired: the Internet Archive's copy
      'NASA Goddard Space Flight Center / Visible Earth', 'Blue Marble map, the source of the pixel Earth'),
 ]
 
