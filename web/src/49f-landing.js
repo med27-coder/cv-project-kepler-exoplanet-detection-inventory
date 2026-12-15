@@ -154,7 +154,7 @@ function landingMarkup() {
   return `<div class="landing-camp">
     <canvas class="landing-scene" width="${CAMP_W}" height="${CAMP_H}" aria-hidden="true"></canvas>
     <nav class="landing-top" aria-label="Account">
-      <button type="button" class="ghost" data-landing="app">GET THE APP</button>
+      <button type="button" class="ghost" data-landing="app" aria-expanded="false" aria-controls="landing-app-panel">GET THE APP</button>
       <button type="button" class="ghost" data-landing="signin" disabled title="Accounts open in a later version">SIGN IN</button>
       <button type="button" class="ghost" data-landing="signup" disabled title="Accounts open in a later version">CREATE ACCOUNT</button>
     </nav>
@@ -166,7 +166,7 @@ function landingMarkup() {
         <button type="button" data-landing="play">START EXPLORING</button>
       </div>
       <p class="landing-note">Playing as a guest: your progress is kept in this browser. Accounts open in a later version.</p>
-      <div class="landing-app app-panel" hidden></div>
+      <div class="landing-app app-panel" id="landing-app-panel" hidden></div>
       <p class="landing-msg" role="status"></p>
     </section>
   </div>
@@ -218,6 +218,9 @@ function showLanding() {
   box.innerHTML = landingMarkup();
   document.body.appendChild(box);
   document.body.classList.add('landing-open');
+  // A modal: the page underneath is out of reach (Tab, screen readers) until the camp closes.
+  landingInert = [...document.body.children].filter(el => el !== box && !el.inert);
+  landingInert.forEach(el => { el.inert = true; });
   drawCampsite(box.querySelector('.landing-scene'));   // the first frame at once; the loop animates it (LC-003)
   wake();
   paintIcons(box);
@@ -229,8 +232,7 @@ function showLanding() {
     else if (act === 'tour') { closeLanding(); showTourStep(0); }
     else if (act === 'signin' || act === 'signup') landingAccount(box);
     else if (act === 'app') {   // 49o-app.js: IPHONE or ANDROID, and how to install it
-      const panel = box.querySelector('.landing-app');
-      if (panel.hidden) showAppChoice(panel); else panel.hidden = true;
+      appPanelToggle(btn, box.querySelector('.landing-app'));
     }
   });
   box.addEventListener('keydown', e => { if (e.key === 'Escape') closeLanding(); });
@@ -249,12 +251,15 @@ function closeLanding() {
   if (!landingOpen()) return;
   document.getElementById('landing').remove();
   document.body.classList.remove('landing-open');
+  landingInert.forEach(el => { el.inert = false; });
+  landingInert = [];
   document.getElementById('query')?.focus({ preventScroll: true });
   if (landingFirstVisit && !progress.toured && !tourBox) setTimeout(() => { if (!tourBox) showTourStep(0); }, 400);   // LC-005: then the tour
   landingFirstVisit = false;
 }
 
 const landingOpen = () => !!document.getElementById('landing');
+let landingInert = [];   // what showLanding made inert, given back by closeLanding
 
 // The camp opens on every visit, whatever link brought the explorer here (14 Dec 2026, the owner's choice): it lies
 // over the page, so a shared link (#system or another ?switch) is waiting underneath when they start exploring. Never

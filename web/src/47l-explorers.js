@@ -55,8 +55,8 @@ function explorerRow(e, names) {
   }).join(', ');
   const name = egg ? `??? <span class="dim">(an easter egg: search its name to find it)</span>`
     : `${esc(e.n)}${e.o ? ` <span class="dim">(${esc(e.o)})</span>` : ''}`;
-  const open = e.h && !egg ? ` <button type="button" class="linkish" data-craft="${esc(e.k ? 'Spacecraft' : e.h)}">ON THE MAP</button>` : '';
-  const record = e.r && !egg ? ` · <a href="${esc(e.r)}" target="_blank" rel="noopener noreferrer">NASA record</a>` : '';
+  const open = e.h && !egg ? ` <button type="button" class="linkish" data-craft="${esc(e.k ? 'Spacecraft' : e.h)}" aria-label="${esc(e.n)} on the map">ON THE MAP</button>` : '';
+  const record = e.r && !egg ? ` · <a href="${esc(e.r)}" target="_blank" rel="noopener noreferrer" aria-label="NASA record: ${esc(e.n)}">NASA record</a>` : '';
   const [vehicle, site, mass] = e.v || [];
   const launch = [vehicle && `on a ${blank(vehicle)}`, site && `from ${blank(site)}`, mass && blank(mass)].filter(Boolean);
   return `<li><b>${name}</b> · ${who} · launched ${esc(e.y || '?')}${launch.length ? ` ${launch.join(' ')}` : ''}${open}${record}
@@ -98,7 +98,7 @@ function showExplorers(updateHash = true) {
         <label>World <select class="explorers-world"><option value="">Every world</option>
           ${data.groups.map(g => `<option value="${esc(g)}">${esc(g)}</option>`).join('')}</select></label>
       </p>
-      <p class="explorers-count"></p>
+      <p class="explorers-count" role="status"></p>
       <ul class="facts explorers-list"></ul>
       <p class="note">Records: ${esc(data.credit)}, read ${esc(data.generated)}; an independent catalogue, not yet checked
         by a person. GCAT counts a craft's trip in phases: a flyby of Earth on the way out is listed, and the date is

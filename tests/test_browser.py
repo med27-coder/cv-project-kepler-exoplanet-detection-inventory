@@ -1618,6 +1618,8 @@ def test_explorers_beyond_earth_orbit(browser, site):
     page.wait_for_selector('.explorers-list [data-craft="Voyager 1"]')
     pioneer = page.locator('.explorers-list li', has_text='Pioneer 10').first.inner_text()
     assert 'Atlas' in pioneer and 'NASA record' in pioneer and 'ON THE MAP' in pioneer   # not an egg: always named
+    assert page.get_attribute('.explorers-list [data-craft="Voyager 1"]', 'aria-label') == 'Voyager 1 on the map'
+    assert page.get_attribute('.explorers-count', 'role') == 'status'                   # filters are announced
     page.click('.explorers-list [data-craft="Voyager 1"]')
     page.wait_for_function("() => document.getElementById('sys-title').textContent === 'VOYAGER 1'")
     page.wait_for_timeout(300)
@@ -1665,7 +1667,11 @@ def test_get_the_app(browser, site):
     errors = []
     page = open_page(browser, site + '?landing&sw', errors)
     page.wait_for_selector('#landing')
-    page.click('.landing-top [data-landing="app"]')
+    assert page.evaluate("document.querySelector('header').inert") is True   # a modal: the page underneath is out of reach
+    app = page.locator('.landing-top [data-landing="app"]')
+    assert app.get_attribute('aria-expanded') == 'false'
+    app.click()
+    assert app.get_attribute('aria-expanded') == 'true'
     panel = page.locator('#landing .landing-app')
     assert 'Which phone is it for?' in panel.inner_text()
     page.click('#landing [data-app="iphone"]')
@@ -1678,9 +1684,11 @@ def test_get_the_app(browser, site):
     assert scope.startswith(site.split('?')[0].rsplit('/', 1)[0])
     page.keyboard.press('Escape')
     page.wait_for_selector('#landing', state='detached')
+    assert page.evaluate("document.querySelector('header').inert") is False  # given back when the camp closes
     page.click('#open-gallery')                                           # and in Settings
     page.click('#tab-set')
     page.click('#set-app')
+    assert page.get_attribute('#set-app', 'aria-expanded') == 'true'
     page.click('#set-app-panel [data-app="iphone"]')
     assert 'Add to Home Screen' in page.locator('#set-app-panel').inner_text()
     assert not errors, errors

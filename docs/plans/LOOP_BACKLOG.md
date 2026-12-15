@@ -72,6 +72,19 @@ documentation for its own sake.
 **Next cycle (not overnight):** cloud sync online and the Explorer Registry live, the explorer profile, star card 2,
 Star Gazer's notes, then the knowledge and researchers plan ([KNOWLEDGE_AND_RESEARCHERS.md](KNOWLEDGE_AND_RESEARCHERS.md)).
 
+## Overnight queue (14 December 2026), top first
+
+Set up when the user said good night ("set up over night work and go from there"). Work on `overnight-observatory`;
+only v1.9.9.9.3 was approved for release, so everything else waits there for the owner's OK in the morning.
+
+1. **[done: v1.9.9.9.3 released; CI's database job failed once on a port already in use on GitHub's runner, passed on rerun]** **Release v1.9.9.9.3** (fun-fact shuffle, Blue Marble source) once CI passes on its commit.
+2. **[done: 137 links, none broken; Roscosmos refuses bots (403), CNSA was slow, the hips2fits base is a template]** **Link check:** every external link in `web/src/` and `web/data/` (NSSDCA records excepted: that catalogue errors
+   for many ids every time); fix what moved, from the publisher's own pages; note what bots are refused.
+3. **[done: no listener added twice, a slow EXPLORERS load cannot overwrite a star opened after it, no console errors]** **Bug sweep of the newest parts** (`49f-landing`, `49o-app`, `47l-explorers`): listeners added more than once,
+   views overwritten by slow loads, console errors through a scripted walk of each.
+4. **[done: 59-60 fps on the camp and the map, worst frame 33 ms, no sideways overflow, the worker registers]** **Phone check:** layout and frame cost at 390x844 with the camp and the offline worker on.
+5. **[done, on the branch: Tab escaped the camp's modal into the page underneath, now inert while it is open; GET THE APP says open or closed (aria-expanded); EXPLORERS names each ON THE MAP and NASA record per craft and announces the count]** **Keyboard and screen-reader pass** on EXPLORERS and GET THE APP: focus order, labels, Escape.
+
 ## Queue (top first)
 
 **Queue finished 18 October 2026.** The user then chose: meteors both ways and the Moon rovers (built in v1.9.9),

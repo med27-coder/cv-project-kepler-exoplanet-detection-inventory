@@ -62,7 +62,11 @@ function showAppChoice(panel, pick = null) {
   }));
 }
 
-document.getElementById('set-app').addEventListener('click', () => {
-  const panel = document.getElementById('set-app-panel');
+// GET THE APP (the camp and Settings) shows or hides its panel, and says which (aria-expanded).
+function appPanelToggle(button, panel) {
   if (panel.hidden) showAppChoice(panel); else panel.hidden = true;
-});
+  button.setAttribute('aria-expanded', String(!panel.hidden));
+}
+
+document.getElementById('set-app').addEventListener('click', e =>
+  appPanelToggle(e.currentTarget, document.getElementById('set-app-panel')));
