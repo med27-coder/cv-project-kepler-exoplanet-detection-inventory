@@ -8,6 +8,21 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.9.8] - 2026-12-15
+
+### Added
+- **Jupiter's four moons get their own pages** (Solar System Renaissance SSR-2b): Io, Europa, Ganymede and Callisto
+  open from Jupiter's moon list, with their measurements and sources, their discovery (Galileo, 1610), and 27 lines
+  quoted word for word from NASA's page for each, checked against the pages when the data is built.
+- Their pixel art, sampled from NASA's Galileo photos (PIA02308, PIA01295, PIA00716, PIA03456;
+  `pixel-art/references/moons/`, credited in `SOURCES.md`): `scripts/starmap/make_moon_art.py` fits each disc from
+  its lit edge, evens out the light, groups the photo's own colours and keeps the small dark and bright spots (Io's
+  volcanoes, the bright young craters). The Moon's art is unchanged.
+
+### Changed
+- `fetch_references.py --only <names>` downloads just those photos and still writes the whole credits table, which
+  now also keeps the Blue Marble's "archived copy" label and the night sky's star-data credit.
+
 ## [1.9.9.9.7] - 2026-12-15
 
 ### Added
@@ -674,6 +689,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.9.8]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.8
 [1.9.9.9.7]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.7
 [1.9.9.9.6]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.6
 [1.9.9.9.5]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.5
