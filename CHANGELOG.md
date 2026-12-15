@@ -8,6 +8,17 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.9.4] - 2026-12-15
+
+### Fixed
+- **Keyboard and screen readers.** The welcome camp is a modal: Tab used to walk out of it into the page hidden
+  underneath, which is now `inert` until the camp closes. Both GET THE APP buttons carry `aria-expanded`. On
+  EXPLORERS each ON THE MAP button and NASA record link names its craft, and the filter count is a status line.
+
+### Changed
+- Browser tests close their pages when each test ends: left open, their animations slowed the shared browser
+  until late tests with tight waits timed out (the suite went from 11 minutes to 4).
+
 ## [1.9.9.9.3] - 2026-12-14
 
 ### Added
@@ -617,6 +628,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.9.4]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.4
 [1.9.9.9.3]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.3
 [1.9.9.9.2.1]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.2.1
 [1.9.9.9.2]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.2

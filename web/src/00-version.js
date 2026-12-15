@@ -6,6 +6,9 @@
 // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
 // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
 const HISTORY = [
+  { v: '1.9.9.9.4', date: '15 Dec 2026', notes: [
+    'Fixed: keyboard and screen reader users stay on the welcome camp until they step in, and the EXPLORERS buttons say which craft they open.',
+  ] },
   { v: '1.9.9.9.3', date: '14 Dec 2026', notes: [
     'New: the fun facts in the Galleria come in a new order each time you open a card.',
   ] },
