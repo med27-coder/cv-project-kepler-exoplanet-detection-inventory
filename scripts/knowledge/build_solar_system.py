@@ -61,6 +61,13 @@ SOURCES = {
                       'https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/'),
     'nasa-callisto': ('NASA Science: Callisto facts', 'nasa-archive',
                       'https://science.nasa.gov/jupiter/jupiter-moons/callisto/facts/'),
+    'nasa-mimas': ('NASA Science: Mimas', 'nasa-archive', 'https://science.nasa.gov/saturn/moons/mimas/'),
+    'nasa-enceladus': ('NASA Science: Enceladus', 'nasa-archive', 'https://science.nasa.gov/saturn/moons/enceladus/'),
+    'nasa-tethys': ('NASA Science: Tethys', 'nasa-archive', 'https://science.nasa.gov/saturn/moons/tethys/'),
+    'nasa-dione': ('NASA Science: Dione', 'nasa-archive', 'https://science.nasa.gov/saturn/moons/dione/'),
+    'nasa-rhea': ('NASA Science: Rhea', 'nasa-archive', 'https://science.nasa.gov/saturn/moons/rhea/'),
+    'nasa-titan': ('NASA Science: Titan facts', 'nasa-archive', 'https://science.nasa.gov/saturn/moons/titan/facts/'),
+    'nasa-iapetus': ('NASA Science: Iapetus', 'nasa-archive', 'https://science.nasa.gov/saturn/moons/iapetus/'),
 }
 # Values JPL's tables do not give, from NASA's pages, each checked against its page when read (the quoted words
 # must appear there): (body, key, value, unit, source, words on the page, note).
@@ -194,6 +201,149 @@ FEATURES = [
      ("Scientists think Callisto and Jupiter's other satellites formed in the disk of materials left "
       "over from Jupiter's formation."),
      'nasa-callisto'),
+    ('Mimas', 'FOUND',
+     ('Mimas was discovered on Sept. 17, 1789, by English astronomer William Herschel, using his '
+      '40-foot reflector telescope.'),
+     'nasa-mimas'),
+    ('Mimas', 'SHAPE',
+     ('It is not quite big enough to hold a round shape, so it is somewhat ovoid with dimensions of 129 '
+      'x 122 x 119 miles (207 x 197 x 191 kilometers, respectively).'),
+     'nasa-mimas'),
+    ('Mimas', 'ORBIT',
+     ('At a mean distance just over 115,000 miles (186,000 kilometers) from the massive planet, Mimas '
+      'takes only 22 hours and 36 minutes to complete an orbit.'),
+     'nasa-mimas'),
+    ('Mimas', 'SURFACE',
+     ('Most of the Mimas surface is saturated with impact craters ranging in size up to greater than 25 '
+      'miles (40 kilometers) in diameter.'),
+     'nasa-mimas'),
+    ('Mimas', 'A PUZZLE',
+     ('That Mimas appears to be frozen solid is puzzling because Mimas is closer to Saturn and has a '
+      'much more eccentric (elongated) orbit than Enceladus, which should mean that Mimas has more '
+      'tidal heating than Enceladus.'),
+     'nasa-mimas'),
+    ('Enceladus', 'JETS',
+     ("Saturn's moon Enceladus is a small, icy world that has geyser-like jets spewing water vapor and "
+      'ice particles into space.'),
+     'nasa-enceladus'),
+    ('Enceladus', 'TIGER STRIPES',
+     ('The water jets come from relatively warm fractures in the crust, which scientists informally '
+      'call the "tiger stripes."'),
+     'nasa-enceladus'),
+    ('Enceladus', 'BRIGHTNESS',
+     'In fact, Enceladus is the most reflective body in the solar system.',
+     'nasa-enceladus'),
+    ('Enceladus', 'TEMPERATURE',
+     ('Because Enceladus reflects so much sunlight, the surface temperature is extremely cold, about '
+      'minus 330 degrees Fahrenheit (minus 201 degrees Celsius).'),
+     'nasa-enceladus'),
+    ('Enceladus', 'ORBIT',
+     "It completes one orbit every 32.9 hours within the densest part of Saturn's E Ring.",
+     'nasa-enceladus'),
+    ('Enceladus', 'LIFE',
+     ('With its global ocean, unique chemistry and internal heat, Enceladus has become a promising lead '
+      'in our search for worlds where life could exist.'),
+     'nasa-enceladus'),
+    ('Tethys', 'FOUND',
+     'Giovanni Cassini discovered Tethys on March 21, 1684.',
+     'nasa-tethys'),
+    ('Tethys', 'MADE OF',
+     ("Tethys' density is 0.97 times that of liquid water, which suggests that Tethys is composed "
+      'almost entirely of water ice plus a small amount of rock.'),
+     'nasa-tethys'),
+    ('Tethys', 'ORBIT',
+     ('Tethys orbits 183,000 miles (295,000 kilometers) from Saturn, taking 45.3 hours to circle the '
+      'planet.'),
+     'nasa-tethys'),
+    ('Tethys', 'A GIANT CRATER',
+     'Odysseus Crater is 250 miles (400 kilometers) in diameter.',
+     'nasa-tethys'),
+    ('Tethys', 'A GREAT VALLEY',
+     ('The second major feature, a valley called Ithaca Chasma (named for the country ruled by '
+      'Odysseus), runs roughly from the Tethyan north pole to its south pole.'),
+     'nasa-tethys'),
+    ('Dione', 'FOUND',
+     'Giovanni Cassini discovered Dione on March 21, 1684.',
+     'nasa-dione'),
+    ('Dione', 'ORBIT',
+     ('Dione is a small moon of 349 miles (562 km) in mean radius orbiting Saturn every 2.7 days at a '
+      'distance of 234,500 miles (377,400 km), which is roughly the same distance that our Moon orbits '
+      'Earth.'),
+     'nasa-dione'),
+    ('Dione', 'MADE OF',
+     ("Dione's density is 1.48 times that of liquid water, suggesting that about a third of Dione is "
+      'made up of a dense core (probably silicate rock) with the remainder of its material being ice.'),
+     'nasa-dione'),
+    ('Dione', 'ICE DUST',
+     "Very fine ice powder (equivalent to smoke) from Saturn's E-ring constantly bombards Dione.",
+     'nasa-dione'),
+    ('Dione', 'COMPANIONS',
+     ('Likewise, Dione has gravitationally locked two much smaller moons: Helene orbits Saturn 60 '
+      'degrees ahead of Dione, and Polydeuces orbits Saturn 60 degrees behind Dione.'),
+     'nasa-dione'),
+    ('Rhea', 'FOUND',
+     'Giovanni Cassini discovered Rhea on Dec. 23, 1672.',
+     'nasa-rhea'),
+    ('Rhea', 'SIZE',
+     'Rhea is a small, cold, airless body that is very similar to sister moons Dione and Tethys.',
+     'nasa-rhea'),
+    ('Rhea', 'MADE OF',
+     ("Rhea's density of 1.233 times that of liquid water suggests that Rhea is three quarters ice and "
+      'one quarter rock.'),
+     'nasa-rhea'),
+    ('Rhea', 'AIR',
+     ('The Cassini spacecraft detected a very thin atmosphere known as an exosphere, infused with '
+      'oxygen and carbon dioxide around Rhea in 2010.'),
+     'nasa-rhea'),
+    ('Rhea', 'OXYGEN',
+     ("Oxygen at Rhea's surface is estimated to be about 5 trillion times less dense than what we have "
+      'at Earth.'),
+     'nasa-rhea'),
+    ('Titan', 'AIR',
+     ("Titan is Saturn's largest moon, and the only moon in our solar system known to have a "
+      'substantial atmosphere.'),
+     'nasa-titan'),
+    ('Titan', 'HAZE',
+     ("Saturn's largest moon, Titan, is an icy world whose surface is completely obscured by a golden "
+      'hazy atmosphere.'),
+     'nasa-titan'),
+    ('Titan', 'LAKES AND SEAS',
+     'It has clouds, rain, rivers, lakes and seas of liquid hydrocarbons like methane and ethane.',
+     'nasa-titan'),
+    ('Titan', 'TEMPERATURE',
+     ('Here it is so cold (-290 degrees Fahrenheit or -179 degrees Celsius) that water ice plays the '
+      'role of rock.'),
+     'nasa-titan'),
+    ('Titan', 'DUNES',
+     ("Vast regions of dark dunes stretch across Titan's landscape, primarily around the equatorial "
+      'regions.'),
+     'nasa-titan'),
+    ('Titan', 'OCEAN',
+     ("The Cassini spacecraft's numerous gravity measurements of Titan revealed that the moon is hiding "
+      'an underground ocean of liquid water (likely mixed with salts and ammonia).'),
+     'nasa-titan'),
+    ('Titan', 'FOUND',
+     'Dutch astronomer Christiaan Huygens discovered Titan on March 25, 1655.',
+     'nasa-titan'),
+    ('Iapetus', 'FOUND',
+     'Giovanni Cassini discovered Iapetus on Oct. 25, 1671.',
+     'nasa-iapetus'),
+    ('Iapetus', 'TWO FACES',
+     ('Iapetus has been called the yin and yang of the Saturn moons because its leading hemisphere has '
+      'a reflectivity (or albedo) as dark as coal (albedo 0.03-0.05 with a slight reddish tinge) and '
+      'its trailing hemisphere is much brighter at 0.5-0.6.'),
+     'nasa-iapetus'),
+    ('Iapetus', 'A RIDGE',
+     ('The second most notable feature of Iapetus is its "equatorial ridge," a chain of 6-mile (10-km) '
+      "high mountains girdling the moon's equator."),
+     'nasa-iapetus'),
+    ('Iapetus', 'A SLOW TURN',
+     'Iapetus has a very slow rotation, longer than 79 days.',
+     'nasa-iapetus'),
+    ('Iapetus', 'THE VIEW',
+     ('With its distant, inclined orbit, Iapetus is the only large moon from which there is a nice view '
+      'of the rings of Saturn.'),
+     'nasa-iapetus'),
 ]
 WEB = ROOT / 'web' / 'data' / 'solar.js'
 SBDB = 'https://ssd-api.jpl.nasa.gov/sbdb.api?'
@@ -450,7 +600,8 @@ def fetch_all() -> dict[str, str]:
             'elem': SOURCES['jpl-sat-elem'][2], 'disc': SOURCES['jpl-sat-disc'][2]}
     urls |= {k: SOURCES[k][2] for k in ('nasa-uranus', 'nasa-neptune', 'nasa-pluto', 'nasa-eris', 'nasa-haumea',
                                          'nasa-makemake', 'nasa-moon', 'nasa-io', 'nasa-europa',
-                                         'nasa-ganymede', 'nasa-callisto')}
+                                         'nasa-ganymede', 'nasa-callisto', 'nasa-mimas', 'nasa-enceladus',
+                                         'nasa-tethys', 'nasa-dione', 'nasa-rhea', 'nasa-titan', 'nasa-iapetus')}
     urls |= {f'sbdb-{n}': SBDB + urllib.parse.urlencode({'sstr': d, 'phys-par': 1, 'discovery': 1})
              for n, d in DWARFS.items()}
     return {k: download(u) for k, u in urls.items()}

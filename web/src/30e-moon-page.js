@@ -5,8 +5,11 @@
 // moons with quoted lines have a page so far; they come one planet's family at a time. data/solar.js is loaded with
 // the moon list (loadProfileMoons, 30c-planet.js).
 
-// Achievements a moon's page completes (48-gallery.js).
+// Achievements a moon's page completes (48-gallery.js): one page, or all of a set (the pages opened are kept in
+// progress.moons). HIDDEN OCEANS: the moons NASA's pages say hide an ocean under their ice (Callisto's page says only
+// that it may, so it is not one of them).
 const MOON_PAGE_ACH = { Moon: 'where-people-walked' };
+const OCEAN_MOONS = ['Europa', 'Ganymede', 'Enceladus', 'Titan'];
 
 const moonHasPage = name => Boolean(window.STARMAP_SOLAR && window.STARMAP_SOLAR.moons[name]);
 
@@ -73,7 +76,9 @@ function openMoonPage(name) {
   const back = profileDialog.querySelector('#profile-back');
   back.addEventListener('click', () => { renderWorldProfile(); profileDialog.querySelector('#profile-back').focus(); });
   back.focus();
+  if (!progress.moons.includes(name)) { progress.moons.push(name); saveProgress(); }
   if (MOON_PAGE_ACH[name]) achieve(MOON_PAGE_ACH[name]);
+  if (OCEAN_MOONS.every(o => progress.moons.includes(o))) achieve('hidden-oceans');
 }
 
 function drawMoonPicture(canvas, name) {

@@ -6,6 +6,10 @@
 // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
 // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
 const HISTORY = [
+  { v: '1.9.9.9.9', date: '15 Dec 2026', notes: [
+    "New: Saturn's seven round moons, from Mimas to Titan, each with its own page and pixel art from NASA's photos.",
+    'New: HIDDEN OCEANS, an achievement for visiting the moons with oceans under their ice.',
+  ] },
   { v: '1.9.9.9.8', date: '15 Dec 2026', notes: [
     "New: Jupiter's four great moons, Io, Europa, Ganymede and Callisto, each with its own page: open them from Jupiter's moons.",
     "New: each of the four drawn in pixel art from NASA's photos of it.",

@@ -442,7 +442,7 @@ def test_rank_header_badges_and_podium(browser, site):
                   " ach: Object.fromEntries(ids.map(i => [i, '2026-10-14']))}))", ids)
     page.reload()
     page.wait_for_function("() => document.getElementById('rank-name').textContent === 'RED GIANT'")   # 12 achievements
-    assert page.locator('#rank-count').inner_text() == '12/88 · 14%'
+    assert page.locator('#rank-count').inner_text() == '12/89 · 13%'
     page.click('#rank')                                                                           # the profile
     assert page.locator('#pane-profile .profile-shelf canvas[data-badge]').count() == 1           # famous worlds done
     page.click('#tab-ach')
@@ -1420,6 +1420,22 @@ def test_the_moons_own_page(browser, site):
     text = ' '.join(view.inner_text().split())
     assert 'one of its 4 round moons' in text and 'twice as much water' in text and 'Found in 1610' in text
     page.click('#profile-back')
+    page.wait_for_selector('#planet-view [data-moon="Ganymede"]')
+    page.click('#planet-view [data-moon="Ganymede"]')
+    page.click('#profile-back')
+    page.keyboard.press('Escape')
+    page.click('[data-profile="Saturn"]')                               # SSR-2c: Saturn's seven
+    page.wait_for_selector('#planet-view [data-moon="Titan"]')
+    assert sorted(view.locator('[data-moon]').evaluate_all('els => els.map(e => e.dataset.moon)')) == [
+        'Dione', 'Enceladus', 'Iapetus', 'Mimas', 'Rhea', 'Tethys', 'Titan']
+    page.click('#planet-view [data-moon="Enceladus"]')
+    assert '"tiger stripes."' in view.inner_text()
+    assert 'hidden-oceans' not in page.evaluate(progress)               # three of the four so far
+    page.click('#profile-back')
+    page.wait_for_selector('#planet-view [data-moon="Titan"]')
+    page.click('#planet-view [data-moon="Titan"]')
+    assert 'one of its 7 round moons' in ' '.join(view.inner_text().split())
+    page.wait_for_function(f"() => ({progress})().includes('hidden-oceans')")   # Europa, Ganymede, Enceladus, Titan
     page.keyboard.press('Escape')
     assert not errors, errors
 

@@ -107,6 +107,55 @@
    "trust_level": "auto",
    "retrieved": "2026-12-15"
   },
+  "nasa-mimas": {
+   "source_name": "NASA Science: Mimas",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/saturn/moons/mimas/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "nasa-enceladus": {
+   "source_name": "NASA Science: Enceladus",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/saturn/moons/enceladus/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "nasa-tethys": {
+   "source_name": "NASA Science: Tethys",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/saturn/moons/tethys/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "nasa-dione": {
+   "source_name": "NASA Science: Dione",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/saturn/moons/dione/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "nasa-rhea": {
+   "source_name": "NASA Science: Rhea",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/saturn/moons/rhea/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "nasa-titan": {
+   "source_name": "NASA Science: Titan facts",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "nasa-iapetus": {
+   "source_name": "NASA Science: Iapetus",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/saturn/moons/iapetus/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
   "jpl-sbdb-ceres": {
    "source_name": "NASA JPL Small-Body Database: Ceres",
    "source_type": "jpl",
@@ -1586,7 +1635,34 @@
     "year": 1789,
     "by": "W. Herschel",
     "source": "jpl-sat-disc"
-   }
+   },
+   "features": [
+    {
+     "heading": "FOUND",
+     "text": "Mimas was discovered on Sept. 17, 1789, by English astronomer William Herschel, using his 40-foot reflector telescope.",
+     "source": "nasa-mimas"
+    },
+    {
+     "heading": "SHAPE",
+     "text": "It is not quite big enough to hold a round shape, so it is somewhat ovoid with dimensions of 129 x 122 x 119 miles (207 x 197 x 191 kilometers, respectively).",
+     "source": "nasa-mimas"
+    },
+    {
+     "heading": "ORBIT",
+     "text": "At a mean distance just over 115,000 miles (186,000 kilometers) from the massive planet, Mimas takes only 22 hours and 36 minutes to complete an orbit.",
+     "source": "nasa-mimas"
+    },
+    {
+     "heading": "SURFACE",
+     "text": "Most of the Mimas surface is saturated with impact craters ranging in size up to greater than 25 miles (40 kilometers) in diameter.",
+     "source": "nasa-mimas"
+    },
+    {
+     "heading": "A PUZZLE",
+     "text": "That Mimas appears to be frozen solid is puzzling because Mimas is closer to Saturn and has a much more eccentric (elongated) orbit than Enceladus, which should mean that Mimas has more tidal heating than Enceladus.",
+     "source": "nasa-mimas"
+    }
+   ]
   },
   {
    "id": "SOL-ENCELADUS",
@@ -1631,7 +1707,39 @@
     "year": 1789,
     "by": "W. Herschel",
     "source": "jpl-sat-disc"
-   }
+   },
+   "features": [
+    {
+     "heading": "JETS",
+     "text": "Saturn's moon Enceladus is a small, icy world that has geyser-like jets spewing water vapor and ice particles into space.",
+     "source": "nasa-enceladus"
+    },
+    {
+     "heading": "TIGER STRIPES",
+     "text": "The water jets come from relatively warm fractures in the crust, which scientists informally call the \"tiger stripes.\"",
+     "source": "nasa-enceladus"
+    },
+    {
+     "heading": "BRIGHTNESS",
+     "text": "In fact, Enceladus is the most reflective body in the solar system.",
+     "source": "nasa-enceladus"
+    },
+    {
+     "heading": "TEMPERATURE",
+     "text": "Because Enceladus reflects so much sunlight, the surface temperature is extremely cold, about minus 330 degrees Fahrenheit (minus 201 degrees Celsius).",
+     "source": "nasa-enceladus"
+    },
+    {
+     "heading": "ORBIT",
+     "text": "It completes one orbit every 32.9 hours within the densest part of Saturn's E Ring.",
+     "source": "nasa-enceladus"
+    },
+    {
+     "heading": "LIFE",
+     "text": "With its global ocean, unique chemistry and internal heat, Enceladus has become a promising lead in our search for worlds where life could exist.",
+     "source": "nasa-enceladus"
+    }
+   ]
   },
   {
    "id": "SOL-TETHYS",
@@ -1676,7 +1784,34 @@
     "year": 1684,
     "by": "G.D. Cassini",
     "source": "jpl-sat-disc"
-   }
+   },
+   "features": [
+    {
+     "heading": "FOUND",
+     "text": "Giovanni Cassini discovered Tethys on March 21, 1684.",
+     "source": "nasa-tethys"
+    },
+    {
+     "heading": "MADE OF",
+     "text": "Tethys' density is 0.97 times that of liquid water, which suggests that Tethys is composed almost entirely of water ice plus a small amount of rock.",
+     "source": "nasa-tethys"
+    },
+    {
+     "heading": "ORBIT",
+     "text": "Tethys orbits 183,000 miles (295,000 kilometers) from Saturn, taking 45.3 hours to circle the planet.",
+     "source": "nasa-tethys"
+    },
+    {
+     "heading": "A GIANT CRATER",
+     "text": "Odysseus Crater is 250 miles (400 kilometers) in diameter.",
+     "source": "nasa-tethys"
+    },
+    {
+     "heading": "A GREAT VALLEY",
+     "text": "The second major feature, a valley called Ithaca Chasma (named for the country ruled by Odysseus), runs roughly from the Tethyan north pole to its south pole.",
+     "source": "nasa-tethys"
+    }
+   ]
   },
   {
    "id": "SOL-DIONE",
@@ -1721,7 +1856,34 @@
     "year": 1684,
     "by": "G.D. Cassini",
     "source": "jpl-sat-disc"
-   }
+   },
+   "features": [
+    {
+     "heading": "FOUND",
+     "text": "Giovanni Cassini discovered Dione on March 21, 1684.",
+     "source": "nasa-dione"
+    },
+    {
+     "heading": "ORBIT",
+     "text": "Dione is a small moon of 349 miles (562 km) in mean radius orbiting Saturn every 2.7 days at a distance of 234,500 miles (377,400 km), which is roughly the same distance that our Moon orbits Earth.",
+     "source": "nasa-dione"
+    },
+    {
+     "heading": "MADE OF",
+     "text": "Dione's density is 1.48 times that of liquid water, suggesting that about a third of Dione is made up of a dense core (probably silicate rock) with the remainder of its material being ice.",
+     "source": "nasa-dione"
+    },
+    {
+     "heading": "ICE DUST",
+     "text": "Very fine ice powder (equivalent to smoke) from Saturn's E-ring constantly bombards Dione.",
+     "source": "nasa-dione"
+    },
+    {
+     "heading": "COMPANIONS",
+     "text": "Likewise, Dione has gravitationally locked two much smaller moons: Helene orbits Saturn 60 degrees ahead of Dione, and Polydeuces orbits Saturn 60 degrees behind Dione.",
+     "source": "nasa-dione"
+    }
+   ]
   },
   {
    "id": "SOL-RHEA",
@@ -1766,7 +1928,34 @@
     "year": 1672,
     "by": "G.D. Cassini",
     "source": "jpl-sat-disc"
-   }
+   },
+   "features": [
+    {
+     "heading": "FOUND",
+     "text": "Giovanni Cassini discovered Rhea on Dec. 23, 1672.",
+     "source": "nasa-rhea"
+    },
+    {
+     "heading": "SIZE",
+     "text": "Rhea is a small, cold, airless body that is very similar to sister moons Dione and Tethys.",
+     "source": "nasa-rhea"
+    },
+    {
+     "heading": "MADE OF",
+     "text": "Rhea's density of 1.233 times that of liquid water suggests that Rhea is three quarters ice and one quarter rock.",
+     "source": "nasa-rhea"
+    },
+    {
+     "heading": "AIR",
+     "text": "The Cassini spacecraft detected a very thin atmosphere known as an exosphere, infused with oxygen and carbon dioxide around Rhea in 2010.",
+     "source": "nasa-rhea"
+    },
+    {
+     "heading": "OXYGEN",
+     "text": "Oxygen at Rhea's surface is estimated to be about 5 trillion times less dense than what we have at Earth.",
+     "source": "nasa-rhea"
+    }
+   ]
   },
   {
    "id": "SOL-TITAN",
@@ -1811,7 +2000,44 @@
     "year": 1655,
     "by": "C. Huygens",
     "source": "jpl-sat-disc"
-   }
+   },
+   "features": [
+    {
+     "heading": "AIR",
+     "text": "Titan is Saturn's largest moon, and the only moon in our solar system known to have a substantial atmosphere.",
+     "source": "nasa-titan"
+    },
+    {
+     "heading": "HAZE",
+     "text": "Saturn's largest moon, Titan, is an icy world whose surface is completely obscured by a golden hazy atmosphere.",
+     "source": "nasa-titan"
+    },
+    {
+     "heading": "LAKES AND SEAS",
+     "text": "It has clouds, rain, rivers, lakes and seas of liquid hydrocarbons like methane and ethane.",
+     "source": "nasa-titan"
+    },
+    {
+     "heading": "TEMPERATURE",
+     "text": "Here it is so cold (-290 degrees Fahrenheit or -179 degrees Celsius) that water ice plays the role of rock.",
+     "source": "nasa-titan"
+    },
+    {
+     "heading": "DUNES",
+     "text": "Vast regions of dark dunes stretch across Titan's landscape, primarily around the equatorial regions.",
+     "source": "nasa-titan"
+    },
+    {
+     "heading": "OCEAN",
+     "text": "The Cassini spacecraft's numerous gravity measurements of Titan revealed that the moon is hiding an underground ocean of liquid water (likely mixed with salts and ammonia).",
+     "source": "nasa-titan"
+    },
+    {
+     "heading": "FOUND",
+     "text": "Dutch astronomer Christiaan Huygens discovered Titan on March 25, 1655.",
+     "source": "nasa-titan"
+    }
+   ]
   },
   {
    "id": "SOL-IAPETUS",
@@ -1856,7 +2082,34 @@
     "year": 1671,
     "by": "G.D. Cassini",
     "source": "jpl-sat-disc"
-   }
+   },
+   "features": [
+    {
+     "heading": "FOUND",
+     "text": "Giovanni Cassini discovered Iapetus on Oct. 25, 1671.",
+     "source": "nasa-iapetus"
+    },
+    {
+     "heading": "TWO FACES",
+     "text": "Iapetus has been called the yin and yang of the Saturn moons because its leading hemisphere has a reflectivity (or albedo) as dark as coal (albedo 0.03-0.05 with a slight reddish tinge) and its trailing hemisphere is much brighter at 0.5-0.6.",
+     "source": "nasa-iapetus"
+    },
+    {
+     "heading": "A RIDGE",
+     "text": "The second most notable feature of Iapetus is its \"equatorial ridge,\" a chain of 6-mile (10-km) high mountains girdling the moon's equator.",
+     "source": "nasa-iapetus"
+    },
+    {
+     "heading": "A SLOW TURN",
+     "text": "Iapetus has a very slow rotation, longer than 79 days.",
+     "source": "nasa-iapetus"
+    },
+    {
+     "heading": "THE VIEW",
+     "text": "With its distant, inclined orbit, Iapetus is the only large moon from which there is a nice view of the rings of Saturn.",
+     "source": "nasa-iapetus"
+    }
+   ]
   },
   {
    "id": "SOL-MIRANDA",

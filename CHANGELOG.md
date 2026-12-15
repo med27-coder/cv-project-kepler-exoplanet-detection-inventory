@@ -8,6 +8,19 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.9.9] - 2026-12-15
+
+### Added
+- **Saturn's seven round moons get their own pages** (Solar System Renaissance SSR-2c): Mimas, Enceladus, Tethys,
+  Dione, Rhea, Titan and Iapetus open from Saturn's moon list, with 37 lines quoted word for word from NASA's page
+  for each, checked against the pages when the data is built.
+- Their pixel art, sampled from Cassini's photos (PIA12570, PIA07800, PIA07738, PIA07746, PIA06578, PIA14602,
+  PIA08384; `pixel-art/references/moons/`). Titan's soft, hazy edge gets its own disc fit (`HAZY` in
+  `make_moon_art.py`); the earlier moons' art is unchanged.
+- Achievement HIDDEN OCEANS (rare, SOLAR SYSTEM): open Europa, Ganymede, Enceladus and Titan, the moons NASA's pages
+  say hide an ocean (Callisto's says only that it may). The moon pages opened are kept in `progress.moons`, on the
+  device for now, like the tours. Catalog migration `supabase/migrations/20261215212403_catalog_ids.sql`.
+
 ## [1.9.9.9.8] - 2026-12-15
 
 ### Added
@@ -689,6 +702,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.9.9]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9
 [1.9.9.9.8]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.8
 [1.9.9.9.7]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.7
 [1.9.9.9.6]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.6

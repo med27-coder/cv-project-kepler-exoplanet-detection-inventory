@@ -38,8 +38,18 @@ BY_COLOUR = {
     'europa': ('europa.jpg', (0, 0, 0.5, 1), 4, ()),      # the natural-colour disc, on the left
     'ganymede': ('ganymede.jpg', (0, 0, 1, 1), 4, ('bright',)),
     'callisto': ('callisto.jpg', (0, 0, 1, 1), 4, ('bright',)),
+    # Saturn's seven (Cassini): grey-white ice, so fewer colours; Titan is all haze
+    'mimas': ('mimas.jpg', (0, 0, 1, 1), 4, ()),
+    'enceladus': ('enceladus.jpg', (0, 0, 1, 1), 4, ()),
+    'tethys': ('tethys.jpg', (0, 0, 1, 1), 4, ()),
+    'dione': ('dione.jpg', (0, 0, 1, 1), 4, ()),
+    'rhea': ('rhea.jpg', (0, 0, 1, 1), 4, ('bright',)),
+    'titan': ('titan.jpg', (0, 0, 1, 1), 3, ()),   # its edge is soft haze: see HAZY
+    'iapetus': ('iapetus.jpg', (0, 0, 1, 1), 4, ()),
 }
 SPREAD = 1.3   # tones pushed apart from their mean, as with the Moon's, so regions read at pixel size
+# Moons whose edge is soft haze, not a sharp limb: the disc is where the photo is at least half its brightest
+HAZY = {'titan'}
 
 
 def disc(img: np.ndarray) -> tuple[float, float, float]:
@@ -48,11 +58,11 @@ def disc(img: np.ndarray) -> tuple[float, float, float]:
     return (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2, (xs.max() - xs.min() + ys.max() - ys.min()) / 4
 
 
-def fit_disc(img: np.ndarray) -> tuple[float, float, float]:
+def fit_disc(img: np.ndarray, hazy: bool = False) -> tuple[float, float, float]:
     """A disc's centre and radius from its edge, when part of it is in shadow: the outermost lit pixel of each row
     and column, fitted with a circle; points well inside it (the line between day and night) are dropped and the
     circle fitted again."""
-    lit = img > max(25.0, float(np.quantile(img, 0.5)) * 0.25)
+    lit = img > (0.5 * float(np.quantile(img, 0.99)) if hazy else max(25.0, float(np.quantile(img, 0.5)) * 0.25))
     pts = []
     for y in range(lit.shape[0]):
         xs = np.nonzero(lit[y])[0]
@@ -101,7 +111,7 @@ def colour_grid(file: str, box: tuple[float, float, float, float], k: int,
     photo = Image.open(MOON_REFS / file).convert('RGB')
     w, h = photo.size
     photo = photo.crop((int(box[0] * w), int(box[1] * h), int(box[2] * w), int(box[3] * h)))
-    cx, cy, r = fit_disc(np.asarray(photo.convert('L'), dtype=float))
+    cx, cy, r = fit_disc(np.asarray(photo.convert('L'), dtype=float), hazy=file.removesuffix('.jpg') in HAZY)
     square = photo.crop((int(cx - r), int(cy - r), int(cx + r), int(cy + r)))
     small = np.asarray(square.resize((N, N), Image.Resampling.BOX), dtype=float)
     fine = np.asarray(square.convert('L').resize((N * 8, N * 8), Image.Resampling.BOX), dtype=float)

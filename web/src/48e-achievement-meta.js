@@ -26,6 +26,7 @@ const ACH_SIBLINGS = [
   ['first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny', 'ocean-world', 'moon-hunter'],
   ['believer', 'skeptic', 'coin'],
   ['red-fleet', 'jupiter-crew', 'sun-chasers', 'l2', 'interstellar', 'dwarf-king'],
+  ['where-people-walked', 'hidden-oceans'],
 ];
 
 // id -> { difficulty, category, worlds: [system names], related: [ids], next: [ids] }

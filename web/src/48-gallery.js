@@ -237,6 +237,7 @@ const ACHIEVEMENTS = [
   { g: 'TOURS', id: 'cousins-tour', title: 'EARTH ANALOG TOUR', how: "Complete the Earth's Distant Cousins tour." },
   { g: 'TOURS', id: 'ten-expeditions', title: 'TEN EXPEDITIONS', how: 'Complete ten daily expeditions.' },
   { g: 'SOLAR SYSTEM', id: 'where-people-walked', title: 'WHERE PEOPLE WALKED', how: "Open the Moon's page (from Earth's moons): the only other world people have walked on." },
+  { g: 'SOLAR SYSTEM', id: 'hidden-oceans', title: 'HIDDEN OCEANS', how: "Open the pages of Europa, Ganymede, Enceladus and Titan: the moons NASA's pages say hide oceans under their ice." },
   { g: 'SECRET', id: 'patient', title: 'PATIENT OBSERVER', how: 'Watch one system for two minutes. Kepler watched for four years.', secret: true },
   { g: 'SECRET', id: 'night', title: 'NIGHT SHIFT', how: 'Go stargazing after midnight.', secret: true },
   { g: 'SECRET', id: 'hollow', title: 'NO SIGNAL', how: "Search for things that aren't there five times in one visit.", secret: true },
@@ -249,7 +250,7 @@ const ACHIEVEMENTS = [
 ];
 // Difficulty, shown by the trophy (49-ranks.js): bronze, silver, gold; secret ones get the galaxy cup.
 const TIER_OF = {
-  rare: ['star-hopper', 'first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny', 'ocean-world', 'moon-hunter', 'double', 'lava', 'ancient', 'flare',
+  rare: ['star-hopper', 'first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny', 'ocean-world', 'moon-hunter', 'hidden-oceans', 'double', 'lava', 'ancient', 'flare',
          'believer', 'skeptic', 'coin', 'highlighter', 'l2', 'interstellar', 'photo-finish', 'tatooine', 'prophet', 'patience', 'daily', 'cosmic-zoom', 'rare-threads', 'walk-in-closet',
          'tail-chaser', 'ufo-spotter', 'lunar-drivers', 'meet-colossus', 'historic-tour', 'cousins-tour'],
   epic: ['census', 'cartographer', 'dwarf-king', 'asteroid-catcher', 'meteor-catcher', 'runway', 'space-wardrobe', 'mission-control', 'red-fleet', 'rover-roster', 'jupiter-crew', 'sun-chasers', 'curator', 'grand-tour',
@@ -292,7 +293,8 @@ const progress = { eggs: {}, ach: {}, systems: [], toasts: true, seen: '', viewe
                    comets: 0, asteroids: 0, ufos: 0, meteors: 0,   // sky events caught (05-sky-events.js)
                    model: 'stargazer',   // the case files' score switch (48d-models.js)
                    favoriteWorld: '', motto: '',   // the explorer's identity (49h-profile.js)
-                   tours: {}, expedition: { date: '', v: [] }, expeditions: [] };   // tours and expeditions (49m-tours.js)   // the explorer's identity (49h-profile.js)
+                   tours: {}, expedition: { date: '', v: [] }, expeditions: [],   // tours and expeditions (49m-tours.js)
+                   moons: [] };   // the moon pages opened (30e-moon-page.js); on this device only, like the tours, until accounts sync them   // tours and expeditions (49m-tours.js)   // the explorer's identity (49h-profile.js)
 const ID = /^[\w-]{1,40}$/, DATE = /^\d{4}-\d{2}-\d{2}$/;
 // the same limits as the account database (20261128020000_explorer_identity.sql); the motto uses the card's letters
 const FAVORITE = /^[A-Za-z0-9 .+'-]{0,60}$/, MOTTO = /^[A-Za-z0-9 .,/?%:-]{0,40}$/;
@@ -313,6 +315,9 @@ function mergeProgress(saved) {   // from storage or an imported file; keeps the
   if (saved.model === 'colossus' || saved.model === 'stargazer') progress.model = saved.model;   // the case files' score switch
   if (typeof saved.seen === 'string' && /^[0-9a-z,]{0,80000}$/.test(saved.seen)) {   // TRUE STAR GAZER: Kepler IDs, base 36
     progress.seen = [...new Set([...progress.seen.split(','), ...saved.seen.split(',')].filter(Boolean))].join(',');
+  }
+  if (Array.isArray(saved.moons)) {
+    progress.moons = [...new Set([...progress.moons, ...saved.moons.filter(v => typeof v === 'string' && /^[A-Za-z]{2,20}$/.test(v))])].slice(0, 40);
   }
   if (Array.isArray(saved.viewed)) progress.viewed = [...new Set([...progress.viewed, ...saved.viewed.filter(v => ID.test(v))])].slice(0, 300);
   if (saved.finalEmblem === 'white-dwarf' || saved.finalEmblem === 'black-hole') progress.finalEmblem = saved.finalEmblem;
@@ -972,7 +977,7 @@ resetButton.addEventListener('click', () => {
   }
   const finished = Boolean(progress.ach['star-gazer']) || progress.whiteHole;
   Object.assign(progress, { eggs: {}, ach: {}, systems: [], seen: '', viewed: [], whiteHole: finished, calls: {}, notified: [],
-                            showcase: [], levels: {}, daily: { last: '', streak: 0 } });
+                            showcase: [], levels: {}, daily: { last: '', streak: 0 }, moons: [] });
   syncSeen();
   saveProgress();
   renderHeaderRank();

@@ -64,9 +64,12 @@ the owner first, SSR-6's rule), and the achievement that batch completes. The pa
 |---|---|---|---|---|
 | SSR-2a | Earth | the Moon | WHERE PEOPLE WALKED | one moon: builds and proves the page template (built 15 Dec 2026; its art, from NASA's LRO photo, waits for the owner: `pixel-art/concepts/draft_moon.png`) |
 | SSR-2b | Jupiter | Io, Europa, Ganymede, Callisto | - | the best-known family; Galileo found them in 1610 (built 15 Dec 2026; art from Galileo's photos waits for the owner: `pixel-art/concepts/draft_{io,europa,ganymede,callisto}.png`) |
-| SSR-2c | Saturn | Mimas, Enceladus, Tethys, Dione, Rhea, Titan, Iapetus | HIDDEN OCEANS (Europa, Ganymede, Enceladus, Titan) | the largest family; Cassini-Huygens |
+| SSR-2c | Saturn | Mimas, Enceladus, Tethys, Dione, Rhea, Titan, Iapetus | HIDDEN OCEANS (Europa, Ganymede, Enceladus, Titan) | the largest family; Cassini-Huygens (built 15 Dec 2026; art from Cassini's photos waits for the owner) |
 | SSR-2d | Uranus | Miranda, Ariel, Umbriel, Titania, Oberon | - | all five seen up close only by Voyager 2 |
 | SSR-2e | Neptune and Pluto | Triton, Charon | ROUND MOONS (all 19) | the last two; Voyager 2 and New Horizons |
+
+The moon pages a player has opened are kept in `progress.moons`, on the device only for now (like the tours): add
+`moons` (with `tours` and `expeditions`) to the account database's `progress_keys` before accounts go online.
 
 Each batch's notable features come from NASA's page for that moon (science.nasa.gov), checked against the page the
 same way SSR-1 checks its curated lines.

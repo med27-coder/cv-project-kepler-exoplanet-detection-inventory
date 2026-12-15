@@ -64,6 +64,10 @@ const SOLAR_ART = {
   moon: (dx, dy, r) => moonPhotoArt('moon', dx, dy, r), io: (dx, dy, r) => moonPhotoArt('io', dx, dy, r),
   europa: (dx, dy, r) => moonPhotoArt('europa', dx, dy, r), ganymede: (dx, dy, r) => moonPhotoArt('ganymede', dx, dy, r),
   callisto: (dx, dy, r) => moonPhotoArt('callisto', dx, dy, r),
+  mimas: (dx, dy, r) => moonPhotoArt('mimas', dx, dy, r), enceladus: (dx, dy, r) => moonPhotoArt('enceladus', dx, dy, r),
+  tethys: (dx, dy, r) => moonPhotoArt('tethys', dx, dy, r), dione: (dx, dy, r) => moonPhotoArt('dione', dx, dy, r),
+  rhea: (dx, dy, r) => moonPhotoArt('rhea', dx, dy, r), titan: (dx, dy, r) => moonPhotoArt('titan', dx, dy, r),
+  iapetus: (dx, dy, r) => moonPhotoArt('iapetus', dx, dy, r),
   earth: (dx, dy, r, spin) => earthSurface(dx, dy, r, spin),
   mars: (dx, dy, r, spin) => {
     if (dy <= -r) return '#f3ede4';                                         // north polar cap
