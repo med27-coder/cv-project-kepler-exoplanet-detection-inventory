@@ -8,6 +8,17 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.9.9.1] - 2026-12-15
+
+### Added
+- **The round moons are hidden easter eggs** (Solar System Renaissance SSR-D4): searching one of the twelve moons
+  with a page (the Moon, Jupiter's four, Saturn's seven) finds it and opens its page from its planet's profile
+  (`web/src/47m-moon-eggs.js`). Each card draws the moon's art, tells its story and fun facts from NASA's pages,
+  and links the NASA photo the art was drawn from. A bare "Europa" is the moon; "Europa Clipper" stays the
+  spacecraft.
+- Achievements GALILEAN MOONS (rare) and SATURN'S SEVEN (epic) in the SOLAR SYSTEM chapter, one per family. Catalog
+  migration `supabase/migrations/20261215214644_catalog_ids.sql`.
+
 ## [1.9.9.9.9] - 2026-12-15
 
 ### Added
@@ -702,6 +713,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.9.9.1]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.1
 [1.9.9.9.9]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9
 [1.9.9.9.8]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.8
 [1.9.9.9.7]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.7
