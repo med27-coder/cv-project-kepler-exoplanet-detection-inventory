@@ -371,6 +371,12 @@ button.rank canvas { width: 32px; height: 32px; background: transparent; border:
 #rank-bar { display: block; height: 100%; width: 0; background: var(--accent); }
 #rank-count { color: var(--ink-2); }
 button.rank.pulse { animation: found-glow 1.6s ease-out; }
+@media (min-width: 901px) {   /* wide screens: the badge and buttons get their own column, never over the subtitle */
+  header { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
+  header h1 { grid-column: 1; grid-row: 1; }
+  header .sub { grid-column: 1; grid-row: 2; }
+  .header-right { position: static; grid-column: 2; grid-row: 1 / span 2; align-self: start; margin-top: 4px; }
+}
 @media (max-width: 900px) {
   .header-right { position: static; justify-content: flex-end; margin-bottom: 6px; }
 }
