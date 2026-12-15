@@ -8,6 +8,22 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.9.2] - 2026-12-14
+
+### Added
+- **The app for iPhone and Android.** GET THE APP (on the welcome camp and in Settings) asks IPHONE or ANDROID,
+  highlights the phone it guesses, and shows that phone's install steps (Safari's Add to Home Screen; Chrome's
+  Install app, or INSTALL NOW where Chrome offers it). The site is an installable web app: `web/manifest.webmanifest`,
+  icons from the favicon (`scripts/starmap/make_app_icons.py`) and `web/sw.js`, a network-first worker that keeps the
+  last loaded pages for offline use. The CSP allows only the site's own manifest and worker.
+
+### Changed
+- The welcome camp opens on every visit, over whatever link was followed; the linked page loads underneath and
+  shows on entering. SIGN IN and CREATE ACCOUNT are greyed out until accounts go online: guests only for now.
+
+### Fixed
+- The IAU naming link: its archive page is gone; it now links the IAU's astronomy FAQ.
+
 ## [1.9.9.9.1] - 2026-12-14
 
 ### Added
@@ -582,6 +598,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.9.2]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.2
 [1.9.9.9.1]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.1
 [1.9.9.9]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9
 [1.9.9.8]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.8
