@@ -309,6 +309,8 @@ function lookup(query, updateHash = true) {
   if (rover) { showRover(rover, updateHash); unlockEgg(rover); return; }
   const dwarf = dwarfFor(q);   // Pluto, Ceres, Haumea, Makemake, Eris (47b-dwarfs.js)
   if (dwarf) { showDwarf(dwarf, updateHash); unlockEgg(dwarf); return; }
+  const moon = moonEggFor(q);   // the round moons with a page (47m-moon-eggs.js)
+  if (moon) { showMoonEgg(moon, updateHash); unlockEgg(moon); return; }
   if (HOME_QUERY.test(q)) { showHome(updateHash); unlockEgg(eggForQuery(q)); return; }
   if (ISS_QUERY.test(q)) { showISS(updateHash); unlockEgg('iss'); return; }
   if (KEPLER_QUERY.test(q)) { showKepler(updateHash); unlockEgg('kepler'); return; }

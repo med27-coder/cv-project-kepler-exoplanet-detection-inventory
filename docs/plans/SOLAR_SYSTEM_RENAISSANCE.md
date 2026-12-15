@@ -63,9 +63,9 @@ the owner first, SSR-6's rule), and the achievement that batch completes. The pa
 | Batch | System | Moons | Achievement it completes | Why this order |
 |---|---|---|---|---|
 | SSR-2a | Earth | the Moon | WHERE PEOPLE WALKED | one moon: builds and proves the page template (built 15 Dec 2026; its art, from NASA's LRO photo, waits for the owner: `pixel-art/concepts/draft_moon.png`) |
-| SSR-2b | Jupiter | Io, Europa, Ganymede, Callisto | - | the best-known family; Galileo found them in 1610 (built 15 Dec 2026; art from Galileo's photos waits for the owner: `pixel-art/concepts/draft_{io,europa,ganymede,callisto}.png`) |
-| SSR-2c | Saturn | Mimas, Enceladus, Tethys, Dione, Rhea, Titan, Iapetus | HIDDEN OCEANS (Europa, Ganymede, Enceladus, Titan) | the largest family; Cassini-Huygens (built 15 Dec 2026; art from Cassini's photos waits for the owner) |
-| SSR-2d | Uranus | Miranda, Ariel, Umbriel, Titania, Oberon | - | all five seen up close only by Voyager 2 |
+| SSR-2b | Jupiter | Io, Europa, Ganymede, Callisto | GALILEAN MOONS (as eggs, SSR-D4) | the best-known family; Galileo found them in 1610 (built 15 Dec 2026; art from Galileo's photos waits for the owner: `pixel-art/concepts/draft_{io,europa,ganymede,callisto}.png`) |
+| SSR-2c | Saturn | Mimas, Enceladus, Tethys, Dione, Rhea, Titan, Iapetus | HIDDEN OCEANS (Europa, Ganymede, Enceladus, Titan); SATURN'S SEVEN (as eggs, SSR-D4) | the largest family; Cassini-Huygens (built 15 Dec 2026; art from Cassini's photos waits for the owner) |
+| SSR-2d | Uranus | Miranda, Ariel, Umbriel, Titania, Oberon | a family achievement for the five, as eggs (SSR-D4) | all five seen up close only by Voyager 2 |
 | SSR-2e | Neptune and Pluto | Triton, Charon | ROUND MOONS (all 19) | the last two; Voyager 2 and New Horizons |
 
 The moon pages a player has opened are kept in `progress.moons`, on the device only for now (like the tours): add
@@ -88,6 +88,11 @@ starts.
 - **SSR-D2, moon pages:** the 19 moons large enough to be round: the Moon; Io, Europa, Ganymede, Callisto; Mimas,
   Enceladus, Tethys, Dione, Rhea, Titan, Iapetus; Miranda, Ariel, Umbriel, Titania, Oberon; Triton; Charon.
 - **SSR-D3, achievements:** plan them now (the draft below, for the owner to approve).
+- **SSR-D4, moons as easter eggs:** every round moon with a page is also a hidden egg: searching its name opens
+  its page, and the name stays hidden in the Galleria until found (`47m-moon-eggs.js`). One reward per planet
+  family, in the SOLAR SYSTEM chapter: GALILEAN MOONS (Jupiter's four) and SATURN'S SEVEN, built 15 Dec 2026;
+  Uranus's five get theirs with SSR-2d, and ROUND MOONS covers all 19 at the end. A batch's moons join
+  `MOON_EGGS` with their pages.
 
 ## Achievements (approved by the owner, 15 Dec 2026, as drafted)
 

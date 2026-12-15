@@ -152,6 +152,54 @@ const EGGS = [
   { id: 'site-spacex', name: 'SpaceX', kind: 'site', site: 'spacex', ref: null, query: 'SpaceX', toast: 'THE BOOSTER CAME BACK',
     clue: 'Search the company whose rocket boosters fly back and land, and whose crews ride to the pad in electric cars.',
     story: 'SpaceX, an American company founded in 2002, builds the Falcon 9, whose first stages land and fly again, and the Crew Dragon, which has carried astronauts to the International Space Station since 2020. In 2018 its first Falcon Heavy sent a red electric sports car past the Moon and into an orbit around the Sun.' },
+  // The round moons (47m-moon-eggs.js): searching one opens its page. Hidden until found, like the dwarf planets.
+  { id: 'moon', name: 'The Moon', kind: 'moon', ref: 'moon', query: 'Moon', toast: "EARTH'S COMPANION",
+    clue: 'The only world beyond Earth where people have left footprints.',
+    story: 'The Moon likely formed after a Mars-sized body collided with Earth several billion years ago. Its dark seas, the maria, are impact basins that filled with lava between 4.2 and 1.2 billion years ago. Twelve people walked on it, from Apollo 11 in 1969 to Apollo 17 in 1972.' },
+  { id: 'io', name: 'Io', kind: 'moon', ref: null, query: 'Io', toast: 'VOLCANO WORLD',
+    link: 'https://images.nasa.gov/details/PIA02308', linkLabel: "see NASA's photo of it (Galileo)",
+    clue: 'Hundreds of volcanoes, and a giant planet squeezing me so hard my ground rises and falls by 100 metres.',
+    story: "Galileo Galilei found it in January 1610, with Jupiter's other three big moons. Jupiter's pull squeezes it, so its rocky surface bulges up and down by as much as 100 metres. It is the most volcanically active world in the Solar System, with hundreds of volcanoes and lava fountains dozens of kilometres high." },
+  { id: 'europa', name: 'Europa', kind: 'moon', ref: null, query: 'Europa', toast: 'OCEAN UNDER THE ICE',
+    link: 'https://images.nasa.gov/details/PIA01295', linkLabel: "see NASA's photo of it (Galileo)",
+    clue: "A shell of ice over an ocean that may hold twice as much water as all of Earth's.",
+    story: "Galileo Galilei found it in 1610. Its ice shell, 15 to 25 km thick, floats on an ocean 60 to 150 km deep: a quarter of Earth's width, it may hold twice as much water as Earth's ocean. Europa Clipper, launched in 2024, is on its way to study it." },
+  { id: 'ganymede', name: 'Ganymede', kind: 'moon', ref: null, query: 'Ganymede', toast: 'THE LARGEST MOON',
+    link: 'https://images.nasa.gov/details/PIA00716', linkLabel: "see NASA's photo of it (Galileo)",
+    clue: 'Bigger than the planet Mercury: no moon in the Solar System is larger.',
+    story: "Galileo Galilei found it in 1610. The largest moon in the Solar System, bigger than Mercury and Pluto, it is the only moon known to make its own magnetic field, which lights auroras around its poles. Hubble found the best evidence yet of a saltwater ocean under its ice." },
+  { id: 'callisto', name: 'Callisto', kind: 'moon', ref: null, query: 'Callisto', toast: 'FOUR BILLION YEARS OF CRATERS',
+    link: 'https://images.nasa.gov/details/PIA03456', linkLabel: "see NASA's photo of it (Galileo)",
+    clue: 'My surface is the oldest and most heavily cratered in the Solar System.',
+    story: "Galileo Galilei found it in 1610. Jupiter's second largest moon and the third largest in the Solar System, it has a rocky, icy surface about 4 billion years old, pummelled by comets and asteroids. The Galileo spacecraft's data hint at an ocean about 250 km below the surface." },
+  { id: 'mimas', name: 'Mimas', kind: 'moon', ref: null, query: 'Mimas', toast: 'ONE BIG CRATER',
+    link: 'https://images.nasa.gov/details/PIA12570', linkLabel: "see NASA's photo of it (Cassini)",
+    clue: 'One crater, a third as wide as I am, makes me look like a battle station from the films.',
+    story: 'William Herschel found it on 17 September 1789 with his 40-foot telescope. It is not quite big enough to be perfectly round, and craters cover it; the largest, Herschel, is about 130 km wide. It circles Saturn in only 22 hours and 36 minutes.' },
+  { id: 'enceladus', name: 'Enceladus', kind: 'moon', ref: null, query: 'Enceladus', toast: 'GEYSERS OF ICE',
+    link: 'https://images.nasa.gov/details/PIA07800', linkLabel: "see NASA's photo of it (Cassini)",
+    clue: 'Jets of water spray into space from warm cracks near my south pole.',
+    story: "William Herschel found it in 1789. Geyser-like jets of water vapour and ice spray into space from warm cracks near its south pole, the tiger stripes, and feed Saturn's E ring. With its global ocean, chemistry and inner heat, it is one of the most promising places to look for life." },
+  { id: 'tethys', name: 'Tethys', kind: 'moon', ref: null, query: 'Tethys', toast: 'A MOON OF ICE',
+    link: 'https://images.nasa.gov/details/PIA07738', linkLabel: "see NASA's photo of it (Cassini)",
+    clue: 'Almost pure water ice, with a crater 400 km wide and a valley from pole to pole.',
+    story: 'Giovanni Cassini found it on 21 March 1684. Its density is 0.97 times that of water, so it is almost entirely water ice. Odysseus crater is 400 km across, and the valley Ithaca Chasma runs roughly from its north pole to its south pole.' },
+  { id: 'dione', name: 'Dione', kind: 'moon', ref: null, query: 'Dione', toast: 'TWO SMALL COMPANIONS',
+    link: 'https://images.nasa.gov/details/PIA07746', linkLabel: "see NASA's photo of it (Cassini)",
+    clue: 'Two tiny moons share my orbit, one always ahead of me and one always behind.',
+    story: "Giovanni Cassini found it on 21 March 1684, the same day as Tethys. About a third of it is a rocky core, the rest ice. It circles Saturn every 2.7 days at about the distance of our Moon from Earth, with Helene 60 degrees ahead of it and Polydeuces 60 degrees behind." },
+  { id: 'rhea', name: 'Rhea', kind: 'moon', ref: null, query: 'Rhea', toast: 'A BREATH OF OXYGEN',
+    link: 'https://images.nasa.gov/details/PIA06578', linkLabel: "see NASA's photo of it (Cassini)",
+    clue: "Saturn's second largest moon, wrapped in a whisper of oxygen.",
+    story: "Giovanni Cassini found it on 23 December 1672. Saturn's second largest moon, it is three quarters ice and one quarter rock, much like its sisters Dione and Tethys. In 2010 the Cassini spacecraft found a very thin exosphere of oxygen and carbon dioxide around it." },
+  { id: 'titan', name: 'Titan', kind: 'moon', ref: null, query: 'Titan', toast: 'WORLD UNDER THE HAZE',
+    link: 'https://images.nasa.gov/details/PIA14602', linkLabel: "see NASA's photo of it (Cassini)",
+    clue: 'The only moon with thick air, and under it rain, rivers and seas that are not water.',
+    story: "Christiaan Huygens found it on 25 March 1655. Saturn's largest moon is the only moon known to have a substantial atmosphere. Under its golden haze are clouds, rain, rivers, lakes and seas of liquid methane and ethane, and deep down an ocean of water." },
+  { id: 'iapetus', name: 'Iapetus', kind: 'moon', ref: null, query: 'Iapetus', toast: 'TWO FACES',
+    link: 'https://images.nasa.gov/details/PIA08384', linkLabel: "see NASA's photo of it (Cassini)",
+    clue: 'One side of me is as dark as coal, the other as bright as snow.',
+    story: 'Giovanni Cassini found it on 25 October 1671. One hemisphere is as dark as coal and the other far brighter, so it has been called the yin and yang of Saturn\'s moons. A ridge of mountains 10 km high runs around its equator.' },
 ];
 const EGG = new Map(EGGS.map(e => [e.id, e]));
 const CRAFT_EGGS = EGGS.filter(e => e.kind === 'craft' && e.id !== 'iss').length;
@@ -238,6 +286,8 @@ const ACHIEVEMENTS = [
   { g: 'TOURS', id: 'ten-expeditions', title: 'TEN EXPEDITIONS', how: 'Complete ten daily expeditions.' },
   { g: 'SOLAR SYSTEM', id: 'where-people-walked', title: 'WHERE PEOPLE WALKED', how: "Open the Moon's page (from Earth's moons): the only other world people have walked on." },
   { g: 'SOLAR SYSTEM', id: 'hidden-oceans', title: 'HIDDEN OCEANS', how: "Open the pages of Europa, Ganymede, Enceladus and Titan: the moons NASA's pages say hide oceans under their ice." },
+  { g: 'SOLAR SYSTEM', id: 'galilean', title: 'GALILEAN MOONS', how: "Find Jupiter's four big moons, the ones Galileo Galilei saw in 1610." },
+  { g: 'SOLAR SYSTEM', id: 'saturn-seven', title: "SATURN'S SEVEN", how: "Find Saturn's seven round moons." },
   { g: 'SECRET', id: 'patient', title: 'PATIENT OBSERVER', how: 'Watch one system for two minutes. Kepler watched for four years.', secret: true },
   { g: 'SECRET', id: 'night', title: 'NIGHT SHIFT', how: 'Go stargazing after midnight.', secret: true },
   { g: 'SECRET', id: 'hollow', title: 'NO SIGNAL', how: "Search for things that aren't there five times in one visit.", secret: true },
@@ -250,11 +300,11 @@ const ACHIEVEMENTS = [
 ];
 // Difficulty, shown by the trophy (49-ranks.js): bronze, silver, gold; secret ones get the galaxy cup.
 const TIER_OF = {
-  rare: ['star-hopper', 'first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny', 'ocean-world', 'moon-hunter', 'hidden-oceans', 'double', 'lava', 'ancient', 'flare',
+  rare: ['star-hopper', 'first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny', 'ocean-world', 'moon-hunter', 'hidden-oceans', 'galilean', 'double', 'lava', 'ancient', 'flare',
          'believer', 'skeptic', 'coin', 'highlighter', 'l2', 'interstellar', 'photo-finish', 'tatooine', 'prophet', 'patience', 'daily', 'cosmic-zoom', 'rare-threads', 'walk-in-closet',
          'tail-chaser', 'ufo-spotter', 'lunar-drivers', 'meet-colossus', 'historic-tour', 'cousins-tour'],
   epic: ['census', 'cartographer', 'dwarf-king', 'asteroid-catcher', 'meteor-catcher', 'runway', 'space-wardrobe', 'mission-control', 'red-fleet', 'rover-roster', 'jupiter-crew', 'sun-chasers', 'curator', 'grand-tour',
-         'double-sunset', 'seer', 'cassandra', 'contrarian', 'streak', 'ten-expeditions'],
+         'double-sunset', 'seer', 'cassandra', 'contrarian', 'streak', 'ten-expeditions', 'saturn-seven'],
 };
 for (const a of ACHIEVEMENTS) {
   a.tier = a.id === 'star-gazer' ? 'legend' : a.secret ? 'secret' : TIER_OF.rare.includes(a.id) ? 'rare' : TIER_OF.epic.includes(a.id) ? 'epic' : 'common';
@@ -273,6 +323,8 @@ const EGG_SETS = {
   l2: ['jwst', 'euclid'],
   interstellar: ['voyager', 'voyager2', 'newHorizons'],
   'dwarf-king': ['pluto', 'ceres', 'haumea', 'makemake', 'eris'],
+  galilean: ['io', 'europa', 'ganymede', 'callisto'],
+  'saturn-seven': ['mimas', 'enceladus', 'tethys', 'dione', 'rhea', 'titan', 'iapetus'],
 };
 const PYRAMID_LY = 4600;   // the Great Pyramid of Giza is about 4,600 years old
 const session = { unknown: 0, hops: 0, highlights: new Set(), cards: new Set(), unlocks: [] };   // this visit only
@@ -462,6 +514,7 @@ function unlockEgg(id) {
 // Which easter egg a search found (called by lookup() after it opened one).
 function eggForQuery(q) {
   if (dwarfFor(q)) return dwarfFor(q);
+  if (moonEggFor(q)) return moonEggFor(q);
   if (HOME_QUERY.test(q)) return 'sun';
   if (ISS_QUERY.test(q)) return 'iss';
   if (KEPLER_QUERY.test(q)) return 'kepler';
@@ -584,6 +637,8 @@ function drawEggArt(canvas, egg, t, silhouette) {
     drawMartianBase(ctx, w, h, t, 0.75);
   } else if (egg.kind === 'dwarf') {
     dwarfBody(ctx, cx, cy, Math.floor(h / 3), DWARFS[egg.id], -0.8, -0.6, t * 2);
+  } else if (egg.kind === 'moon') {
+    moonEggBody(ctx, cx, cy, Math.floor(h / 3), egg.id);
   } else if (egg.kind === 'site') {
     drawLaunchSite(ctx, w, h, t, egg.site, false, silhouette);
   } else if (egg.kind === 'kepler') {
@@ -670,6 +725,7 @@ function renderDetail(egg) {
         <figcaption>THE REAL THING · ${esc(credit.what)} · ${link(credit.link, `credit: ${credit.credit}`)}</figcaption></figure>`
     : `<figure class="no-photo"><figcaption>THE REAL THING · ${credit
         ? `${esc(credit.what)}: the picture is credited to ESA, so it isn't copied here; ${link(credit.link, `see it (${credit.credit})`)}`
+        : egg.kind === 'moon' ? `the pixel art is drawn from NASA's photo; ${link(egg.link, egg.linkLabel)}`
         : `no NASA photo; ${link(egg.link, egg.linkLabel || 'see ESA\'s mission page')}`}</figcaption></figure>`;
   const at = EGGS.indexOf(egg), nameOf = e => (progress.eggs[e.id] ? e.name : 'a hidden egg');
   const prev = EGGS[(at - 1 + EGGS.length) % EGGS.length], next = EGGS[(at + 1) % EGGS.length];

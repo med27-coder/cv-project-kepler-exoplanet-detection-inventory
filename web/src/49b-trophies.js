@@ -21,6 +21,8 @@ const ARTIFACT_LOG = {
   'ocean-world': "A study finds Kepler-138 d is made more like Jupiter's icy moons than like Earth.",
   'hidden-oceans': "Europa's ocean may hold twice as much water as Earth's, under ice 15 to 25 kilometers thick.",
   'where-people-walked': 'Twelve people walked on the Moon, from Apollo 11 in 1969 to Apollo 17 in 1972.',
+  galilean: 'Galileo saw four points of light circle Jupiter in January 1610: proof that not everything goes round the Earth.',
+  'saturn-seven': 'Huygens, Cassini and Herschel found these seven between 1655 and 1789; Cassini, the spacecraft, is named after one of them.',
   'moon-hunter': 'No moon outside the Solar System has been confirmed yet; these two are the best-known candidates.',
   seer: 'Oracles read the sky for omens; astronomers read light curves.',
   cassandra: 'In the myth, Cassandra saw the truth and nobody believed her.',

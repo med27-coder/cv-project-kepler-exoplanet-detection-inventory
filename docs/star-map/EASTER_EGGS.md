@@ -30,7 +30,7 @@ bar finds it:
   (an official NASA photo, credited; ESA-credited pictures are linked instead) and a short history.
   The Solar System's card adds a strip of real photos of the Sun, every planet and the Moon.
 
-46 eggs: the Tesla Roadster on its orbit (`roadster`, `starman` or `tesla`; `web/src/47k-roadster.js`, from NASA JPL Horizons), seven launch sites seen through a window (search a space programme: NASA, Roscosmos, CNSA, ESA, ISRO, JAXA, SpaceX, or its country or site; `web/src/47j-launch-sites.js`), the Solar System, Martian Man (a farm on Mars, a nod to The Martian), the five dwarf planets (Pluto, Ceres, Haumea, Makemake, Eris), Kepler, the ISS, Hubble, the Hail Mary (a nod to Project Hail Mary: `tau ceti` shows the real system with the ship as a glint by candidate e; `hail mary` finds it), Voyager 1, Voyager 2, New Horizons, Webb, Euclid, SOHO, Parker Solar
+58 eggs: the twelve round moons that have their own page (the Moon; Io, Europa, Ganymede, Callisto; Mimas, Enceladus, Tethys, Dione, Rhea, Titan, Iapetus: search the name, `luna` or `the moon` too; `web/src/47m-moon-eggs.js` opens the moon's page; a bare `europa` is the moon, `europa clipper` the spacecraft), the Tesla Roadster on its orbit (`roadster`, `starman` or `tesla`; `web/src/47k-roadster.js`, from NASA JPL Horizons), seven launch sites seen through a window (search a space programme: NASA, Roscosmos, CNSA, ESA, ISRO, JAXA, SpaceX, or its country or site; `web/src/47j-launch-sites.js`), the Solar System, Martian Man (a farm on Mars, a nod to The Martian), the five dwarf planets (Pluto, Ceres, Haumea, Makemake, Eris), Kepler, the ISS, Hubble, the Hail Mary (a nod to Project Hail Mary: `tau ceti` shows the real system with the ship as a glint by candidate e; `hail mary` finds it), Voyager 1, Voyager 2, New Horizons, Webb, Euclid, SOHO, Parker Solar
 Probe, Solar Orbiter, BepiColombo, Juno, Europa Clipper, JUICE, Lucy, Psyche, OSIRIS-APEX, MRO, Mars
 Odyssey, Mars Express, ExoMars, Curiosity, Perseverance, Sojourner, Spirit, Opportunity, Zhurong, and on the Moon Lunokhod 1 and Yutu-2 (clues and stories: `EGGS` in
 `web/src/48-gallery.js`).
@@ -90,6 +90,8 @@ instead, and resetting starts you over as a **white hole**. Design: [STAR_GAZER_
 | | ROAD TO INTERSTELLAR | Voyager 1, Voyager 2, New Horizons |
 | | PHOTO FINISH | Slide a Galleria photo all the way to pixel art |
 | | CURATOR | Open ten found Galleria cards in one visit |
+| Solar System | GALILEAN MOONS | Find Io, Europa, Ganymede and Callisto (the moon eggs) |
+| | SATURN'S SEVEN | Find Mimas, Enceladus, Tethys, Dione, Rhea, Titan and Iapetus |
 | Sky watch | COMET CATCHER / TAIL CHASER | Click a comet passing over the map / catch five (one crosses every 3 to 6 minutes of use, comets and asteroids alike) |
 | | ROCK HOUND / ASTEROID CATCHER | Click a tumbling asteroid / catch ten |
 | | SHOOTING STAR / METEOR CATCHER | In the ISS view (`iss`), click a meteor burning through the green airglow over the night side / catch ten (one every 20 to 45 seconds; the page background's meteor is decoration only) |
