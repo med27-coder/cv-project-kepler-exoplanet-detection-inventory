@@ -54,6 +54,13 @@ SOURCES = {
     'nasa-haumea': ('NASA Science: Haumea', 'nasa-archive', 'https://science.nasa.gov/dwarf-planets/haumea/'),
     'nasa-makemake': ('NASA Science: Makemake', 'nasa-archive', 'https://science.nasa.gov/dwarf-planets/makemake/'),
     'nasa-moon': ("NASA Science: Earth's Moon facts", 'nasa-archive', 'https://science.nasa.gov/moon/facts/'),
+    'nasa-io': ('NASA Science: Io facts', 'nasa-archive', 'https://science.nasa.gov/jupiter/jupiter-moons/io/facts/'),
+    'nasa-europa': ('NASA Science: Europa facts', 'nasa-archive',
+                    'https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/'),
+    'nasa-ganymede': ('NASA Science: Ganymede facts', 'nasa-archive',
+                      'https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/'),
+    'nasa-callisto': ('NASA Science: Callisto facts', 'nasa-archive',
+                      'https://science.nasa.gov/jupiter/jupiter-moons/callisto/facts/'),
 }
 # Values JPL's tables do not give, from NASA's pages, each checked against its page when read (the quoted words
 # must appear there): (body, key, value, unit, source, words on the page, note).
@@ -84,6 +91,109 @@ FEATURES = [
      'Earth. We are still studying them.'), 'nasa-moon'),
     ('Moon', 'DRIFTING AWAY', 'The Moon is slowly moving away from Earth, getting about an inch farther away each year.',
      'nasa-moon'),
+    ('Io', 'VOLCANOES',
+     ("Jupiter's rocky moon Io is the most volcanically active world in the solar system, with hundreds "
+      'of volcanoes, some erupting lava fountains dozens of miles (or kilometers) high.'),
+     'nasa-io'),
+    ('Io', 'SURFACE',
+     ('Thus, the surface of Io is constantly renewing itself, filling in any impact craters with molten '
+      'lava lakes and spreading smooth new floodplains of liquid rock.'),
+     'nasa-io'),
+    ('Io', 'TIDES IN ROCK',
+     ("These forces cause Io's surface to bulge up and down (or in and out) by as much as 330 feet (100 "
+      'meters).'),
+     'nasa-io'),
+    ('Io', 'ELECTRICITY',
+     'Io can develop 400,000 volts across itself and create an electric current of 3 million amperes.',
+     'nasa-io'),
+    ('Io', 'MAGNETIC FIELD',
+     ('As Jupiter rotates, it takes its magnetic field around with it, sweeping past Io and stripping '
+      "off about 1 ton (1,000 kilograms) of Io's material every second."),
+     'nasa-io'),
+    ('Io', 'LIFE',
+     'Constant volcanism and intense radiation make life as we know it unlikely on Io.',
+     'nasa-io'),
+    ('Io', 'FOUND',
+     ('The discovery, along with three other Jovian moons, was the first time a moon was discovered '
+      'orbiting a planet other than Earth.'),
+     'nasa-io'),
+    ('Europa', 'OCEAN',
+     ("Scientists think Europa's ice shell is 10 to 15 miles (15 to 25 kilometers) thick, floating on "
+      'an ocean 40 to 100 miles (60 to 150 kilometers) deep.'),
+     'nasa-europa'),
+    ('Europa', 'WATER',
+     ('So while Europa is only one-fourth the diameter of Earth, its ocean may contain twice as much '
+      "water as Earth's global ocean."),
+     'nasa-europa'),
+    ('Europa', 'SURFACE',
+     ("Images from the two Voyagers revealed a surface brighter than that of Earth's moon, crisscrossed "
+      'with numerous bands and ridges, and with a surprising lack of large impact craters, tall cliffs, '
+      'or mountains.'),
+     'nasa-europa'),
+    ('Europa', 'BRIGHTNESS',
+     ("Europa's surface is made of water ice and so it reflects 5.5 times the sunlight than our Moon "
+      'does.'),
+     'nasa-europa'),
+    ('Europa', 'ORBIT',
+     ('Europa orbits Jupiter every 3.5 days and is locked by gravity to Jupiter, so the same hemisphere '
+      'of the moon always faces the planet.'),
+     'nasa-europa'),
+    ('Europa', 'LIFE',
+     ('But the type of life that might inhabit Europa likely would be powered purely by chemical '
+      'reactions instead of by photosynthesis, because any life at Europa would exist beneath the ice, '
+      'where there is no sunlight.'),
+     'nasa-europa'),
+    ('Ganymede', 'SIZE',
+     ("Jupiter's moon Ganymede is the largest moon in our solar system, bigger than the planet Mercury "
+      'and dwarf planet Pluto.'),
+     'nasa-ganymede'),
+    ('Ganymede', 'OCEAN',
+     ("NASA's Hubble Space Telescope has found the best evidence yet for an underground saltwater ocean "
+      'on Ganymede.'),
+     'nasa-ganymede'),
+    ('Ganymede', 'WATER',
+     "The ocean is thought to have more water than all the water on Earth's surface.",
+     'nasa-ganymede'),
+    ('Ganymede', 'AURORAS',
+     ('The magnetic field causes auroras, which are ribbons of glowing, hot, electrified gas, in '
+      'regions circling the north and south poles of the moon.'),
+     'nasa-ganymede'),
+    ('Ganymede', 'SURFACE',
+     ('Ganymede has two distinct types of terrain: large, bright regions of ridges, and grooves that '
+      'slice across older, darker terrains.'),
+     'nasa-ganymede'),
+    ('Ganymede', 'INSIDE',
+     ('Ganymede has three main layers: A metallic iron core at its center, a spherical shell of rock '
+      '(mantle) surrounding the core, and a spherical shell of mostly ice surrounding the rock shell.'),
+     'nasa-ganymede'),
+    ('Ganymede', 'AIR',
+     ("NASA's Hubble Space Telescope has found more evidence for an underground saltwater ocean, and "
+      'evidence of a thin oxygen atmosphere on Ganymede.'),
+     'nasa-ganymede'),
+    ('Callisto', 'SIZE',
+     ("Callisto is Jupiter's second largest moon after Ganymede, and it's the third largest moon in our "
+      'solar system.'),
+     'nasa-callisto'),
+    ('Callisto', 'SURFACE',
+     "Callisto's rocky, icy surface is the oldest and most heavily cratered in our solar system.",
+     'nasa-callisto'),
+    ('Callisto', 'AGE',
+     "The surface is about 4 billion years old and it's been pummeled, likely by comets and asteroids.",
+     'nasa-callisto'),
+    ('Callisto', 'OCEAN',
+     ('Data gathered by the Galileo spacecraft indicate Callisto may have a subsurface ocean, and '
+      'scientists estimate it may be 155 miles (250 kilometers) below the surface.'),
+     'nasa-callisto'),
+    ('Callisto', 'AIR',
+     'More recent research indicates Callisto also has oxygen and hydrogen in its exosphere.',
+     'nasa-callisto'),
+    ('Callisto', 'ORBIT',
+     'Callisto takes about 17 (16.689) Earth days to complete one orbit of Jupiter.',
+     'nasa-callisto'),
+    ('Callisto', 'HOW IT FORMED',
+     ("Scientists think Callisto and Jupiter's other satellites formed in the disk of materials left "
+      "over from Jupiter's formation."),
+     'nasa-callisto'),
 ]
 WEB = ROOT / 'web' / 'data' / 'solar.js'
 SBDB = 'https://ssd-api.jpl.nasa.gov/sbdb.api?'
@@ -339,7 +449,8 @@ def fetch_all() -> dict[str, str]:
     urls = {'factsheet': SOURCES['nasa-factsheet'][2], 'phys': SOURCES['jpl-sat-phys'][2],
             'elem': SOURCES['jpl-sat-elem'][2], 'disc': SOURCES['jpl-sat-disc'][2]}
     urls |= {k: SOURCES[k][2] for k in ('nasa-uranus', 'nasa-neptune', 'nasa-pluto', 'nasa-eris', 'nasa-haumea',
-                                         'nasa-makemake', 'nasa-moon')}
+                                         'nasa-makemake', 'nasa-moon', 'nasa-io', 'nasa-europa',
+                                         'nasa-ganymede', 'nasa-callisto')}
     urls |= {f'sbdb-{n}': SBDB + urllib.parse.urlencode({'sstr': d, 'phys-par': 1, 'discovery': 1})
              for n, d in DWARFS.items()}
     return {k: download(u) for k, u in urls.items()}

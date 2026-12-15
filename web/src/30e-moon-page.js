@@ -52,7 +52,8 @@ function openMoonPage(name) {
       <span class="profile-steps"><span>ROUND MOON ${all.indexOf(name) + 1} / ${all.length}</span></span>
     </div>
     <h2 id="planet-view-title">${esc(name)}</h2>
-    <p class="profile-status">MOON OF ${esc(m.parent.toUpperCase())}${family.length > 1 ? ` · one of its ${family.length} round moons` : ` · its only moon`}</p>
+    <p class="profile-status">MOON OF ${esc(m.parent.toUpperCase())}${family.length > 1 ? ` · one of its ${family.length} round moons`
+      : ((window.STARMAP_MOONS && window.STARMAP_MOONS.planets[m.parent]) || []).length > 1 ? ' · its only round moon' : ' · its only moon'}</p>
     <figure class="profile-figure">
       <canvas width="120" height="120" role="img" aria-label="${esc(`Pixel picture of ${name}`)}"></canvas>
       <figcaption>PIXEL ART drawn from NASA's photographs of it.</figcaption>

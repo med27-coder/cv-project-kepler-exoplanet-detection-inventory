@@ -47,6 +47,10 @@ ESA are under ESA's own terms, so they are linked here, not copied.
 | `solar-system/moon.jpg` | The full Moon | [GSFC_20171208_Archive_e000868](https://images.nasa.gov/details/GSFC_20171208_Archive_e000868) | NASA GSFC | 2017-12-08 |
 | `solar-system/mars.jpg` | Mars, a global colour mosaic from the Viking orbiters | [PIA04304](https://images.nasa.gov/details/PIA04304) | NASA/USGS | 2003-02-05 |
 | `solar-system/jupiter.jpg` | Jupiter and the Great Red Spot (Cassini, 2000) | [PIA04866](https://images.nasa.gov/details/PIA04866) | NASA/JPL/Space Science Institute | 2003-11-13 |
+| `moons/io.jpg` | Io in true colour, the whole disc (Galileo) | [PIA02308](https://images.nasa.gov/details/PIA02308) | NASA/JPL/University of Arizona | 1999-08-27 |
+| `moons/europa.jpg` | Europa, the whole disc in natural colour (left) and enhanced colour (Galileo) | [PIA01295](https://images.nasa.gov/details/PIA01295) | NASA/JPL/University of Arizona | 1998-05-08 |
+| `moons/ganymede.jpg` | Ganymede in colour, the whole disc (Galileo) | [PIA00716](https://images.nasa.gov/details/PIA00716) | NASA/JPL | 1998-08-03 |
+| `moons/callisto.jpg` | Callisto in colour, the whole disc (Galileo) | [PIA03456](https://images.nasa.gov/details/PIA03456) | NASA/JPL/DLR | 2001-08-22 |
 | `solar-system/saturn.jpg` | Saturn with its moon Titan in front (Cassini, 2012) | [PIA14922](https://images.nasa.gov/details/PIA14922) | NASA/JPL-Caltech/Space Science Institute | 2012-08-29 |
 | `solar-system/uranus.jpg` | Uranus (Voyager 2, 1986) | [PIA18182](https://images.nasa.gov/details/PIA18182) | NASA/JPL-Caltech | 1986-12-18 |
 | `solar-system/neptune.jpg` | Neptune and its Great Dark Spot (Voyager 2, 1989) | [PIA01492](https://images.nasa.gov/details/PIA01492) | NASA/JPL | 1998-10-30 |

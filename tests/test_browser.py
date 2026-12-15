@@ -1412,6 +1412,15 @@ def test_the_moons_own_page(browser, site):
     page.wait_for_selector('#planet-view [data-moon="Moon"]')
     assert view.locator('h2').inner_text() == 'Earth'
     page.keyboard.press('Escape')
+    page.click('[data-profile="Jupiter"]')                              # SSR-2b: Jupiter's four
+    page.wait_for_selector('#planet-view [data-moon="Io"]')
+    assert sorted(view.locator('[data-moon]').evaluate_all('els => els.map(e => e.dataset.moon)')) == [
+        'Callisto', 'Europa', 'Ganymede', 'Io']
+    page.click('#planet-view [data-moon="Europa"]')
+    text = ' '.join(view.inner_text().split())
+    assert 'one of its 4 round moons' in text and 'twice as much water' in text and 'Found in 1610' in text
+    page.click('#profile-back')
+    page.keyboard.press('Escape')
     assert not errors, errors
 
 
