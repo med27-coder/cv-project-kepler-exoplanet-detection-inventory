@@ -122,6 +122,9 @@
   // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
   // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
   const HISTORY = [
+    { v: '1.9.9.9.2.1', date: '14 Dec 2026', notes: [
+      'Fixed: on wide screens your explorer badge no longer sits over the text above the search bar.',
+    ] },
     { v: '1.9.9.9.2', date: '14 Dec 2026', notes: [
       'New: the welcome camp greets you on every visit, and any link you followed opens as soon as you step in. Play as a guest for now: accounts open in a later version.',
       'New: GET THE APP puts the star map on your iPhone or Android home screen, full-screen and working offline.',
