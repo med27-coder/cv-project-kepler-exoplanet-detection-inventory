@@ -123,8 +123,7 @@
   // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
   const HISTORY = [
     { v: '1.9.9.9.9.1', date: '15 Dec 2026', notes: [
-      'New: more easter eggs are hiding in the Solar System. Happy hunting!',
-      'New: two achievements for exploring the families of moons around the giant planets.',
+      'New easter eggs have been added in a galaxy near you!',
     ] },
     { v: '1.9.9.9.9', date: '15 Dec 2026', notes: [
       "New: Saturn's seven round moons, from Mimas to Titan, each with its own page and pixel art from NASA's photos.",
