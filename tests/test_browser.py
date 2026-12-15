@@ -646,11 +646,12 @@ def test_landing_preview(browser, site):
     assert_camp_drawn(page)
     stats = page.locator('.landing-stats').inner_text()                   # this browser's own numbers
     assert re.search(r'\b1 / \d+\s+EASTER EGGS', stats) and re.search(r'\b2\s+SYSTEMS EXPLORED', stats), stats
-    assert page.locator('.landing-top').inner_text().split() == ['SIGN', 'IN', 'CREATE', 'ACCOUNT']   # small, top right
+    assert page.locator('.landing-top').inner_text().split() == ['GET', 'THE', 'APP', 'SIGN', 'IN', 'CREATE', 'ACCOUNT']
     top, hero = page.locator('.landing-top button').first.bounding_box(), page.locator('.landing-hero').bounding_box()
-    assert top and hero and top['y'] < hero['y'] and top['x'] > 640
-    page.click('.landing-top [data-landing="signup"]')                 # no account service here: a plain note
-    assert 'not open yet' in page.locator('.landing-hero .landing-msg').inner_text()
+    assert top and hero and top['y'] < hero['y'] and top['x'] > 500                  # small, top right
+    assert page.locator('.landing-top [data-landing="signin"]').is_disabled()      # accounts greyed out: guests only
+    assert page.locator('.landing-top [data-landing="signup"]').is_disabled()
+    assert 'Playing as a guest' in text
     assert page.locator('#landing input').count() == 0                  # the landing holds no form, sends nothing
     assert 'No email' not in text and 'Your email, only to sign in' in text
     page.click('.landing-hero [data-landing="play"]')                   # START EXPLORING: play as a guest
@@ -699,7 +700,8 @@ def test_landing_camp_animates(browser, site):
 
 
 def test_landing_first_visit(browser, site):
-    """LC-005: a new visitor opens on the camp by itself, then the quick tour; a returning one and a shared link don't."""
+    """The camp opens on every visit, over any link: a new visitor's quick tour follows it (LC-005); a returning one
+    goes back to the map, and a shared link's page is waiting underneath."""
     errors: list[str] = []
     human = "Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false });"   # the real first visit
     page = open_page(browser, site, errors, init_script=human)
@@ -712,12 +714,17 @@ def test_landing_first_visit(browser, site):
     assert page.locator('.tour .tour-step').inner_text().startswith('1 /')
     page.click('.tour [data-tour="skip"]')
     page.reload()
-    page.wait_for_load_state('load')
-    page.wait_for_timeout(1200)
-    assert page.locator('#landing').count() == 0                          # returning: straight to the map
+    page.wait_for_selector('#landing')                                    # returning: the camp again
+    page.keyboard.press('Enter')
+    page.wait_for_selector('#landing', state='detached', timeout=5000)
+    page.wait_for_timeout(600)
+    assert page.locator('.tour').count() == 0                             # ...but no tour this time
     fresh = open_page(browser, site + '#Kepler-16', errors, init_script=human)
-    fresh.wait_for_timeout(1200)
-    assert fresh.locator('#landing').count() == 0                         # a shared link goes where it points
+    fresh.wait_for_selector('#landing')                                   # a shared link: the camp first
+    fresh.keyboard.press('Enter')
+    fresh.wait_for_selector('#landing', state='detached', timeout=5000)
+    assert 'KEPLER-16' in fresh.locator('#sys-title').inner_text().upper()   # then the page it points to
+    assert fresh.evaluate('location.hash') == '#Kepler-16'
     assert not errors, errors
 
 
@@ -1613,4 +1620,31 @@ def test_legend_figures(browser, site):
         page.click('[data-mode="legends"]')
         page.wait_for_selector('#sky-canvas')
         assert (page.evaluate(body) > 200) is want, ach
+    assert not errors, errors
+
+
+def test_get_the_app(browser, site):
+    """GET THE APP (49o-app.js), on the welcome screen and in Settings: the explorer picks IPHONE or ANDROID and gets
+    that phone's way to install it; the page is an installable app (manifest, icons, offline service worker)."""
+    errors = []
+    page = open_page(browser, site + '?landing&sw', errors)
+    page.wait_for_selector('#landing')
+    page.click('.landing-top [data-landing="app"]')
+    panel = page.locator('#landing .landing-app')
+    assert 'Which phone is it for?' in panel.inner_text()
+    page.click('#landing [data-app="iphone"]')
+    assert 'Add to Home Screen' in panel.inner_text() and 'Safari' in panel.inner_text()
+    page.click('#landing [data-app="android"]')
+    assert 'Install app' in panel.inner_text() and 'Chrome' in panel.inner_text()
+    assert page.locator('#landing').count() == 1                          # choosing does not close the camp
+    assert page.evaluate("document.querySelector('link[rel=manifest]').href").endswith('manifest.webmanifest')
+    scope = page.evaluate("navigator.serviceWorker.ready.then(r => r.scope)")   # offline support is running
+    assert scope.startswith(site.split('?')[0].rsplit('/', 1)[0])
+    page.keyboard.press('Escape')
+    page.wait_for_selector('#landing', state='detached')
+    page.click('#open-gallery')                                           # and in Settings
+    page.click('#tab-set')
+    page.click('#set-app')
+    page.click('#set-app-panel [data-app="iphone"]')
+    assert 'Add to Home Screen' in page.locator('#set-app-panel').inner_text()
     assert not errors, errors

@@ -269,8 +269,12 @@ person; nothing is invented.**
   went to in order, where it landed, and its launch from NASA's NSSDCA records, filtered by programme and by world; search ROADSTER for the Tesla on its
   orbit from NASA JPL Horizons; the SPACECRAFT map also draws 12 more craft from five agencies, the Pioneers
   among them (v1.9.9.9; `export_explorers.py`, `fetch_roadster.py`, `fetch_spacecraft.py`).
-- **The welcome screen** (v1.9.9.6.1). New explorers arrive at a campsite under Kepler's sky; anyone can return to
-  it from Settings (OPEN THE WELCOME SCREEN) to see their showcase trophies, badges and latest achievements.
+- **The welcome screen** (v1.9.9.6.1). Every visit opens at a campsite under Kepler's sky, whatever link brought
+  the explorer (the linked page waits underneath); it shows their showcase trophies, badges and latest achievements,
+  and Settings opens it again. Accounts are greyed out for now: everyone plays as a guest.
+- **The app for iPhone and Android.** GET THE APP (on the welcome screen and in Settings) asks which phone, then
+  installs the map from the browser: its own home-screen icon, full screen, and it works offline (a web app:
+  `web/manifest.webmanifest`, `web/sw.js`, `web/src/49o-app.js`; no app store needed).
 - **Tours, expeditions and the Research Journal** (v1.9.9.3). Ten guided tours, each a stated rule over the
   map's data, and a daily expedition the same for everyone (`export_tours.py`); the Research Journal, a public
   scoreboard of each model's dated predictions, the explorer's own, and the 51 debates, settled only by NASA's

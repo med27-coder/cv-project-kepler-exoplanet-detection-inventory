@@ -8268,7 +8268,7 @@
   // yet. The landing itself holds no form and sends nothing.
   // LC-002 (docs/plans/LANDING_CAMPSITE.md): the first screen is the observer's camp (49l-campsite.js), with START
   // EXPLORING as the one main action and SIGN IN / CREATE ACCOUNT small at the top right; the rest follows below.
-  // LC-005: it opens by itself on a new visitor's first visit, and the quick tour follows; ?landing opens it any time.
+  // LC-005: it opens by itself on every visit (the quick tour follows a new visitor's first one); ?landing opens it under tests.
   // Every claim on it must stay literally true of what is built.
 
   Object.assign(ICONS, {
@@ -8417,8 +8417,9 @@
     return `<div class="landing-camp">
       <canvas class="landing-scene" width="${CAMP_W}" height="${CAMP_H}" aria-hidden="true"></canvas>
       <nav class="landing-top" aria-label="Account">
-        <button type="button" class="ghost" data-landing="signin">SIGN IN</button>
-        <button type="button" class="ghost" data-landing="signup">CREATE ACCOUNT</button>
+        <button type="button" class="ghost" data-landing="app">GET THE APP</button>
+        <button type="button" class="ghost" data-landing="signin" disabled title="Accounts open in a later version">SIGN IN</button>
+        <button type="button" class="ghost" data-landing="signup" disabled title="Accounts open in a later version">CREATE ACCOUNT</button>
       </nav>
       <section class="landing-hero">
         <p class="landing-kicker">NASA KEPLER MISSION · 3,600+ STARS</p>
@@ -8427,7 +8428,8 @@
         <div class="landing-actions">
           <button type="button" data-landing="play">START EXPLORING</button>
         </div>
-        <p class="landing-note">No account needed: your progress is kept in this browser.</p>
+        <p class="landing-note">Playing as a guest: your progress is kept in this browser. Accounts open in a later version.</p>
+        <div class="landing-app app-panel" hidden></div>
         <p class="landing-msg" role="status"></p>
       </section>
     </div>
@@ -8489,6 +8491,10 @@
       else if (act === 'play') startCampTilt(closeLanding);   // LC-004: the camera tilts up into the sky, then the map
       else if (act === 'tour') { closeLanding(); showTourStep(0); }
       else if (act === 'signin' || act === 'signup') landingAccount(box);
+      else if (act === 'app') {   // 49o-app.js: IPHONE or ANDROID, and how to install it
+        const panel = box.querySelector('.landing-app');
+        if (panel.hidden) showAppChoice(panel); else panel.hidden = true;
+      }
     });
     box.addEventListener('keydown', e => { if (e.key === 'Escape') closeLanding(); });
     box.querySelector('.landing-hero [data-landing="play"]').focus({ preventScroll: true });
@@ -8513,8 +8519,10 @@
 
   const landingOpen = () => !!document.getElementById('landing');
 
-  // LC-005: the camp is a new visitor's first screen (nothing found yet, tour not taken), never under automated testing
-  // and never over a shared link (#system or another ?switch). ?landing opens it for anyone.
+  // The camp opens on every visit, whatever link brought the explorer here (14 Dec 2026, the owner's choice): it lies
+  // over the page, so a shared link (#system or another ?switch) is waiting underneath when they start exploring. Never
+  // under automated testing unless a test asks (?landing). The quick tour still follows only a new visitor's first
+  // camp (LC-005: nothing found yet, tour not taken).
   let landingFirstVisit = false;
   function isFirstVisit() {
     return !progress.toured && !Object.keys(progress.ach).length && !progress.systems.length
@@ -8523,7 +8531,7 @@
 
   queueMicrotask(() => {
     landingFirstVisit = isFirstVisit();
-    if (landingFirstVisit || /[?&]landing\b/.test(location.search)) showLanding();
+    if (!navigator.webdriver || /[?&]landing\b/.test(location.search)) showLanding();
   });
 
   // Settings: OPEN THE WELCOME SCREEN brings the camp back at any time, with the explorer's trophies.
@@ -9678,6 +9686,75 @@
       if (star) { galleryDialog.close(); choose(star); }
     }));
   }
+
+  // ---------------------------------------------------------------- the installable app (iPhone and Android)
+  // The map installs from the browser as an app (a progressive web app): its own icon on the home screen, full screen,
+  // and it keeps working offline (sw.js, manifest.webmanifest, icons from scripts/starmap/make_app_icons.py). One build
+  // serves both phones: Android's Chrome can install it with one tap (the browser's own prompt, kept here until the
+  // explorer asks); the iPhone's Safari installs it from its Share menu, so the page shows the steps. GET THE APP in
+  // Settings and on the welcome screen lets the explorer choose IPHONE or ANDROID.
+
+  let appInstallPrompt = null;   // Android/Chrome's install prompt, saved until the explorer chooses ANDROID
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); appInstallPrompt = e; });
+  window.addEventListener('appinstalled', () => { appInstallPrompt = null; });
+
+  // Offline support: only over https (or localhost), never under automated testing unless a test asks (?sw).
+  if ('serviceWorker' in navigator && window.isSecureContext && (!navigator.webdriver || /[?&]sw\b/.test(location.search))) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+
+  const appInstalled = () => window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true;
+  function appPlatformGuess() {
+    const ua = navigator.userAgent;
+    if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'iphone';
+    return /Android/.test(ua) ? 'android' : null;
+  }
+
+  const APP_STEPS = {
+    iphone: ['Open this page in Safari on your iPhone or iPad.',
+      'Tap the Share button (the square with an arrow pointing up).',
+      'Scroll down and tap Add to Home Screen, then Add.',
+      'Open Star Map from your home screen: it runs full screen and works offline.'],
+    android: ['Open this page in Chrome on your Android phone.',
+      'Tap the menu (three dots) at the top right.',
+      'Tap Install app (on some phones: Add to Home screen), then Install.',
+      'Open Star Map from your home screen: it runs full screen and works offline.'],
+  };
+
+  // The choice, then that phone's way in. `panel` is the element to fill (Settings or the welcome screen).
+  function showAppChoice(panel, pick = null) {
+    panel.hidden = false;
+    if (appInstalled()) {
+      panel.innerHTML = '<p>You are using the app already. Your progress is kept on this device.</p>';
+      return;
+    }
+    const guess = appPlatformGuess();
+    const chosen = pick || null;
+    const button = p => `<button type="button" class="ghost${p === guess ? ' app-guess' : ''}" data-app="${p}"
+      ${chosen === p ? 'aria-pressed="true"' : ''}>${p === 'iphone' ? 'IPHONE' : 'ANDROID'}</button>`;
+    const steps = chosen ? `<ol class="app-steps">${APP_STEPS[chosen].map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : '';
+    const oneTap = chosen === 'android' && appInstallPrompt
+      ? '<button type="button" data-app="install">INSTALL NOW</button>' : '';
+    panel.innerHTML = `<p>Which phone is it for?${guess ? ' (This looks like ' + (guess === 'iphone' ? 'an iPhone' : 'an Android phone') + '.)' : ''}</p>
+      <div class="app-choice">${button('iphone')}${button('android')}</div>${oneTap}${steps}
+      ${chosen ? `<p class="status">The same map as here, nothing extra to download from a store. Your progress stays on
+        each device, so the app starts fresh: move it with DOWNLOAD MY EXPLORER ARCHIVE and LOAD AN EXPLORER ARCHIVE in
+        Settings.</p>` : ''}`;
+    panel.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });   // keep the keyboard's place
+    panel.querySelectorAll('[data-app]').forEach(b => b.addEventListener('click', e => {
+      e.stopPropagation();
+      if (b.dataset.app !== 'install') { showAppChoice(panel, b.dataset.app); return; }
+      const prompt = appInstallPrompt;
+      appInstallPrompt = null;   // the browser allows one prompt per event
+      prompt.prompt();
+      prompt.userChoice.finally(() => showAppChoice(panel, 'android'));
+    }));
+  }
+
+  document.getElementById('set-app').addEventListener('click', () => {
+    const panel = document.getElementById('set-app-panel');
+    if (panel.hidden) showAppChoice(panel); else panel.hidden = true;
+  });
 
   // ---------------------------------------------------------------- wiring
   const input = document.getElementById('query');

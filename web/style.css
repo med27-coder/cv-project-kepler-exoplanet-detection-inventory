@@ -700,3 +700,12 @@ dialog#planet-view::backdrop { background: rgba(3, 5, 14, 0.8); }
 .landing-trophy span { font: 16px/1.1 var(--body); }
 .landing .landing-all { display: block; height: auto; margin-top: 12px; padding: 8px 12px; font-size: 10px; }
 .setting[hidden] { display: none; }   /* .setting's flex must not show a hidden setting (the final emblem) */
+
+/* the installable app (49o-app.js) and the welcome screen's greyed-out account buttons */
+.landing-top button:disabled { opacity: 0.4; cursor: not-allowed; }
+.app-panel { margin: 8px 0; padding: 8px 10px; border: 1px solid var(--edge); background: var(--bg); text-align: left; }
+.app-choice { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+.app-choice .app-guess { border-color: var(--accent); }
+.app-panel button { font-size: 14px; line-height: 1.4; padding: 6px 14px; }
+.app-steps { margin: 6px 0; padding-left: 20px; }
+.app-steps li { margin: 0 0 4px; }

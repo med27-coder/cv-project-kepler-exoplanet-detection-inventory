@@ -5,7 +5,7 @@
 // yet. The landing itself holds no form and sends nothing.
 // LC-002 (docs/plans/LANDING_CAMPSITE.md): the first screen is the observer's camp (49l-campsite.js), with START
 // EXPLORING as the one main action and SIGN IN / CREATE ACCOUNT small at the top right; the rest follows below.
-// LC-005: it opens by itself on a new visitor's first visit, and the quick tour follows; ?landing opens it any time.
+// LC-005: it opens by itself on every visit (the quick tour follows a new visitor's first one); ?landing opens it under tests.
 // Every claim on it must stay literally true of what is built.
 
 Object.assign(ICONS, {
@@ -154,8 +154,9 @@ function landingMarkup() {
   return `<div class="landing-camp">
     <canvas class="landing-scene" width="${CAMP_W}" height="${CAMP_H}" aria-hidden="true"></canvas>
     <nav class="landing-top" aria-label="Account">
-      <button type="button" class="ghost" data-landing="signin">SIGN IN</button>
-      <button type="button" class="ghost" data-landing="signup">CREATE ACCOUNT</button>
+      <button type="button" class="ghost" data-landing="app">GET THE APP</button>
+      <button type="button" class="ghost" data-landing="signin" disabled title="Accounts open in a later version">SIGN IN</button>
+      <button type="button" class="ghost" data-landing="signup" disabled title="Accounts open in a later version">CREATE ACCOUNT</button>
     </nav>
     <section class="landing-hero">
       <p class="landing-kicker">NASA KEPLER MISSION · 3,600+ STARS</p>
@@ -164,7 +165,8 @@ function landingMarkup() {
       <div class="landing-actions">
         <button type="button" data-landing="play">START EXPLORING</button>
       </div>
-      <p class="landing-note">No account needed: your progress is kept in this browser.</p>
+      <p class="landing-note">Playing as a guest: your progress is kept in this browser. Accounts open in a later version.</p>
+      <div class="landing-app app-panel" hidden></div>
       <p class="landing-msg" role="status"></p>
     </section>
   </div>
@@ -226,6 +228,10 @@ function showLanding() {
     else if (act === 'play') startCampTilt(closeLanding);   // LC-004: the camera tilts up into the sky, then the map
     else if (act === 'tour') { closeLanding(); showTourStep(0); }
     else if (act === 'signin' || act === 'signup') landingAccount(box);
+    else if (act === 'app') {   // 49o-app.js: IPHONE or ANDROID, and how to install it
+      const panel = box.querySelector('.landing-app');
+      if (panel.hidden) showAppChoice(panel); else panel.hidden = true;
+    }
   });
   box.addEventListener('keydown', e => { if (e.key === 'Escape') closeLanding(); });
   box.querySelector('.landing-hero [data-landing="play"]').focus({ preventScroll: true });
@@ -250,8 +256,10 @@ function closeLanding() {
 
 const landingOpen = () => !!document.getElementById('landing');
 
-// LC-005: the camp is a new visitor's first screen (nothing found yet, tour not taken), never under automated testing
-// and never over a shared link (#system or another ?switch). ?landing opens it for anyone.
+// The camp opens on every visit, whatever link brought the explorer here (14 Dec 2026, the owner's choice): it lies
+// over the page, so a shared link (#system or another ?switch) is waiting underneath when they start exploring. Never
+// under automated testing unless a test asks (?landing). The quick tour still follows only a new visitor's first
+// camp (LC-005: nothing found yet, tour not taken).
 let landingFirstVisit = false;
 function isFirstVisit() {
   return !progress.toured && !Object.keys(progress.ach).length && !progress.systems.length
@@ -260,7 +268,7 @@ function isFirstVisit() {
 
 queueMicrotask(() => {
   landingFirstVisit = isFirstVisit();
-  if (landingFirstVisit || /[?&]landing\b/.test(location.search)) showLanding();
+  if (!navigator.webdriver || /[?&]landing\b/.test(location.search)) showLanding();
 });
 
 // Settings: OPEN THE WELCOME SCREEN brings the camp back at any time, with the explorer's trophies.

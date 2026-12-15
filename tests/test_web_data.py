@@ -80,6 +80,7 @@ def test_page_security_policy():
     assert policy['script-src'] == "'self'" and policy['style-src'] == "'self'"
     assert "'unsafe-inline'" not in csp.group(1) and "'unsafe-eval'" not in csp.group(1)
     assert policy['object-src'] == "'none'" and policy['base-uri'] == "'none'"
+    assert policy.get('manifest-src') == "'self'" and policy.get('worker-src') == "'self'"   # the app: own files only
     # nothing inline: no <script> bodies, style attributes or on*= handlers, in the page or the JS templates
     assert not re.search(r'<script(?![^>]*\bsrc=)[^>]*>', html, re.IGNORECASE)
     js = (WEB / 'starmap.js').read_text(encoding='utf-8')
@@ -352,3 +353,22 @@ def test_the_night_sky_has_a_real_constellation_for_every_chapter():
         owned.update(s['hip'] for s in own)
     assert max(owned.values()) == 1
     assert 'd3-celestial' in sky['credit'] and 'd3-celestial' in (WEB / 'index.html').read_text(encoding='utf-8')
+
+
+def test_installable_app_files():
+    """The installable app (49o-app.js): the manifest names its icons, which exist at their sizes; the service worker
+    caches only this site's own files and is network-first (a release is never held back)."""
+    from PIL import Image
+    manifest = json.loads((WEB / 'manifest.webmanifest').read_text(encoding='utf-8'))
+    assert manifest['start_url'] == './' and manifest['display'] == 'standalone'
+    for icon in manifest['icons']:
+        size = int(icon['sizes'].split('x')[0])
+        assert Image.open(WEB / icon['src']).size == (size, size), icon
+    assert any(i['purpose'] == 'maskable' for i in manifest['icons'])
+    assert Image.open(WEB / 'icons' / 'apple-touch-icon.png').size == (180, 180)
+    sw = (WEB / 'sw.js').read_text(encoding='utf-8')
+    assert 'fetch(req).then' in sw and 'self.location.origin' in sw   # network first, same origin only
+    for path in re.findall(r"'([\w./-]+\.(?:html|css|js|png|webmanifest))'", sw):
+        assert (WEB / path).exists(), path
+    html = (WEB / 'index.html').read_text(encoding='utf-8')
+    assert 'rel="manifest" href="manifest.webmanifest"' in html and 'apple-touch-icon' in html

@@ -4,12 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Security: GitHub Pages can't send headers, so the policy is set here. Only this site's own
-       scripts, styles and fonts run; images may also come from the CDS sky-survey service. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://alasky.cds.unistra.fr; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+       scripts, styles and fonts run; images may also come from the CDS sky-survey service. The app manifest and
+       the offline service worker (sw.js) are this site's own files too. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://alasky.cds.unistra.fr; font-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Kepler Star Map</title>
   <meta name="description" content="A pixel map of the Kepler field: search a star system and watch its planets orbit.">
   <meta name="theme-color" content="#070b1a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Star Map">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23070b1a'/%3E%3Crect x='6' y='5' width='4' height='6' fill='%23ffd34d'/%3E%3Crect x='5' y='6' width='6' height='4' fill='%23ffd34d'/%3E%3Crect x='1' y='7' width='3' height='1' fill='%233a4888'/%3E%3Crect x='12' y='8' width='3' height='1' fill='%233a4888'/%3E%3Crect x='12' y='4' width='2' height='2' fill='%234fd17a'/%3E%3Crect x='2' y='11' width='1' height='1' fill='%23ffa64d'/%3E%3C/svg%3E">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Kepler Star Map">
@@ -187,6 +194,11 @@
         <button type="button" id="set-welcome" class="ghost">OPEN THE WELCOME SCREEN</button>
         <span class="status">The camp you first arrived at, with your trophies and achievements.</span>
       </div>
+      <div class="setting-buttons">
+        <button type="button" id="set-app" class="ghost">GET THE APP</button>
+        <span class="status">Install the map on your iPhone or Android phone: full screen, and it works offline.</span>
+      </div>
+      <div id="set-app-panel" class="app-panel" hidden></div>
       <label class="setting"><input type="checkbox" id="set-toasts" checked> Show pop-ups when you find something</label>
       <label class="setting">Background
         <select id="set-backdrop">
