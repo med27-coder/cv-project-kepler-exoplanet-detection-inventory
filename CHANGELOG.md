@@ -8,6 +8,18 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.9.3] - 2026-12-14
+
+### Added
+- **Fun-fact shuffling.** A found easter egg's FUN FACTS come in a fresh random order (Fisher-Yates) each time its
+  card opens, and hold that order while it stays open, so a redraw never reshuffles them (`dealEggFacts` in
+  `web/src/48c-egg-facts.js`, called from `openEggCard`).
+
+### Fixed
+- The Blue Marble source: NASA retired Visible Earth (`eoimages.gsfc.nasa.gov` no longer answers), so
+  `make_earth_map.py` and `fetch_references.py` use the Internet Archive's copy of the same file. The rebuilt Earth
+  map is identical.
+
 ## [1.9.9.9.2.1] - 2026-12-14
 
 ### Fixed
@@ -605,6 +617,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.9.3]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.3
 [1.9.9.9.2.1]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.2.1
 [1.9.9.9.2]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.2
 [1.9.9.9.1]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.1

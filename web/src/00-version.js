@@ -6,6 +6,9 @@
 // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
 // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
 const HISTORY = [
+  { v: '1.9.9.9.3', date: '14 Dec 2026', notes: [
+    'New: the fun facts in the Galleria come in a new order each time you open a card.',
+  ] },
   { v: '1.9.9.9.2.1', date: '14 Dec 2026', notes: [
     'Fixed: on wide screens your explorer badge no longer sits over the text above the search bar.',
   ] },

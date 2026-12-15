@@ -45,6 +45,16 @@ def browser():
         b.close()
 
 
+@pytest.fixture(autouse=True)
+def close_pages(request):
+    """Close each test's pages when it ends: left open, every page's animation keeps running in the one shared
+    browser, and late tests with tight waits (the camp's tilt, the suggestions) start timing out."""
+    yield
+    if 'browser' in request.fixturenames:
+        for context in list(request.getfixturevalue('browser').contexts):
+            context.close()
+
+
 PIXEL_PNG = bytes.fromhex('89504e470d0a1a0a0000000d4948445200000001000000010806000000'
                           '1f15c4890000000d49444154789c6360000000000500010d0a2db40000000049454e44ae426082')
 
