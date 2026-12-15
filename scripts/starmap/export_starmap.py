@@ -252,6 +252,10 @@ def _extra_fields(ps):
             out['mass_kind'] = 'upper limit' if limit > 0 else 'lower limit'
         else:
             out['mass_kind'] = 'measured' if ps['pl_bmassprov'] in MEASURED_MASS else 'estimated'
+        if pd.notna(ps.get('pl_rade')):
+            # NASA's radius from the same row as the mass: the page's density pairs these two, never the KOI table's
+            # radius with NASA's mass (two different studies: Kepler-138 d would look like rock, 6 g/cm3, not 3.4).
+            out['mass_radius'] = round(float(ps['pl_rade']), 2)
     if pd.notna(ps['disc_year']):
         out['year'] = int(ps['disc_year'])
     if pd.notna(ps.get('pl_orbeccen')) and 0 < ps['pl_orbeccen'] < 1:

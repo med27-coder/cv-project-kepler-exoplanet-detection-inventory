@@ -8,6 +8,26 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.9.6] - 2026-12-15
+
+### Added
+- **Water worlds and candidate moons** (`docs/plans/WORLDS_MOONS_AND_SCREENS.md` step 4, `web/src/30d-water-moons.js`).
+  Labels only from named studies: Kepler-138 c and d "likely water world" (Piaulet et al. 2023); Kepler-62 e and f
+  "possible ocean world (models)" (Kaltenegger, Sasselov and Rugheimer 2013); Kepler-22 b "possible ocean world"
+  (NASA's exoplanet catalog). Kepler-1625 b-i and Kepler-1708 b-i are drawn as faint dashed candidate moons, each
+  with its discovery paper and Heller and Hippke 2024, which disputes both. Badges in the planet table, a section in
+  the planet profile.
+- Achievements OCEAN WORLD (visit Kepler-138) and MOON HUNTER (visit Kepler-1625 and Kepler-1708), in FAMOUS WORLDS;
+  catalog migration `supabase/migrations/20261215174739_catalog_ids.sql`.
+
+### Fixed
+- Density and gravity in the planet profile paired the KOI table's radius with NASA's mass, two different studies:
+  182 of 391 planets with a measured mass were off by more than 20%, 52 in the wrong class (rock, in-between, gas).
+  `export_starmap.py` now writes NASA's radius from the same row as `mass_radius`, and the page uses it.
+- A badge, once earned, stays earned: a group's badge is earned by completing it, so adding OCEAN WORLD and MOON
+  HUNTER to FAMOUS WORLDS would have taken THE RINGED WORLD from everyone who had it. `BADGE_EARLIER`
+  (`web/src/49-ranks.js`) keeps each group's earlier membership; a test fails if a group grows without it.
+
 ## [1.9.9.9.5] - 2026-12-15
 
 ### Fixed
@@ -636,6 +656,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.9.6]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.6
 [1.9.9.9.5]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.5
 [1.9.9.9.4]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.4
 [1.9.9.9.3]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.3

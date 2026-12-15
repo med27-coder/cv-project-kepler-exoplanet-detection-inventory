@@ -439,6 +439,7 @@ function drawSystem(seconds) {
     else if (b.p.kind === 'candidate') hollow(sctx, b.x, b.y, s + 0.5, b.p.pal[1]);
     else if (b.p.kind === 'other') diamond(sctx, b.x, b.y, s, b.p.pal[1]);
     else shadedPlanet(sctx, b.x, b.y, b.p, dx / d, dy / d);
+    if (EXOMOONS[b.p.name]) drawCandidateMoon(sctx, b.x, b.y, s, t);   // 30d-water-moons.js: debated, so faint and dashed
     if (b.depth > 0) {   // transiting: a white tick above the planet
       sctx.fillStyle = '#ffffff';
       sctx.fillRect(Math.round(b.x), Math.round(b.y) - s - 3, 1, 2);

@@ -67,6 +67,15 @@ version (everything shown) stays available after GRAND TOUR, or with a "show all
 4. Water worlds (density column, labels, OCEAN WORLD) and exomoon candidates (MOON HUNTER), with an
    independent data check, as in HIGHLIGHTS.md.
 
+**Step 4 built (15 December 2026, `web/src/30d-water-moons.js`).** Kepler-138 c and d: "likely water world"
+(Piaulet et al. 2023). Kepler-62 e and f: "possible ocean world (models)" (Kaltenegger, Sasselov and Rugheimer 2013).
+Kepler-22 b: "possible ocean world", citing NASA's exoplanet catalog, since no modelling paper was found for it.
+Kepler-1625 b-i and Kepler-1708 b-i: faint dashed candidate moons, each with its discovery paper and Heller and
+Hippke 2024, which disputes both. Achievements OCEAN WORLD and MOON HUNTER (FAMOUS WORLDS). No density column was
+added to the planet table: the planet profile already gives density. Building it found a data bug: density and
+gravity paired the KOI table's radius with NASA's mass, two different studies (52 of 391 planets with a measured
+mass were in the wrong density class); the export now writes NASA's matching radius as `mass_radius`.
+
 ## 8. Decisions for you
 
 **Answered 18 October 2026:** the "candidate" / "likely" labels, as written. (The loading screen is built: the

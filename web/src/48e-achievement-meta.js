@@ -23,7 +23,7 @@ const ACH_CHAINS = [
   ['tatooine', 'double-sunset'],
 ];
 const ACH_SIBLINGS = [
-  ['first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny'],
+  ['first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny', 'ocean-world', 'moon-hunter'],
   ['believer', 'skeptic', 'coin'],
   ['red-fleet', 'jupiter-crew', 'sun-chasers', 'l2', 'interstellar', 'dwarf-king'],
 ];
@@ -32,6 +32,7 @@ const ACH_SIBLINGS = [
 const ACH_META = new Map(ACHIEVEMENTS.map(a => [a.id, { difficulty: a.tier, category: a.g, worlds: [], related: [], next: [] }]));
 for (const [system, id] of Object.entries(FAMOUS)) ACH_META.get(id).worlds.push(system);
 ACH_META.get('tatooine').worlds.push('Kepler-16');   // the first planet found circling two stars
+ACH_META.get('moon-hunter').worlds.push(...MOON_HOSTS);   // the two giants with a candidate moon
 for (const list of [...ACH_CHAINS, ...ACH_SIBLINGS]) {
   for (const id of list) {
     const m = ACH_META.get(id);

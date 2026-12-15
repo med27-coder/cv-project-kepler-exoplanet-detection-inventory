@@ -171,6 +171,8 @@ const ACHIEVEMENTS = [
   { g: 'FAMOUS WORLDS', id: 'eden', title: 'FIRST EDEN', how: 'Visit Kepler-186, where the first Earth-size planet in a habitable zone was found.' },
   { g: 'FAMOUS WORLDS', id: 'puff', title: 'SUPER PUFF', how: 'Visit Kepler-51, whose planets are about as dense as cotton candy.' },
   { g: 'FAMOUS WORLDS', id: 'tiny', title: 'TINY WORLD', how: 'Visit Kepler-37, home of a planet smaller than Mercury.' },
+  { g: 'FAMOUS WORLDS', id: 'ocean-world', title: 'OCEAN WORLD', how: 'Visit Kepler-138, where two planets are likely water worlds.' },
+  { g: 'FAMOUS WORLDS', id: 'moon-hunter', title: 'MOON HUNTER', how: 'Visit both giant planets that may have a moon: Kepler-1625 and Kepler-1708.' },
   { g: 'SCIENCE', id: 'goldilocks', title: 'GOLDILOCKS', how: 'Light up the habitable-zone systems on the map.' },
   { g: 'SCIENCE', id: 'double', title: 'DOUBLE TROUBLE', how: 'Visit a system with more than one star.' },
   { g: 'SCIENCE', id: 'lava', title: 'LAVA WORLD', how: 'Visit a planet hotter than 1,500 K.' },
@@ -246,7 +248,7 @@ const ACHIEVEMENTS = [
 ];
 // Difficulty, shown by the trophy (49-ranks.js): bronze, silver, gold; secret ones get the galaxy cup.
 const TIER_OF = {
-  rare: ['star-hopper', 'first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny', 'double', 'lava', 'ancient', 'flare',
+  rare: ['star-hopper', 'first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny', 'ocean-world', 'moon-hunter', 'double', 'lava', 'ancient', 'flare',
          'believer', 'skeptic', 'coin', 'highlighter', 'l2', 'interstellar', 'photo-finish', 'tatooine', 'prophet', 'patience', 'daily', 'cosmic-zoom', 'rare-threads', 'walk-in-closet',
          'tail-chaser', 'ufo-spotter', 'lunar-drivers', 'meet-colossus', 'historic-tour', 'cousins-tour'],
   epic: ['census', 'cartographer', 'dwarf-king', 'asteroid-catcher', 'meteor-catcher', 'runway', 'space-wardrobe', 'mission-control', 'red-fleet', 'rover-roster', 'jupiter-crew', 'sun-chasers', 'curator', 'grand-tour',
@@ -257,7 +259,8 @@ for (const a of ACHIEVEMENTS) {
 }
 // Visiting these systems earns a famous-world achievement.
 const FAMOUS = { 'Kepler-10': 'first-rock', 'Kepler-90': 'eight-worlds', 'Kepler-452': 'cousin', 'Kepler-186': 'eden',
-                 'Kepler-51': 'puff', 'Kepler-37': 'tiny' };
+                 'Kepler-51': 'puff', 'Kepler-37': 'tiny', 'Kepler-138': 'ocean-world' };
+const MOON_HOSTS = ['Kepler-1625', 'Kepler-1708'];   // their giants' candidate moons (30d-water-moons.js): MOON HUNTER
 // Finding every easter egg in a set earns a collection.
 const EGG_SETS = {
   'red-fleet': ['mro', 'odyssey', 'mex', 'tgo', 'curiosity', 'perseverance'],
@@ -475,6 +478,7 @@ function systemOpened(s) {   // from select(): counts systems for the achievemen
   const hour = new Date().getHours();
   if (hour < 4) achieve('night');
   if (FAMOUS[name]) achieve(FAMOUS[name]);
+  if (MOON_HOSTS.includes(name) && MOON_HOSTS.every(h => progress.systems.includes(h))) achieve('moon-hunter');
   dailyCheck(s);
   tourVisit(name);   // 49m-tours.js
   if (TAGS.twosuns && s[COL.tags] & TAGS.twosuns) {

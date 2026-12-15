@@ -1,0 +1,97 @@
+# Plan: the Solar System Renaissance (SSR)
+
+From the owner's notes of 15 December 2026 (three advisor write-ups pasted in chat): make the Solar System the
+observatory's gold standard, the place everyone already knows (Earth, Mars, Jupiter, Saturn, Pluto, Europa, Titan,
+Voyager), so that every world page later copies how it is done here. This plan keeps what is already built and adds
+to it in layers, player-visible first, each layer gated by its tests and a data check before it ships.
+
+## What the map already has (audit, 15 Dec 2026)
+
+- **Planets:** the eight and Pluto in the home view (`web/src/40-home.js` `SOLAR`), NASA Planetary Fact Sheet values,
+  hand-made pixel art (`SOLAR_ART`; Earth from NASA's Blue Marble), and the shared planet profile (`30c-planet.js`):
+  WHAT IS MEASURED, WHAT IT IS MADE OF, IF YOU COULD GO THERE (gravity as a backpack, your age in its years).
+- **Dwarf planets:** Ceres, Haumea, Makemake and Eris are easter eggs that join the drawing once found (`47b-dwarfs.js`).
+- **Moons:** every moon in JPL's table with discoverer, year, radius and density, for Earth to Neptune and Pluto
+  (`data/moons.js`, `scripts/knowledge/fetch_moons.py`); shown as lists in each profile.
+- **Craft:** EXPLORERS (`47l-explorers.js`, `data/explorers.js`): every craft beyond Earth orbit and the worlds it
+  reached, in order, with dates; NSSDCA records; the SPACECRAFT map from JPL Horizons; Mars and Moon rovers drawn.
+
+## What the news says (checked 15 Dec 2026)
+
+- **A second Kuiper Belt:** in 2024 the New Horizons team reported raised dust readings and a group of very distant
+  objects near 80 AU (Subaru Telescope). They point to either a second belt or a larger one; the team calls it
+  tentative. Shown as such, never as fact.
+- **2017 OF201:** a dwarf planet candidate announced in May 2025 (Cheng et al., ApJ Letters), about 700 km across
+  (500 to 900 km, albedo assumed), on an orbit of about 25,000 years. A candidate: the IAU still lists five dwarf
+  planets (Ceres, Pluto, Haumea, Makemake, Eris).
+
+## Rules (from the advisor notes, adjusted to the project's)
+
+- Every value carries its source, URL and retrieval date; a value with no source is not imported (the import fails).
+- Tier 1 sources: NASA (fact sheets, science.nasa.gov), JPL (Horizons, SSD), NSSDCA, IAU. Then ESA, JAXA, ISRO, CNSA
+  for their own missions. Wikipedia only as a pointer to the source it cites.
+- Wording separates what is **known** (measured), **likely** (the evidence points there) and **possible** (models or
+  candidates): "scientists think", "based on current evidence", never "this is what it looks like".
+- Pixel models are data first: drawn from NASA colour maps and mosaics, with the reference kept in
+  `pixel-art/references/`, and the old art archived before any redraw.
+- **Not adopted:** mission patches and agency logos (never copied, the project's image rule); emojis in the page
+  (the pixel font has none; plain words instead).
+- Secrets stay secret: a dwarf planet that is an easter egg keeps its name hidden until found (decision SSR-D1).
+
+## Layers
+
+| ID | Layer | What the player sees | Gate |
+|---|---|---|---|
+| SSR-1 | **Solar System data file** | nothing new yet: `knowledge/solar-system/` with one sourced record per planet, dwarf planet and major moon (schema with value, unit, source, URL, date), generated from NASA fact sheets and JPL; validated, no value without a source | schema tests; every value traced to a URL |
+| SSR-2 | **Major moons as worlds** | click a moon in a planet's profile: its own profile (discovery and discoverer, measurements, what it is made of, notable features, missions, sources), same layout as planets; the major moons drawn as pixel worlds | values match JPL to rounding; a person spot-checks 10 |
+| SSR-3 | **Mission history on every world** | each Solar System profile lists the craft that flew by, orbited, landed or drove there, in order, with dates, linking to EXPLORERS and the SPACECRAFT map; a short timeline (discovery, firsts, visits) | joins on GCAT ids only (the HX-2 rule); no name-only matches |
+| SSR-4 | **Environment explanations** | IF YOU COULD GO THERE for moons and dwarf planets too: can you stand on it, weight, a year, temperature, sky, each tagged KNOWN, LIKELY or POSSIBLE | every line from a sourced value or a stated rule |
+| SSR-5 | **The outer Solar System** | the Kuiper Belt, scattered disk and detached objects as regions in the home view and UNIVERSE; the tentative second belt and 2017 OF201 marked as tentative and candidate; the other dwarf planets' moons (Dysnomia, Hi'iaka, Namaka, MK2) | sources dated; candidate wording tested |
+| SSR-6 | **Pixel models, data first** | redrawn planets and new moon art from NASA colour maps (Europa's cracks, Io's volcanoes, Titan's haze, Enceladus, Triton, Ganymede, Callisto); old art archived | side-by-side drafts for the owner first |
+| SSR-7 | **Knowledge links** | each world links to what orbits it, what visited it and what is going next (Europa: Jupiter, Voyager, Galileo, Juno, Europa Clipper) | links come from SSR-1 and SSR-3 data only |
+| SSR-8 | **Smaller bodies** (later) | minor moons, named asteroids and comets visited by craft (Vesta, Bennu, Ryugu, 67P, Arrokoth) | after SSR-1 to 7 |
+
+Suggested order: SSR-1 and SSR-2 together (the moons are the biggest gap), then SSR-3, SSR-4, SSR-5, the drafts of
+SSR-6, then SSR-7. One release per layer.
+
+### SSR-2 in batches, one planet's family at a time (the owner's choice, 15 Dec 2026)
+
+So nothing lands all at once, the moon pages come one system per release. Each batch brings that family's pages
+(measurements, discovery, what it is made of, notable features with their sources), its pixel art drafts (shown to
+the owner first, SSR-6's rule), and the achievement that batch completes. The page template is built with the first.
+
+| Batch | System | Moons | Achievement it completes | Why this order |
+|---|---|---|---|---|
+| SSR-2a | Earth | the Moon | WHERE PEOPLE WALKED | one moon: builds and proves the page template |
+| SSR-2b | Jupiter | Io, Europa, Ganymede, Callisto | - | the best-known family; Galileo found them in 1610 |
+| SSR-2c | Saturn | Mimas, Enceladus, Tethys, Dione, Rhea, Titan, Iapetus | HIDDEN OCEANS (Europa, Ganymede, Enceladus, Titan) | the largest family; Cassini-Huygens |
+| SSR-2d | Uranus | Miranda, Ariel, Umbriel, Titania, Oberon | - | all five seen up close only by Voyager 2 |
+| SSR-2e | Neptune and Pluto | Triton, Charon | ROUND MOONS (all 19) | the last two; Voyager 2 and New Horizons |
+
+Each batch's notable features come from NASA's page for that moon (science.nasa.gov), checked against the page the
+same way SSR-1 checks its curated lines.
+
+## Decisions (answered by the owner, 15 Dec 2026)
+
+- **SSR-D1, dwarf planets:** keep the four easter-egg dwarf planets hidden until found; the census says "five
+  recognised dwarf planets" and shows only the ones found.
+- **SSR-D2, moon pages:** the 19 moons large enough to be round: the Moon; Io, Europa, Ganymede, Callisto; Mimas,
+  Enceladus, Tethys, Dione, Rhea, Titan, Iapetus; Miranda, Ariel, Umbriel, Titania, Oberon; Triton; Charon.
+- **SSR-D3, achievements:** plan them now (the draft below, for the owner to approve).
+
+## Achievements (approved by the owner, 15 Dec 2026, as drafted)
+
+A new chapter, **SOLAR SYSTEM**, drawn in the night sky as **Gemini**: William Herschel discovered Uranus there in
+1781 and Clyde Tombaugh found Pluto there in 1930. Its badge: **THE ORRERY**. None is secret; each points at
+something the milestone builds, and ships only with it. New ids go into `SHIPPED_IDS` and the account catalog.
+
+| id | Title | How | Tier | Ships with |
+|---|---|---|---|---|
+| `where-people-walked` | WHERE PEOPLE WALKED | Open the Moon's profile: the only other world people have walked on. | common | SSR-2 |
+| `hidden-oceans` | HIDDEN OCEANS | Open Europa, Enceladus, Ganymede and Titan, the moons NASA says have or likely have oceans under their surfaces. | rare | SSR-2 |
+| `round-moons` | ROUND MOONS | Open the profiles of all 19 round moons. | epic | SSR-2 |
+| `flight-log` | FLIGHT LOG | From a world's mission history, open a craft on the SPACECRAFT map. | common | SSR-3 |
+| `edge-of-the-sun` | EDGE OF THE SUN | Open the outer Solar System: the Kuiper Belt, the scattered disk and the detached objects. | rare | SSR-5 |
+
+The ocean list follows NASA's own pages at build time (Callisto is sometimes included as possible: it joins only
+if NASA lists it).

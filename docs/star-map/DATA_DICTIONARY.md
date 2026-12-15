@@ -57,6 +57,7 @@ Kepler found outside the KOI list; its star and planets come only from NASA's co
 | `teq` | Equilibrium temperature, K |
 | `insol` | Sunlight received, Earth = 1 |
 | `mass`, `mass_kind` | Earth masses; `measured` or `estimated` (mass-radius relation) |
+| `mass_radius` | Earth radii: NASA's radius from the same `pscomppars` row as `mass`. Density and gravity use it, never `radius` (the KOI table's, often another study: paired with NASA's mass it put 52 of 391 measured planets in the wrong density class) |
 | `year` | Discovery year |
 | `ecc`, `w` | Orbital eccentricity; argument of periastron (degrees) |
 | `toi` | TESS Object of Interest that re-detected it (period within 1%) |

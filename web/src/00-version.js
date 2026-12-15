@@ -6,6 +6,10 @@
 // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
 // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
 const HISTORY = [
+  { v: '1.9.9.9.6', date: '15 Dec 2026', notes: [
+    'New: water worlds and candidate moons, each with the study behind it, and two new achievements to earn.',
+    'Fixed: planet profiles work out density and gravity from matching measurements, so many worlds now read correctly.',
+  ] },
   { v: '1.9.9.9.5', date: '15 Dec 2026', notes: [
     'Fixed: the app on your phone keeps one copy of the map for offline use, instead of a new one with every update.',
   ] },

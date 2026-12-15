@@ -221,7 +221,7 @@ SHIPPED_IDS = {
             'lost-in-orbit', 'dwarf-king', 'houston', 'space-wardrobe', 'space-farmer', 'first-outfit',
             'visiting-hours', 'rare-threads', 'runway', 'walk-in-closet', 'lunar-drivers', 'rover-roster', 'shooting-star', 'meteor-catcher', 'meet-star-gazer', 'meet-colossus',
             'comet-catcher', 'rock-hound', 'tail-chaser', 'asteroid-catcher', 'ufo-spotter', 'what-was-that',
-            'first-tour', 'historic-tour', 'cousins-tour', 'ten-expeditions'},
+            'first-tour', 'historic-tour', 'cousins-tour', 'ten-expeditions', 'ocean-world', 'moon-hunter'},
 }
 
 
@@ -233,6 +233,32 @@ def test_progress_ids_are_stable():
     ach = js[js.index('const ACHIEVEMENTS = ['):js.index('const ACH = new Map')]
     assert SHIPPED_IDS['eggs'] <= set(re.findall(r"\bid: '([\w-]+)'", eggs))
     assert SHIPPED_IDS['ach'] <= set(re.findall(r"\bid: '([\w-]+)'", ach))
+
+
+# How many achievements each group had when this was last checked. A group's badge is earned by completing it, so a
+# group that grows would take the badge away from everyone who had it: list its earlier membership in BADGE_EARLIER
+# (web/src/49-ranks.js), then update this count.
+GROUP_SIZES = {'EXPLORER': 7, 'FAMOUS WORLDS': 8, 'SCIENCE': 7, 'MAP AND TOOLS': 9, 'EASTER EGGS': 13, 'WARDROBE': 7,
+               'SKY WATCH': 8, 'TWO SUNS': 2, 'PREDICTIONS': 6, 'DAILY SKY': 2, 'TOURS': 4, 'SECRET': 8,
+               'THE FINAL MISSION': 1}
+
+
+def test_badges_once_earned_stay_earned():
+    """A group that gains achievements keeps its old membership in BADGE_EARLIER, so nobody loses a badge."""
+    js = (WEB / 'src' / '48-gallery.js').read_text(encoding='utf-8')
+    ach = js[js.index('const ACHIEVEMENTS = ['):js.index('// Difficulty, shown by the trophy')]
+    members = collections.defaultdict(set)
+    for a, b, i in re.findall(r"""\bg: (?:'([^']+)'|"([^"]+)"), id: '([\w-]+)'""", ach):
+        members[a or b].add(i)
+    ranks = (WEB / 'src' / '49-ranks.js').read_text(encoding='utf-8')
+    earlier = ranks[ranks.index('const BADGE_EARLIER = {'):ranks.index('const earnedBadges')]
+    listed = dict(re.findall(r"'([A-Z ]+)': \[\[([^\]]+)\]\]", earlier))
+    for group, ids in listed.items():                          # an earlier membership is real and smaller
+        old = set(re.findall(r"'([\w-]+)'", ids))
+        assert old < members[group], group
+    for group, n in GROUP_SIZES.items():
+        assert len(members[group]) == n or group in listed, (
+            f'{group} now has {len(members[group])} achievements, not {n}: list its earlier ones in BADGE_EARLIER')
 
 
 def test_achievement_metadata_names_only_real_open_achievements():

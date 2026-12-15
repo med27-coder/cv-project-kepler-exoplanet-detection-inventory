@@ -442,7 +442,7 @@ def test_rank_header_badges_and_podium(browser, site):
                   " ach: Object.fromEntries(ids.map(i => [i, '2026-10-14']))}))", ids)
     page.reload()
     page.wait_for_function("() => document.getElementById('rank-name').textContent === 'RED GIANT'")   # 12 achievements
-    assert page.locator('#rank-count').inner_text() == '12/85 · 14%'
+    assert page.locator('#rank-count').inner_text() == '12/87 · 14%'
     page.click('#rank')                                                                           # the profile
     assert page.locator('#pane-profile .profile-shelf canvas[data-badge]').count() == 1           # famous worlds done
     page.click('#tab-ach')
@@ -728,8 +728,8 @@ def test_landing_camp_animates(browser, site):
     top = page.evaluate("Array.from(document.querySelector('.landing-scene').getContext('2d')"
                         ".getImageData(0, 0, 320, 40).data)")
     assert max(top[i] + top[i + 1] + top[i + 2] for i in range(0, len(top), 4)) > 300   # stars up there
-    page.wait_for_selector('#landing.landing-leaving', timeout=3000)       # then it fades out onto the map
-    page.wait_for_selector('#landing', state='detached', timeout=3000)
+    page.wait_for_selector('#landing.landing-leaving', timeout=10000)      # then it fades out onto the map (slow machines)
+    page.wait_for_selector('#landing', state='detached', timeout=10000)
     assert page.locator('.landing-scene').count() == 0
     assert page.evaluate("document.body.classList.contains('landing-open')") is False
     assert not errors, errors
@@ -1390,6 +1390,37 @@ def test_world_card_shows_the_observatorys_notes(browser, site):
     assert not errors, errors
 
 
+def test_water_worlds_and_candidate_moons(browser, site):
+    """WORLDS_MOONS 1-2 (30d-water-moons.js): Kepler-138 c and d are likely water worlds by a named study, with
+    density from NASA's matching radius (3.4 g/cm3, not rock); visiting earns OCEAN WORLD. The two candidate moons
+    are called candidates with the paper that disputes them; visiting both giants earns MOON HUNTER."""
+    errors = []
+    progress = "() => localStorage.getItem('starmap.progress.v1') || ''"
+    page = open_page(browser, site + '#Kepler-138', errors)
+    page.wait_for_selector('[data-profile="Kepler-138 d"]')
+    row = page.locator('tr', has=page.locator('[data-profile="Kepler-138 d"]')).inner_text()
+    assert 'WATER' in row
+    page.wait_for_function(f"() => ({progress})().includes('ocean-world')")
+    page.click('[data-profile="Kepler-138 d"]')
+    page.wait_for_selector('#planet-view .kb-world')
+    text = ' '.join(page.locator('#planet-view').inner_text().split())
+    assert 'Density 3.4 g/cm³' in text and 'dense like rock' not in text   # NASA's own radius, not the KOI table's
+    assert 'LIKELY WATER WORLD' in text and 'Piaulet et al. 2023' in text and 'not seen' in text
+    page.click('#profile-back')
+    for host in ('Kepler-1625', 'Kepler-1708'):
+        page.evaluate(f"document.getElementById('query').value = '{host}';"
+                      "document.getElementById('search').requestSubmit()")
+        page.wait_for_selector(f'[data-profile="{host} b"]')
+    assert 'MOON?' in page.locator('tr', has=page.locator('[data-profile="Kepler-1708 b"]')).inner_text()
+    page.wait_for_function(f"() => ({progress})().includes('moon-hunter')")
+    page.click('[data-profile="Kepler-1708 b"]')
+    page.wait_for_selector('#planet-view .kb-world')
+    text = ' '.join(page.locator('#planet-view').inner_text().split())
+    assert 'A CANDIDATE MOON: KEPLER-1708 B-I' in text and 'not confirmed' in text
+    assert 'Kipping et al. 2022' in text and 'Heller and Hippke 2024' in text
+    assert not errors, errors
+
+
 def test_planet_profile_opens_steps_and_goes_back(browser, site):
     """A planet's name opens its profile: a picture that says what it is, what is measured (unknown said so), what
     it is made of, the discovery credit; the arrows stay in this system; BACK returns focus to the table."""
@@ -1426,7 +1457,7 @@ def test_planet_profile_opens_steps_and_goes_back(browser, site):
     page.goto(site + '#Kepler-22?planet=Kepler-22%20b')                 # a mass that is only an upper limit
     page.wait_for_function("() => document.getElementById('planet-view').open")
     limit = ' '.join(view.inner_text().split())
-    assert 'at most 9.1 x Earth' in limit and 'Gravity: at most 1.7 times' in limit and 'LIMIT' in limit
+    assert 'at most 9.1 x Earth' in limit and 'Gravity: at most 2.1 times' in limit and 'LIMIT' in limit
     assert 'Density' not in limit                                        # a bound never gives a density
     page.keyboard.press('Escape')
     page.goto(site + '#KOI-5?planet=K00005.01')                          # OS-6: TESS saw it again

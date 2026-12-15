@@ -97,7 +97,7 @@ function planetTable(detail) {
     return `
     <tr>
       <td><button type="button" class="fav" data-fav="${esc(p.name)}" aria-pressed="${p.name === progress.favoriteWorld}"
-        title="My favourite world" aria-label="Make ${esc(p.name)} my favourite world">${p.name === progress.favoriteWorld ? '★' : '☆'}</button><span class="dot ${cls}"></span><button type="button" class="linkish" data-profile="${esc(p.name)}" title="Open its profile">${esc(p.name)}</button>${tess}${ecc}</td>
+        title="My favourite world" aria-label="Make ${esc(p.name)} my favourite world">${p.name === progress.favoriteWorld ? '★' : '☆'}</button><span class="dot ${cls}"></span><button type="button" class="linkish" data-profile="${esc(p.name)}" title="Open its profile">${esc(p.name)}</button>${tess}${ecc}${worldStudyBadges(p)}</td>
       <td class="num">${fmt(p.radius, 1)}</td>
       <td class="num">${mass}</td>
       <td class="num">${fmt(p.period, 1)}</td>

@@ -122,6 +122,10 @@
   // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
   // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
   const HISTORY = [
+    { v: '1.9.9.9.6', date: '15 Dec 2026', notes: [
+      'New: water worlds and candidate moons, each with the study behind it, and two new achievements to earn.',
+      'Fixed: planet profiles work out density and gravity from matching measurements, so many worlds now read correctly.',
+    ] },
     { v: '1.9.9.9.5', date: '15 Dec 2026', notes: [
       'Fixed: the app on your phone keeps one copy of the map for offline use, instead of a new one with every update.',
     ] },
@@ -1267,6 +1271,7 @@
       else if (b.p.kind === 'candidate') hollow(sctx, b.x, b.y, s + 0.5, b.p.pal[1]);
       else if (b.p.kind === 'other') diamond(sctx, b.x, b.y, s, b.p.pal[1]);
       else shadedPlanet(sctx, b.x, b.y, b.p, dx / d, dy / d);
+      if (EXOMOONS[b.p.name]) drawCandidateMoon(sctx, b.x, b.y, s, t);   // 30d-water-moons.js: debated, so faint and dashed
       if (b.depth > 0) {   // transiting: a white tick above the planet
         sctx.fillStyle = '#ffffff';
         sctx.fillRect(Math.round(b.x), Math.round(b.y) - s - 3, 1, 2);
@@ -1573,7 +1578,7 @@
       return `
       <tr>
         <td><button type="button" class="fav" data-fav="${esc(p.name)}" aria-pressed="${p.name === progress.favoriteWorld}"
-          title="My favourite world" aria-label="Make ${esc(p.name)} my favourite world">${p.name === progress.favoriteWorld ? '★' : '☆'}</button><span class="dot ${cls}"></span><button type="button" class="linkish" data-profile="${esc(p.name)}" title="Open its profile">${esc(p.name)}</button>${tess}${ecc}</td>
+          title="My favourite world" aria-label="Make ${esc(p.name)} my favourite world">${p.name === progress.favoriteWorld ? '★' : '☆'}</button><span class="dot ${cls}"></span><button type="button" class="linkish" data-profile="${esc(p.name)}" title="Open its profile">${esc(p.name)}</button>${tess}${ecc}${worldStudyBadges(p)}</td>
         <td class="num">${fmt(p.radius, 1)}</td>
         <td class="num">${mass}</td>
         <td class="num">${fmt(p.period, 1)}</td>
@@ -1955,8 +1960,10 @@
     fulton: ['Fulton et al. 2017, the radius gap', 'https://doi.org/10.3847/1538-3881/aa80eb'],
   };
   function worldComposition(p) {
-    if (p.mass != null && p.radius != null && p.mass_kind === 'measured') {
-      const rho = 5.51 * p.mass / p.radius ** 3;   // g/cm3, from Earth's mean density
+    // The radius that goes with the mass (NASA's, same row: mass_radius), not the KOI table's from another study.
+    const rad = p.mass_radius ?? p.radius;
+    if (p.mass != null && rad != null && p.mass_kind === 'measured') {
+      const rho = 5.51 * p.mass / rad ** 3;   // g/cm3, from Earth's mean density
       const what = rho >= 3.5 ? 'dense like rock and metal'
         : rho >= 1.5 ? 'between rock and gas: some water or a thick atmosphere is likely'
           : 'light: mostly gas, like the giant planets';
@@ -1996,11 +2003,12 @@
     const lines = [];
     const add = (tag, text, ref) => lines.push({ tag, text, ref });
     const gasGiant = p.radius != null && p.radius >= 6;
-    // Gravity: mass over radius squared, in Earth units.
-    if (p.mass != null && p.radius != null && p.mass_kind === 'upper limit') {
-      add('LIMIT', `Gravity: at most ${fmt(p.mass / p.radius ** 2, 1)} times Earth's. Its mass is only known to be below ${fmt(p.mass, 1)} Earth masses, so the real pull could be much weaker.`);
-    } else if (p.mass != null && p.radius != null && p.mass_kind !== 'lower limit') {
-      const g = p.mass / p.radius ** 2, est = p.mass_kind === 'estimated';
+    // Gravity: mass over radius squared, in Earth units; the radius that goes with the mass (see worldComposition).
+    const rad = p.mass_radius ?? p.radius;
+    if (p.mass != null && rad != null && p.mass_kind === 'upper limit') {
+      add('LIMIT', `Gravity: at most ${fmt(p.mass / rad ** 2, 1)} times Earth's. Its mass is only known to be below ${fmt(p.mass, 1)} Earth masses, so the real pull could be much weaker.`);
+    } else if (p.mass != null && rad != null && p.mass_kind !== 'lower limit') {
+      const g = p.mass / rad ** 2, est = p.mass_kind === 'estimated';
       const where = gasGiant ? 'at the top of its clouds (a planet this big has no solid ground there)' : 'on its surface';
       const feel = g >= 1.15 ? `Everything would feel ${fmt(g, 1)} times as heavy: a 10 kg backpack would feel like ${fmt(10 * g)} kg, and a jump that lifts you 50 cm on Earth would lift you ${fmt(50 / g)} cm.${g >= 2.5 ? ' Walking would be hard work; rolling might be easier.' : ''}`
         : g <= 0.85 ? `You would feel light: ${fmt(g, 2)} times your Earth weight. A jump that lifts you 50 cm on Earth would lift you ${fmt(50 / g)} cm.`
@@ -2181,6 +2189,7 @@
       <h3 class="facts-title">WHAT IT IS MADE OF</h3>
       <p>${esc(comp.text)} <span class="badge">${esc(comp.confidence)}</span></p>
       <p class="note">From: ${esc(comp.evidence)}${refs.length ? ` · ${refs.join(' · ')}` : ''}. A rule from the numbers, not reviewed by a person yet.</p>
+      ${worldStudiesHtml(p)}
       ${worldVisit(p, detail)}
       ${p.url ? `<p><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${p.art ? 'NASA: its page' : "NASA's record of it"}</a></p>` : ''}
       <div class="profile-dossier"><p class="status"><img src="loading-still.png" width="40" height="44" alt=""> Loading its ${detail.home ? 'moons' : 'dossier'}...</p></div>`;
@@ -2273,6 +2282,76 @@
     const b = e.target.closest('[data-profile]');
     if (b) openWorldProfile(b.dataset.profile, b);
   });
+
+  // ---------------------------------------------------------------- water worlds and candidate moons (WORLDS_MOONS 1-2)
+  // docs/plans/WORLDS_MOONS_AND_SCREENS.md sections 1 and 2, the labels answered 18 Oct 2026. A planet is called a
+  // water world only where a study says so, never from its density alone (water and a thin gas envelope look the same
+  // in density), and each label names its source. Two exomoon candidates orbit planets on this map; both are debated,
+  // so they are drawn as faint dashed moons and always called candidates, with the paper that disputes them.
+  const WORLD_STUDIES = {
+    piaulet: ['Piaulet et al. 2023, Nature Astronomy', 'https://doi.org/10.1038/s41550-022-01835-4'],
+    kaltenegger: ['Kaltenegger, Sasselov and Rugheimer 2013, The Astrophysical Journal Letters', 'https://doi.org/10.1088/2041-8205/775/2/L47'],
+    nasa22: ["NASA's exoplanet catalog: Kepler-22 b", 'https://science.nasa.gov/exoplanet-catalog/kepler-22b/'],
+    teachey: ['Teachey and Kipping 2018, Science Advances', 'https://doi.org/10.1126/sciadv.aav1784'],
+    kipping: ['Kipping et al. 2022, Nature Astronomy', 'https://doi.org/10.1038/s41550-021-01539-1'],
+    heller: ['Heller and Hippke 2024, Nature Astronomy (disputes both moons)', 'https://doi.org/10.1038/s41550-023-02148-w'],
+  };
+  const LIKELY_WATER = {
+    label: 'likely water world', badge: 'WATER',
+    text: 'Too light for rock alone at its measured mass and size: a study finds a large share of it is water and other volatiles, more like the icy moons than like Earth. The water is inferred, not seen.',
+    refs: ['piaulet'],
+  };
+  const WATER_WORLDS = {
+    'Kepler-138 c': LIKELY_WATER,
+    'Kepler-138 d': LIKELY_WATER,
+    'Kepler-62 e': { label: 'possible ocean world (models)', badge: 'OCEAN?',
+      text: 'Too small for its mass to be measured; models find it could be a water world covered by a global ocean, with no land. A possibility, not a measurement.',
+      refs: ['kaltenegger'] },
+    'Kepler-62 f': { label: 'possible ocean world (models)', badge: 'OCEAN?',
+      text: 'Too small for its mass to be measured; models find it could be a water world covered by a global ocean, warm enough for liquid water only with plenty of carbon dioxide. A possibility, not a measurement.',
+      refs: ['kaltenegger'] },
+    'Kepler-22 b': { label: 'possible ocean world', badge: 'OCEAN?',
+      text: "NASA calls it a possible ocean world in the habitable zone. Its mass is not measured (only an upper limit), so what it is made of is unknown.",
+      refs: ['nasa22'] },
+  };
+  const EXOMOONS = {
+    'Kepler-1625 b': { name: 'Kepler-1625 b-i',
+      text: 'A candidate moon about the size of Neptune, from a timing offset and an extra dip in Hubble\'s light curve. Debated: a later analysis finds it unlikely; it is not confirmed.',
+      refs: ['teachey', 'heller'] },
+    'Kepler-1708 b': { name: 'Kepler-1708 b-i',
+      text: 'A candidate moon about 2.6 times Earth\'s width, the one signal out of a survey of 70 cool giant planets that passed every test. Debated: a later analysis finds it unlikely; it is not confirmed.',
+      refs: ['kipping', 'heller'] },
+  };
+  const studyLinks = refs => refs.map(k => `<a href="${esc(WORLD_STUDIES[k][1])}" target="_blank" rel="noopener noreferrer">${esc(WORLD_STUDIES[k][0])} ↗</a>`).join(' · ');
+
+  // The planet table's badges next to a name.
+  function worldStudyBadges(p) {
+    const water = WATER_WORLDS[p.name], moon = EXOMOONS[p.name];
+    return (water ? ` <abbr class="badge" title="${esc(`${water.label}: ${water.refs.map(k => WORLD_STUDIES[k][0]).join(', ')}`)}">${esc(water.badge)}</abbr>` : '')
+      + (moon ? ` <abbr class="badge" title="${esc(`${moon.name}, a candidate moon (debated)`)}">MOON?</abbr>` : '');
+  }
+
+  // The planet profile: what studies say, under WHAT IT IS MADE OF.
+  function worldStudiesHtml(p) {
+    const water = WATER_WORLDS[p.name], moon = EXOMOONS[p.name];
+    return (water ? `<h3 class="facts-title">${esc(water.label.toUpperCase())}</h3><p>${esc(water.text)}</p>
+        <p class="note">From: ${studyLinks(water.refs)}</p>` : '')
+      + (moon ? `<h3 class="facts-title">A CANDIDATE MOON: ${esc(moon.name.toUpperCase())}</h3><p>${esc(moon.text)}</p>
+        <p class="note">From: ${studyLinks(moon.refs)}. Drawn on the map as a faint dashed moon.</p>` : '');
+  }
+
+  // The system view: a candidate moon as a faint dotted orbit with a dim moon on it (20-system.js drawPlanet).
+  function drawCandidateMoon(ctx, x, y, size, t) {
+    const r = size + 4;
+    ctx.fillStyle = '#9fb4ff55';
+    for (let k = 0; k < 16; k += 2) {   // every other step: dashed
+      const a = k / 16 * Math.PI * 2;
+      ctx.fillRect(Math.round(x + r * Math.cos(a)), Math.round(y + r * TILT * Math.sin(a)), 1, 1);
+    }
+    const a = t * 0.9;
+    ctx.fillStyle = '#c8d0ffaa';
+    ctx.fillRect(Math.round(x + r * Math.cos(a)), Math.round(y + r * TILT * Math.sin(a)), 1, 1);
+  }
 
   // ---------------------------------------------------------------- easter egg: home
   // Our own Solar System, drawn by the same engine with hand-made pixel art (we know what these
@@ -5805,6 +5884,8 @@
     { g: 'FAMOUS WORLDS', id: 'eden', title: 'FIRST EDEN', how: 'Visit Kepler-186, where the first Earth-size planet in a habitable zone was found.' },
     { g: 'FAMOUS WORLDS', id: 'puff', title: 'SUPER PUFF', how: 'Visit Kepler-51, whose planets are about as dense as cotton candy.' },
     { g: 'FAMOUS WORLDS', id: 'tiny', title: 'TINY WORLD', how: 'Visit Kepler-37, home of a planet smaller than Mercury.' },
+    { g: 'FAMOUS WORLDS', id: 'ocean-world', title: 'OCEAN WORLD', how: 'Visit Kepler-138, where two planets are likely water worlds.' },
+    { g: 'FAMOUS WORLDS', id: 'moon-hunter', title: 'MOON HUNTER', how: 'Visit both giant planets that may have a moon: Kepler-1625 and Kepler-1708.' },
     { g: 'SCIENCE', id: 'goldilocks', title: 'GOLDILOCKS', how: 'Light up the habitable-zone systems on the map.' },
     { g: 'SCIENCE', id: 'double', title: 'DOUBLE TROUBLE', how: 'Visit a system with more than one star.' },
     { g: 'SCIENCE', id: 'lava', title: 'LAVA WORLD', how: 'Visit a planet hotter than 1,500 K.' },
@@ -5880,7 +5961,7 @@
   ];
   // Difficulty, shown by the trophy (49-ranks.js): bronze, silver, gold; secret ones get the galaxy cup.
   const TIER_OF = {
-    rare: ['star-hopper', 'first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny', 'double', 'lava', 'ancient', 'flare',
+    rare: ['star-hopper', 'first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny', 'ocean-world', 'moon-hunter', 'double', 'lava', 'ancient', 'flare',
            'believer', 'skeptic', 'coin', 'highlighter', 'l2', 'interstellar', 'photo-finish', 'tatooine', 'prophet', 'patience', 'daily', 'cosmic-zoom', 'rare-threads', 'walk-in-closet',
            'tail-chaser', 'ufo-spotter', 'lunar-drivers', 'meet-colossus', 'historic-tour', 'cousins-tour'],
     epic: ['census', 'cartographer', 'dwarf-king', 'asteroid-catcher', 'meteor-catcher', 'runway', 'space-wardrobe', 'mission-control', 'red-fleet', 'rover-roster', 'jupiter-crew', 'sun-chasers', 'curator', 'grand-tour',
@@ -5891,7 +5972,8 @@
   }
   // Visiting these systems earns a famous-world achievement.
   const FAMOUS = { 'Kepler-10': 'first-rock', 'Kepler-90': 'eight-worlds', 'Kepler-452': 'cousin', 'Kepler-186': 'eden',
-                   'Kepler-51': 'puff', 'Kepler-37': 'tiny' };
+                   'Kepler-51': 'puff', 'Kepler-37': 'tiny', 'Kepler-138': 'ocean-world' };
+  const MOON_HOSTS = ['Kepler-1625', 'Kepler-1708'];   // their giants' candidate moons (30d-water-moons.js): MOON HUNTER
   // Finding every easter egg in a set earns a collection.
   const EGG_SETS = {
     'red-fleet': ['mro', 'odyssey', 'mex', 'tgo', 'curiosity', 'perseverance'],
@@ -6109,6 +6191,7 @@
     const hour = new Date().getHours();
     if (hour < 4) achieve('night');
     if (FAMOUS[name]) achieve(FAMOUS[name]);
+    if (MOON_HOSTS.includes(name) && MOON_HOSTS.every(h => progress.systems.includes(h))) achieve('moon-hunter');
     dailyCheck(s);
     tourVisit(name);   // 49m-tours.js
     if (TAGS.twosuns && s[COL.tags] & TAGS.twosuns) {
@@ -7200,7 +7283,7 @@
     ['tatooine', 'double-sunset'],
   ];
   const ACH_SIBLINGS = [
-    ['first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny'],
+    ['first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny', 'ocean-world', 'moon-hunter'],
     ['believer', 'skeptic', 'coin'],
     ['red-fleet', 'jupiter-crew', 'sun-chasers', 'l2', 'interstellar', 'dwarf-king'],
   ];
@@ -7209,6 +7292,7 @@
   const ACH_META = new Map(ACHIEVEMENTS.map(a => [a.id, { difficulty: a.tier, category: a.g, worlds: [], related: [], next: [] }]));
   for (const [system, id] of Object.entries(FAMOUS)) ACH_META.get(id).worlds.push(system);
   ACH_META.get('tatooine').worlds.push('Kepler-16');   // the first planet found circling two stars
+  ACH_META.get('moon-hunter').worlds.push(...MOON_HOSTS);   // the two giants with a candidate moon
   for (const list of [...ACH_CHAINS, ...ACH_SIBLINGS]) {
     for (const id of list) {
       const m = ACH_META.get(id);
@@ -7569,7 +7653,13 @@
     if (i >= STAGES.length - 2) return null;
     return { stage: STAGES[i + 1], left: STAGES[i + 1].at - regularCount() };
   }
-  const earnedBadges = () => Object.keys(BADGES).filter(g => ACHIEVEMENTS.filter(a => a.g === g).every(a => progress.ach[a.id]));
+  // A badge, once earned, stays earned: when a group gains achievements, its earlier membership is listed here, and
+  // completing the group as it was then still counts (FAMOUS WORLDS had six until OCEAN WORLD and MOON HUNTER, 1.9.9.9.6).
+  const BADGE_EARLIER = {
+    'FAMOUS WORLDS': [['first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny']],
+  };
+  const earnedBadges = () => Object.keys(BADGES).filter(g => ACHIEVEMENTS.filter(a => a.g === g).every(a => progress.ach[a.id])
+    || (BADGE_EARLIER[g] || []).some(ids => ids.every(id => progress.ach[id])));
 
   // Paint every <canvas data-trophy|data-badge|data-stage> inside `root`.
   function paintRankArt(root, t = 1) {
@@ -7764,6 +7854,8 @@
     curator: 'Every photo in the Galleria is a real NASA image, credited to its mission.',
     'grand-tour': 'The Golden Record carries greetings in 55 languages and music from Bach to Chuck Berry.',
     'double-sunset': 'Kepler-16 b, found in 2011, was the first planet seen transiting two stars.',
+    'ocean-world': "A study finds Kepler-138 d is made more like Jupiter's icy moons than like Earth.",
+    'moon-hunter': 'No moon outside the Solar System has been confirmed yet; these two are the best-known candidates.',
     seer: 'Oracles read the sky for omens; astronomers read light curves.',
     cassandra: 'In the myth, Cassandra saw the truth and nobody believed her.',
     contrarian: 'Many discoveries began with someone disagreeing with everyone else.',

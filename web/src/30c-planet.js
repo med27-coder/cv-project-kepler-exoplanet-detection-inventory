@@ -20,8 +20,10 @@ const COMPOSITION_REFS = {
   fulton: ['Fulton et al. 2017, the radius gap', 'https://doi.org/10.3847/1538-3881/aa80eb'],
 };
 function worldComposition(p) {
-  if (p.mass != null && p.radius != null && p.mass_kind === 'measured') {
-    const rho = 5.51 * p.mass / p.radius ** 3;   // g/cm3, from Earth's mean density
+  // The radius that goes with the mass (NASA's, same row: mass_radius), not the KOI table's from another study.
+  const rad = p.mass_radius ?? p.radius;
+  if (p.mass != null && rad != null && p.mass_kind === 'measured') {
+    const rho = 5.51 * p.mass / rad ** 3;   // g/cm3, from Earth's mean density
     const what = rho >= 3.5 ? 'dense like rock and metal'
       : rho >= 1.5 ? 'between rock and gas: some water or a thick atmosphere is likely'
         : 'light: mostly gas, like the giant planets';
@@ -61,11 +63,12 @@ function worldVisit(p, detail) {
   const lines = [];
   const add = (tag, text, ref) => lines.push({ tag, text, ref });
   const gasGiant = p.radius != null && p.radius >= 6;
-  // Gravity: mass over radius squared, in Earth units.
-  if (p.mass != null && p.radius != null && p.mass_kind === 'upper limit') {
-    add('LIMIT', `Gravity: at most ${fmt(p.mass / p.radius ** 2, 1)} times Earth's. Its mass is only known to be below ${fmt(p.mass, 1)} Earth masses, so the real pull could be much weaker.`);
-  } else if (p.mass != null && p.radius != null && p.mass_kind !== 'lower limit') {
-    const g = p.mass / p.radius ** 2, est = p.mass_kind === 'estimated';
+  // Gravity: mass over radius squared, in Earth units; the radius that goes with the mass (see worldComposition).
+  const rad = p.mass_radius ?? p.radius;
+  if (p.mass != null && rad != null && p.mass_kind === 'upper limit') {
+    add('LIMIT', `Gravity: at most ${fmt(p.mass / rad ** 2, 1)} times Earth's. Its mass is only known to be below ${fmt(p.mass, 1)} Earth masses, so the real pull could be much weaker.`);
+  } else if (p.mass != null && rad != null && p.mass_kind !== 'lower limit') {
+    const g = p.mass / rad ** 2, est = p.mass_kind === 'estimated';
     const where = gasGiant ? 'at the top of its clouds (a planet this big has no solid ground there)' : 'on its surface';
     const feel = g >= 1.15 ? `Everything would feel ${fmt(g, 1)} times as heavy: a 10 kg backpack would feel like ${fmt(10 * g)} kg, and a jump that lifts you 50 cm on Earth would lift you ${fmt(50 / g)} cm.${g >= 2.5 ? ' Walking would be hard work; rolling might be easier.' : ''}`
       : g <= 0.85 ? `You would feel light: ${fmt(g, 2)} times your Earth weight. A jump that lifts you 50 cm on Earth would lift you ${fmt(50 / g)} cm.`
@@ -246,6 +249,7 @@ function renderWorldProfile() {
     <h3 class="facts-title">WHAT IT IS MADE OF</h3>
     <p>${esc(comp.text)} <span class="badge">${esc(comp.confidence)}</span></p>
     <p class="note">From: ${esc(comp.evidence)}${refs.length ? ` · ${refs.join(' · ')}` : ''}. A rule from the numbers, not reviewed by a person yet.</p>
+    ${worldStudiesHtml(p)}
     ${worldVisit(p, detail)}
     ${p.url ? `<p><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${p.art ? 'NASA: its page' : "NASA's record of it"}</a></p>` : ''}
     <div class="profile-dossier"><p class="status"><img src="loading-still.png" width="40" height="44" alt=""> Loading its ${detail.home ? 'moons' : 'dossier'}...</p></div>`;

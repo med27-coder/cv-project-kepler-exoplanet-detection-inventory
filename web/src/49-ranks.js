@@ -345,7 +345,13 @@ function nextStage() {
   if (i >= STAGES.length - 2) return null;
   return { stage: STAGES[i + 1], left: STAGES[i + 1].at - regularCount() };
 }
-const earnedBadges = () => Object.keys(BADGES).filter(g => ACHIEVEMENTS.filter(a => a.g === g).every(a => progress.ach[a.id]));
+// A badge, once earned, stays earned: when a group gains achievements, its earlier membership is listed here, and
+// completing the group as it was then still counts (FAMOUS WORLDS had six until OCEAN WORLD and MOON HUNTER, 1.9.9.9.6).
+const BADGE_EARLIER = {
+  'FAMOUS WORLDS': [['first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny']],
+};
+const earnedBadges = () => Object.keys(BADGES).filter(g => ACHIEVEMENTS.filter(a => a.g === g).every(a => progress.ach[a.id])
+  || (BADGE_EARLIER[g] || []).some(ids => ids.every(id => progress.ach[id])));
 
 // Paint every <canvas data-trophy|data-badge|data-stage> inside `root`.
 function paintRankArt(root, t = 1) {
