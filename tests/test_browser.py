@@ -91,6 +91,32 @@ def test_galleria_photos_fit_and_slider_stays(browser, site):
     assert not errors, errors
 
 
+def test_fun_facts_shuffle_each_time_a_card_opens(browser, site):
+    """A found card's FUN FACTS come in a fresh random order each time it opens (always the same facts), and a
+    redraw while it is open (earning PHOTO FINISH) keeps the order."""
+    errors = []
+    page = open_page(browser, site, errors)
+    page.evaluate("localStorage.setItem('starmap.progress.v1', JSON.stringify({eggs: {kepler: '2026-10-14'},"
+                  " ach: {}, systems: [], toured: true}))")
+    page.reload()
+    page.click('#open-gallery')
+    facts = "() => [...document.querySelectorAll('#pane-eggs ul.facts li')].map(li => li.textContent)"
+    orders = set()
+    for _ in range(12):   # 3 facts, 6 orders: twelve openings all alike would be a 1 in 362 million chance
+        page.click('.egg-card[data-egg="kepler"]')
+        orders.add(tuple(page.evaluate(facts)))
+        page.click('.egg-top .back')
+    assert len({frozenset(o) for o in orders}) == 1 and len(next(iter(orders))) == 3   # the same three facts
+    assert len(orders) > 1                                                               # in more than one order
+    page.click('.egg-card[data-egg="kepler"]')
+    before = page.evaluate(facts)
+    page.fill('.morph input', '100')
+    page.wait_for_function("() => (localStorage.getItem('starmap.progress.v1') || '').includes('photo-finish')")
+    page.wait_for_timeout(300)
+    assert page.evaluate(facts) == before                                                # a redraw keeps the order
+    assert not errors, errors
+
+
 def test_universe_sectors_and_lost_astronaut(browser, site):
     """UNIVERSE swaps the map for the zoom-out ladder; ◀ ▶ and the arrow keys step through six sectors (COSMIC
     ZOOM); a flare drifts by (forced with ?astronaut) and catching it is LOST IN ORBIT."""

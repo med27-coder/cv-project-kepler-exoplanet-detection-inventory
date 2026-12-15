@@ -6262,6 +6262,7 @@
 
   function openEggCard(egg) {
     detailEgg = egg;
+    dealEggFacts(egg.id);   // 48c-egg-facts.js: a fresh order of its fun facts each time the card opens
     if (progress.eggs[egg.id]) { session.cards.add(egg.id); if (session.cards.size >= 10) achieve('curator'); }
     renderDetail(egg);
   }
@@ -7036,11 +7037,26 @@
     },
   };
 
+  // The fun facts come in a fresh random order each time a card is opened (openEggCard calls dealEggFacts), and keep
+  // that order while the card stays open, so a redraw never shuffles them under the reader's eyes.
+  const eggFactOrder = new Map();
+  function dealEggFacts(id) {
+    const f = EGG_FACTS[id];
+    if (!f) return;
+    const order = f.fun.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) {   // Fisher-Yates
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    eggFactOrder.set(id, order);
+  }
+
   function eggFactsHtml(egg) {
     const f = EGG_FACTS[egg.id];
     if (!f) return '';
+    if (!eggFactOrder.has(egg.id)) dealEggFacts(egg.id);
     return `<h3 class="facts-title">FUN FACTS</h3>
-      <ul class="facts">${f.fun.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <ul class="facts">${eggFactOrder.get(egg.id).map(i => `<li>${esc(f.fun[i])}</li>`).join('')}</ul>
       <h3 class="facts-title">WHY IT'S HERE</h3>
       <p>${esc(f.why)}</p>`;
   }

@@ -637,6 +637,7 @@ function renderEggs() {
 
 function openEggCard(egg) {
   detailEgg = egg;
+  dealEggFacts(egg.id);   // 48c-egg-facts.js: a fresh order of its fun facts each time the card opens
   if (progress.eggs[egg.id]) { session.cards.add(egg.id); if (session.cards.size >= 10) achieve('curator'); }
   renderDetail(egg);
 }
