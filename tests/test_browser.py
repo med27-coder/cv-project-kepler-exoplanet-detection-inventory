@@ -21,7 +21,7 @@ sync_api = pytest.importorskip('playwright.sync_api')
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
-    def log_message(self, *args):
+    def log_message(self, *_args):
         pass
 
 
@@ -1682,6 +1682,12 @@ def test_get_the_app(browser, site):
     assert page.evaluate("document.querySelector('link[rel=manifest]').href").endswith('manifest.webmanifest')
     scope = page.evaluate("navigator.serviceWorker.ready.then(r => r.scope)")   # offline support is running
     assert scope.startswith(site.split('?')[0].rsplit('/', 1)[0])
+    page.reload()                                                         # now the worker answers the page's requests
+    page.wait_for_selector('#landing')
+    cached = ("() => caches.open('kepler-star-map-v1').then(c => c.keys()).then(ks => ks.map(r => r.url))")
+    page.wait_for_function(f"({cached})().then(urls => urls.some(u => u.endsWith('/starmap.js')))")
+    urls = page.evaluate(cached)
+    assert not [u for u in urls if '?' in u], urls   # kept without ?v=, so a release replaces its copy, never adds one
     page.keyboard.press('Escape')
     page.wait_for_selector('#landing', state='detached')
     assert page.evaluate("document.querySelector('header').inert") is False  # given back when the camp closes

@@ -20,10 +20,14 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  // Kept under its address without the query: each release stamps a new ?v= on the page's files, and keyed with it
+  // every release would leave another full copy behind; this way the new copy replaces the old one.
+  const key = new URL(req.url);
+  key.search = '';
   event.respondWith(fetch(req).then(res => {
     if (res.ok) {
       const copy = res.clone();
-      caches.open(CACHE).then(cache => cache.put(req, copy));
+      caches.open(CACHE).then(cache => cache.put(key.href, copy));
     }
     return res;
   }).catch(() => caches.match(req, { ignoreSearch: true })
