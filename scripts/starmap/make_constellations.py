@@ -38,6 +38,7 @@ CHAPTERS = {
     'PREDICTIONS': ('Lib', 'Libra', "the scales: NASA's ruling"),
     'DAILY SKY': ('Sge', 'Sagitta', 'the arrow: one a day'),
     'TOURS': ('Boo', 'Boötes', 'the herdsman who leads the Bears around the pole: a guide'),
+    'SOLAR SYSTEM': ('Gem', 'Gemini', 'William Herschel found Uranus in Gemini in 1781, and Clyde Tombaugh found Pluto there in 1930'),
     'SECRET': ('Mon', 'Monoceros', 'the unicorn: faint and hard to find'),
 }
 

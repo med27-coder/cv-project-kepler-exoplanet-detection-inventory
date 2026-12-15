@@ -1,0 +1,408 @@
+"""The Solar System's worlds with a source on every value (SSR-1): knowledge/solar-system/bodies.json.
+
+    .venv\\Scripts\\python scripts\\knowledge\\build_solar_system.py           # download, build, validate, write
+    .venv\\Scripts\\python scripts\\knowledge\\build_solar_system.py --cached  # reuse the last download (build/solar/)
+    .venv\\Scripts\\python scripts\\knowledge\\build_solar_system.py --check   # fail if the file is out of date
+
+docs/plans/SOLAR_SYSTEM_RENAISSANCE.md, SSR-1. The eight planets, the five dwarf planets the IAU recognises and the 19
+moons large enough to be round (the owner's choice, SSR-D2), one record each. Every value is an object with its value,
+unit and the id of its source; every source has a name, an https URL and the date it was read. A value without a
+source, or a source without a URL, stops the build: nothing is written (the advisor notes' rule, "no source URL =
+import failure"). A value worked out from others (a moon's mass from its GM) says how, and cites what it came from.
+
+Sources, all trust level auto (NASA and JPL; the owner's decision of 12 Dec 2026 for JPL):
+- NASA's Planetary Fact Sheet (NSSDCA): the planets and Pluto.
+- NASA JPL Solar System Dynamics: the moons' size, density and GM, their orbits, and who discovered them.
+- NASA JPL Small-Body Database API: Ceres, Haumea, Makemake and Eris (orbit, size, GM, rotation, discovery).
+- NASA's planet pages, for the three planets found in modern times; each curated line is checked against its page
+  when the page is read (the year and the discoverer's name must appear on it), so a typo cannot pass.
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import UTC, datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+CACHE = ROOT / 'build' / 'solar'
+OUT = ROOT / 'knowledge' / 'solar-system' / 'bodies.json'
+SCHEMA = ROOT / 'knowledge' / 'schema' / 'solar-body.schema.json'
+G = 6.67430e-11   # CODATA 2018, m3 kg-1 s-2
+
+SOURCES = {
+    'nasa-factsheet': ('NASA Planetary Fact Sheet (metric), NSSDCA', 'nasa-archive',
+                       'https://nssdc.gsfc.nasa.gov/planetary/factsheet/'),
+    'jpl-sat-phys': ('NASA JPL Solar System Dynamics: planetary satellite physical parameters', 'jpl',
+                     'https://ssd.jpl.nasa.gov/sats/phys_par/'),
+    'jpl-sat-elem': ('NASA JPL Solar System Dynamics: planetary satellite mean elements', 'jpl',
+                     'https://ssd.jpl.nasa.gov/sats/elem/'),
+    'jpl-sat-disc': ('NASA JPL Solar System Dynamics: planetary satellite discovery circumstances', 'jpl',
+                     'https://ssd.jpl.nasa.gov/sats/discovery.html'),
+    'nasa-uranus': ("NASA Science: Uranus facts", 'nasa-archive', 'https://science.nasa.gov/uranus/facts/'),
+    'nasa-neptune': ("NASA Science: Neptune facts", 'nasa-archive', 'https://science.nasa.gov/neptune/neptune-facts/'),
+    'nasa-pluto': ('NASA StarChild: when were the planets discovered, and by whom', 'nasa-archive',
+                   'https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question16.html'),
+    'nasa-eris': ('NASA Science: Eris', 'nasa-archive', 'https://science.nasa.gov/dwarf-planets/eris/'),
+    'nasa-haumea': ('NASA Science: Haumea', 'nasa-archive', 'https://science.nasa.gov/dwarf-planets/haumea/'),
+    'nasa-makemake': ('NASA Science: Makemake', 'nasa-archive', 'https://science.nasa.gov/dwarf-planets/makemake/'),
+    'nasa-moon': ("NASA Science: Earth's Moon facts", 'nasa-archive', 'https://science.nasa.gov/moon/facts/'),
+}
+# Values JPL's tables do not give, from NASA's pages, each checked against its page when read (the quoted words
+# must appear there): (body, key, value, unit, source, words on the page, note).
+CURATED = [
+    ('Eris', 'diameter_km', 2400, 'km', 'nasa-eris', '2,400 kilometers', 'about; equatorial'),
+    ('Haumea', 'diameter_km', 1740, 'km', 'nasa-haumea', '1,740 kilometers', 'about; along its longest equator'),
+    ('Makemake', 'diameter_km', 1430, 'km', 'nasa-makemake', '1,430 kilometers', 'approximately'),
+]
+# SSR-2: what a moon's own page says about it, quoted from NASA's page for that moon and checked against it when read
+# (the sentence must be on the page, word for word). A moon gets its own page on the map only once it has these: the
+# batches (the Moon first, then one planet's family at a time) add them. (moon, heading, NASA's sentence, source)
+FEATURES = [
+    ('Moon', 'HOW IT FORMED', 'The Moon likely formed after a Mars-sized body collided with Earth several billion years ago.',
+     'nasa-moon'),
+    ('Moon', 'SURFACE', ('The dark features, called maria (Latin for seas), are impact basins that were filled with lava '
+     'between 4.2 and 1.2 billion years ago.'), 'nasa-moon'),
+    ('Moon', 'TEMPERATURE', ('The temperature on the Moon reaches about 260 degrees Fahrenheit (127 degrees Celsius) when '
+     'in full Sun, but in darkness, the temperatures plummet to about -280 degrees Fahrenheit (-173 degrees Celsius).'),
+     'nasa-moon'),
+    ('Moon', 'AIR', 'The Moon has a very thin and tenuous atmosphere called an exosphere. It is not breathable.',
+     'nasa-moon'),
+    ('Moon', 'WATER', ('Missions such as Lunar Prospector, LCROSS, and Lunar Reconnaissance Orbiter, have not only shown '
+     'that the surface of the Moon has global hydration but there are actually high concentrations of ice water in the '
+     'permanently shadowed regions of the lunar poles.'), 'nasa-moon'),
+    ('Moon', 'MAGNETIC FIELD', ("The magnetic field here on Earth is many thousands of times stronger than the Moon's "
+     'magnetic field.'), 'nasa-moon'),
+    ('Moon', 'PEOPLE', ('Apollo astronauts brought back a total of 842 pounds (382 kilograms) of lunar rocks and soil to '
+     'Earth. We are still studying them.'), 'nasa-moon'),
+    ('Moon', 'DRIFTING AWAY', 'The Moon is slowly moving away from Earth, getting about an inch farther away each year.',
+     'nasa-moon'),
+]
+WEB = ROOT / 'web' / 'data' / 'solar.js'
+SBDB = 'https://ssd-api.jpl.nasa.gov/sbdb.api?'
+DWARFS = {'Ceres': '1', 'Haumea': '136108', 'Makemake': '136472', 'Eris': '136199'}   # SBDB designations
+PLANETS = ['Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune']
+ROUND_MOONS = {   # SSR-D2: the 19 moons large enough to be round, by planet
+    'Earth': ['Moon'], 'Jupiter': ['Io', 'Europa', 'Ganymede', 'Callisto'],
+    'Saturn': ['Mimas', 'Enceladus', 'Tethys', 'Dione', 'Rhea', 'Titan', 'Iapetus'],
+    'Uranus': ['Miranda', 'Ariel', 'Umbriel', 'Titania', 'Oberon'], 'Neptune': ['Triton'], 'Pluto': ['Charon'],
+}
+# The planets found in modern times, checked against NASA's page (the year and each name must appear there).
+MODERN = {
+    'Uranus': (1781, ['William Herschel'], 'nasa-uranus'),
+    'Neptune': (1846, ['Le Verrier', 'Galle'], 'nasa-neptune'),
+    'Pluto': (1930, ['Clyde Tombaugh'], 'nasa-pluto'),
+}
+# NASA Planetary Fact Sheet rows: (label at the start of the row, key, unit, scale to the unit)
+FACT_ROWS = [
+    ('Mass', 'mass_kg', 'kg', 1e24), ('Diameter', 'diameter_km', 'km', 1), ('Density', 'density_kg_m3', 'kg/m3', 1),
+    ('Gravity', 'surface_gravity_m_s2', 'm/s2', 1), ('Escape Velocity', 'escape_velocity_km_s', 'km/s', 1),
+    ('Rotation Period', 'rotation_period_h', 'h', 1), ('Length of Day', 'day_length_h', 'h', 1),
+    ('Distance from Sun', 'distance_from_sun_km', 'km', 1e6), ('Orbital Period', 'orbital_period_d', 'd', 1),
+    ('Orbital Eccentricity', 'eccentricity', '', 1), ('Obliquity to Orbit', 'axial_tilt_deg', 'deg', 1),
+    ('Mean Temperature', 'mean_temperature_c', 'C', 1), ('Surface Pressure', 'surface_pressure_bar', 'bar', 1),
+    ('Number of Moons', 'moons_listed', '', 1), ('Ring System?', 'rings', '', None),
+    ('Global Magnetic Field?', 'magnetic_field', '', None),
+]
+
+
+def cells(row: str) -> list[str]:
+    return [' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', c)).split())
+            for c in re.findall(r'<t[hd][^>]*>(.*?)</t[hd]>', row, re.DOTALL | re.IGNORECASE)]
+
+
+def number(text: str) -> float | None:
+    m = re.match(r'-?[\d.]+', text.replace(',', ''))
+    return float(m.group(0)) if m and m.group(0) not in ('.', '-') else None
+
+
+def val(value, unit: str, source: str, **extra) -> dict:
+    return {'value': value, 'unit': unit, 'source': source, **extra}
+
+
+def parse_factsheet(page: str) -> dict[str, dict]:
+    """{body: {key: value dict}} for the planets, the Moon and Pluto."""
+    rows = [cells(r) for r in re.findall(r'<tr.*?</tr>', page, re.DOTALL | re.IGNORECASE)]
+    head = next(r for r in rows if 'MERCURY' in [c.upper() for c in r])
+    names = [c.title() for c in head[1:]]
+    out: dict[str, dict] = {n: {} for n in names}
+    for row in rows:
+        if not row:
+            continue
+        for label, key, unit, scale in FACT_ROWS:
+            if row[0].startswith(label):
+                for name, text in zip(names, row[1:]):
+                    if scale is None:
+                        if text.lower().startswith(('yes', 'no')):
+                            out[name][key] = val(text.lower().startswith('yes'), '', 'nasa-factsheet')
+                    elif (n := number(text)) is not None:
+                        v = float(f'{n * scale:.6g}')   # no float noise: 5.97 x 10^24, not 5.9699999...
+                        out[name][key] = val(int(v) if key == 'moons_listed' else v, unit, 'nasa-factsheet')
+    return out
+
+
+def parse_jpl_tables(phys: str, elem: str) -> dict[tuple[str, str], dict]:
+    """{(planet, moon): {key: value dict}} from JPL's physical-parameter and mean-element tables."""
+    out: dict[tuple[str, str], dict] = {}
+    for row in re.findall(r'<tr.*?</tr>', phys, re.DOTALL):
+        c = cells(row)
+        if len(c) < 6 or not re.fullmatch(r'\d+', c[2]):
+            continue
+        rec = out.setdefault((c[0], c[1]), {})
+        gm, radius, density = number(c[3]), number(c[4]), number(c[5])
+        if radius is not None:
+            rec['radius_km'] = val(radius, 'km', 'jpl-sat-phys')
+        if density is not None:
+            rec['density_kg_m3'] = val(round(density * 1000, 1), 'kg/m3', 'jpl-sat-phys')
+        if gm:
+            rec['mass_kg'] = val(float(f'{gm * 1e9 / G:.4g}'), 'kg', 'jpl-sat-phys', derived='GM / G (CODATA 2018)')
+            if radius:
+                rec['surface_gravity_m_s2'] = val(round(gm * 1e9 / (radius * 1e3) ** 2, 3), 'm/s2', 'jpl-sat-phys',
+                                                  derived='GM / radius squared')
+    for row in re.findall(r'<tr.*?</tr>', elem, re.DOTALL):
+        c = cells(row)
+        if len(c) < 14 or not re.fullmatch(r'\d+', c[0]):
+            continue
+        rec = out.setdefault((c[1], c[2]), {})
+        if (a := number(c[7])) is not None:
+            rec['distance_from_parent_km'] = val(a, 'km', 'jpl-sat-elem')
+        if (p := number(c[13])) is not None:
+            rec['orbital_period_d'] = val(p, 'd', 'jpl-sat-elem')
+    return out
+
+
+def parse_discoveries(page: str) -> dict[tuple[str, str], dict]:
+    out: dict[tuple[str, str], dict] = {}
+    planet = None
+    for row in re.findall(r'<tr.*?</tr>', page, re.DOTALL):
+        c = cells(row)
+        head = re.match(r'Satellites of (?:Dwarf Planet )?(\w+)', c[0]) if len(c) == 1 else None
+        if head:
+            planet = head.group(1)
+            continue
+        if planet and len(c) >= 5 and c[1] and (years := re.findall(r'\d{4}', c[3])):
+            out[(planet, c[1])] = {'year': int(years[0]), 'by': c[4], 'source': 'jpl-sat-disc'}
+    return out
+
+
+def parse_sbdb(name: str, doc: dict) -> tuple[dict, dict]:
+    """(values, discovery) for one dwarf planet from its SBDB record."""
+    src = f'jpl-sbdb-{name.lower()}'
+    values: dict = {}
+    elements = {e['name']: e for e in doc.get('orbit', {}).get('elements', [])}
+    if 'a' in elements:
+        values['distance_from_sun_km'] = val(round(float(elements['a']['value']) * 1.495978707e8, -3), 'km', src,
+                                             derived='semi-major axis in au x 149,597,870.7 km')
+    if 'e' in elements:
+        values['eccentricity'] = val(float(elements['e']['value']), '', src)
+    if 'per' in elements:
+        values['orbital_period_d'] = val(float(elements['per']['value']), 'd', src)
+    phys = {p['name']: p for p in doc.get('phys_par', [])}
+    if 'diameter' in phys:
+        values['diameter_km'] = val(float(phys['diameter']['value']), 'km', src)
+    if 'GM' in phys:
+        gm = float(phys['GM']['value'])
+        values['mass_kg'] = val(float(f'{gm * 1e9 / G:.4g}'), 'kg', src, derived='GM / G (CODATA 2018)')
+    if 'density' in phys:
+        values['density_kg_m3'] = val(round(float(phys['density']['value']) * 1000, 1), 'kg/m3', src)
+    if 'rot_per' in phys:
+        values['rotation_period_h'] = val(float(phys['rot_per']['value']), 'h', src)
+    if 'albedo' in phys:
+        values['albedo'] = val(float(phys['albedo']['value']), '', src)
+    disc = doc.get('discovery') or {}
+    discovery = {}
+    if (years := re.findall(r'\d{4}', disc.get('date', ''))) and disc.get('who'):
+        discovery = {'year': int(years[0]), 'by': disc['who'], 'source': src}
+    return values, discovery
+
+
+def body_id(name: str) -> str:
+    return 'SOL-' + re.sub(r'[^A-Z0-9]+', '-', name.upper()).strip('-')
+
+
+def build(pages: dict[str, str], retrieved: str) -> dict:
+    facts = parse_factsheet(pages['factsheet'])
+    moons = parse_jpl_tables(pages['phys'], pages['elem'])
+    found = parse_discoveries(pages['disc'])
+    sources = {k: {'source_name': n, 'source_type': t, 'source_url': u, 'trust_level': 'auto', 'retrieved': retrieved}
+               for k, (n, t, u) in SOURCES.items()}
+    bodies = []
+    for name in PLANETS:
+        disc: dict[str, str | int] = {'known_since': 'antiquity'} if name not in MODERN and name != 'Earth' else {}
+        if name in MODERN:
+            year, who, src = MODERN[name]
+            disc = {'year': year, 'by': ' and '.join(who), 'source': src}
+        bodies.append({'id': body_id(name), 'type': 'planet', 'name': name, 'parent': 'Sun',
+                       'values': facts[name], 'discovery': disc})
+    year, who, src = MODERN['Pluto']
+    bodies.append({'id': body_id('Pluto'), 'type': 'dwarf_planet', 'name': 'Pluto', 'parent': 'Sun',
+                   'values': facts['Pluto'], 'discovery': {'year': year, 'by': ' and '.join(who), 'source': src}})
+    for name, des in DWARFS.items():
+        doc = json.loads(pages[f'sbdb-{name}'])
+        sources[f'jpl-sbdb-{name.lower()}'] = {
+            'source_name': f'NASA JPL Small-Body Database: {name}', 'source_type': 'jpl',
+            'source_url': SBDB + urllib.parse.urlencode({'sstr': des, 'phys-par': 1, 'discovery': 1}),
+            'trust_level': 'auto', 'retrieved': retrieved}
+        values, discovery = parse_sbdb(name, doc)
+        for body, key, value, unit, src, note in ((c[0], c[1], c[2], c[3], c[4], c[6]) for c in CURATED):   # what JPL's record lacks, from NASA's page
+            if body == name and key not in values:
+                values[key] = val(value, unit, src, note=note)
+        bodies.append({'id': body_id(name), 'type': 'dwarf_planet', 'name': name, 'parent': 'Sun',
+                       'values': values, 'discovery': discovery})
+    for planet, names in ROUND_MOONS.items():
+        for name in names:
+            values = dict(moons.get((planet, name), {}))
+            if name == 'Moon':   # the fact sheet's Moon column fills what JPL's satellite tables do not
+                values = {**{k: v for k, v in facts.get('Moon', {}).items()
+                             if k in ('surface_gravity_m_s2', 'escape_velocity_km_s', 'rotation_period_h',
+                                      'day_length_h', 'mean_temperature_c', 'surface_pressure_bar')}, **values}
+            disc = found.get((planet, name), {'known_since': 'antiquity'} if name == 'Moon' else {})
+            record: dict = {'id': body_id(name), 'type': 'moon', 'name': name, 'parent': planet, 'values': values,
+                            'discovery': disc}
+            feats = [{'heading': h, 'text': t, 'source': src} for m, h, t, src in FEATURES if m == name]
+            if feats:
+                record['features'] = feats
+            bodies.append(record)
+    return {'schema': 'solar-body.schema.json', 'built': retrieved, 'sources': sources, 'bodies': bodies}
+
+
+def problems(data: dict) -> list[str]:
+    """Why the data may not be written: the schema, and the rule that every value and discovery cites a known
+    source with an https URL."""
+    from jsonschema import Draft202012Validator
+    schema = json.loads(SCHEMA.read_text(encoding='utf-8'))
+    out = [f'{"/".join(map(str, e.path))}: {e.message}' for e in Draft202012Validator(schema).iter_errors(data)]
+    sources = data.get('sources', {})
+    for k, s in sources.items():
+        if not str(s.get('source_url', '')).startswith('https://'):
+            out.append(f'source {k}: no https URL')
+    for b in data.get('bodies', []):
+        cited = [(k, v.get('source')) for k, v in b.get('values', {}).items()]
+        if b.get('discovery', {}).get('source'):
+            cited.append(('discovery', b['discovery']['source']))
+        cited += [(f['heading'], f.get('source')) for f in b.get('features', [])]
+        out += [f'{b.get("name")} {k}: source {s!r} is not listed' for k, s in cited if s not in sources]
+        if not b.get('values'):
+            out.append(f'{b.get("name")}: no values')
+    return out
+
+
+def page_text(page: str) -> str:
+    """A page's words as a reader sees them: tags gone, curly quotes and dashes plain, no space before a comma."""
+    text = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', page)).split())
+    plain: dict[str, str | int | None] = {'\u2019': "'", '\u2018': "'", '\u201c': '"', '\u201d': '"',
+                                          '\u2212': '-', '\u2013': '-', '\u00a0': ' '}
+    text = text.translate(str.maketrans(plain))
+    return re.sub(r' ([,.;:)])', r'\1', text)
+
+
+def check_curated(pages: dict[str, str]) -> list[str]:
+    """Each curated discovery line must be on its NASA page: the year and every name; each quoted feature too."""
+    out = []
+    for moon, heading, sentence, src in FEATURES:   # word for word
+        if sentence not in page_text(pages[src]):
+            out.append(f'{moon} {heading}: {sentence[:60]!r}... is not on {SOURCES[src][2]}')
+    for body, (year, who, src) in MODERN.items():
+        text = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', pages[src])).split())
+        for needle in [str(year), *who]:   # whole words: 'Galle' must not pass on the menu's 'Gallery'
+            if not re.search(rf'\b{re.escape(needle)}\b', text):
+                out.append(f'{body}: {needle!r} is not on {SOURCES[src][2]}')
+    for body, key, src, words in ((c[0], c[1], c[4], c[5]) for c in CURATED):   # and each curated value's own words
+        text = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', pages[src])).split())
+        if words not in text:
+            out.append(f'{body} {key}: {words!r} is not on {SOURCES[src][2]}')
+    return out
+
+
+def download(url: str) -> str:
+    """Fetch one page, trying again after a pause when the site is busy (NASA and JPL sometimes answer 500)."""
+    req = urllib.request.Request(url, headers={'User-Agent': 'kepler-star-map/ssr-1'})
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:   # fixed https hosts (NASA, JPL)
+                return r.read().decode('utf-8', errors='replace')
+        except (urllib.error.URLError, TimeoutError) as e:
+            if attempt == 3:
+                raise SystemExit(f'could not download {url}: {e}') from e
+            time.sleep(10 * (attempt + 1))
+    raise AssertionError('unreachable')
+
+
+def fetch_all() -> dict[str, str]:
+    urls = {'factsheet': SOURCES['nasa-factsheet'][2], 'phys': SOURCES['jpl-sat-phys'][2],
+            'elem': SOURCES['jpl-sat-elem'][2], 'disc': SOURCES['jpl-sat-disc'][2]}
+    urls |= {k: SOURCES[k][2] for k in ('nasa-uranus', 'nasa-neptune', 'nasa-pluto', 'nasa-eris', 'nasa-haumea',
+                                         'nasa-makemake', 'nasa-moon')}
+    urls |= {f'sbdb-{n}': SBDB + urllib.parse.urlencode({'sstr': d, 'phys-par': 1, 'discovery': 1})
+             for n, d in DWARFS.items()}
+    return {k: download(u) for k, u in urls.items()}
+
+
+def render(data: dict) -> str:
+    return json.dumps(data, indent=1, ensure_ascii=False) + '\n'
+
+
+def render_web(data: dict) -> str:
+    """web/data/solar.js: the moons that have their own page so far (those with quoted features), with only what
+    the page shows: each value with its unit and source, the discovery, the features, and the sources' names and links."""
+    moons = {}
+    for b in data['bodies']:
+        if b['type'] != 'moon' or not b.get('features'):
+            continue
+        moons[b['name']] = {
+            'parent': b['parent'],
+            'values': {k: [v['value'], v['unit'], v['source']] for k, v in b['values'].items()},
+            'discovery': b['discovery'],
+            'features': [[f['heading'], f['text'], f['source']] for f in b['features']],
+        }
+    used = {s for m in moons.values() for s in [*(v[2] for v in m['values'].values()),
+                                                 *(f[2] for f in m['features']), m['discovery'].get('source')] if s}
+    out = {'built': data['built'], 'round': {p: list(ms) for p, ms in ROUND_MOONS.items()},
+           'sources': {k: [s['source_name'], s['source_url']] for k, s in data['sources'].items() if k in used},
+           'moons': moons}
+    return ('// Generated by scripts/knowledge/build_solar_system.py from knowledge/solar-system/bodies.json: do not edit.\n'
+            'window.STARMAP_SOLAR = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
+
+
+def main(argv=None) -> None:
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument('--cached', action='store_true', help='reuse build/solar/ instead of downloading')
+    p.add_argument('--check', action='store_true', help='fail if the file does not match the cached download')
+    args = p.parse_args(argv)
+    cache = CACHE / 'pages.json'
+    if args.cached or args.check:
+        saved = json.loads(cache.read_text(encoding='utf-8'))
+        pages, retrieved = saved['pages'], saved['retrieved']
+    else:
+        pages, retrieved = fetch_all(), datetime.now(UTC).date().isoformat()
+        CACHE.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps({'retrieved': retrieved, 'pages': pages}), encoding='utf-8')
+    data = build(pages, retrieved)
+    bad = problems(data) + check_curated(pages)
+    if bad:
+        sys.exit('Not written, ' + str(len(bad)) + ' problem(s):\n  ' + '\n  '.join(bad))
+    text, web = render(data), render_web(data)
+    if args.check:
+        for path, want in ((OUT, text), (WEB, web)):
+            if not path.exists() or path.read_text(encoding='utf-8') != want:
+                sys.exit(f'{path.relative_to(ROOT).as_posix()} is out of date: run build_solar_system.py --cached')
+        return
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(text, encoding='utf-8', newline='\n')
+    WEB.write_text(web, encoding='utf-8', newline='\n')
+    kinds: dict[str, int] = {}
+    for b in data['bodies']:
+        kinds[b['type']] = kinds.get(b['type'], 0) + 1
+    n = sum(len(b['values']) for b in data['bodies'])
+    print(f'{OUT.relative_to(ROOT).as_posix()}: {kinds}, {n} values from {len(data["sources"])} sources, read {retrieved}')
+
+
+if __name__ == '__main__':
+    main()

@@ -692,6 +692,8 @@ dialog#planet-view::backdrop { background: rgba(3, 5, 14, 0.8); }
 #planet-view figcaption { font-size: 18px; color: var(--ink-2); margin-top: 4px; }
 #planet-view .profile-facts th { text-align: left; font-weight: normal; color: var(--ink-2); padding-right: 12px; }
 #planet-view .unknown { color: var(--ink-2); font-style: italic; }
+#planet-view sup a { font-size: 14px; }
+#planet-view .moon-open { min-height: 32px; padding: 2px 8px; font: 9px var(--pixel); margin-left: 4px; }
 #planet-view .profile-dossier img { vertical-align: middle; image-rendering: pixelated; }
 
 /* the landing's trophy shelf (49f-landing.js): showcase, badges, latest achievements */

@@ -8,6 +8,24 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.9.7] - 2026-12-15
+
+### Added
+- **The Moon's own page** (Solar System Renaissance SSR-2a, `docs/plans/SOLAR_SYSTEM_RENAISSANCE.md`,
+  `web/src/30e-moon-page.js`): OPEN in Earth's moon list shows what is measured (each value with its numbered
+  source: JPL's satellite tables, NASA's Planetary Fact Sheet), that it has been known since prehistory, and eight
+  lines from NASA's Moon facts page, quoted word for word; the build checks every sentence against the page. The
+  page template for the other round moons, which follow one planet's family at a time.
+- **The Solar System's records** (SSR-1, `scripts/knowledge/build_solar_system.py`): the 8 planets, 5 dwarf planets
+  and 19 round moons, 281 values, each citing one of 15 NASA and JPL sources with the date read, validated against
+  `knowledge/schema/solar-body.schema.json` (`knowledge/solar-system/bodies.json`, `web/data/solar.js`). It retries
+  when NASA or JPL is busy and can rebuild offline (`--cached`, `--check`).
+- The Moon in pixel art, made from NASA's LRO photo of the full Moon (`scripts/starmap/make_moon_art.py`,
+  `web/src/30f-moon-art.js`): the maria, highlands and bright rays sampled from the photo, not placed by eye.
+- Achievement WHERE PEOPLE WALKED in a new chapter, SOLAR SYSTEM (Gemini in the night sky, where Uranus and Pluto
+  were found); its badge comes when the chapter is complete. Catalog migration
+  `supabase/migrations/20261215193243_catalog_ids.sql`.
+
 ## [1.9.9.9.6] - 2026-12-15
 
 ### Added
@@ -656,6 +674,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.9.7]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.7
 [1.9.9.9.6]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.6
 [1.9.9.9.5]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.5
 [1.9.9.9.4]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.4

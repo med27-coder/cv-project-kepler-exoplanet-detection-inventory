@@ -225,6 +225,7 @@ function profileRows(p) {
 function renderWorldProfile() {
   const { name: system, detail } = profileSystem, p = detail.planets[profileIndex], n = detail.planets.length;
   const token = ++profileToken;
+  delete profileDialog.dataset.moon;   // a moon's page (30e-moon-page.js) gives way to its planet
   const comp = worldComposition(p);
   const refs = comp.refs.map(k => `<a href="${esc(COMPOSITION_REFS[k][1])}" target="_blank" rel="noopener noreferrer">${esc(COMPOSITION_REFS[k][0])}</a>`);
   const status = p.status === 'confirmed' ? 'CONFIRMED PLANET' : p.status === 'candidate' ? 'CANDIDATE' : p.status === 'other' ? 'CONFIRMED PLANET' : '';
@@ -267,7 +268,11 @@ function renderWorldProfile() {
   };
   if (sys && !detail.home) loadKnowledge(sys[COL.chunk]).then(fill, () => { if (token === profileToken) slot.innerHTML = ''; });
   else if (detail.home) {   // a Solar System planet: its moons and who found them (OS-4)
-    loadProfileMoons().then(() => { if (token === profileToken) slot.innerHTML = profileMoonList(p.name); },
+    loadProfileMoons().then(() => {
+      if (token !== profileToken) return;
+      slot.innerHTML = profileMoonList(p.name);
+      slot.querySelectorAll('[data-moon]').forEach(b => b.addEventListener('click', () => openMoonPage(b.dataset.moon)));
+    },
       () => { if (token === profileToken) slot.innerHTML = ''; });
   } else slot.innerHTML = '';
 }
@@ -277,7 +282,7 @@ function renderWorldProfile() {
 let profileMoonsLoad = null;
 function loadProfileMoons() {
   if (!profileMoonsLoad) {
-    profileMoonsLoad = loadScript('data/moons.js');
+    profileMoonsLoad = Promise.all([loadScript('data/moons.js'), loadScript('data/solar.js')]);   // solar.js: moon pages
     profileMoonsLoad.catch(() => { profileMoonsLoad = null; });
   }
   return profileMoonsLoad;
@@ -285,7 +290,8 @@ function loadProfileMoons() {
 function profileMoonList(planet) {
   const data = window.STARMAP_MOONS, moons = data && data.planets[planet];
   if (!moons || !moons.length) return `<h3 class="facts-title">MOONS</h3><p>None in NASA JPL's table of planetary moons.</p>`;
-  const line = ([name, prov, year, by, radius, density]) => `<li><b>${esc(name)}</b>${prov ? ` (${esc(prov)})` : ''}:
+  const line = ([name, prov, year, by, radius, density]) => `<li><b>${esc(name)}</b>${prov ? ` (${esc(prov)})` : ''}${
+    moonHasPage(name) ? ` <button type="button" class="ghost moon-open" data-moon="${esc(name)}" aria-label="Open ${esc(name)}'s page">OPEN</button>` : ''}:
     ${year == null ? 'known since prehistory' : `found ${esc(String(year))} by ${esc(by)}`}${
     radius != null ? ` · radius ${esc(fmt(radius, 1))} km` : ''}${density != null ? ` · density ${esc(fmt(density, 2))} g/cm³` : ''}</li>`;
   const big = moons.filter(m => m[4] != null).sort((a, b) => b[4] - a[4]);
@@ -334,6 +340,7 @@ profileDialog.addEventListener('close', () => {
   profileOpener = null;
 });
 profileDialog.addEventListener('keydown', e => {
+  if (profileDialog.dataset.moon) return;   // a moon's page has no next or previous planet
   if (e.key === 'ArrowLeft' && !e.target.closest('a')) { e.preventDefault(); stepWorldProfile(-1); }
   else if (e.key === 'ArrowRight' && !e.target.closest('a')) { e.preventDefault(); stepWorldProfile(1); }
 });

@@ -1,0 +1,2006 @@
+{
+ "schema": "solar-body.schema.json",
+ "built": "2026-12-15",
+ "sources": {
+  "nasa-factsheet": {
+   "source_name": "NASA Planetary Fact Sheet (metric), NSSDCA",
+   "source_type": "nasa-archive",
+   "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "jpl-sat-phys": {
+   "source_name": "NASA JPL Solar System Dynamics: planetary satellite physical parameters",
+   "source_type": "jpl",
+   "source_url": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "jpl-sat-elem": {
+   "source_name": "NASA JPL Solar System Dynamics: planetary satellite mean elements",
+   "source_type": "jpl",
+   "source_url": "https://ssd.jpl.nasa.gov/sats/elem/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "jpl-sat-disc": {
+   "source_name": "NASA JPL Solar System Dynamics: planetary satellite discovery circumstances",
+   "source_type": "jpl",
+   "source_url": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "nasa-uranus": {
+   "source_name": "NASA Science: Uranus facts",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/uranus/facts/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "nasa-neptune": {
+   "source_name": "NASA Science: Neptune facts",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/neptune/neptune-facts/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "nasa-pluto": {
+   "source_name": "NASA StarChild: when were the planets discovered, and by whom",
+   "source_type": "nasa-archive",
+   "source_url": "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question16.html",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "nasa-eris": {
+   "source_name": "NASA Science: Eris",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/dwarf-planets/eris/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "nasa-haumea": {
+   "source_name": "NASA Science: Haumea",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/dwarf-planets/haumea/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "nasa-makemake": {
+   "source_name": "NASA Science: Makemake",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/dwarf-planets/makemake/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "nasa-moon": {
+   "source_name": "NASA Science: Earth's Moon facts",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/moon/facts/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "jpl-sbdb-ceres": {
+   "source_name": "NASA JPL Small-Body Database: Ceres",
+   "source_type": "jpl",
+   "source_url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1&phys-par=1&discovery=1",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "jpl-sbdb-haumea": {
+   "source_name": "NASA JPL Small-Body Database: Haumea",
+   "source_type": "jpl",
+   "source_url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=136108&phys-par=1&discovery=1",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "jpl-sbdb-makemake": {
+   "source_name": "NASA JPL Small-Body Database: Makemake",
+   "source_type": "jpl",
+   "source_url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=136472&phys-par=1&discovery=1",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "jpl-sbdb-eris": {
+   "source_name": "NASA JPL Small-Body Database: Eris",
+   "source_type": "jpl",
+   "source_url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=136199&phys-par=1&discovery=1",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  }
+ },
+ "bodies": [
+  {
+   "id": "SOL-MERCURY",
+   "type": "planet",
+   "name": "Mercury",
+   "parent": "Sun",
+   "values": {
+    "mass_kg": {
+     "value": 3.3e+23,
+     "unit": "kg",
+     "source": "nasa-factsheet"
+    },
+    "diameter_km": {
+     "value": 4879.0,
+     "unit": "km",
+     "source": "nasa-factsheet"
+    },
+    "density_kg_m3": {
+     "value": 5429.0,
+     "unit": "kg/m3",
+     "source": "nasa-factsheet"
+    },
+    "surface_gravity_m_s2": {
+     "value": 3.7,
+     "unit": "m/s2",
+     "source": "nasa-factsheet"
+    },
+    "escape_velocity_km_s": {
+     "value": 4.3,
+     "unit": "km/s",
+     "source": "nasa-factsheet"
+    },
+    "rotation_period_h": {
+     "value": 1407.6,
+     "unit": "h",
+     "source": "nasa-factsheet"
+    },
+    "day_length_h": {
+     "value": 4222.6,
+     "unit": "h",
+     "source": "nasa-factsheet"
+    },
+    "distance_from_sun_km": {
+     "value": 57900000.0,
+     "unit": "km",
+     "source": "nasa-factsheet"
+    },
+    "orbital_period_d": {
+     "value": 88.0,
+     "unit": "d",
+     "source": "nasa-factsheet"
+    },
+    "eccentricity": {
+     "value": 0.206,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "axial_tilt_deg": {
+     "value": 0.034,
+     "unit": "deg",
+     "source": "nasa-factsheet"
+    },
+    "mean_temperature_c": {
+     "value": 167.0,
+     "unit": "C",
+     "source": "nasa-factsheet"
+    },
+    "surface_pressure_bar": {
+     "value": 0.0,
+     "unit": "bar",
+     "source": "nasa-factsheet"
+    },
+    "moons_listed": {
+     "value": 0,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "rings": {
+     "value": false,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "magnetic_field": {
+     "value": true,
+     "unit": "",
+     "source": "nasa-factsheet"
+    }
+   },
+   "discovery": {
+    "known_since": "antiquity"
+   }
+  },
+  {
+   "id": "SOL-VENUS",
+   "type": "planet",
+   "name": "Venus",
+   "parent": "Sun",
+   "values": {
+    "mass_kg": {
+     "value": 4.87e+24,
+     "unit": "kg",
+     "source": "nasa-factsheet"
+    },
+    "diameter_km": {
+     "value": 12104.0,
+     "unit": "km",
+     "source": "nasa-factsheet"
+    },
+    "density_kg_m3": {
+     "value": 5243.0,
+     "unit": "kg/m3",
+     "source": "nasa-factsheet"
+    },
+    "surface_gravity_m_s2": {
+     "value": 8.9,
+     "unit": "m/s2",
+     "source": "nasa-factsheet"
+    },
+    "escape_velocity_km_s": {
+     "value": 10.4,
+     "unit": "km/s",
+     "source": "nasa-factsheet"
+    },
+    "rotation_period_h": {
+     "value": -5832.5,
+     "unit": "h",
+     "source": "nasa-factsheet"
+    },
+    "day_length_h": {
+     "value": 2802.0,
+     "unit": "h",
+     "source": "nasa-factsheet"
+    },
+    "distance_from_sun_km": {
+     "value": 108200000.0,
+     "unit": "km",
+     "source": "nasa-factsheet"
+    },
+    "orbital_period_d": {
+     "value": 224.7,
+     "unit": "d",
+     "source": "nasa-factsheet"
+    },
+    "eccentricity": {
+     "value": 0.007,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "axial_tilt_deg": {
+     "value": 177.4,
+     "unit": "deg",
+     "source": "nasa-factsheet"
+    },
+    "mean_temperature_c": {
+     "value": 464.0,
+     "unit": "C",
+     "source": "nasa-factsheet"
+    },
+    "surface_pressure_bar": {
+     "value": 92.0,
+     "unit": "bar",
+     "source": "nasa-factsheet"
+    },
+    "moons_listed": {
+     "value": 0,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "rings": {
+     "value": false,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "magnetic_field": {
+     "value": false,
+     "unit": "",
+     "source": "nasa-factsheet"
+    }
+   },
+   "discovery": {
+    "known_since": "antiquity"
+   }
+  },
+  {
+   "id": "SOL-EARTH",
+   "type": "planet",
+   "name": "Earth",
+   "parent": "Sun",
+   "values": {
+    "mass_kg": {
+     "value": 5.97e+24,
+     "unit": "kg",
+     "source": "nasa-factsheet"
+    },
+    "diameter_km": {
+     "value": 12756.0,
+     "unit": "km",
+     "source": "nasa-factsheet"
+    },
+    "density_kg_m3": {
+     "value": 5514.0,
+     "unit": "kg/m3",
+     "source": "nasa-factsheet"
+    },
+    "surface_gravity_m_s2": {
+     "value": 9.8,
+     "unit": "m/s2",
+     "source": "nasa-factsheet"
+    },
+    "escape_velocity_km_s": {
+     "value": 11.2,
+     "unit": "km/s",
+     "source": "nasa-factsheet"
+    },
+    "rotation_period_h": {
+     "value": 23.9,
+     "unit": "h",
+     "source": "nasa-factsheet"
+    },
+    "day_length_h": {
+     "value": 24.0,
+     "unit": "h",
+     "source": "nasa-factsheet"
+    },
+    "distance_from_sun_km": {
+     "value": 149600000.0,
+     "unit": "km",
+     "source": "nasa-factsheet"
+    },
+    "orbital_period_d": {
+     "value": 365.2,
+     "unit": "d",
+     "source": "nasa-factsheet"
+    },
+    "eccentricity": {
+     "value": 0.017,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "axial_tilt_deg": {
+     "value": 23.4,
+     "unit": "deg",
+     "source": "nasa-factsheet"
+    },
+    "mean_temperature_c": {
+     "value": 15.0,
+     "unit": "C",
+     "source": "nasa-factsheet"
+    },
+    "surface_pressure_bar": {
+     "value": 1.0,
+     "unit": "bar",
+     "source": "nasa-factsheet"
+    },
+    "moons_listed": {
+     "value": 1,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "rings": {
+     "value": false,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "magnetic_field": {
+     "value": true,
+     "unit": "",
+     "source": "nasa-factsheet"
+    }
+   },
+   "discovery": {}
+  },
+  {
+   "id": "SOL-MARS",
+   "type": "planet",
+   "name": "Mars",
+   "parent": "Sun",
+   "values": {
+    "mass_kg": {
+     "value": 6.42e+23,
+     "unit": "kg",
+     "source": "nasa-factsheet"
+    },
+    "diameter_km": {
+     "value": 6792.0,
+     "unit": "km",
+     "source": "nasa-factsheet"
+    },
+    "density_kg_m3": {
+     "value": 3934.0,
+     "unit": "kg/m3",
+     "source": "nasa-factsheet"
+    },
+    "surface_gravity_m_s2": {
+     "value": 3.7,
+     "unit": "m/s2",
+     "source": "nasa-factsheet"
+    },
+    "escape_velocity_km_s": {
+     "value": 5.0,
+     "unit": "km/s",
+     "source": "nasa-factsheet"
+    },
+    "rotation_period_h": {
+     "value": 24.6,
+     "unit": "h",
+     "source": "nasa-factsheet"
+    },
+    "day_length_h": {
+     "value": 24.7,
+     "unit": "h",
+     "source": "nasa-factsheet"
+    },
+    "distance_from_sun_km": {
+     "value": 228000000.0,
+     "unit": "km",
+     "source": "nasa-factsheet"
+    },
+    "orbital_period_d": {
+     "value": 687.0,
+     "unit": "d",
+     "source": "nasa-factsheet"
+    },
+    "eccentricity": {
+     "value": 0.094,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "axial_tilt_deg": {
+     "value": 25.2,
+     "unit": "deg",
+     "source": "nasa-factsheet"
+    },
+    "mean_temperature_c": {
+     "value": -65.0,
+     "unit": "C",
+     "source": "nasa-factsheet"
+    },
+    "surface_pressure_bar": {
+     "value": 0.01,
+     "unit": "bar",
+     "source": "nasa-factsheet"
+    },
+    "moons_listed": {
+     "value": 2,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "rings": {
+     "value": false,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "magnetic_field": {
+     "value": false,
+     "unit": "",
+     "source": "nasa-factsheet"
+    }
+   },
+   "discovery": {
+    "known_since": "antiquity"
+   }
+  },
+  {
+   "id": "SOL-JUPITER",
+   "type": "planet",
+   "name": "Jupiter",
+   "parent": "Sun",
+   "values": {
+    "mass_kg": {
+     "value": 1.898e+27,
+     "unit": "kg",
+     "source": "nasa-factsheet"
+    },
+    "diameter_km": {
+     "value": 142984.0,
+     "unit": "km",
+     "source": "nasa-factsheet"
+    },
+    "density_kg_m3": {
+     "value": 1326.0,
+     "unit": "kg/m3",
+     "source": "nasa-factsheet"
+    },
+    "surface_gravity_m_s2": {
+     "value": 23.1,
+     "unit": "m/s2",
+     "source": "nasa-factsheet"
+    },
+    "escape_velocity_km_s": {
+     "value": 59.5,
+     "unit": "km/s",
+     "source": "nasa-factsheet"
+    },
+    "rotation_period_h": {
+     "value": 9.9,
+     "unit": "h",
+     "source": "nasa-factsheet"
+    },
+    "day_length_h": {
+     "value": 9.9,
+     "unit": "h",
+     "source": "nasa-factsheet"
+    },
+    "distance_from_sun_km": {
+     "value": 778500000.0,
+     "unit": "km",
+     "source": "nasa-factsheet"
+    },
+    "orbital_period_d": {
+     "value": 4331.0,
+     "unit": "d",
+     "source": "nasa-factsheet"
+    },
+    "eccentricity": {
+     "value": 0.049,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "axial_tilt_deg": {
+     "value": 3.1,
+     "unit": "deg",
+     "source": "nasa-factsheet"
+    },
+    "mean_temperature_c": {
+     "value": -110.0,
+     "unit": "C",
+     "source": "nasa-factsheet"
+    },
+    "moons_listed": {
+     "value": 95,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "rings": {
+     "value": true,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "magnetic_field": {
+     "value": true,
+     "unit": "",
+     "source": "nasa-factsheet"
+    }
+   },
+   "discovery": {
+    "known_since": "antiquity"
+   }
+  },
+  {
+   "id": "SOL-SATURN",
+   "type": "planet",
+   "name": "Saturn",
+   "parent": "Sun",
+   "values": {
+    "mass_kg": {
+     "value": 5.68e+26,
+     "unit": "kg",
+     "source": "nasa-factsheet"
+    },
+    "diameter_km": {
+     "value": 120536.0,
+     "unit": "km",
+     "source": "nasa-factsheet"
+    },
+    "density_kg_m3": {
+     "value": 687.0,
+     "unit": "kg/m3",
+     "source": "nasa-factsheet"
+    },
+    "surface_gravity_m_s2": {
+     "value": 9.0,
+     "unit": "m/s2",
+     "source": "nasa-factsheet"
+    },
+    "escape_velocity_km_s": {
+     "value": 35.5,
+     "unit": "km/s",
+     "source": "nasa-factsheet"
+    },
+    "rotation_period_h": {
+     "value": 10.7,
+     "unit": "h",
+     "source": "nasa-factsheet"
+    },
+    "day_length_h": {
+     "value": 10.7,
+     "unit": "h",
+     "source": "nasa-factsheet"
+    },
+    "distance_from_sun_km": {
+     "value": 1432000000.0,
+     "unit": "km",
+     "source": "nasa-factsheet"
+    },
+    "orbital_period_d": {
+     "value": 10747.0,
+     "unit": "d",
+     "source": "nasa-factsheet"
+    },
+    "eccentricity": {
+     "value": 0.052,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "axial_tilt_deg": {
+     "value": 26.7,
+     "unit": "deg",
+     "source": "nasa-factsheet"
+    },
+    "mean_temperature_c": {
+     "value": -140.0,
+     "unit": "C",
+     "source": "nasa-factsheet"
+    },
+    "moons_listed": {
+     "value": 274,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "rings": {
+     "value": true,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "magnetic_field": {
+     "value": true,
+     "unit": "",
+     "source": "nasa-factsheet"
+    }
+   },
+   "discovery": {
+    "known_since": "antiquity"
+   }
+  },
+  {
+   "id": "SOL-URANUS",
+   "type": "planet",
+   "name": "Uranus",
+   "parent": "Sun",
+   "values": {
+    "mass_kg": {
+     "value": 8.68e+25,
+     "unit": "kg",
+     "source": "nasa-factsheet"
+    },
+    "diameter_km": {
+     "value": 51118.0,
+     "unit": "km",
+     "source": "nasa-factsheet"
+    },
+    "density_kg_m3": {
+     "value": 1270.0,
+     "unit": "kg/m3",
+     "source": "nasa-factsheet"
+    },
+    "surface_gravity_m_s2": {
+     "value": 8.7,
+     "unit": "m/s2",
+     "source": "nasa-factsheet"
+    },
+    "escape_velocity_km_s": {
+     "value": 21.3,
+     "unit": "km/s",
+     "source": "nasa-factsheet"
+    },
+    "rotation_period_h": {
+     "value": -17.2,
+     "unit": "h",
+     "source": "nasa-factsheet"
+    },
+    "day_length_h": {
+     "value": 17.2,
+     "unit": "h",
+     "source": "nasa-factsheet"
+    },
+    "distance_from_sun_km": {
+     "value": 2867000000.0,
+     "unit": "km",
+     "source": "nasa-factsheet"
+    },
+    "orbital_period_d": {
+     "value": 30589.0,
+     "unit": "d",
+     "source": "nasa-factsheet"
+    },
+    "eccentricity": {
+     "value": 0.047,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "axial_tilt_deg": {
+     "value": 97.8,
+     "unit": "deg",
+     "source": "nasa-factsheet"
+    },
+    "mean_temperature_c": {
+     "value": -195.0,
+     "unit": "C",
+     "source": "nasa-factsheet"
+    },
+    "moons_listed": {
+     "value": 28,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "rings": {
+     "value": true,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "magnetic_field": {
+     "value": true,
+     "unit": "",
+     "source": "nasa-factsheet"
+    }
+   },
+   "discovery": {
+    "year": 1781,
+    "by": "William Herschel",
+    "source": "nasa-uranus"
+   }
+  },
+  {
+   "id": "SOL-NEPTUNE",
+   "type": "planet",
+   "name": "Neptune",
+   "parent": "Sun",
+   "values": {
+    "mass_kg": {
+     "value": 1.02e+26,
+     "unit": "kg",
+     "source": "nasa-factsheet"
+    },
+    "diameter_km": {
+     "value": 49528.0,
+     "unit": "km",
+     "source": "nasa-factsheet"
+    },
+    "density_kg_m3": {
+     "value": 1638.0,
+     "unit": "kg/m3",
+     "source": "nasa-factsheet"
+    },
+    "surface_gravity_m_s2": {
+     "value": 11.0,
+     "unit": "m/s2",
+     "source": "nasa-factsheet"
+    },
+    "escape_velocity_km_s": {
+     "value": 23.5,
+     "unit": "km/s",
+     "source": "nasa-factsheet"
+    },
+    "rotation_period_h": {
+     "value": 16.1,
+     "unit": "h",
+     "source": "nasa-factsheet"
+    },
+    "day_length_h": {
+     "value": 16.1,
+     "unit": "h",
+     "source": "nasa-factsheet"
+    },
+    "distance_from_sun_km": {
+     "value": 4515000000.0,
+     "unit": "km",
+     "source": "nasa-factsheet"
+    },
+    "orbital_period_d": {
+     "value": 59800.0,
+     "unit": "d",
+     "source": "nasa-factsheet"
+    },
+    "eccentricity": {
+     "value": 0.01,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "axial_tilt_deg": {
+     "value": 28.3,
+     "unit": "deg",
+     "source": "nasa-factsheet"
+    },
+    "mean_temperature_c": {
+     "value": -200.0,
+     "unit": "C",
+     "source": "nasa-factsheet"
+    },
+    "moons_listed": {
+     "value": 16,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "rings": {
+     "value": true,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "magnetic_field": {
+     "value": true,
+     "unit": "",
+     "source": "nasa-factsheet"
+    }
+   },
+   "discovery": {
+    "year": 1846,
+    "by": "Le Verrier and Galle",
+    "source": "nasa-neptune"
+   }
+  },
+  {
+   "id": "SOL-PLUTO",
+   "type": "dwarf_planet",
+   "name": "Pluto",
+   "parent": "Sun",
+   "values": {
+    "mass_kg": {
+     "value": 1.3e+22,
+     "unit": "kg",
+     "source": "nasa-factsheet"
+    },
+    "diameter_km": {
+     "value": 2376.0,
+     "unit": "km",
+     "source": "nasa-factsheet"
+    },
+    "density_kg_m3": {
+     "value": 1850.0,
+     "unit": "kg/m3",
+     "source": "nasa-factsheet"
+    },
+    "surface_gravity_m_s2": {
+     "value": 0.6,
+     "unit": "m/s2",
+     "source": "nasa-factsheet"
+    },
+    "escape_velocity_km_s": {
+     "value": 1.2,
+     "unit": "km/s",
+     "source": "nasa-factsheet"
+    },
+    "rotation_period_h": {
+     "value": -153.3,
+     "unit": "h",
+     "source": "nasa-factsheet"
+    },
+    "day_length_h": {
+     "value": 153.3,
+     "unit": "h",
+     "source": "nasa-factsheet"
+    },
+    "distance_from_sun_km": {
+     "value": 5906400000.0,
+     "unit": "km",
+     "source": "nasa-factsheet"
+    },
+    "orbital_period_d": {
+     "value": 90560.0,
+     "unit": "d",
+     "source": "nasa-factsheet"
+    },
+    "eccentricity": {
+     "value": 0.244,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "axial_tilt_deg": {
+     "value": 119.5,
+     "unit": "deg",
+     "source": "nasa-factsheet"
+    },
+    "mean_temperature_c": {
+     "value": -225.0,
+     "unit": "C",
+     "source": "nasa-factsheet"
+    },
+    "surface_pressure_bar": {
+     "value": 1e-05,
+     "unit": "bar",
+     "source": "nasa-factsheet"
+    },
+    "moons_listed": {
+     "value": 5,
+     "unit": "",
+     "source": "nasa-factsheet"
+    },
+    "rings": {
+     "value": false,
+     "unit": "",
+     "source": "nasa-factsheet"
+    }
+   },
+   "discovery": {
+    "year": 1930,
+    "by": "Clyde Tombaugh",
+    "source": "nasa-pluto"
+   }
+  },
+  {
+   "id": "SOL-CERES",
+   "type": "dwarf_planet",
+   "name": "Ceres",
+   "parent": "Sun",
+   "values": {
+    "distance_from_sun_km": {
+     "value": 414386000.0,
+     "unit": "km",
+     "source": "jpl-sbdb-ceres",
+     "derived": "semi-major axis in au x 149,597,870.7 km"
+    },
+    "eccentricity": {
+     "value": 0.0797,
+     "unit": "",
+     "source": "jpl-sbdb-ceres"
+    },
+    "orbital_period_d": {
+     "value": 1680.0,
+     "unit": "d",
+     "source": "jpl-sbdb-ceres"
+    },
+    "diameter_km": {
+     "value": 939.4,
+     "unit": "km",
+     "source": "jpl-sbdb-ceres"
+    },
+    "mass_kg": {
+     "value": 9.384e+20,
+     "unit": "kg",
+     "source": "jpl-sbdb-ceres",
+     "derived": "GM / G (CODATA 2018)"
+    },
+    "density_kg_m3": {
+     "value": 2162.0,
+     "unit": "kg/m3",
+     "source": "jpl-sbdb-ceres"
+    },
+    "rotation_period_h": {
+     "value": 9.07417,
+     "unit": "h",
+     "source": "jpl-sbdb-ceres"
+    },
+    "albedo": {
+     "value": 0.09,
+     "unit": "",
+     "source": "jpl-sbdb-ceres"
+    }
+   },
+   "discovery": {
+    "year": 1801,
+    "by": "Piazzi, G.",
+    "source": "jpl-sbdb-ceres"
+   }
+  },
+  {
+   "id": "SOL-HAUMEA",
+   "type": "dwarf_planet",
+   "name": "Haumea",
+   "parent": "Sun",
+   "values": {
+    "distance_from_sun_km": {
+     "value": 6447668000.0,
+     "unit": "km",
+     "source": "jpl-sbdb-haumea",
+     "derived": "semi-major axis in au x 149,597,870.7 km"
+    },
+    "eccentricity": {
+     "value": 0.194,
+     "unit": "",
+     "source": "jpl-sbdb-haumea"
+    },
+    "orbital_period_d": {
+     "value": 103000.0,
+     "unit": "d",
+     "source": "jpl-sbdb-haumea"
+    },
+    "rotation_period_h": {
+     "value": 3.9154,
+     "unit": "h",
+     "source": "jpl-sbdb-haumea"
+    },
+    "diameter_km": {
+     "value": 1740,
+     "unit": "km",
+     "source": "nasa-haumea",
+     "note": "about; along its longest equator"
+    }
+   },
+   "discovery": {
+    "year": 2003,
+    "by": "Aceituno, F. J., Santos-Sanz, P., Ortiz, J. L.",
+    "source": "jpl-sbdb-haumea"
+   }
+  },
+  {
+   "id": "SOL-MAKEMAKE",
+   "type": "dwarf_planet",
+   "name": "Makemake",
+   "parent": "Sun",
+   "values": {
+    "distance_from_sun_km": {
+     "value": 6821663000.0,
+     "unit": "km",
+     "source": "jpl-sbdb-makemake",
+     "derived": "semi-major axis in au x 149,597,870.7 km"
+    },
+    "eccentricity": {
+     "value": 0.159,
+     "unit": "",
+     "source": "jpl-sbdb-makemake"
+    },
+    "orbital_period_d": {
+     "value": 112000.0,
+     "unit": "d",
+     "source": "jpl-sbdb-makemake"
+    },
+    "rotation_period_h": {
+     "value": 22.8266,
+     "unit": "h",
+     "source": "jpl-sbdb-makemake"
+    },
+    "diameter_km": {
+     "value": 1430,
+     "unit": "km",
+     "source": "nasa-makemake",
+     "note": "approximately"
+    }
+   },
+   "discovery": {
+    "year": 2005,
+    "by": "Brown, M. E., Trujillo, C. A., Rabinowitz, D.",
+    "source": "jpl-sbdb-makemake"
+   }
+  },
+  {
+   "id": "SOL-ERIS",
+   "type": "dwarf_planet",
+   "name": "Eris",
+   "parent": "Sun",
+   "values": {
+    "distance_from_sun_km": {
+     "value": 10157695000.0,
+     "unit": "km",
+     "source": "jpl-sbdb-eris",
+     "derived": "semi-major axis in au x 149,597,870.7 km"
+    },
+    "eccentricity": {
+     "value": 0.438,
+     "unit": "",
+     "source": "jpl-sbdb-eris"
+    },
+    "orbital_period_d": {
+     "value": 205000.0,
+     "unit": "d",
+     "source": "jpl-sbdb-eris"
+    },
+    "rotation_period_h": {
+     "value": 25.9,
+     "unit": "h",
+     "source": "jpl-sbdb-eris"
+    },
+    "diameter_km": {
+     "value": 2400,
+     "unit": "km",
+     "source": "nasa-eris",
+     "note": "about; equatorial"
+    }
+   },
+   "discovery": {
+    "year": 2003,
+    "by": "Brown, M. E., Trujillo, C. A., Rabinowitz, D.",
+    "source": "jpl-sbdb-eris"
+   }
+  },
+  {
+   "id": "SOL-MOON",
+   "type": "moon",
+   "name": "Moon",
+   "parent": "Earth",
+   "values": {
+    "surface_gravity_m_s2": {
+     "value": 1.624,
+     "unit": "m/s2",
+     "source": "jpl-sat-phys",
+     "derived": "GM / radius squared"
+    },
+    "escape_velocity_km_s": {
+     "value": 2.4,
+     "unit": "km/s",
+     "source": "nasa-factsheet"
+    },
+    "rotation_period_h": {
+     "value": 655.7,
+     "unit": "h",
+     "source": "nasa-factsheet"
+    },
+    "day_length_h": {
+     "value": 708.7,
+     "unit": "h",
+     "source": "nasa-factsheet"
+    },
+    "mean_temperature_c": {
+     "value": -20.0,
+     "unit": "C",
+     "source": "nasa-factsheet"
+    },
+    "surface_pressure_bar": {
+     "value": 0.0,
+     "unit": "bar",
+     "source": "nasa-factsheet"
+    },
+    "radius_km": {
+     "value": 1737.4,
+     "unit": "km",
+     "source": "jpl-sat-phys"
+    },
+    "density_kg_m3": {
+     "value": 3344.0,
+     "unit": "kg/m3",
+     "source": "jpl-sat-phys"
+    },
+    "mass_kg": {
+     "value": 7.346e+22,
+     "unit": "kg",
+     "source": "jpl-sat-phys",
+     "derived": "GM / G (CODATA 2018)"
+    },
+    "distance_from_parent_km": {
+     "value": 384400.0,
+     "unit": "km",
+     "source": "jpl-sat-elem"
+    },
+    "orbital_period_d": {
+     "value": 27.322,
+     "unit": "d",
+     "source": "jpl-sat-elem"
+    }
+   },
+   "discovery": {
+    "known_since": "antiquity"
+   },
+   "features": [
+    {
+     "heading": "HOW IT FORMED",
+     "text": "The Moon likely formed after a Mars-sized body collided with Earth several billion years ago.",
+     "source": "nasa-moon"
+    },
+    {
+     "heading": "SURFACE",
+     "text": "The dark features, called maria (Latin for seas), are impact basins that were filled with lava between 4.2 and 1.2 billion years ago.",
+     "source": "nasa-moon"
+    },
+    {
+     "heading": "TEMPERATURE",
+     "text": "The temperature on the Moon reaches about 260 degrees Fahrenheit (127 degrees Celsius) when in full Sun, but in darkness, the temperatures plummet to about -280 degrees Fahrenheit (-173 degrees Celsius).",
+     "source": "nasa-moon"
+    },
+    {
+     "heading": "AIR",
+     "text": "The Moon has a very thin and tenuous atmosphere called an exosphere. It is not breathable.",
+     "source": "nasa-moon"
+    },
+    {
+     "heading": "WATER",
+     "text": "Missions such as Lunar Prospector, LCROSS, and Lunar Reconnaissance Orbiter, have not only shown that the surface of the Moon has global hydration but there are actually high concentrations of ice water in the permanently shadowed regions of the lunar poles.",
+     "source": "nasa-moon"
+    },
+    {
+     "heading": "MAGNETIC FIELD",
+     "text": "The magnetic field here on Earth is many thousands of times stronger than the Moon's magnetic field.",
+     "source": "nasa-moon"
+    },
+    {
+     "heading": "PEOPLE",
+     "text": "Apollo astronauts brought back a total of 842 pounds (382 kilograms) of lunar rocks and soil to Earth. We are still studying them.",
+     "source": "nasa-moon"
+    },
+    {
+     "heading": "DRIFTING AWAY",
+     "text": "The Moon is slowly moving away from Earth, getting about an inch farther away each year.",
+     "source": "nasa-moon"
+    }
+   ]
+  },
+  {
+   "id": "SOL-IO",
+   "type": "moon",
+   "name": "Io",
+   "parent": "Jupiter",
+   "values": {
+    "radius_km": {
+     "value": 1821.49,
+     "unit": "km",
+     "source": "jpl-sat-phys"
+    },
+    "density_kg_m3": {
+     "value": 3527.6,
+     "unit": "kg/m3",
+     "source": "jpl-sat-phys"
+    },
+    "mass_kg": {
+     "value": 8.93e+22,
+     "unit": "kg",
+     "source": "jpl-sat-phys",
+     "derived": "GM / G (CODATA 2018)"
+    },
+    "surface_gravity_m_s2": {
+     "value": 1.796,
+     "unit": "m/s2",
+     "source": "jpl-sat-phys",
+     "derived": "GM / radius squared"
+    },
+    "distance_from_parent_km": {
+     "value": 421800.0,
+     "unit": "km",
+     "source": "jpl-sat-elem"
+    },
+    "orbital_period_d": {
+     "value": 1.762732,
+     "unit": "d",
+     "source": "jpl-sat-elem"
+    }
+   },
+   "discovery": {
+    "year": 1610,
+    "by": "Galileo",
+    "source": "jpl-sat-disc"
+   }
+  },
+  {
+   "id": "SOL-EUROPA",
+   "type": "moon",
+   "name": "Europa",
+   "parent": "Jupiter",
+   "values": {
+    "radius_km": {
+     "value": 1560.8,
+     "unit": "km",
+     "source": "jpl-sat-phys"
+    },
+    "density_kg_m3": {
+     "value": 3013.0,
+     "unit": "kg/m3",
+     "source": "jpl-sat-phys"
+    },
+    "mass_kg": {
+     "value": 4.799e+22,
+     "unit": "kg",
+     "source": "jpl-sat-phys",
+     "derived": "GM / G (CODATA 2018)"
+    },
+    "surface_gravity_m_s2": {
+     "value": 1.315,
+     "unit": "m/s2",
+     "source": "jpl-sat-phys",
+     "derived": "GM / radius squared"
+    },
+    "distance_from_parent_km": {
+     "value": 671100.0,
+     "unit": "km",
+     "source": "jpl-sat-elem"
+    },
+    "orbital_period_d": {
+     "value": 3.525463,
+     "unit": "d",
+     "source": "jpl-sat-elem"
+    }
+   },
+   "discovery": {
+    "year": 1610,
+    "by": "Galileo",
+    "source": "jpl-sat-disc"
+   }
+  },
+  {
+   "id": "SOL-GANYMEDE",
+   "type": "moon",
+   "name": "Ganymede",
+   "parent": "Jupiter",
+   "values": {
+    "radius_km": {
+     "value": 2631.2,
+     "unit": "km",
+     "source": "jpl-sat-phys"
+    },
+    "density_kg_m3": {
+     "value": 1941.6,
+     "unit": "kg/m3",
+     "source": "jpl-sat-phys"
+    },
+    "mass_kg": {
+     "value": 1.481e+23,
+     "unit": "kg",
+     "source": "jpl-sat-phys",
+     "derived": "GM / G (CODATA 2018)"
+    },
+    "surface_gravity_m_s2": {
+     "value": 1.428,
+     "unit": "m/s2",
+     "source": "jpl-sat-phys",
+     "derived": "GM / radius squared"
+    },
+    "distance_from_parent_km": {
+     "value": 1070400.0,
+     "unit": "km",
+     "source": "jpl-sat-elem"
+    },
+    "orbital_period_d": {
+     "value": 7.155588,
+     "unit": "d",
+     "source": "jpl-sat-elem"
+    }
+   },
+   "discovery": {
+    "year": 1610,
+    "by": "Galileo",
+    "source": "jpl-sat-disc"
+   }
+  },
+  {
+   "id": "SOL-CALLISTO",
+   "type": "moon",
+   "name": "Callisto",
+   "parent": "Jupiter",
+   "values": {
+    "radius_km": {
+     "value": 2410.3,
+     "unit": "km",
+     "source": "jpl-sat-phys"
+    },
+    "density_kg_m3": {
+     "value": 1834.0,
+     "unit": "kg/m3",
+     "source": "jpl-sat-phys"
+    },
+    "mass_kg": {
+     "value": 1.076e+23,
+     "unit": "kg",
+     "source": "jpl-sat-phys",
+     "derived": "GM / G (CODATA 2018)"
+    },
+    "surface_gravity_m_s2": {
+     "value": 1.236,
+     "unit": "m/s2",
+     "source": "jpl-sat-phys",
+     "derived": "GM / radius squared"
+    },
+    "distance_from_parent_km": {
+     "value": 1882700.0,
+     "unit": "km",
+     "source": "jpl-sat-elem"
+    },
+    "orbital_period_d": {
+     "value": 16.69044,
+     "unit": "d",
+     "source": "jpl-sat-elem"
+    }
+   },
+   "discovery": {
+    "year": 1610,
+    "by": "Galileo",
+    "source": "jpl-sat-disc"
+   }
+  },
+  {
+   "id": "SOL-MIMAS",
+   "type": "moon",
+   "name": "Mimas",
+   "parent": "Saturn",
+   "values": {
+    "radius_km": {
+     "value": 198.2,
+     "unit": "km",
+     "source": "jpl-sat-phys"
+    },
+    "density_kg_m3": {
+     "value": 1150.1,
+     "unit": "kg/m3",
+     "source": "jpl-sat-phys"
+    },
+    "mass_kg": {
+     "value": 3.751e+19,
+     "unit": "kg",
+     "source": "jpl-sat-phys",
+     "derived": "GM / G (CODATA 2018)"
+    },
+    "surface_gravity_m_s2": {
+     "value": 0.064,
+     "unit": "m/s2",
+     "source": "jpl-sat-phys",
+     "derived": "GM / radius squared"
+    },
+    "distance_from_parent_km": {
+     "value": 186000.0,
+     "unit": "km",
+     "source": "jpl-sat-elem"
+    },
+    "orbital_period_d": {
+     "value": 0.942422,
+     "unit": "d",
+     "source": "jpl-sat-elem"
+    }
+   },
+   "discovery": {
+    "year": 1789,
+    "by": "W. Herschel",
+    "source": "jpl-sat-disc"
+   }
+  },
+  {
+   "id": "SOL-ENCELADUS",
+   "type": "moon",
+   "name": "Enceladus",
+   "parent": "Saturn",
+   "values": {
+    "radius_km": {
+     "value": 252.1,
+     "unit": "km",
+     "source": "jpl-sat-phys"
+    },
+    "density_kg_m3": {
+     "value": 1609.7,
+     "unit": "kg/m3",
+     "source": "jpl-sat-phys"
+    },
+    "mass_kg": {
+     "value": 1.08e+20,
+     "unit": "kg",
+     "source": "jpl-sat-phys",
+     "derived": "GM / G (CODATA 2018)"
+    },
+    "surface_gravity_m_s2": {
+     "value": 0.113,
+     "unit": "m/s2",
+     "source": "jpl-sat-phys",
+     "derived": "GM / radius squared"
+    },
+    "distance_from_parent_km": {
+     "value": 238400.0,
+     "unit": "km",
+     "source": "jpl-sat-elem"
+    },
+    "orbital_period_d": {
+     "value": 1.370218,
+     "unit": "d",
+     "source": "jpl-sat-elem"
+    }
+   },
+   "discovery": {
+    "year": 1789,
+    "by": "W. Herschel",
+    "source": "jpl-sat-disc"
+   }
+  },
+  {
+   "id": "SOL-TETHYS",
+   "type": "moon",
+   "name": "Tethys",
+   "parent": "Saturn",
+   "values": {
+    "radius_km": {
+     "value": 531.1,
+     "unit": "km",
+     "source": "jpl-sat-phys"
+    },
+    "density_kg_m3": {
+     "value": 984.0,
+     "unit": "kg/m3",
+     "source": "jpl-sat-phys"
+    },
+    "mass_kg": {
+     "value": 6.175e+20,
+     "unit": "kg",
+     "source": "jpl-sat-phys",
+     "derived": "GM / G (CODATA 2018)"
+    },
+    "surface_gravity_m_s2": {
+     "value": 0.146,
+     "unit": "m/s2",
+     "source": "jpl-sat-phys",
+     "derived": "GM / radius squared"
+    },
+    "distance_from_parent_km": {
+     "value": 295000.0,
+     "unit": "km",
+     "source": "jpl-sat-elem"
+    },
+    "orbital_period_d": {
+     "value": 1.887802,
+     "unit": "d",
+     "source": "jpl-sat-elem"
+    }
+   },
+   "discovery": {
+    "year": 1684,
+    "by": "G.D. Cassini",
+    "source": "jpl-sat-disc"
+   }
+  },
+  {
+   "id": "SOL-DIONE",
+   "type": "moon",
+   "name": "Dione",
+   "parent": "Saturn",
+   "values": {
+    "radius_km": {
+     "value": 561.4,
+     "unit": "km",
+     "source": "jpl-sat-phys"
+    },
+    "density_kg_m3": {
+     "value": 1478.1,
+     "unit": "kg/m3",
+     "source": "jpl-sat-phys"
+    },
+    "mass_kg": {
+     "value": 1.095e+21,
+     "unit": "kg",
+     "source": "jpl-sat-phys",
+     "derived": "GM / G (CODATA 2018)"
+    },
+    "surface_gravity_m_s2": {
+     "value": 0.232,
+     "unit": "m/s2",
+     "source": "jpl-sat-phys",
+     "derived": "GM / radius squared"
+    },
+    "distance_from_parent_km": {
+     "value": 377700.0,
+     "unit": "km",
+     "source": "jpl-sat-elem"
+    },
+    "orbital_period_d": {
+     "value": 2.736916,
+     "unit": "d",
+     "source": "jpl-sat-elem"
+    }
+   },
+   "discovery": {
+    "year": 1684,
+    "by": "G.D. Cassini",
+    "source": "jpl-sat-disc"
+   }
+  },
+  {
+   "id": "SOL-RHEA",
+   "type": "moon",
+   "name": "Rhea",
+   "parent": "Saturn",
+   "values": {
+    "radius_km": {
+     "value": 763.5,
+     "unit": "km",
+     "source": "jpl-sat-phys"
+    },
+    "density_kg_m3": {
+     "value": 1237.2,
+     "unit": "kg/m3",
+     "source": "jpl-sat-phys"
+    },
+    "mass_kg": {
+     "value": 2.306e+21,
+     "unit": "kg",
+     "source": "jpl-sat-phys",
+     "derived": "GM / G (CODATA 2018)"
+    },
+    "surface_gravity_m_s2": {
+     "value": 0.264,
+     "unit": "m/s2",
+     "source": "jpl-sat-phys",
+     "derived": "GM / radius squared"
+    },
+    "distance_from_parent_km": {
+     "value": 527200.0,
+     "unit": "km",
+     "source": "jpl-sat-elem"
+    },
+    "orbital_period_d": {
+     "value": 4.517503,
+     "unit": "d",
+     "source": "jpl-sat-elem"
+    }
+   },
+   "discovery": {
+    "year": 1672,
+    "by": "G.D. Cassini",
+    "source": "jpl-sat-disc"
+   }
+  },
+  {
+   "id": "SOL-TITAN",
+   "type": "moon",
+   "name": "Titan",
+   "parent": "Saturn",
+   "values": {
+    "radius_km": {
+     "value": 2574.76,
+     "unit": "km",
+     "source": "jpl-sat-phys"
+    },
+    "density_kg_m3": {
+     "value": 1881.4,
+     "unit": "kg/m3",
+     "source": "jpl-sat-phys"
+    },
+    "mass_kg": {
+     "value": 1.345e+23,
+     "unit": "kg",
+     "source": "jpl-sat-phys",
+     "derived": "GM / G (CODATA 2018)"
+    },
+    "surface_gravity_m_s2": {
+     "value": 1.354,
+     "unit": "m/s2",
+     "source": "jpl-sat-phys",
+     "derived": "GM / radius squared"
+    },
+    "distance_from_parent_km": {
+     "value": 1221900.0,
+     "unit": "km",
+     "source": "jpl-sat-elem"
+    },
+    "orbital_period_d": {
+     "value": 15.945448,
+     "unit": "d",
+     "source": "jpl-sat-elem"
+    }
+   },
+   "discovery": {
+    "year": 1655,
+    "by": "C. Huygens",
+    "source": "jpl-sat-disc"
+   }
+  },
+  {
+   "id": "SOL-IAPETUS",
+   "type": "moon",
+   "name": "Iapetus",
+   "parent": "Saturn",
+   "values": {
+    "radius_km": {
+     "value": 734.3,
+     "unit": "km",
+     "source": "jpl-sat-phys"
+    },
+    "density_kg_m3": {
+     "value": 1088.7,
+     "unit": "kg/m3",
+     "source": "jpl-sat-phys"
+    },
+    "mass_kg": {
+     "value": 1.806e+21,
+     "unit": "kg",
+     "source": "jpl-sat-phys",
+     "derived": "GM / G (CODATA 2018)"
+    },
+    "surface_gravity_m_s2": {
+     "value": 0.224,
+     "unit": "m/s2",
+     "source": "jpl-sat-phys",
+     "derived": "GM / radius squared"
+    },
+    "distance_from_parent_km": {
+     "value": 3561700.0,
+     "unit": "km",
+     "source": "jpl-sat-elem"
+    },
+    "orbital_period_d": {
+     "value": 79.331002,
+     "unit": "d",
+     "source": "jpl-sat-elem"
+    }
+   },
+   "discovery": {
+    "year": 1671,
+    "by": "G.D. Cassini",
+    "source": "jpl-sat-disc"
+   }
+  },
+  {
+   "id": "SOL-MIRANDA",
+   "type": "moon",
+   "name": "Miranda",
+   "parent": "Uranus",
+   "values": {
+    "radius_km": {
+     "value": 235.8,
+     "unit": "km",
+     "source": "jpl-sat-phys"
+    },
+    "density_kg_m3": {
+     "value": 1178.0,
+     "unit": "kg/m3",
+     "source": "jpl-sat-phys"
+    },
+    "mass_kg": {
+     "value": 6.443e+19,
+     "unit": "kg",
+     "source": "jpl-sat-phys",
+     "derived": "GM / G (CODATA 2018)"
+    },
+    "surface_gravity_m_s2": {
+     "value": 0.077,
+     "unit": "m/s2",
+     "source": "jpl-sat-phys",
+     "derived": "GM / radius squared"
+    },
+    "distance_from_parent_km": {
+     "value": 129846.0,
+     "unit": "km",
+     "source": "jpl-sat-elem"
+    },
+    "orbital_period_d": {
+     "value": 1.413479,
+     "unit": "d",
+     "source": "jpl-sat-elem"
+    }
+   },
+   "discovery": {
+    "year": 1948,
+    "by": "G. Kuiper",
+    "source": "jpl-sat-disc"
+   }
+  },
+  {
+   "id": "SOL-ARIEL",
+   "type": "moon",
+   "name": "Ariel",
+   "parent": "Uranus",
+   "values": {
+    "radius_km": {
+     "value": 578.9,
+     "unit": "km",
+     "source": "jpl-sat-phys"
+    },
+    "density_kg_m3": {
+     "value": 1539.0,
+     "unit": "kg/m3",
+     "source": "jpl-sat-phys"
+    },
+    "mass_kg": {
+     "value": 1.251e+21,
+     "unit": "kg",
+     "source": "jpl-sat-phys",
+     "derived": "GM / G (CODATA 2018)"
+    },
+    "surface_gravity_m_s2": {
+     "value": 0.249,
+     "unit": "m/s2",
+     "source": "jpl-sat-phys",
+     "derived": "GM / radius squared"
+    },
+    "distance_from_parent_km": {
+     "value": 190929.0,
+     "unit": "km",
+     "source": "jpl-sat-elem"
+    },
+    "orbital_period_d": {
+     "value": 2.520379,
+     "unit": "d",
+     "source": "jpl-sat-elem"
+    }
+   },
+   "discovery": {
+    "year": 1851,
+    "by": "W. Lassell",
+    "source": "jpl-sat-disc"
+   }
+  },
+  {
+   "id": "SOL-UMBRIEL",
+   "type": "moon",
+   "name": "Umbriel",
+   "parent": "Uranus",
+   "values": {
+    "radius_km": {
+     "value": 584.7,
+     "unit": "km",
+     "source": "jpl-sat-phys"
+    },
+    "density_kg_m3": {
+     "value": 1523.0,
+     "unit": "kg/m3",
+     "source": "jpl-sat-phys"
+    },
+    "mass_kg": {
+     "value": 1.275e+21,
+     "unit": "kg",
+     "source": "jpl-sat-phys",
+     "derived": "GM / G (CODATA 2018)"
+    },
+    "surface_gravity_m_s2": {
+     "value": 0.249,
+     "unit": "m/s2",
+     "source": "jpl-sat-phys",
+     "derived": "GM / radius squared"
+    },
+    "distance_from_parent_km": {
+     "value": 265986.0,
+     "unit": "km",
+     "source": "jpl-sat-elem"
+    },
+    "orbital_period_d": {
+     "value": 4.144177,
+     "unit": "d",
+     "source": "jpl-sat-elem"
+    }
+   },
+   "discovery": {
+    "year": 1851,
+    "by": "W. Lassell",
+    "source": "jpl-sat-disc"
+   }
+  },
+  {
+   "id": "SOL-TITANIA",
+   "type": "moon",
+   "name": "Titania",
+   "parent": "Uranus",
+   "values": {
+    "radius_km": {
+     "value": 788.9,
+     "unit": "km",
+     "source": "jpl-sat-phys"
+    },
+    "density_kg_m3": {
+     "value": 1653.0,
+     "unit": "kg/m3",
+     "source": "jpl-sat-phys"
+    },
+    "mass_kg": {
+     "value": 3.4e+21,
+     "unit": "kg",
+     "source": "jpl-sat-phys",
+     "derived": "GM / G (CODATA 2018)"
+    },
+    "surface_gravity_m_s2": {
+     "value": 0.365,
+     "unit": "m/s2",
+     "source": "jpl-sat-phys",
+     "derived": "GM / radius squared"
+    },
+    "distance_from_parent_km": {
+     "value": 436298.0,
+     "unit": "km",
+     "source": "jpl-sat-elem"
+    },
+    "orbital_period_d": {
+     "value": 8.705869,
+     "unit": "d",
+     "source": "jpl-sat-elem"
+    }
+   },
+   "discovery": {
+    "year": 1787,
+    "by": "W. Herschel",
+    "source": "jpl-sat-disc"
+   }
+  },
+  {
+   "id": "SOL-OBERON",
+   "type": "moon",
+   "name": "Oberon",
+   "parent": "Uranus",
+   "values": {
+    "radius_km": {
+     "value": 761.4,
+     "unit": "km",
+     "source": "jpl-sat-phys"
+    },
+    "density_kg_m3": {
+     "value": 1664.0,
+     "unit": "kg/m3",
+     "source": "jpl-sat-phys"
+    },
+    "mass_kg": {
+     "value": 3.076e+21,
+     "unit": "kg",
+     "source": "jpl-sat-phys",
+     "derived": "GM / G (CODATA 2018)"
+    },
+    "surface_gravity_m_s2": {
+     "value": 0.354,
+     "unit": "m/s2",
+     "source": "jpl-sat-phys",
+     "derived": "GM / radius squared"
+    },
+    "distance_from_parent_km": {
+     "value": 583511.0,
+     "unit": "km",
+     "source": "jpl-sat-elem"
+    },
+    "orbital_period_d": {
+     "value": 13.463237,
+     "unit": "d",
+     "source": "jpl-sat-elem"
+    }
+   },
+   "discovery": {
+    "year": 1787,
+    "by": "W. Herschel",
+    "source": "jpl-sat-disc"
+   }
+  },
+  {
+   "id": "SOL-TRITON",
+   "type": "moon",
+   "name": "Triton",
+   "parent": "Neptune",
+   "values": {
+    "radius_km": {
+     "value": 1352.6,
+     "unit": "km",
+     "source": "jpl-sat-phys"
+    },
+    "density_kg_m3": {
+     "value": 2064.9,
+     "unit": "kg/m3",
+     "source": "jpl-sat-phys"
+    },
+    "mass_kg": {
+     "value": 2.14e+22,
+     "unit": "kg",
+     "source": "jpl-sat-phys",
+     "derived": "GM / G (CODATA 2018)"
+    },
+    "surface_gravity_m_s2": {
+     "value": 0.781,
+     "unit": "m/s2",
+     "source": "jpl-sat-phys",
+     "derived": "GM / radius squared"
+    },
+    "distance_from_parent_km": {
+     "value": 354800.0,
+     "unit": "km",
+     "source": "jpl-sat-elem"
+    },
+    "orbital_period_d": {
+     "value": 5.8792,
+     "unit": "d",
+     "source": "jpl-sat-elem"
+    }
+   },
+   "discovery": {
+    "year": 1846,
+    "by": "W. Lassell",
+    "source": "jpl-sat-disc"
+   }
+  },
+  {
+   "id": "SOL-CHARON",
+   "type": "moon",
+   "name": "Charon",
+   "parent": "Pluto",
+   "values": {
+    "radius_km": {
+     "value": 606.0,
+     "unit": "km",
+     "source": "jpl-sat-phys"
+    },
+    "density_kg_m3": {
+     "value": 1853.0,
+     "unit": "kg/m3",
+     "source": "jpl-sat-phys"
+    },
+    "mass_kg": {
+     "value": 1.59e+21,
+     "unit": "kg",
+     "source": "jpl-sat-phys",
+     "derived": "GM / G (CODATA 2018)"
+    },
+    "surface_gravity_m_s2": {
+     "value": 0.289,
+     "unit": "m/s2",
+     "source": "jpl-sat-phys",
+     "derived": "GM / radius squared"
+    },
+    "distance_from_parent_km": {
+     "value": 19600.0,
+     "unit": "km",
+     "source": "jpl-sat-elem"
+    },
+    "orbital_period_d": {
+     "value": 6.387222,
+     "unit": "d",
+     "source": "jpl-sat-elem"
+    }
+   },
+   "discovery": {
+    "year": 1978,
+    "by": "J.W. Christy",
+    "source": "jpl-sat-disc"
+   }
+  }
+ ]
+}

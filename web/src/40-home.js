@@ -52,6 +52,11 @@ const SOLAR_ART = {
   makemake: (dx, dy, r, spin) => DWARFS.makemake.art(dx, dy, r, spin), eris: (dx, dy, r, spin) => DWARFS.eris.art(dx, dy, r, spin),
   mercury: (dx, dy, r, spin) => (hash(`me${Math.floor(dx + spin)},${dy}`) < 0.25 ? '#6f6a66' : '#9c9792'),
   venus: (dx, dy, r, spin) => (hash(`ve${Math.floor((dx + spin) / 2)},${dy}`) < 0.3 ? '#d4c08a' : '#eadcaf'),
+  moon: (dx, dy, r) => {   // the near side, from NASA's photo of the full Moon (30f-moon-art.js); it always faces Earth
+    const n = MOON_GRID.length, at = d => Math.min(n - 1, Math.max(0, Math.floor((d / r + 1) / 2 * n)));
+    const v = MOON_GRID[at(dy)][at(dx)];
+    return MOON_TONES[v === '.' ? 2 : Number(v)];   // the very edge, outside the photo's disc: highlands
+  },
   earth: (dx, dy, r, spin) => earthSurface(dx, dy, r, spin),
   mars: (dx, dy, r, spin) => {
     if (dy <= -r) return '#f3ede4';                                         // north polar cap

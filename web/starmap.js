@@ -122,6 +122,10 @@
   // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
   // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
   const HISTORY = [
+    { v: '1.9.9.9.7', date: '15 Dec 2026', notes: [
+      "New: the Moon has its own page: open it from Earth's moons for its measurements and what NASA says about it.",
+      "New: a Solar System chapter in your achievements, and a pixel Moon drawn from NASA's photo.",
+    ] },
     { v: '1.9.9.9.6', date: '15 Dec 2026', notes: [
       'New: water worlds and candidate moons, each with the study behind it, and two new achievements to earn.',
       'Fixed: planet profiles work out density and gravity from matching measurements, so many worlds now read correctly.',
@@ -2165,6 +2169,7 @@
   function renderWorldProfile() {
     const { name: system, detail } = profileSystem, p = detail.planets[profileIndex], n = detail.planets.length;
     const token = ++profileToken;
+    delete profileDialog.dataset.moon;   // a moon's page (30e-moon-page.js) gives way to its planet
     const comp = worldComposition(p);
     const refs = comp.refs.map(k => `<a href="${esc(COMPOSITION_REFS[k][1])}" target="_blank" rel="noopener noreferrer">${esc(COMPOSITION_REFS[k][0])}</a>`);
     const status = p.status === 'confirmed' ? 'CONFIRMED PLANET' : p.status === 'candidate' ? 'CANDIDATE' : p.status === 'other' ? 'CONFIRMED PLANET' : '';
@@ -2207,7 +2212,11 @@
     };
     if (sys && !detail.home) loadKnowledge(sys[COL.chunk]).then(fill, () => { if (token === profileToken) slot.innerHTML = ''; });
     else if (detail.home) {   // a Solar System planet: its moons and who found them (OS-4)
-      loadProfileMoons().then(() => { if (token === profileToken) slot.innerHTML = profileMoonList(p.name); },
+      loadProfileMoons().then(() => {
+        if (token !== profileToken) return;
+        slot.innerHTML = profileMoonList(p.name);
+        slot.querySelectorAll('[data-moon]').forEach(b => b.addEventListener('click', () => openMoonPage(b.dataset.moon)));
+      },
         () => { if (token === profileToken) slot.innerHTML = ''; });
     } else slot.innerHTML = '';
   }
@@ -2217,7 +2226,7 @@
   let profileMoonsLoad = null;
   function loadProfileMoons() {
     if (!profileMoonsLoad) {
-      profileMoonsLoad = loadScript('data/moons.js');
+      profileMoonsLoad = Promise.all([loadScript('data/moons.js'), loadScript('data/solar.js')]);   // solar.js: moon pages
       profileMoonsLoad.catch(() => { profileMoonsLoad = null; });
     }
     return profileMoonsLoad;
@@ -2225,7 +2234,8 @@
   function profileMoonList(planet) {
     const data = window.STARMAP_MOONS, moons = data && data.planets[planet];
     if (!moons || !moons.length) return `<h3 class="facts-title">MOONS</h3><p>None in NASA JPL's table of planetary moons.</p>`;
-    const line = ([name, prov, year, by, radius, density]) => `<li><b>${esc(name)}</b>${prov ? ` (${esc(prov)})` : ''}:
+    const line = ([name, prov, year, by, radius, density]) => `<li><b>${esc(name)}</b>${prov ? ` (${esc(prov)})` : ''}${
+      moonHasPage(name) ? ` <button type="button" class="ghost moon-open" data-moon="${esc(name)}" aria-label="Open ${esc(name)}'s page">OPEN</button>` : ''}:
       ${year == null ? 'known since prehistory' : `found ${esc(String(year))} by ${esc(by)}`}${
       radius != null ? ` · radius ${esc(fmt(radius, 1))} km` : ''}${density != null ? ` · density ${esc(fmt(density, 2))} g/cm³` : ''}</li>`;
     const big = moons.filter(m => m[4] != null).sort((a, b) => b[4] - a[4]);
@@ -2274,6 +2284,7 @@
     profileOpener = null;
   });
   profileDialog.addEventListener('keydown', e => {
+    if (profileDialog.dataset.moon) return;   // a moon's page has no next or previous planet
     if (e.key === 'ArrowLeft' && !e.target.closest('a')) { e.preventDefault(); stepWorldProfile(-1); }
     else if (e.key === 'ArrowRight' && !e.target.closest('a')) { e.preventDefault(); stepWorldProfile(1); }
   });
@@ -2353,6 +2364,167 @@
     ctx.fillRect(Math.round(x + r * Math.cos(a)), Math.round(y + r * TILT * Math.sin(a)), 1, 1);
   }
 
+  // ---------------------------------------------------------------- a moon's own page (SSR-2, SOLAR_SYSTEM_RENAISSANCE.md)
+  // A round moon opens from its planet's moon list into the same window, laid out like a planet's profile: its
+  // picture, what is measured (each value with its source), when it was found, and what NASA's page for it says,
+  // quoted word for word (scripts/knowledge/build_solar_system.py checks every sentence against the page). Only the
+  // moons with quoted lines have a page so far; they come one planet's family at a time. data/solar.js is loaded with
+  // the moon list (loadProfileMoons, 30c-planet.js).
+
+  // Achievements a moon's page completes (48-gallery.js).
+  const MOON_PAGE_ACH = { Moon: 'where-people-walked' };
+
+  const moonHasPage = name => Boolean(window.STARMAP_SOLAR && window.STARMAP_SOLAR.moons[name]);
+
+  // The rows of WHAT IS MEASURED: [label, key, how to show the value]. A value the data lacks is left out.
+  const MOON_ROWS = [
+    ['Radius', 'radius_km', v => `${fmt(v, 1)} km`],
+    ['Mass', 'mass_kg', v => `${fmt(v / 5.972e24, 4)} x Earth's (${v.toExponential(3).replace('e+', ' x 10^')} kg)`],
+    ['Density', 'density_kg_m3', v => `${fmt(v / 1000, 2)} g/cm³`],
+    ['Gravity', 'surface_gravity_m_s2', v => `${fmt(v, 2)} m/s² (${fmt(v / 9.80665, 2)} x Earth's)`],
+    ['Escape speed', 'escape_velocity_km_s', v => `${fmt(v, 1)} km/s`],
+    ['Distance from its planet', 'distance_from_parent_km', v => `${fmt(v, 0)} km`],
+    ['Orbit', 'orbital_period_d', v => `${fmt(v, 2)} days`],
+    ['Turns once in', 'rotation_period_h', v => `${fmt(v / 24, 1)} days`],
+    ['Day, sunrise to sunrise', 'day_length_h', v => `${fmt(v / 24, 1)} days`],
+    ['Average temperature', 'mean_temperature_c', v => `${fmt(v, 0)} °C`],
+    ['Air pressure at the ground', 'surface_pressure_bar', v => (v === 0 ? 'almost none' : `${fmt(v, 3)} bar`)],
+  ];
+
+  function openMoonPage(name) {
+    const solar = window.STARMAP_SOLAR, m = solar && solar.moons[name];
+    if (!m || !profileDialog.open) return;
+    ++profileToken;
+    profileDialog.dataset.moon = name;
+    const cited = [];   // the sources in the order the page first cites them: [1], [2]...
+    const src = k => {
+      const s = solar.sources[k];
+      if (!s) return '';
+      if (!cited.includes(k)) cited.push(k);
+      return `<a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s[0])}">[${cited.indexOf(k) + 1}]</a>`;
+    };
+    const rows = MOON_ROWS.filter(([, key]) => m.values[key]).map(([label, key, show]) => {
+      const [v, , from] = m.values[key];
+      return `<tr><th scope="row">${esc(label)}</th><td>${esc(show(v))} <sup>${src(from)}</sup></td></tr>`;
+    }).join('');
+    const d = m.discovery;
+    const found = d.known_since ? 'Known since prehistory: it is in the sky for everyone to see.'
+      : `Found in ${d.year} by ${d.by}${d.source ? ` (${src(d.source)})` : ''}.`;
+    const family = solar.round[m.parent] || [];
+    const all = Object.values(solar.round).flat();
+    profileDialog.innerHTML = `
+      <div class="profile-head">
+        <button type="button" class="ghost" id="profile-back" aria-label="Back to ${esc(m.parent)}">← ${esc(m.parent.toUpperCase())}</button>
+        <span class="profile-steps"><span>ROUND MOON ${all.indexOf(name) + 1} / ${all.length}</span></span>
+      </div>
+      <h2 id="planet-view-title">${esc(name)}</h2>
+      <p class="profile-status">MOON OF ${esc(m.parent.toUpperCase())}${family.length > 1 ? ` · one of its ${family.length} round moons` : ` · its only moon`}</p>
+      <figure class="profile-figure">
+        <canvas width="120" height="120" role="img" aria-label="${esc(`Pixel picture of ${name}`)}"></canvas>
+        <figcaption>PIXEL ART drawn from NASA's photographs of it.</figcaption>
+      </figure>
+      <h3 class="facts-title">WHAT IS MEASURED</h3>
+      <table class="profile-facts"><tbody>${rows}</tbody></table>
+      <h3 class="facts-title">WHO FOUND IT</h3>
+      <p>${esc(found)}</p>
+      <h3 class="facts-title">WHAT NASA SAYS ABOUT IT</h3>
+      <ul class="facts">${m.features.map(([h, text, from]) => `<li><b>${esc(h)}</b>: "${esc(text)}" <sup>${src(from)}</sup></li>`).join('')}</ul>
+      <p class="note">Each line is quoted word for word from NASA's page and checked against it when the map's data was
+        built (${esc(solar.built)}).</p>
+      <h3 class="facts-title">SOURCES</h3>
+      <ol class="facts">${cited.map(k => `<li><a href="${esc(solar.sources[k][1])}" target="_blank" rel="noopener noreferrer">${esc(solar.sources[k][0])}</a></li>`).join('')}</ol>`;
+    const canvas = profileDialog.querySelector('canvas');
+    drawMoonPicture(canvas, name);
+    const back = profileDialog.querySelector('#profile-back');
+    back.addEventListener('click', () => { renderWorldProfile(); profileDialog.querySelector('#profile-back').focus(); });
+    back.focus();
+    if (MOON_PAGE_ACH[name]) achieve(MOON_PAGE_ACH[name]);
+  }
+
+  function drawMoonPicture(canvas, name) {
+    const ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height;
+    ctx.fillStyle = '#070b1a';
+    ctx.fillRect(0, 0, W, H);
+    for (let k = 0; k < 40; k++) {   // a few fixed background stars
+      ctx.fillStyle = hash(`${name}s${k}`) < 0.2 ? '#9aa6d6' : '#3a4366';
+      ctx.fillRect(Math.floor(hash(`${name}x${k}`) * W), Math.floor(hash(`${name}y${k}`) * H), 1, 1);
+    }
+    const art = name.toLowerCase();
+    if (SOLAR_ART[art]) solarPlanet(ctx, W / 2, H / 2, { art, size: 40, noMoon: true }, -0.8, -0.6, 0);
+  }
+
+  // ---------------------------------------------------------------- the Moon's pixel art (generated)
+  // Made by scripts/starmap/make_moon_art.py from NASA's photo of the full Moon (LRO; pixel-art/references/
+  // solar-system/moon.jpg): 0 dark maria, 1 maria, 2 highlands, 3 bright craters and rays; . the sky. Do not edit:
+  // run the script. SOLAR_ART.moon (40-home.js) samples it at any size.
+  const MOON_TONES = ['#5c5a57', '#77746f', '#b3b0a9', '#e4e2dc'];
+  const MOON_GRID = [
+    '................................................................',
+    '..........................222222222222..........................',
+    '......................22222222222222222211......................',
+    '....................222222222222222222222222....................',
+    '..................2223222222222222222222222222..................',
+    '................22222222222222222222222222222222................',
+    '..............222222222222222222222222222222222222..............',
+    '.............22222222222222222222222222222222222222.............',
+    '............2222222222222222222222222222222222222222............',
+    '...........222222222222222222222222222222222222222222...........',
+    '..........22222222222222222222222222222222222222222222..........',
+    '.........2221122222221222222222222222222222222222222222.........',
+    '........121222222211211222222222222222222222222222222222........',
+    '.......02112222221112211222222222222211222222222222222122.......',
+    '......0100122222101111112222222211221112222222222222111122......',
+    '......0101222110001111122222222111111111122222222221110022......',
+    '.....010122221100001111222222221111111100122222222211000022.....',
+    '.....010022220000001111122222222111111110122222222221000022.....',
+    '....00000222100000111111222222221111111110222222222220000222....',
+    '....00000221000000011111122222211101111111022211222221001212....',
+    '...0000011100100000111112222222100011101101222102222221122112...',
+    '...0000011100100000111122222222100011110100011000222222222112...',
+    '..000000010011000101122222222221000011100000000000012222222121..',
+    '..000000111111111111121122222221111111110000000000121122222121..',
+    '..000001100110011111111111122221111122210000000000112200111122..',
+    '..000001110110011111111111122221112112200000000000011100001112..',
+    '.00000121100001011211111112221110121121000000000010111000011221.',
+    '.00000121100012111211112122221110011222100000000110110000011121.',
+    '.00000221000112122112222211111100001222200000011221210000011222.',
+    '.00000111100011122222222111001221112222210000011222221000012222.',
+    '.00000000111012222222222211012222222222221000112222221000112222.',
+    '.00000000111012222222222211122222222222222111112222221100122222.',
+    '.00000000012012222222222210022222222322222222222222222211112222.',
+    '.00000000011201222232222100012222222222222222222222222212212222.',
+    '.00000000012211222222211110011122222222222332222222222222212222.',
+    '.00000000012221122222211111122112222222222332222222222222222222.',
+    '.10000000012221222222211111222222222222222232332222222222222222.',
+    '.11000000012221212222221111222222222222222233332222222222222222.',
+    '..200000000111112222222222222222222223222332333322222222222222..',
+    '..220000000111111222212222222222222222222223333322222222222222..',
+    '..220000000000111122122222122222222222222232333322222222222222..',
+    '..220000000000011111122222112222222222222322323222222222222222..',
+    '...2000000000001122212222211122222222222322322223222222222232...',
+    '...2200000000001122201112221122222222222223222233222222223222...',
+    '....01000000000011210111222112222222232233322223222222222222....',
+    '....02100000000001111122222211222322222232322222222222222222....',
+    '.....221000000200001122112221222232232233322232222222222222.....',
+    '.....222111111221100122112111122232232233322232222222222222.....',
+    '......2221212222111112222111111222223333222222222222222222......',
+    '......2222211222201222222211111122333333322222222222222222......',
+    '.......22222222100012112211111122333333332222222222222222.......',
+    '........222222210000111112111222233333332322223222222222........',
+    '.........2222222110001221222222233333333322232222222222.........',
+    '..........22222211011221222222223333333322233222222222..........',
+    '...........222222211222112222222333333333322222222222...........',
+    '............2222222222222222222333333333332222222222............',
+    '.............22222222222222223333333333333222222222.............',
+    '..............222222222222222223333333333322223222..............',
+    '................22222222222222223333333232222322................',
+    '..................2222222222222222333222223322..................',
+    '....................222222222222222222233323....................',
+    '......................22222222223233333322......................',
+    '..........................222222222222..........................',
+    '................................................................',
+  ];
+
   // ---------------------------------------------------------------- easter egg: home
   // Our own Solar System, drawn by the same engine with hand-made pixel art (we know what these
   // planets look like). Not on the map (the map is the view from here) and not in the type-ahead:
@@ -2407,6 +2579,11 @@
     makemake: (dx, dy, r, spin) => DWARFS.makemake.art(dx, dy, r, spin), eris: (dx, dy, r, spin) => DWARFS.eris.art(dx, dy, r, spin),
     mercury: (dx, dy, r, spin) => (hash(`me${Math.floor(dx + spin)},${dy}`) < 0.25 ? '#6f6a66' : '#9c9792'),
     venus: (dx, dy, r, spin) => (hash(`ve${Math.floor((dx + spin) / 2)},${dy}`) < 0.3 ? '#d4c08a' : '#eadcaf'),
+    moon: (dx, dy, r) => {   // the near side, from NASA's photo of the full Moon (30f-moon-art.js); it always faces Earth
+      const n = MOON_GRID.length, at = d => Math.min(n - 1, Math.max(0, Math.floor((d / r + 1) / 2 * n)));
+      const v = MOON_GRID[at(dy)][at(dx)];
+      return MOON_TONES[v === '.' ? 2 : Number(v)];   // the very edge, outside the photo's disc: highlands
+    },
     earth: (dx, dy, r, spin) => earthSurface(dx, dy, r, spin),
     mars: (dx, dy, r, spin) => {
       if (dy <= -r) return '#f3ede4';                                         // north polar cap
@@ -5949,6 +6126,7 @@
     { g: 'TOURS', id: 'historic-tour', title: 'HISTORIC DISCOVERIES', how: 'Complete the Worlds That Changed Astronomy tour.' },
     { g: 'TOURS', id: 'cousins-tour', title: 'EARTH ANALOG TOUR', how: "Complete the Earth's Distant Cousins tour." },
     { g: 'TOURS', id: 'ten-expeditions', title: 'TEN EXPEDITIONS', how: 'Complete ten daily expeditions.' },
+    { g: 'SOLAR SYSTEM', id: 'where-people-walked', title: 'WHERE PEOPLE WALKED', how: "Open the Moon's page (from Earth's moons): the only other world people have walked on." },
     { g: 'SECRET', id: 'patient', title: 'PATIENT OBSERVER', how: 'Watch one system for two minutes. Kepler watched for four years.', secret: true },
     { g: 'SECRET', id: 'night', title: 'NIGHT SHIFT', how: 'Go stargazing after midnight.', secret: true },
     { g: 'SECRET', id: 'hollow', title: 'NO SIGNAL', how: "Search for things that aren't there five times in one visit.", secret: true },
@@ -7855,6 +8033,7 @@
     'grand-tour': 'The Golden Record carries greetings in 55 languages and music from Bach to Chuck Berry.',
     'double-sunset': 'Kepler-16 b, found in 2011, was the first planet seen transiting two stars.',
     'ocean-world': "A study finds Kepler-138 d is made more like Jupiter's icy moons than like Earth.",
+    'where-people-walked': 'Twelve people walked on the Moon, from Apollo 11 in 1969 to Apollo 17 in 1972.',
     'moon-hunter': 'No moon outside the Solar System has been confirmed yet; these two are the best-known candidates.',
     seer: 'Oracles read the sky for omens; astronomers read light curves.',
     cassandra: 'In the myth, Cassandra saw the truth and nobody believed her.',

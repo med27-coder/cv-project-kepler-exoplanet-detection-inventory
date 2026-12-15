@@ -62,7 +62,7 @@ the owner first, SSR-6's rule), and the achievement that batch completes. The pa
 
 | Batch | System | Moons | Achievement it completes | Why this order |
 |---|---|---|---|---|
-| SSR-2a | Earth | the Moon | WHERE PEOPLE WALKED | one moon: builds and proves the page template |
+| SSR-2a | Earth | the Moon | WHERE PEOPLE WALKED | one moon: builds and proves the page template (built 15 Dec 2026; its art, from NASA's LRO photo, waits for the owner: `pixel-art/concepts/draft_moon.png`) |
 | SSR-2b | Jupiter | Io, Europa, Ganymede, Callisto | - | the best-known family; Galileo found them in 1610 |
 | SSR-2c | Saturn | Mimas, Enceladus, Tethys, Dione, Rhea, Titan, Iapetus | HIDDEN OCEANS (Europa, Ganymede, Enceladus, Titan) | the largest family; Cassini-Huygens |
 | SSR-2d | Uranus | Miranda, Ariel, Umbriel, Titania, Oberon | - | all five seen up close only by Voyager 2 |
@@ -70,6 +70,13 @@ the owner first, SSR-6's rule), and the achievement that batch completes. The pa
 
 Each batch's notable features come from NASA's page for that moon (science.nasa.gov), checked against the page the
 same way SSR-1 checks its curated lines.
+
+Where those pages are (checked 15 Dec 2026): most moons have a facts page,
+`https://science.nasa.gov/<planet>/moons/<moon>/facts/` (Jupiter's: `.../jupiter/jupiter-moons/<moon>/facts/`); the
+Moon's is `https://science.nasa.gov/moon/facts/`, with sections on size, orbit, formation, structure, surface,
+water, atmosphere and magnetic field. Europa's is `.../europa/europa-facts/`; Enceladus and Triton have only their
+overview page (`.../saturn/moons/enceladus/`, `.../neptune/moons/triton/`). Check each address again when its batch
+starts.
 
 ## Decisions (answered by the owner, 15 Dec 2026)
 

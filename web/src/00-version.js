@@ -6,6 +6,10 @@
 // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
 // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
 const HISTORY = [
+  { v: '1.9.9.9.7', date: '15 Dec 2026', notes: [
+    "New: the Moon has its own page: open it from Earth's moons for its measurements and what NASA says about it.",
+    "New: a Solar System chapter in your achievements, and a pixel Moon drawn from NASA's photo.",
+  ] },
   { v: '1.9.9.9.6', date: '15 Dec 2026', notes: [
     'New: water worlds and candidate moons, each with the study behind it, and two new achievements to earn.',
     'Fixed: planet profiles work out density and gravity from matching measurements, so many worlds now read correctly.',

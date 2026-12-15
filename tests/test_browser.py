@@ -442,7 +442,7 @@ def test_rank_header_badges_and_podium(browser, site):
                   " ach: Object.fromEntries(ids.map(i => [i, '2026-10-14']))}))", ids)
     page.reload()
     page.wait_for_function("() => document.getElementById('rank-name').textContent === 'RED GIANT'")   # 12 achievements
-    assert page.locator('#rank-count').inner_text() == '12/87 · 14%'
+    assert page.locator('#rank-count').inner_text() == '12/88 · 14%'
     page.click('#rank')                                                                           # the profile
     assert page.locator('#pane-profile .profile-shelf canvas[data-badge]').count() == 1           # famous worlds done
     page.click('#tab-ach')
@@ -1387,6 +1387,31 @@ def test_world_card_shows_the_observatorys_notes(browser, site):
     assert page.locator('.kb-graph [data-world]').count() >= 5          # the relationship graph (OD-006)
     page.locator('.kb-graph [data-world]').first.click()           # a related world opens its own system
     page.wait_for_function("() => document.querySelector('#sys-title')?.textContent !== 'KEPLER-442'")
+    assert not errors, errors
+
+
+def test_the_moons_own_page(browser, site):
+    """SSR-2a: Earth's moon list has OPEN on the Moon; its page shows what is measured with each source, and NASA's
+    lines quoted with their page; opening it earns WHERE PEOPLE WALKED; BACK returns to Earth."""
+    errors = []
+    progress = "() => localStorage.getItem('starmap.progress.v1') || ''"
+    page = open_page(browser, site + '#Sun', errors)
+    view = page.locator('#planet-view')
+    page.click('[data-profile="Earth"]')
+    page.wait_for_selector('#planet-view [data-moon="Moon"]')
+    page.click('#planet-view [data-moon="Moon"]')
+    text = ' '.join(view.inner_text().split())
+    assert 'MOON OF EARTH' in text and 'Radius 1,737.4 km' in text and 'Density 3.34 g/cm³' in text
+    assert 'SOURCES' in text and 'NASA JPL Solar System Dynamics' in text and 'Known since prehistory' in text
+    assert 'an exosphere. It is not breathable.' in text and "NASA Science: Earth's Moon facts" in text
+    assert page.locator('#planet-view a[href="https://science.nasa.gov/moon/facts/"]').count() >= 9   # 8 lines + the list
+    page.wait_for_function(f"() => ({progress})().includes('where-people-walked')")
+    page.keyboard.press('ArrowRight')                                   # no next planet from a moon's page
+    assert 'MOON OF EARTH' in view.inner_text()
+    page.click('#profile-back')
+    page.wait_for_selector('#planet-view [data-moon="Moon"]')
+    assert view.locator('h2').inner_text() == 'Earth'
+    page.keyboard.press('Escape')
     assert not errors, errors
 
 

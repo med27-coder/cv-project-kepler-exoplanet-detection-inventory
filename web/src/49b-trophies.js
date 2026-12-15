@@ -19,6 +19,7 @@ const ARTIFACT_LOG = {
   'grand-tour': 'The Golden Record carries greetings in 55 languages and music from Bach to Chuck Berry.',
   'double-sunset': 'Kepler-16 b, found in 2011, was the first planet seen transiting two stars.',
   'ocean-world': "A study finds Kepler-138 d is made more like Jupiter's icy moons than like Earth.",
+  'where-people-walked': 'Twelve people walked on the Moon, from Apollo 11 in 1969 to Apollo 17 in 1972.',
   'moon-hunter': 'No moon outside the Solar System has been confirmed yet; these two are the best-known candidates.',
   seer: 'Oracles read the sky for omens; astronomers read light curves.',
   cassandra: 'In the myth, Cassandra saw the truth and nobody believed her.',

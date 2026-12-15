@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "solar-body.schema.json",
+  "title": "The Solar System's worlds, a source on every value (SSR-1)",
+  "description": "knowledge/solar-system/bodies.json, written by scripts/knowledge/build_solar_system.py. Every value names a source in `sources`; every source has an https URL and the date it was read. docs/plans/SOLAR_SYSTEM_RENAISSANCE.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "built", "sources", "bodies"],
+  "$defs": {
+    "value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit", "source"],
+      "properties": {
+        "value": {"type": ["number", "boolean"]},
+        "unit": {"type": "string"},
+        "source": {"type": "string", "minLength": 1},
+        "derived": {"type": "string", "description": "how it was worked out from the source's own values"},
+        "note": {"type": "string", "description": "how the source words it (about, approximately)"}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_name", "source_type", "source_url", "trust_level", "retrieved"],
+      "properties": {
+        "source_name": {"type": "string", "minLength": 1},
+        "source_type": {"enum": ["nasa-archive", "jpl", "iau", "paper", "esa", "mission-data", "computed"]},
+        "source_url": {"type": "string", "pattern": "^https://"},
+        "trust_level": {"enum": ["auto", "review"]},
+        "retrieved": {"type": "string", "format": "date"}
+      }
+    }
+  },
+  "properties": {
+    "schema": {"const": "solar-body.schema.json"},
+    "built": {"type": "string", "format": "date"},
+    "sources": {"type": "object", "additionalProperties": {"$ref": "#/$defs/source"}},
+    "bodies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type", "name", "parent", "values", "discovery"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^SOL-[A-Z0-9-]+$"},
+          "type": {"enum": ["planet", "dwarf_planet", "moon"]},
+          "name": {"type": "string", "minLength": 1},
+          "parent": {"type": "string", "minLength": 1},
+          "values": {"type": "object", "additionalProperties": {"$ref": "#/$defs/value"}},
+          "features": {
+            "type": "array",
+            "description": "SSR-2: sentences quoted word for word from the source page (checked when read)",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["heading", "text", "source"],
+              "properties": {
+                "heading": {"type": "string", "pattern": "^[A-Z0-9 ,.:/?%-]+$"},
+                "text": {"type": "string", "minLength": 1},
+                "source": {"type": "string", "minLength": 1}
+              }
+            }
+          },
+          "discovery": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "known_since": {"const": "antiquity"},
+              "year": {"type": "integer"},
+              "by": {"type": "string"},
+              "source": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}
