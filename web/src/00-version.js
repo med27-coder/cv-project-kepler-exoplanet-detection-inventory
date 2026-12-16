@@ -6,6 +6,9 @@
 // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
 // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
 const HISTORY = [
+  { v: '1.9.9.9.9.2', date: '15 Dec 2026', notes: [
+    'New easter eggs have been added in a galaxy near you!',
+  ] },
   { v: '1.9.9.9.9.1', date: '15 Dec 2026', notes: [
     'New easter eggs have been added in a galaxy near you!',
   ] },
