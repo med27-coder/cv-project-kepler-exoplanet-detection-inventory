@@ -1,7 +1,7 @@
 -- The account rules (docs/plans/ACCOUNTS_AND_ACCESS.md): run with `npx supabase@2.122.1 test db`.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(59);
+select plan(63);
 
 -- helpers: sign up as the auth service would, and act as a signed-in player
 create function pg_temp.sign_up(explorer text, email text default null) returns uuid language plpgsql as $$
@@ -91,6 +91,15 @@ select throws_ok($$ select public.save_progress('{"moons": ["<script>"]}') $$, '
                  'That does not look like saved progress.', 'a moon that is not a name is refused');
 select throws_ok($$ select public.save_progress('{"tours": ["not", "an", "object"]}') $$, '22023',
                  'That does not look like saved progress.', 'tours of the wrong type are refused');
+select throws_ok($$ select public.save_progress(jsonb_build_object('expeditions', jsonb_build_array(repeat('x', 100000)))) $$, '22023',
+                 'That does not look like saved progress.', 'an expedition day that is not a date is refused');
+select throws_ok($$ select public.save_progress(jsonb_build_object('tours', jsonb_build_object('first-tour',
+                    jsonb_build_object('s', '2026-12-16', 'v', jsonb_build_array(repeat('x', 100000)))))) $$, '22023',
+                 'That does not look like saved progress.', 'a tour carrying an oversized name is refused');
+select throws_ok($$ select public.save_progress('{"tours": [1]}') $$, '22023',
+                 'That does not look like saved progress.', 'a list where tours belong gets the same refusal, not a raw error');
+select throws_ok($$ select public.save_progress('{"expedition": {"date": "2026-12-16", "v": "not a list"}}') $$, '22023',
+                 'That does not look like saved progress.', 'an expedition of the wrong shape is refused');
 
 -- ---------------------------------------------------------------- the catalog: only real ids are kept
 select lives_ok($$ select public.save_progress('{"eggs": {"no-such-egg": "2026-11-20", "sun": "2026-11-20"}}') $$,

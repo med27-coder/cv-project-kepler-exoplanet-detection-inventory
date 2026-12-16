@@ -1351,13 +1351,16 @@
 
   let sceneSince = 0;
   const SYSTEM_LABEL = sys.getAttribute('aria-label');   // index.html's words for a live star system
+  // What a screen reader hears for the picture: the zoom and drag help only for a live star system; any other scene (a
+  // page's own drawing, or the card shown when details can't load) says what it shows (`label`), or at least whose page
+  // it is. 30-info.js refreshes it whenever the title changes, so a page may set its title before or after setScene.
+  function sceneLabel() {
+    if (!scene || liveScene()) return SYSTEM_LABEL;
+    return scene.label || `${title.textContent}: ${scene.custom ? 'an animated' : 'a'} pixel picture; the details are in the text beside it.`;
+  }
   function setScene(next) {   // a new system: reset the view, keep the chosen scale mode
     scene = next;
-    // What a screen reader hears for the picture: a page's own drawing says what it shows (`label`), or at least whose
-    // page it is, never the star system's zoom and drag help.
-    sys.setAttribute('aria-label', next && next.custom
-      ? (next.label || `${title.textContent}: an animated pixel picture; the details are in the text beside it.`)
-      : SYSTEM_LABEL);
+    sys.setAttribute('aria-label', sceneLabel());
     sceneSince = performance.now();   // for the Patient Observer achievement
     Object.assign(sview, { zoom: 1, panX: 0, panY: 0 });
     const live = liveScene();
@@ -1516,6 +1519,9 @@
   // ---------------------------------------------------------------- info panel
   const title = document.getElementById('sys-title');
   const info = document.getElementById('info');
+  // The picture's screen-reader label names the page (sceneLabel, 25-system-controls.js): keep it in step with the title.
+  new MutationObserver(() => sys.setAttribute('aria-label', sceneLabel()))
+    .observe(title, { childList: true, characterData: true, subtree: true });
 
   // Every value written with innerHTML goes through esc() or fmt(); the data is our own export,
   // but escaping everything means a bad or tampered data file still can't inject markup.
@@ -2416,11 +2422,12 @@
   const OCEAN_MOONS = ['Europa', 'Ganymede', 'Enceladus', 'Titan'];
 
   const moonHasPage = name => Boolean(window.STARMAP_SOLAR && window.STARMAP_SOLAR.moons[name]);
-  // A link to one of data/solar.js's sources, opening in a new tab: its name as the text, or `text` (then the name is
-  // what a screen reader hears). Used by every page built on solar.js (30c, 30e, 30i, 47n).
+  // A link to one of data/solar.js's sources, opening in a new tab: its name as the text, or a short `text` (then a
+  // screen reader hears "text: name", which starts with the words on screen, so a spoken "click NASA" still finds it).
+  // Used by every page built on solar.js (30c, 30e, 30i, 47n).
   function solarLink(key, text = '') {
     const [name, url] = window.STARMAP_SOLAR.sources[key];
-    return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer"${text ? ` aria-label="${esc(name)}"` : ''}>${esc(text || name)}</a>`;
+    return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer"${text ? ` aria-label="${esc(`${text}: ${name}`)}"` : ''}>${esc(text || name)}</a>`;
   }
 
   // The rows of WHAT IS MEASURED: [label, key, how to show the value]. A value the data lacks is left out.

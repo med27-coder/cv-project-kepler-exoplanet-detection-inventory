@@ -301,6 +301,8 @@ def test_outer_solar_system(browser, site):
     assert page.inner_text('#sys-title').strip() == 'OUTER SOLAR SYSTEM'
     label = page.get_attribute('#system', 'aria-label')                 # the drawing says what it shows
     assert 'Kuiper Belt' in label and 'zoom' not in label
+    nasa = page.locator('.outer-region a').first                        # the name a voice command finds starts with the
+    assert nasa.inner_text() == 'NASA' and nasa.get_attribute('aria-label').startswith('NASA: ')   # words on screen
     assert 'In 1930, Pluto became the first Kuiper Belt object to be discovered.' in page.inner_text('.outer-region')
     checked = page.inner_text('.outer-tentative')
     assert 'TENTATIVE' in checked and 'CANDIDATE' in checked and '2017 OF201' in checked and '21 May 2025' in checked
@@ -314,6 +316,8 @@ def test_outer_solar_system(browser, site):
     page.press('#query', 'Enter')
     page.wait_for_function(f"() => ({progress})().includes('\"eris\"')")
     assert page.get_attribute('#system', 'aria-label').startswith('ERIS: an animated pixel picture')   # a page's title at least
+    page.evaluate("document.getElementById('sys-title').textContent = 'A LATER TITLE'")   # set after setScene: it follows
+    assert page.get_attribute('#system', 'aria-label').startswith('A LATER TITLE: ')
     page.keyboard.press('Escape')
     page.fill('#query', 'scattered disk')
     page.press('#query', 'Enter')

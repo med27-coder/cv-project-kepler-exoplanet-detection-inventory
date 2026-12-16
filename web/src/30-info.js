@@ -1,6 +1,9 @@
 // ---------------------------------------------------------------- info panel
 const title = document.getElementById('sys-title');
 const info = document.getElementById('info');
+// The picture's screen-reader label names the page (sceneLabel, 25-system-controls.js): keep it in step with the title.
+new MutationObserver(() => sys.setAttribute('aria-label', sceneLabel()))
+  .observe(title, { childList: true, characterData: true, subtree: true });
 
 // Every value written with innerHTML goes through esc() or fmt(); the data is our own export,
 // but escaping everything means a bad or tampered data file still can't inject markup.
