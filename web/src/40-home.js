@@ -225,7 +225,8 @@ function homeFacts() {
         between them.</li>
       <li><b>Kuiper Belt</b> (blue dots, zoom out or FIT): a doughnut of icy worlds beyond Neptune, home to Pluto
         and most dwarf planets, possibly millions of objects. New Horizons flew past Arrokoth there on
-        1 January 2019.</li>
+        1 January 2019. <button type="button" class="linkish" id="open-outer">THE OUTER SOLAR SYSTEM</button>:
+        the Kuiper Belt, the scattered disk and the detached objects.</li>
       <li><b>Heliosphere</b>: the bubble blown by the solar wind. Voyager 1 crossed its edge into interstellar
         space in 2012, Voyager 2 in 2018.</li>
       <li><b>Oort Cloud</b>: thought to lie far beyond the Kuiper Belt, the source of long-period comets.
@@ -267,6 +268,7 @@ function showHome(updateHash = true) {
       ~464 °C) · planet sizes on the drawing are exaggerated; try TRUE SCALE to see how empty it
       really is · you found the easter egg!</p>`;
   worldProfileFor('The Solar System', home);
+  info.querySelector('#open-outer')?.addEventListener('click', () => lookup('outer solar system'));   // 47n (SSR-5)
   setScene(buildScene(home));
   document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
   if (updateHash) history.replaceState(null, '', '#Sun');
@@ -320,6 +322,7 @@ function lookup(query, updateHash = true) {
   if (KEPLER_QUERY.test(q)) { showKepler(updateHash); unlockEgg('kepler'); return; }
   if (TELESCOPES_QUERY.test(q)) { showTelescopes(updateHash, q); return; }   // 47i-telescopes.js (not an egg)
   if (EXPLORERS_QUERY.test(q)) { showExplorers(updateHash); return; }   // 47l-explorers.js (not an egg)
+  if (OUTER_QUERY.test(q)) { showOuter(updateHash, q); return; }   // 47n-outer.js (SSR-5, not an egg)
   if (CRAFT_QUERY.test(q)) {
     showSpacecraft(updateHash, q);
     unlockEgg(eggForQuery(q));

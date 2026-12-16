@@ -249,6 +249,43 @@ def test_flight_log(browser, site):
     assert not errors, errors
 
 
+def test_outer_solar_system(browser, site):
+    """SSR-5: the Kuiper Belt, the scattered disk and the detached objects in NASA's words, opening all three earns
+    EDGE OF THE SUN; the two unsettled finds are labelled TENTATIVE and CANDIDATE with their dates; Eris, an egg,
+    stays ??? until found; a found dwarf planet's profile lists its moons from NASA's page."""
+    errors = []
+    progress = "() => localStorage.getItem('starmap.progress.v1') || ''"
+    page = open_page(browser, site, errors)
+    page.fill('#query', 'Sun')
+    page.press('#query', 'Enter')
+    page.click('#open-outer')                                           # from the Solar System's own page
+    page.wait_for_selector('.outer-region li')
+    assert page.inner_text('#sys-title').strip() == 'OUTER SOLAR SYSTEM'
+    assert 'In 1930, Pluto became the first Kuiper Belt object to be discovered.' in page.inner_text('.outer-region')
+    checked = page.inner_text('.outer-tentative')
+    assert 'TENTATIVE' in checked and 'CANDIDATE' in checked and '2017 OF201' in checked and '21 May 2025' in checked
+    page.click('[data-outer="scattered disk"]')
+    assert '??? is an example of an object in the scattered disk' in page.inner_text('.outer-region')
+    assert 'edge-of-the-sun' not in page.evaluate(progress)
+    page.click('[data-outer="detached objects"]')
+    assert 'Sedna is an example of a detached KBO.' in page.inner_text('.outer-region')
+    page.wait_for_function(f"() => ({progress})().includes('edge-of-the-sun')")
+    page.fill('#query', 'Eris')                                         # found: its name shows
+    page.press('#query', 'Enter')
+    page.wait_for_function(f"() => ({progress})().includes('\"eris\"')")
+    page.keyboard.press('Escape')
+    page.fill('#query', 'scattered disk')
+    page.press('#query', 'Enter')
+    page.wait_for_function("() => document.querySelector('.outer-region')?.textContent.includes('Eris is an example')")
+    page.fill('#query', 'Haumea')
+    page.press('#query', 'Enter')
+    page.wait_for_function(f"() => ({progress})().includes('\"haumea\"')")
+    page.goto(site + '#Sun?planet=Haumea')                              # its profile: the moons NASA names
+    page.wait_for_selector('#planet-view .profile-dossier li')
+    assert "Namaka is the inner moon, and Hi'iaka is the outer moon." in page.inner_text('#planet-view')
+    assert not errors, errors
+
+
 def test_moon_eggs(browser, site):
     """The round moons with a page are hidden eggs: a search opens the moon's page from its planet's profile;
     Jupiter's four earn GALILEAN MOONS, Saturn's seven SATURN'S SEVEN, Uranus's five URANUS'S FIVE, all 19 pages
@@ -528,7 +565,7 @@ def test_rank_header_badges_and_podium(browser, site):
                   " ach: Object.fromEntries(ids.map(i => [i, '2026-10-14']))}))", ids)
     page.reload()
     page.wait_for_function("() => document.getElementById('rank-name').textContent === 'RED GIANT'")   # 12 achievements
-    assert page.locator('#rank-count').inner_text() == '12/94 · 13%'
+    assert page.locator('#rank-count').inner_text() == '12/95 · 13%'
     page.click('#rank')                                                                           # the profile
     assert page.locator('#pane-profile .profile-shelf canvas[data-badge]').count() == 1           # famous worlds done
     page.click('#tab-ach')

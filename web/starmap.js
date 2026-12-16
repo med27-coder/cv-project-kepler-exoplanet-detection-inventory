@@ -2251,6 +2251,14 @@
   }
   function profileMoonList(planet) {
     const data = window.STARMAP_MOONS, moons = data && data.planets[planet];
+    const dwarf = window.STARMAP_SOLAR && window.STARMAP_SOLAR.dwarf_moons && window.STARMAP_SOLAR.dwarf_moons[planet];
+    if ((!moons || !moons.length) && dwarf) {   // SSR-5: JPL's tables list only the planets' and Pluto's moons
+      const [name, url] = window.STARMAP_SOLAR.sources[dwarf.source];
+      return `<h3 class="facts-title">MOONS (${esc(fmt(dwarf.moons.length))})</h3>
+        <ul class="facts">${dwarf.moons.map(m => `<li><b>${esc(m)}</b></li>`).join('')}</ul>
+        <p>${dwarf.lines.map(l => `"${esc(l)}"`).join(' ')}</p>
+        <p class="note">Quoted word for word from <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>.</p>`;
+    }
     if (!moons || !moons.length) return `<h3 class="facts-title">MOONS</h3><p>None in NASA JPL's table of planetary moons.</p>`;
     const line = ([name, prov, year, by, radius, density]) => `<li><b>${esc(name)}</b>${prov ? ` (${esc(prov)})` : ''}${
       moonHasPage(name) ? ` <button type="button" class="ghost moon-open" data-moon="${esc(name)}" aria-label="Open ${esc(name)}'s page">OPEN</button>` : ''}:
@@ -4055,7 +4063,8 @@
           between them.</li>
         <li><b>Kuiper Belt</b> (blue dots, zoom out or FIT): a doughnut of icy worlds beyond Neptune, home to Pluto
           and most dwarf planets, possibly millions of objects. New Horizons flew past Arrokoth there on
-          1 January 2019.</li>
+          1 January 2019. <button type="button" class="linkish" id="open-outer">THE OUTER SOLAR SYSTEM</button>:
+          the Kuiper Belt, the scattered disk and the detached objects.</li>
         <li><b>Heliosphere</b>: the bubble blown by the solar wind. Voyager 1 crossed its edge into interstellar
           space in 2012, Voyager 2 in 2018.</li>
         <li><b>Oort Cloud</b>: thought to lie far beyond the Kuiper Belt, the source of long-period comets.
@@ -4097,6 +4106,7 @@
         ~464 °C) · planet sizes on the drawing are exaggerated; try TRUE SCALE to see how empty it
         really is · you found the easter egg!</p>`;
     worldProfileFor('The Solar System', home);
+    info.querySelector('#open-outer')?.addEventListener('click', () => lookup('outer solar system'));   // 47n (SSR-5)
     setScene(buildScene(home));
     document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
     if (updateHash) history.replaceState(null, '', '#Sun');
@@ -4150,6 +4160,7 @@
     if (KEPLER_QUERY.test(q)) { showKepler(updateHash); unlockEgg('kepler'); return; }
     if (TELESCOPES_QUERY.test(q)) { showTelescopes(updateHash, q); return; }   // 47i-telescopes.js (not an egg)
     if (EXPLORERS_QUERY.test(q)) { showExplorers(updateHash); return; }   // 47l-explorers.js (not an egg)
+    if (OUTER_QUERY.test(q)) { showOuter(updateHash, q); return; }   // 47n-outer.js (SSR-5, not an egg)
     if (CRAFT_QUERY.test(q)) {
       showSpacecraft(updateHash, q);
       unlockEgg(eggForQuery(q));
@@ -7261,6 +7272,119 @@
     }
   }
 
+  // ---------------------------------------------------------------- the outer Solar System (SSR-5)
+  // "kuiper belt", "scattered disk", "detached objects", "outer solar system": the three regions beyond Neptune, each
+  // in NASA's own words (data/solar.js, scripts/knowledge/build_solar_system.py checks every line against NASA's page),
+  // and two finds still being checked, each labelled TENTATIVE or CANDIDATE and quoted from its study's abstract with the
+  // study's dates. Opening all three regions earns EDGE OF THE SUN. Not an easter egg: a reference page. Eris, a
+  // dwarf-planet egg, stays ??? here until the explorer finds it.
+  const OUTER_QUERY = /^(the )?(outer solar system|(edgeworth )?kuiper belt|scattered dis[ck]|detached (kuiper belt )?objects?|trans neptunian (objects?|region)|tnos?|sedna|2017 ?of201|second kuiper belt)$/i;
+  const OUTER_ORDER = ['Kuiper Belt', 'scattered disk', 'detached objects'];
+  const outerSeen = new Set();   // the regions opened this visit: all three earn EDGE OF THE SUN
+  let outerRegion = 'Kuiper Belt';
+
+  // Which region a search names ('' for the page as a whole).
+  function outerRegionFor(q) {
+    const s = q.toLowerCase();
+    return /scattered/.test(s) ? 'scattered disk' : /detached|sedna/.test(s) ? 'detached objects' : 'Kuiper Belt';
+  }
+
+  // A dwarf-planet egg's name stays hidden in NASA's lines until it is found.
+  const outerHide = text => (progress.eggs.eris ? text : String(text).replace(/\bEris\b/g, '???'));
+
+  function outerLines(solar, region) {
+    return solar.outer.regions[region].map(([h, text, from]) => `<li><b>${esc(h)}</b>: "${esc(outerHide(text))}"
+      <a href="${esc(solar.sources[from][1])}" target="_blank" rel="noopener noreferrer" aria-label="${esc(solar.sources[from][0])}">NASA</a></li>`).join('');
+  }
+
+  function openOuterRegion(solar, region) {
+    outerRegion = region;
+    outerSeen.add(region);
+    info.querySelectorAll('[data-outer]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.outer === region)));
+    const slot = info.querySelector('.outer-region');
+    if (slot) slot.innerHTML = `<h3 class="facts-title">${esc(region.toUpperCase())}</h3><ul class="facts">${outerLines(solar, region)}</ul>`;
+    if (OUTER_ORDER.every(r => outerSeen.has(r))) achieve('edge-of-the-sun');
+  }
+
+  function showOuter(updateHash = true, query = '') {
+    selected = null;
+    const token = ++selectToken;
+    title.textContent = 'OUTER SOLAR SYSTEM';
+    info.innerHTML = '<p class="status">Loading…</p>';
+    if (updateHash) history.replaceState(null, '', '#Outer-Solar-System');
+    loadProfileMoons().then(() => {
+      if (token !== selectToken) return;
+      const solar = window.STARMAP_SOLAR, out = solar.outer;
+      const study = t => `<li><b>${esc(t.name)}</b> <span class="badge">${esc(t.status)}</span>
+        <ul class="facts">${t.lines.map(l => `<li>"${esc(l)}"</li>`).join('')}</ul>
+        <span class="dim">From the study's own summary: <a href="${esc(solar.sources[t.source][1])}" target="_blank"
+          rel="noopener noreferrer">${esc(solar.sources[t.source][0])}</a>, ${esc(t.dates)}.</span></li>`;
+      info.innerHTML = `
+        <p class="big">★ BEYOND NEPTUNE ★</p>
+        <p>Past Neptune, the Sun's family thins out into three regions of icy worlds. Pick one to read what NASA says
+          about it; open all three to earn a reward.</p>
+        <p class="outer-tabs">${OUTER_ORDER.map(r => `<button type="button" class="linkish" data-outer="${esc(r)}"
+          aria-pressed="false">${esc(r.toUpperCase())}</button>`).join(' ')}</p>
+        <div class="outer-region" role="region" aria-live="polite"></div>
+        <h3 class="facts-title">STILL BEING CHECKED</h3>
+        <p>Two recent finds that are not settled yet. TENTATIVE: a result its own authors say needs confirming.
+          CANDIDATE: a world that may be a dwarf planet, not yet confirmed as one.</p>
+        <ul class="facts outer-tentative">${out.tentative.map(study).join('')}</ul>
+        <p class="note">NASA's lines are quoted word for word from its page and the studies' from their abstracts, each
+          checked against the page when the map's data was built (${esc(solar.built)}). The map draws the regions on a
+          scale that shrinks with distance.</p>`;
+      info.querySelectorAll('[data-outer]').forEach(b => b.addEventListener('click', () => openOuterRegion(solar, b.dataset.outer)));
+      openOuterRegion(solar, query ? outerRegionFor(query) : 'Kuiper Belt');
+    }, () => { if (token === selectToken) info.innerHTML = '<p>The outer Solar System could not be loaded; check your connection.</p>'; });
+    setScene({ custom: seconds => drawOuterScene(seconds) });
+  }
+
+  // The Sun at the left and distance outward on a scale that shrinks with distance (log AU), so 30 AU and 1,000 AU
+  // both fit: Neptune's orbit, the main belt (30 to 50 AU, NASA), the scattered disk (to nearly 1,000 AU, NASA), Sedna's
+  // path (76 to about 1,200 AU, NASA), and the two finds still being checked drawn dashed: the possible second belt
+  // (beyond about 70 AU) and 2017 OF201 (45 AU to about 1,600 AU: perihelion 45 and semi-major axis 830 AU).
+  function drawOuterScene(seconds) {
+    const h = SH - STRIP, cy = Math.round(h / 2), x0 = 22, x1 = SW - 6, lo = Math.log10(20), hi = Math.log10(2000);
+    const ax = au => Math.round(x0 + (Math.log10(au) - lo) / (hi - lo) * (x1 - x0));   // 20 AU to 2,000 AU
+    sctx.fillStyle = '#070b1a'; sctx.fillRect(0, 0, SW, SH);
+    disc(sctx, 8, cy, 5, '#ffd34d');
+    sctx.fillStyle = '#3a3520'; for (let x = 15; x < ax(30); x += 3) sctx.fillRect(x, cy, 1, 1);   // the planets, squeezed
+    const chosen = outerRegion;
+    const band = (a, b, colour, n, spread, key) => {
+      for (let k = 0; k < n; k++) {
+        const au = a * (b / a) ** hash(`${key}a${k}`);
+        const y = cy + Math.round((hash(`${key}y${k}`) - 0.5) * 2 * spread);
+        sctx.fillStyle = colour; sctx.fillRect(ax(au), y, 1, 1);
+      }
+    };
+    band(30, 50, chosen === 'Kuiper Belt' ? '#8fb4e0' : '#56708f', 160, 8, 'kb');
+    band(50, 1000, chosen === 'scattered disk' ? '#c0a8e8' : '#5e4f80', 150, 24, 'sd');
+    sctx.fillStyle = '#4a70e0'; sctx.fillRect(ax(30), cy - 26, 1, 53);   // Neptune's orbit, seen edge on
+    disc(sctx, ax(30), cy - 26, 2, '#4a70e0');
+    const path = (a, b, y, colour, dashed) => {
+      sctx.fillStyle = colour;
+      for (let x = ax(a); x <= ax(b); x++) if (!dashed || (x >> 2) % 2 === 0) sctx.fillRect(x, y, 1, 1);
+    };
+    const blink = REDUCED_MOTION || Math.floor(seconds * 2) % 2 === 0;
+    path(70, 100, cy - 42, blink ? '#9ad6a0' : '#4f7a54', true);   // the possible second belt (tentative)
+    path(76, 1200, cy + 33, chosen === 'detached objects' ? '#ff9a6b' : '#7a4a3a', false);   // Sedna
+    path(45, 1615, cy + 47, '#e0d080', true);                       // 2017 OF201 (candidate)
+    const label = (text, x, y, colour) => pixelText(sctx, text, Math.max(1, Math.min(SW - textWidth(text) - 1, x)), y, colour);
+    const on = r => (chosen === r ? '#ffd34d' : null);
+    label('NEPTUNE', ax(30) - 14, cy - 36, '#8fa8ff');
+    label('SECOND BELT?', ax(70), cy - 52, '#9ad6a0');
+    label('SCATTERED DISK', ax(160), cy - 34, on('scattered disk') || '#c0a8e8');
+    label('KUIPER BELT', ax(30) - 10, cy + 14, on('Kuiper Belt') || '#8fb4e0');
+    label('SEDNA', ax(1200) - 20, cy + 36, on('detached objects') || '#ff9a6b');
+    label('2017 OF201', SW - textWidth('2017 OF201') - 1, cy + 50, '#e0d080');
+    label('30 AU', ax(30) - 9, cy + 28, '#5a6a9a');
+    label('1000 AU', ax(1000) - 13, cy - 52, '#5a6a9a');
+    sctx.fillStyle = '#5a6a9a'; sctx.fillRect(ax(1000), cy - 46, 1, 3);
+    sctx.fillStyle = '#0b1024'; sctx.fillRect(0, SH - STRIP, SW, STRIP);
+    const foot = `${chosen.toUpperCase()} - FARTHER OUT, MORE SQUEEZED`;   // the pixel font has no middle dot
+    pixelText(sctx, foot, Math.round((SW - textWidth(foot)) / 2), SH - STRIP + 8, '#ffd34d');
+  }
+
   // ---------------------------------------------------------------- Galleria: the easter-egg game
   // The ⚙ button opens the Galleria. Every easter egg starts as a black silhouette with a question mark,
   // its name blanked out and a clue underneath; typing the right name in the search bar finds it: the
@@ -7581,6 +7705,7 @@
     { g: 'SOLAR SYSTEM', id: 'saturn-seven', title: "SATURN'S SEVEN", how: "Find Saturn's seven round moons." },
     { g: 'SOLAR SYSTEM', id: 'uranus-five', title: "URANUS'S FIVE", how: "Find Uranus's five round moons, named after characters of Shakespeare and Pope." },
     { g: 'SOLAR SYSTEM', id: 'round-moons', title: 'ROUND MOONS', how: 'Open the profiles of all 19 round moons.' },
+    { g: 'SOLAR SYSTEM', id: 'edge-of-the-sun', title: 'EDGE OF THE SUN', how: 'Open the outer Solar System: the Kuiper Belt, the scattered disk and the detached objects.' },
     { g: 'SOLAR SYSTEM', id: 'flight-log', title: 'FLIGHT LOG', how: "From a world's flight log, open a craft on the SPACECRAFT map." },
     { g: 'SECRET', id: 'patient', title: 'PATIENT OBSERVER', how: 'Watch one system for two minutes. Kepler watched for four years.', secret: true },
     { g: 'SECRET', id: 'night', title: 'NIGHT SHIFT', how: 'Go stargazing after midnight.', secret: true },
@@ -7594,7 +7719,7 @@
   ];
   // Difficulty, shown by the trophy (49-ranks.js): bronze, silver, gold; secret ones get the galaxy cup.
   const TIER_OF = {
-    rare: ['star-hopper', 'first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny', 'ocean-world', 'moon-hunter', 'hidden-oceans', 'galilean', 'uranus-five', 'double', 'lava', 'ancient', 'flare',
+    rare: ['star-hopper', 'first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny', 'ocean-world', 'moon-hunter', 'hidden-oceans', 'galilean', 'uranus-five', 'edge-of-the-sun', 'double', 'lava', 'ancient', 'flare',
            'believer', 'skeptic', 'coin', 'highlighter', 'l2', 'interstellar', 'photo-finish', 'tatooine', 'prophet', 'patience', 'daily', 'cosmic-zoom', 'rare-threads', 'walk-in-closet',
            'tail-chaser', 'ufo-spotter', 'lunar-drivers', 'meet-colossus', 'historic-tour', 'cousins-tour'],
     epic: ['census', 'cartographer', 'dwarf-king', 'asteroid-catcher', 'meteor-catcher', 'runway', 'space-wardrobe', 'mission-control', 'red-fleet', 'rover-roster', 'jupiter-crew', 'sun-chasers', 'curator', 'grand-tour',
@@ -9044,7 +9169,7 @@
     ['first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny', 'ocean-world', 'moon-hunter'],
     ['believer', 'skeptic', 'coin'],
     ['red-fleet', 'jupiter-crew', 'sun-chasers', 'l2', 'interstellar', 'dwarf-king'],
-    ['where-people-walked', 'hidden-oceans', 'galilean', 'saturn-seven', 'uranus-five', 'round-moons', 'flight-log'],
+    ['where-people-walked', 'hidden-oceans', 'galilean', 'saturn-seven', 'uranus-five', 'round-moons', 'flight-log', 'edge-of-the-sun'],
   ];
 
   // id -> { difficulty, category, worlds: [system names], related: [ids], next: [ids] }
@@ -9619,6 +9744,7 @@
     galilean: 'Galileo saw four points of light circle Jupiter in January 1610: proof that not everything goes round the Earth.',
     'saturn-seven': 'Huygens, Cassini and Herschel found these seven between 1655 and 1789; Cassini, the spacecraft, is named after one of them.',
     'uranus-five': 'Voyager 2 is the only spacecraft to have visited Uranus, in January 1986, and saw all five up close.',
+    'edge-of-the-sun': 'Sedna never comes closer to the Sun than 76 AU, more than twice as far out as Neptune.',
     'flight-log': 'Luna 2 was the first craft to reach another world: it hit the Moon on 13 September 1959.',
     'round-moons': 'Nineteen moons are big enough for their own gravity to pull them round; Ganymede, the largest, is bigger than Mercury.',
     'moon-hunter': 'No moon outside the Solar System has been confirmed yet; these two are the best-known candidates.',

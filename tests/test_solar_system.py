@@ -81,3 +81,22 @@ def test_a_feature_not_on_its_page_stops_the_build():
     mod = _module()
     pages = {k: '<p>nothing here</p>' for k in mod.SOURCES}
     assert any('Moon' in p and 'is not on' in p for p in mod.check_curated(pages))
+
+
+def test_outer_solar_system_is_sourced_and_labelled():
+    """SSR-5: the three regions are NASA's words; the two unsettled finds are labelled TENTATIVE and CANDIDATE, dated,
+    and quoted from their studies; a line missing from its page, or a study's dates, stops the build."""
+    mod = _module()
+    assert list(mod.OUTER_REGIONS) == ['Kuiper Belt', 'scattered disk', 'detached objects']
+    assert all(src == 'nasa-kuiper' for lines in mod.OUTER_REGIONS.values() for *_, src in lines)
+    labels = {name: (status, dates) for name, status, dates, _, _ in mod.OUTER_TENTATIVE}
+    assert labels['2017 OF201'][0] == 'CANDIDATE' and labels['A second Kuiper Belt?'][0] == 'TENTATIVE'
+    assert all(any(y in dates for y in ('2024', '2025', '2026')) for _, dates in labels.values())   # dated
+    assert all(mod.SOURCES[src][1] == 'paper' for *_, src in mod.OUTER_TENTATIVE)
+    pages = {k: '<p>nothing here</p>' for k in mod.SOURCES}
+    found = ' '.join(mod.check_curated(pages))
+    assert 'scattered disk' in found and '2017 OF201' in found and "'21 May 2025' is not on" in found
+    assert 'Haumea' in found                                            # the dwarf planets' moons are checked too
+    data = json.loads(DATA.read_text(encoding='utf-8'))
+    web = mod.render_web(data)
+    assert '"dwarf_moons"' in web and 'Dysnomia' in web and '"status":"CANDIDATE"' in web

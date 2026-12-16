@@ -75,6 +75,11 @@ SOURCES = {
     'nasa-oberon': ('NASA Science: Oberon', 'nasa-archive', 'https://science.nasa.gov/uranus/moons/oberon/'),
     'nasa-triton': ('NASA Science: Triton', 'nasa-archive', 'https://science.nasa.gov/neptune/moons/triton/'),
     'nasa-charon': ('NASA Science: Charon', 'nasa-archive', 'https://science.nasa.gov/dwarf-planets/pluto/moons/charon/'),
+    'nasa-kuiper': ('NASA Science: Kuiper Belt facts', 'nasa-archive', 'https://science.nasa.gov/solar-system/kuiper-belt/facts/'),
+    'fraser-2024': (('Fraser et al., Candidate Distant Trans-Neptunian Objects Detected by the New Horizons Subaru TNO '
+                    'Survey (Planetary Science Journal, 2024)'), 'paper', 'https://arxiv.org/abs/2407.21142'),
+    'cheng-2026': (('Cheng, Li and Yang, Discovery of a dwarf planet candidate in an extremely wide orbit: 2017 OF201 '
+                   '(The Astrophysical Journal Letters, 2026)'), 'paper', 'https://arxiv.org/abs/2505.15806'),
 }
 # Values JPL's tables do not give, from NASA's pages, each checked against its page when read (the quoted words
 # must appear there): (body, key, value, unit, source, words on the page, note).
@@ -525,6 +530,74 @@ FEATURES = [
      'nasa-charon'),
 ]
 WEB = ROOT / 'web' / 'data' / 'solar.js'
+# SSR-5: the outer Solar System. Each region's lines are NASA's, word for word, checked against the page when read.
+OUTER_REGIONS = {
+    'Kuiper Belt': [
+        ('WHERE IT IS', 'Its inner edge begins at the orbit of Neptune, at about 30 AU from the Sun.', 'nasa-kuiper'),
+        ('WHERE IT ENDS', 'The inner, main region of the Kuiper Belt ends around 50 AU from the Sun.', 'nasa-kuiper'),
+        ('HOW MANY', ('So far, more than 2,000 trans-Neptunian objects have been cataloged by observers, representing '
+                      'only a tiny fraction of the total number of objects scientists think are out there.'), 'nasa-kuiper'),
+        ('WHAT IT IS', ('Astronomers think the icy objects of the Kuiper Belt are remnants left over from the formation of '
+                        'the solar system.'), 'nasa-kuiper'),
+        ('THE FIRST ONE FOUND', 'In 1930, Pluto became the first Kuiper Belt object to be discovered.', 'nasa-kuiper'),
+        ('IN STEP WITH NEPTUNE', ('For example, Pluto is in a 3:2 resonance with Neptune, meaning it circles the Sun '
+                                  'twice for every three times Neptune goes around.'), 'nasa-kuiper'),
+    ],
+    'scattered disk': [
+        ('WHERE IT IS', ('Overlapping the outer edge of the main part of the Kuiper Belt is a second region called the '
+                         'scattered disk, which continues outward to nearly 1,000 AU, with some bodies on orbits that go '
+                         'even farther beyond.'), 'nasa-kuiper'),
+        ('HOW IT WAS MADE', ('It is home to objects that have been scattered by Neptune into orbits that are highly '
+                             'elliptical and highly inclined to the plane of the planets.'), 'nasa-kuiper'),
+        ('TILTED ORBITS', 'Many scattered disk objects have orbits that are tilted by tens of degrees.', 'nasa-kuiper'),
+        ('ITS LARGEST', ('Eris is an example of an object in the scattered disk and is the largest known member of this '
+                         'population.'), 'nasa-kuiper'),   # Eris is an easter egg: the page hides the name until found
+    ],
+    'detached objects': [
+        ('WHERE THEY ARE', 'Detached Kuiper Belt objects have orbits that never come closer to the Sun than about 40 AU.',
+         'nasa-kuiper'),
+        ('WHY "DETACHED"', ("Because their orbits don't come close to Neptune's distance from the Sun (~30 AU), detached "
+                            'objects seem unlikely to have been pulled out of the Kuiper Belt by interactions with the giant '
+                            'planet.'), 'nasa-kuiper'),
+        ('WHAT MOVED THEM', ("Scientists think it's likely some other force is responsible, such as an undiscovered giant "
+                             'planet (in a very distant orbit), the gravity of passing stars, or gravitational perturbations '
+                             'as the Kuiper Belt was forming long ago.'), 'nasa-kuiper'),
+        ('AN EXAMPLE', ('Sedna is an example of a detached KBO. The closest it comes to the Sun is 76 AU, while at its '
+                        'farthest it travels out to ~1200 AU.'), 'nasa-kuiper'),
+    ],
+}
+# Finds still being checked, each from its study's own abstract, word for word; the status is the page's label and
+# the dates are the study's own (each checked on the study's page): (name, status, dates, sentences, source).
+OUTER_TENTATIVE = [
+    ('A second Kuiper Belt?', 'TENTATIVE', 'submitted 30 Jul 2024; Planetary Science Journal, 2024',
+     [('We report the detection of 239 trans-Neptunian Objects discovered through the on-going New Horizons survey for '
+      'distant minor bodies being performed with the Hyper Suprime-Cam mosaic imager on the Subaru Telescope.'),
+      ('If confirmed, these objects betray the presence of a heretofore unrecognized abundance of distant objects that '
+      'can help explain a number of other observations that otherwise remain at odds with the known Kuiper Belt, '
+      'including detections of serendipitous stellar occultations, and recent results from the Student Dust Counter '
+      'on-board the New Horizons spacecraft.')], 'fraser-2024'),
+    ('2017 OF201', 'CANDIDATE', 'submitted 21 May 2025; The Astrophysical Journal Letters, 2026',
+     ['We report the discovery of a dwarf planet candidate, 2017 OF201, currently located at a distance of 90 au.',
+      ('Its orbit is extremely wide and extends to the inner Oort cloud, with a semi-major axis of 830 au and a '
+      'perihelion of 45 au, precisely determined from 24 observations over 20 years.'),
+      ('Assuming a typical albedo of 0.13, we estimate a diameter about 700 km, making it the second-largest known object '
+      'in this dynamical population and a dwarf planet candidate with the widest orbit.')], 'cheng-2026'),
+]
+# The words each study's page must carry for its dates and for the plain line the map writes about it.
+OUTER_NEEDLES = {'fraser-2024': ['30 Jul 2024', 'Accepted for publication in the Planetary Science Journal', 'gtrsim70'],
+                 'cheng-2026': ['21 May 2025', 'The Astrophysical Journal Letters, Volume 998']}
+# The other dwarf planets' moons (JPL's satellite tables list only the planets' and Pluto's), from NASA's page for each
+# dwarf planet, word for word: shown on a dwarf planet's profile once the explorer has found it.
+DWARF_MOONS = {
+    'Eris': (['Dysnomia'], ['Eris has a very small moon called Dysnomia.',
+                            'Dysnomia has a nearly circular orbit lasting about 16 days.'], 'nasa-eris'),
+    'Haumea': (['Namaka', "Hi'iaka"], ["Haumea has two known moons: Namaka is the inner moon, and Hi'iaka is the outer moon.",
+                                       'Both were discovered in 2005 and named for the mythological daughters of Haumea.'],
+               'nasa-haumea'),
+    'Makemake': (['MK 2'], ["Makemake has one provisional moon, S/2015 (136472) 1, and it's nicknamed MK 2.",
+                            'It is more than 1,300 times fainter than Makemake.'], 'nasa-makemake'),
+}
+
 SBDB = 'https://ssd-api.jpl.nasa.gov/sbdb.api?'
 DWARFS = {'Ceres': '1', 'Haumea': '136108', 'Makemake': '136472', 'Eris': '136199'}   # SBDB designations
 PLANETS = ['Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune']
@@ -748,6 +821,14 @@ def check_curated(pages: dict[str, str]) -> list[str]:
     for moon, heading, sentence, src in FEATURES:   # word for word
         if sentence not in page_text(pages[src]):
             out.append(f'{moon} {heading}: {sentence[:60]!r}... is not on {SOURCES[src][2]}')
+    quoted = [(f'{r} {h}', s, src) for r, lines in OUTER_REGIONS.items() for h, s, src in lines]
+    quoted += [(name, s, src) for name, _, _, lines, src in OUTER_TENTATIVE for s in lines]
+    quoted += [(dwarf, s, src) for dwarf, (_, lines, src) in DWARF_MOONS.items() for s in lines]
+    for where, sentence, src in quoted:   # SSR-5, word for word too
+        if sentence not in page_text(pages[src]):
+            out.append(f'{where}: {sentence[:60]!r}... is not on {SOURCES[src][2]}')
+    for src, needles in OUTER_NEEDLES.items():
+        out += [f'{src}: {n!r} is not on {SOURCES[src][2]}' for n in needles if n not in page_text(pages[src])]
     for body, (year, who, src) in MODERN.items():
         text = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', pages[src])).split())
         for needle in [str(year), *who]:   # whole words: 'Galle' must not pass on the menu's 'Gallery'
@@ -781,7 +862,8 @@ def fetch_all() -> dict[str, str]:
                                          'nasa-makemake', 'nasa-moon', 'nasa-io', 'nasa-europa',
                                          'nasa-ganymede', 'nasa-callisto', 'nasa-mimas', 'nasa-enceladus',
                                          'nasa-tethys', 'nasa-dione', 'nasa-rhea', 'nasa-titan', 'nasa-iapetus',
-                                         'nasa-miranda', 'nasa-ariel', 'nasa-umbriel', 'nasa-titania', 'nasa-oberon', 'nasa-triton', 'nasa-charon')}
+                                         'nasa-miranda', 'nasa-ariel', 'nasa-umbriel', 'nasa-titania', 'nasa-oberon', 'nasa-triton', 'nasa-charon',
+                                         'nasa-kuiper', 'fraser-2024', 'cheng-2026')}
     urls |= {f'sbdb-{n}': SBDB + urllib.parse.urlencode({'sstr': d, 'phys-par': 1, 'discovery': 1})
              for n, d in DWARFS.items()}
     return {k: download(u) for k, u in urls.items()}
@@ -806,9 +888,15 @@ def render_web(data: dict) -> str:
         }
     used = {s for m in moons.values() for s in [*(v[2] for v in m['values'].values()),
                                                  *(f[2] for f in m['features']), m['discovery'].get('source')] if s}
+    outer = {'regions': {r: [list(line) for line in lines] for r, lines in OUTER_REGIONS.items()},
+             'tentative': [{'name': n, 'status': st, 'dates': d, 'lines': ls, 'source': src}
+                           for n, st, d, ls, src in OUTER_TENTATIVE]}
+    dwarf_moons = {d: {'moons': ms, 'lines': ls, 'source': src} for d, (ms, ls, src) in DWARF_MOONS.items()}
+    used |= {src for lines in OUTER_REGIONS.values() for *_, src in lines} | {t[4] for t in OUTER_TENTATIVE}
+    used |= {src for _, _, src in DWARF_MOONS.values()}
     out = {'built': data['built'], 'round': {p: list(ms) for p, ms in ROUND_MOONS.items()},
            'sources': {k: [s['source_name'], s['source_url']] for k, s in data['sources'].items() if k in used},
-           'moons': moons}
+           'moons': moons, 'outer': outer, 'dwarf_moons': dwarf_moons}
     return ('// Generated by scripts/knowledge/build_solar_system.py from knowledge/solar-system/bodies.json: do not edit.\n'
             'window.STARMAP_SOLAR = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
 

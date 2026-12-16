@@ -205,6 +205,27 @@
    "trust_level": "auto",
    "retrieved": "2026-12-15"
   },
+  "nasa-kuiper": {
+   "source_name": "NASA Science: Kuiper Belt facts",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/solar-system/kuiper-belt/facts/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "fraser-2024": {
+   "source_name": "Fraser et al., Candidate Distant Trans-Neptunian Objects Detected by the New Horizons Subaru TNO Survey (Planetary Science Journal, 2024)",
+   "source_type": "paper",
+   "source_url": "https://arxiv.org/abs/2407.21142",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "cheng-2026": {
+   "source_name": "Cheng, Li and Yang, Discovery of a dwarf planet candidate in an extremely wide orbit: 2017 OF201 (The Astrophysical Journal Letters, 2026)",
+   "source_type": "paper",
+   "source_url": "https://arxiv.org/abs/2505.15806",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
   "jpl-sbdb-ceres": {
    "source_name": "NASA JPL Small-Body Database: Ceres",
    "source_type": "jpl",

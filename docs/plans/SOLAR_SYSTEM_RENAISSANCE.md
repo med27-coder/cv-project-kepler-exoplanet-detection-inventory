@@ -46,7 +46,7 @@ to it in layers, player-visible first, each layer gated by its tests and a data 
 | SSR-2 | **Major moons as worlds** | click a moon in a planet's profile: its own profile (discovery and discoverer, measurements, what it is made of, notable features, missions, sources), same layout as planets; the major moons drawn as pixel worlds | values match JPL to rounding; a person spot-checks 10 |
 | SSR-3 | **Mission history on every world** | each Solar System profile lists the craft that flew by, orbited, landed or drove there, in order, with dates, linking to EXPLORERS and the SPACECRAFT map; a short timeline (discovery, firsts, visits) | joins on GCAT ids only (the HX-2 rule); no name-only matches. **Built 16 Dec 2026** (`30g-flight-log.js`): see below |
 | SSR-4 | **Environment explanations** | IF YOU COULD GO THERE for moons and dwarf planets too: can you stand on it, weight, a year, temperature, sky, each tagged KNOWN, LIKELY or POSSIBLE | every line from a sourced value or a stated rule |
-| SSR-5 | **The outer Solar System** | the Kuiper Belt, scattered disk and detached objects as regions in the home view and UNIVERSE; the tentative second belt and 2017 OF201 marked as tentative and candidate; the other dwarf planets' moons (Dysnomia, Hi'iaka, Namaka, MK2) | sources dated; candidate wording tested |
+| SSR-5 | **The outer Solar System** | the Kuiper Belt, scattered disk and detached objects as regions in the home view and UNIVERSE; the tentative second belt and 2017 OF201 marked as tentative and candidate; the other dwarf planets' moons (Dysnomia, Hi'iaka, Namaka, MK2) | sources dated; candidate wording tested. **Built 16 Dec 2026** (`47n-outer.js`): see below |
 | SSR-6 | **Pixel models, data first** | redrawn planets and new moon art from NASA colour maps (Europa's cracks, Io's volcanoes, Titan's haze, Enceladus, Triton, Ganymede, Callisto); old art archived | side-by-side drafts for the owner first |
 | SSR-7 | **Knowledge links** | each world links to what orbits it, what visited it and what is going next (Europa: Jupiter, Voyager, Galileo, Juno, Europa Clipper) | links come from SSR-1 and SSR-3 data only |
 | SSR-8 | **Smaller bodies** (later) | minor moons, named asteroids and comets visited by craft (Vesta, Bennu, Ryugu, 67P, Arrokoth) | after SSR-1 to 7 |
@@ -97,6 +97,23 @@ stays ???.
   other moons point to their planet's log. Earth has none (GCAT's Earth visits are flybys on the way elsewhere).
 - GCAT does not say whether a craft flew by or orbited, so the log says "got there" for both; the discovery line of
   the planned timeline stays with the profile's own measurements.
+
+### SSR-5 as built (16 Dec 2026)
+
+Search OUTER SOLAR SYSTEM, KUIPER BELT, SCATTERED DISK, DETACHED OBJECTS, SEDNA or 2017 OF201, or press THE OUTER
+SOLAR SYSTEM on the Solar System's page: a page with the three regions, each in NASA's words from its Kuiper Belt
+facts page (checked word for word by `build_solar_system.py`), and a drawing on a scale that shrinks with distance
+(20 to 2,000 AU): Neptune, the main belt (30 to 50 AU), the scattered disk (to nearly 1,000 AU), Sedna's path (76 to
+about 1,200 AU), and dashed, the two finds still being checked. Opening all three regions earns EDGE OF THE SUN.
+
+- STILL BEING CHECKED: the possible second belt beyond about 70 AU (TENTATIVE; Fraser et al., New Horizons Subaru
+  TNO survey, submitted 30 Jul 2024, Planetary Science Journal 2024) and 2017 OF201 (CANDIDATE; Cheng, Li and Yang,
+  submitted 21 May 2025, The Astrophysical Journal Letters 2026), each quoted from its abstract; the dates are
+  checked on the study's page.
+- The other dwarf planets' moons (Dysnomia; Namaka and Hi'iaka; MK 2) from NASA's page for each, on a found dwarf
+  planet's profile (JPL's satellite tables list only the planets' and Pluto's).
+- Eris, an easter egg, shows as ??? in NASA's scattered-disk line until found (SSR-D1).
+- Not yet: the regions in the UNIVERSE view (56-universe.js); the home drawing keeps its Kuiper Belt dots.
 
 ## Decisions (answered by the owner, 15 Dec 2026)
 
