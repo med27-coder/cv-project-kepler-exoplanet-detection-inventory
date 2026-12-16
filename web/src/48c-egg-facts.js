@@ -111,6 +111,48 @@ const EGG_FACTS = {
           'Its dark side is called Cassini Regio, after the astronomer who found it.'],
     why: 'A moon with two faces, a puzzle since the day it was found, and the last of Saturn\'s seven round moons.',
   },
+  miranda: {
+    fun: ["Its giant fault canyons are as much as 12 times as deep as the Grand Canyon.",
+          'It is named after the daughter of Prospero in The Tempest.',
+          'One idea is that it was smashed apart in a collision and the pieces came back together.'],
+    why: 'One of the strangest landscapes in the Solar System, seen only once, in a few hours of Voyager 2\'s flyby.',
+  },
+  ariel: {
+    fun: ['Carbon dioxide has been found on its surface.',
+          'Its surface heats and cools quickly with sunlight, a sign that it is porous.',
+          "Its name comes from both Shakespeare's The Tempest and Pope's poem The Rape of the Lock."],
+    why: 'Uranus is tipped on its side, so Voyager 2 could only see the southern halves of its moons: even its best picture of Ariel is half in shadow.',
+  },
+  umbriel: {
+    fun: ['It reflects about as much light as the highlands of our Moon.',
+          'It is about 1,200 km across.',
+          'It is named after a gloomy spirit in Alexander Pope\'s poem The Rape of the Lock.'],
+    why: 'A dark moon with a bright ring on it, and a mystery no spacecraft has gone back to solve.',
+  },
+  titania: {
+    fun: ['Its neutral grey colour is typical of Uranus\'s big moons.',
+          'Frost may line the valley walls that face the Sun.',
+          'Herschel found it and Oberon on the same night in 1787.'],
+    why: 'The largest of the moons named after Shakespeare\'s characters, and a queen to go with Oberon, her king.',
+  },
+  oberon: {
+    fun: ['Like all of Uranus\'s large moons, it is roughly half ice and half rock.',
+          'It is heavily cratered, like Umbriel.',
+          'John Herschel, William\'s son, gave it its name.'],
+    why: 'The fairy king, the farthest of Uranus\'s five, and the last of them on the map.',
+  },
+  triton: {
+    fun: ['It is about -235 °C at the surface, one of the coldest places known in the Solar System.',
+          'Its frost reflects about 70 percent of the sunlight that reaches it.',
+          'Triton, Io and Venus are the only places besides Earth known to be volcanically active now.'],
+    why: 'A captured world from the Kuiper Belt, a cousin of Pluto, orbiting a planet the wrong way round.',
+  },
+  charon: {
+    fun: ['It goes round Pluto every 6.4 days, as long as a day on Pluto, so it never rises or sets in Pluto\'s sky.',
+          'It is about 1,214 km across, half Pluto\'s width.',
+          "Christy chose the name partly because it begins like his wife's, Charlene."],
+    why: "Pluto's partner, the last of the 19 round moons, and the reason Pluto and Charon are called a double.",
+  },
   martian: {
     fun: ['Andy Weir first posted The Martian free on his website, one chapter at a time, before it became a book and a film.',
           'The dust storm that strands the hero could not really topple a rocket: Mars\'s air is too thin. Weir has said it was the one thing he changed on purpose.',

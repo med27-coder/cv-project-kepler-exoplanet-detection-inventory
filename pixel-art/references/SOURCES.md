@@ -58,6 +58,13 @@ ESA are under ESA's own terms, so they are linked here, not copied.
 | `moons/rhea.jpg` | Rhea in natural colour (Cassini) | [PIA06578](https://images.nasa.gov/details/PIA06578) | NASA/JPL/Space Science Institute | 2005-02-04 |
 | `moons/titan.jpg` | Titan's hazy orange disc in natural colour (Cassini) | [PIA14602](https://images.nasa.gov/details/PIA14602) | NASA/JPL-Caltech/Space Science Institute | 2012-04-02 |
 | `moons/iapetus.jpg` | Iapetus, its bright side and the dark Cassini Regio (Cassini) | [PIA08384](https://images.nasa.gov/details/PIA08384) | NASA/JPL/Space Science Institute | 2007-10-09 |
+| `moons/miranda.jpg` | Miranda's icy face (Voyager 2, 1986) | [PIA18185](https://images.nasa.gov/details/PIA18185) | NASA/JPL-Caltech | 1986-01-25 |
+| `moons/ariel.jpg` | Ariel, a mosaic of Voyager 2's four sharpest pictures, its whole sunlit side (1986) | [ARC-1986-A86-7036](https://images.nasa.gov/details/ARC-1986-A86-7036) | JPL | 1986-01-27 |
+| `moons/umbriel.jpg` | Umbriel at closest approach, its southern hemisphere (Voyager 2, 1986) | [PIA00040](https://images.nasa.gov/details/PIA00040) | NASA/JPL | 1996-01-31 |
+| `moons/titania.jpg` | Titania, a high-resolution colour composite (Voyager 2, 1986) | [PIA00036](https://images.nasa.gov/details/PIA00036) | NASA/JPL | 1996-01-29 |
+| `moons/oberon.jpg` | Oberon at closest approach (Voyager 2, 1986) | [PIA00034](https://images.nasa.gov/details/PIA00034) | NASA/JPL | 1996-01-29 |
+| `moons/triton.jpg` | Triton, the whole disc in colour (Voyager 2, 1989) | [PIA02212](https://images.nasa.gov/details/PIA02212) | NASA/JPL | 1999-08-19 |
+| `moons/charon.jpg` | Charon in enhanced colour (New Horizons, 2015) | [PIA19968](https://images.nasa.gov/details/PIA19968) | NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute | 2015-10-01 |
 | `solar-system/saturn.jpg` | Saturn with its moon Titan in front (Cassini, 2012) | [PIA14922](https://images.nasa.gov/details/PIA14922) | NASA/JPL-Caltech/Space Science Institute | 2012-08-29 |
 | `solar-system/uranus.jpg` | Uranus (Voyager 2, 1986) | [PIA18182](https://images.nasa.gov/details/PIA18182) | NASA/JPL-Caltech | 1986-12-18 |
 | `solar-system/neptune.jpg` | Neptune and its Great Dark Spot (Voyager 2, 1989) | [PIA01492](https://images.nasa.gov/details/PIA01492) | NASA/JPL | 1998-10-30 |

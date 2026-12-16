@@ -200,6 +200,34 @@ const EGGS = [
     link: 'https://images.nasa.gov/details/PIA08384', linkLabel: "see NASA's photo of it (Cassini)",
     clue: 'One side of me is as dark as coal, the other as bright as snow.',
     story: 'Giovanni Cassini found it on 25 October 1671. One hemisphere is as dark as coal and the other far brighter, so it has been called the yin and yang of Saturn\'s moons. A ridge of mountains 10 km high runs around its equator.' },
+  { id: 'miranda', name: 'Miranda', kind: 'moon', ref: null, query: 'Miranda', toast: 'PATCHWORK MOON',
+    link: 'https://images.nasa.gov/details/PIA18185', linkLabel: "see NASA's photo of it (Voyager 2)",
+    clue: 'Pieced together like a patchwork, with canyons twelve times as deep as the Grand Canyon.',
+    story: 'Gerard Kuiper found it in photographs on 16 February 1948, the last of Uranus\'s moons found before Voyager 2. Only about 470 km across, it has one of the strangest landscapes in the Solar System: three huge "coronae" of ridges and valleys, and cliffs so tall that a dropped rock would take about 10 minutes to fall.' },
+  { id: 'ariel', name: 'Ariel', kind: 'moon', ref: null, query: 'Ariel', toast: 'THE YOUNGEST FACE',
+    link: 'https://images.nasa.gov/details/ARC-1986-A86-7036', linkLabel: "see NASA's photo of it (Voyager 2)",
+    clue: "The brightest of a giant's five big moons, with the youngest face among them.",
+    story: "William Lassell, an English brewer who built his own telescopes, found it on 24 October 1851. Its surface looks the youngest of Uranus's moons, with few large craters, and is crossed by fault-bounded valleys. It is named after a spirit in Shakespeare's The Tempest." },
+  { id: 'umbriel', name: 'Umbriel', kind: 'moon', ref: null, query: 'Umbriel', toast: 'THE DARK ONE',
+    link: 'https://images.nasa.gov/details/PIA00040', linkLabel: "see NASA's photo of it (Voyager 2)",
+    clue: 'The darkest of five, with a strange bright ring on my face.',
+    story: "William Lassell found it on 24 October 1851, the same night as Ariel. The darkest of Uranus's large moons, it reflects only 16 percent of the light that reaches it, and nobody knows what darkened it. Voyager 2 saw a bright ring about 140 km across on its surface." },
+  { id: 'titania', name: 'Titania', kind: 'moon', ref: null, query: 'Titania', toast: 'QUEEN OF THE FAIRIES',
+    link: 'https://images.nasa.gov/details/PIA00036', linkLabel: "see NASA's photo of it (Voyager 2)",
+    clue: 'The largest moon of the tilted planet, named after a fairy queen.',
+    story: "William Herschel found it on 11 January 1787, six years after he found Uranus itself. Uranus's largest moon, about 1,600 km across, it has fault valleys up to about 1,600 km long, signs that its crust was once pulled apart. It is named after the queen of the fairies in A Midsummer Night's Dream." },
+  { id: 'oberon', name: 'Oberon', kind: 'moon', ref: null, query: 'Oberon', toast: 'KING OF THE FAIRIES',
+    link: 'https://images.nasa.gov/details/PIA00034', linkLabel: "see NASA's photo of it (Voyager 2)",
+    clue: 'Named after a fairy king, the farthest of five, with a mountain about 6 km tall.',
+    story: "William Herschel found it on 11 January 1787, the same night as Titania. Uranus's second largest and outermost big moon is heavily cratered and made of roughly half ice and half rock, and at least one mountain rises about 6 km from its surface. Voyager 2 is the only spacecraft to have seen it up close, in January 1986." },
+  { id: 'triton', name: 'Triton', kind: 'moon', ref: null, query: 'Triton', toast: 'THE BACKWARDS MOON',
+    link: 'https://images.nasa.gov/details/PIA02212', linkLabel: "see NASA's photo of it (Voyager 2)",
+    clue: 'I circle my planet the wrong way round, and geysers of nitrogen erupt from my frost.',
+    story: "William Lassell found it on 10 October 1846, just 17 days after Neptune itself was found. The only large moon that orbits backwards, against its planet's spin, it is probably a Kuiper Belt world that Neptune captured. Voyager 2 flew past in 1989 and saw active geysers on its frozen nitrogen surface." },
+  { id: 'charon', name: 'Charon', kind: 'moon', ref: null, query: 'Charon', toast: 'HALF A DOUBLE',
+    link: 'https://images.nasa.gov/details/PIA19968', linkLabel: "see NASA's photo of it (New Horizons)",
+    clue: 'Half the size of the world I circle, so we are called a double.',
+    story: "James Christy and Robert Harrington found it in June 1978, when Pluto's images looked strangely stretched. At half Pluto's size it is the largest moon compared with its parent, and the two always show each other the same face. New Horizons flew past in July 2015 and saw its red north pole." },
 ];
 const EGG = new Map(EGGS.map(e => [e.id, e]));
 const CRAFT_EGGS = EGGS.filter(e => e.kind === 'craft' && e.id !== 'iss').length;
@@ -288,6 +316,8 @@ const ACHIEVEMENTS = [
   { g: 'SOLAR SYSTEM', id: 'hidden-oceans', title: 'HIDDEN OCEANS', how: "Open the pages of Europa, Ganymede, Enceladus and Titan: the moons NASA's pages say hide oceans under their ice." },
   { g: 'SOLAR SYSTEM', id: 'galilean', title: 'GALILEAN MOONS', how: "Find Jupiter's four big moons, the ones Galileo Galilei saw in 1610." },
   { g: 'SOLAR SYSTEM', id: 'saturn-seven', title: "SATURN'S SEVEN", how: "Find Saturn's seven round moons." },
+  { g: 'SOLAR SYSTEM', id: 'uranus-five', title: "URANUS'S FIVE", how: "Find Uranus's five round moons, named after characters of Shakespeare and Pope." },
+  { g: 'SOLAR SYSTEM', id: 'round-moons', title: 'ROUND MOONS', how: 'Open the profiles of all 19 round moons.' },
   { g: 'SECRET', id: 'patient', title: 'PATIENT OBSERVER', how: 'Watch one system for two minutes. Kepler watched for four years.', secret: true },
   { g: 'SECRET', id: 'night', title: 'NIGHT SHIFT', how: 'Go stargazing after midnight.', secret: true },
   { g: 'SECRET', id: 'hollow', title: 'NO SIGNAL', how: "Search for things that aren't there five times in one visit.", secret: true },
@@ -300,11 +330,11 @@ const ACHIEVEMENTS = [
 ];
 // Difficulty, shown by the trophy (49-ranks.js): bronze, silver, gold; secret ones get the galaxy cup.
 const TIER_OF = {
-  rare: ['star-hopper', 'first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny', 'ocean-world', 'moon-hunter', 'hidden-oceans', 'galilean', 'double', 'lava', 'ancient', 'flare',
+  rare: ['star-hopper', 'first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny', 'ocean-world', 'moon-hunter', 'hidden-oceans', 'galilean', 'uranus-five', 'double', 'lava', 'ancient', 'flare',
          'believer', 'skeptic', 'coin', 'highlighter', 'l2', 'interstellar', 'photo-finish', 'tatooine', 'prophet', 'patience', 'daily', 'cosmic-zoom', 'rare-threads', 'walk-in-closet',
          'tail-chaser', 'ufo-spotter', 'lunar-drivers', 'meet-colossus', 'historic-tour', 'cousins-tour'],
   epic: ['census', 'cartographer', 'dwarf-king', 'asteroid-catcher', 'meteor-catcher', 'runway', 'space-wardrobe', 'mission-control', 'red-fleet', 'rover-roster', 'jupiter-crew', 'sun-chasers', 'curator', 'grand-tour',
-         'double-sunset', 'seer', 'cassandra', 'contrarian', 'streak', 'ten-expeditions', 'saturn-seven'],
+         'double-sunset', 'seer', 'cassandra', 'contrarian', 'streak', 'ten-expeditions', 'saturn-seven', 'round-moons'],
 };
 for (const a of ACHIEVEMENTS) {
   a.tier = a.id === 'star-gazer' ? 'legend' : a.secret ? 'secret' : TIER_OF.rare.includes(a.id) ? 'rare' : TIER_OF.epic.includes(a.id) ? 'epic' : 'common';
@@ -325,6 +355,7 @@ const EGG_SETS = {
   'dwarf-king': ['pluto', 'ceres', 'haumea', 'makemake', 'eris'],
   galilean: ['io', 'europa', 'ganymede', 'callisto'],
   'saturn-seven': ['mimas', 'enceladus', 'tethys', 'dione', 'rhea', 'titan', 'iapetus'],
+  'uranus-five': ['miranda', 'ariel', 'umbriel', 'titania', 'oberon'],
 };
 const PYRAMID_LY = 4600;   // the Great Pyramid of Giza is about 4,600 years old
 const session = { unknown: 0, hops: 0, highlights: new Set(), cards: new Set(), unlocks: [] };   // this visit only

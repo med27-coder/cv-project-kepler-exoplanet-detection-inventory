@@ -156,6 +156,55 @@
    "trust_level": "auto",
    "retrieved": "2026-12-15"
   },
+  "nasa-miranda": {
+   "source_name": "NASA Science: Miranda",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/uranus/moons/miranda/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "nasa-ariel": {
+   "source_name": "NASA Science: Ariel",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/uranus/moons/ariel/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "nasa-umbriel": {
+   "source_name": "NASA Science: Umbriel",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/uranus/moons/umbriel/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "nasa-titania": {
+   "source_name": "NASA Science: Titania",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/uranus/moons/titania/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "nasa-oberon": {
+   "source_name": "NASA Science: Oberon",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/uranus/moons/oberon/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "nasa-triton": {
+   "source_name": "NASA Science: Triton",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/neptune/moons/triton/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "nasa-charon": {
+   "source_name": "NASA Science: Charon",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/dwarf-planets/pluto/moons/charon/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
   "jpl-sbdb-ceres": {
    "source_name": "NASA JPL Small-Body Database: Ceres",
    "source_type": "jpl",
@@ -2154,7 +2203,44 @@
     "year": 1948,
     "by": "G. Kuiper",
     "source": "jpl-sat-disc"
-   }
+   },
+   "features": [
+    {
+     "heading": "FOUND",
+     "text": "Miranda was discovered in telescopic photos of the Uranian system by Gerard P. Kuiper on Feb. 16, 1948 at the McDonald Observatory in western Texas.",
+     "source": "nasa-miranda"
+    },
+    {
+     "heading": "LANDSCAPE",
+     "text": "Yet Miranda sports one of the strangest and most varied landscapes among extraterrestrial bodies, including three large features known as \"coronae,\" which are unique among known objects in our solar system.",
+     "source": "nasa-miranda"
+    },
+    {
+     "heading": "CANYONS",
+     "text": "Miranda's giant fault canyons are as much as 12 times as deep as the Grand Canyon.",
+     "source": "nasa-miranda"
+    },
+    {
+     "heading": "CLIFFS",
+     "text": "Due to Miranda's low gravity and large cliffs, a rock dropped off the edge of the highest cliff would take a full 10 minutes to reach the foot of the cliff.",
+     "source": "nasa-miranda"
+    },
+    {
+     "heading": "A PUZZLE",
+     "text": "One possibility is that the moon may have been smashed apart in some colossal collision, and the pieces then haphazardly reassembled.",
+     "source": "nasa-miranda"
+    },
+    {
+     "heading": "MADE OF",
+     "text": "All of Uranus' larger moons, including Miranda, are thought to consist mostly of roughly equal amounts of water ice and silicate rock.",
+     "source": "nasa-miranda"
+    },
+    {
+     "heading": "ITS NAME",
+     "text": "Miranda was named for the daughter of Prospero in William Shakespeare's play, \"The Tempest.\"",
+     "source": "nasa-miranda"
+    }
+   ]
   },
   {
    "id": "SOL-ARIEL",
@@ -2199,7 +2285,44 @@
     "year": 1851,
     "by": "W. Lassell",
     "source": "jpl-sat-disc"
-   }
+   },
+   "features": [
+    {
+     "heading": "FOUND",
+     "text": "Ariel was discovered Oct. 24, 1851 by William Lassell, one of 19th century England's grand amateur astronomers, who used the fortune he made in the brewery business to finance his telescopes.",
+     "source": "nasa-ariel"
+    },
+    {
+     "heading": "SURFACE",
+     "text": "Ariel's surface appears to be the youngest of all the moons of Uranus.",
+     "source": "nasa-ariel"
+    },
+    {
+     "heading": "GEOLOGY",
+     "text": "Ariel is also thought to have had the most recent geologic activity of Uranus' larger moons.",
+     "source": "nasa-ariel"
+    },
+    {
+     "heading": "BRIGHTNESS",
+     "text": "Ariel has the brightest surface of the five largest Uranian moons, but none of them reflect more than about a third of the sunlight that strikes them.",
+     "source": "nasa-ariel"
+    },
+    {
+     "heading": "CARBON DIOXIDE",
+     "text": "Carbon dioxide has also been detected on Ariel.",
+     "source": "nasa-ariel"
+    },
+    {
+     "heading": "ORBIT",
+     "text": "Like the other large Uranian moons, Ariel keeps the same face toward Uranus as it orbits the planet (just as our Moon keeps the same face always toward Earth).",
+     "source": "nasa-ariel"
+    },
+    {
+     "heading": "ITS NAME",
+     "text": "Ariel is the name for a character in both Shakespeare's \"The Tempest\" and Pope's poem \"The Rape of the Lock.\"",
+     "source": "nasa-ariel"
+    }
+   ]
   },
   {
    "id": "SOL-UMBRIEL",
@@ -2244,7 +2367,39 @@
     "year": 1851,
     "by": "W. Lassell",
     "source": "jpl-sat-disc"
-   }
+   },
+   "features": [
+    {
+     "heading": "FOUND",
+     "text": "Umbriel was discovered on Oct. 24, 1851 by English astronomer William Lassell.",
+     "source": "nasa-umbriel"
+    },
+    {
+     "heading": "DARKNESS",
+     "text": "Umbriel is the darkest of Uranus' largest moons.",
+     "source": "nasa-umbriel"
+    },
+    {
+     "heading": "BRIGHTNESS",
+     "text": "It reflects only 16 percent of the light that strikes its surface, a feature similar to the highland areas of Earth's Moon.",
+     "source": "nasa-umbriel"
+    },
+    {
+     "heading": "A MYSTERY",
+     "text": "The process by which Umbriel's ancient cratered surface was darkened remains a mystery.",
+     "source": "nasa-umbriel"
+    },
+    {
+     "heading": "A BRIGHT RING",
+     "text": "Images taken by Voyager 2 in 1986 revealed a curious bright ring about 90 miles (140 kilometers) in diameter on the moon's dark surface.",
+     "source": "nasa-umbriel"
+    },
+    {
+     "heading": "ITS NAME",
+     "text": "Umbriel is named for a malevolent spirit in English poet Alexander Pope's 18th century poem \"Rape of the Lock.\"",
+     "source": "nasa-umbriel"
+    }
+   ]
   },
   {
    "id": "SOL-TITANIA",
@@ -2289,7 +2444,39 @@
     "year": 1787,
     "by": "W. Herschel",
     "source": "jpl-sat-disc"
-   }
+   },
+   "features": [
+    {
+     "heading": "FOUND",
+     "text": "Titania was discovered on Jan. 11, 1787 by British astronomer William Herschel.",
+     "source": "nasa-titania"
+    },
+    {
+     "heading": "SIZE",
+     "text": "Titania is Uranus' largest moon.",
+     "source": "nasa-titania"
+    },
+    {
+     "heading": "VALLEYS",
+     "text": "A prominent system of fault valleys, some nearly 1,000 miles (1,609 kilometers) long, is visible near the terminator (shadow line).",
+     "source": "nasa-titania"
+    },
+    {
+     "heading": "FROST",
+     "text": "Deposits of highly reflective material, which may represent frost, can be seen along the Sun-facing valley walls.",
+     "source": "nasa-titania"
+    },
+    {
+     "heading": "COLOUR",
+     "text": "The neutral gray color of Titania is typical of most of the significant Uranian moons.",
+     "source": "nasa-titania"
+    },
+    {
+     "heading": "ITS NAME",
+     "text": "Titania is named for the queen of the fairies in William Shakespeare's 16th century play \"A Midsummer Night's Dream.\"",
+     "source": "nasa-titania"
+    }
+   ]
   },
   {
    "id": "SOL-OBERON",
@@ -2334,7 +2521,39 @@
     "year": 1787,
     "by": "W. Herschel",
     "source": "jpl-sat-disc"
-   }
+   },
+   "features": [
+    {
+     "heading": "FOUND",
+     "text": "Oberon was discovered in Jan. 11, 1787 by William Herschel.",
+     "source": "nasa-oberon"
+    },
+    {
+     "heading": "SIZE",
+     "text": "Oberon is the second largest moon of Uranus.",
+     "source": "nasa-oberon"
+    },
+    {
+     "heading": "VOYAGER 2",
+     "text": "Discovered in 1787, little was known about this moon until Voyager 2 passed it during its flyby of Uranus in January 1986.",
+     "source": "nasa-oberon"
+    },
+    {
+     "heading": "MADE OF",
+     "text": "Like all of Uranus' large moons, Oberon is composed of roughly half ice and half rock.",
+     "source": "nasa-oberon"
+    },
+    {
+     "heading": "A MOUNTAIN",
+     "text": "Oberon has at least one large mountain that rises about 6 km off the surface.",
+     "source": "nasa-oberon"
+    },
+    {
+     "heading": "ITS NAME",
+     "text": "Named by Herschel's son John in early 19th century for the king of the fairies in Shakespeare's \"A Midsummer Night's Dream.\"",
+     "source": "nasa-oberon"
+    }
+   ]
   },
   {
    "id": "SOL-TRITON",
@@ -2379,7 +2598,49 @@
     "year": 1846,
     "by": "W. Lassell",
     "source": "jpl-sat-disc"
-   }
+   },
+   "features": [
+    {
+     "heading": "FOUND",
+     "text": "Triton was discovered on Oct. 10, 1846 by British astronomer William Lassell, just 17 days after Neptune itself was discovered.",
+     "source": "nasa-triton"
+    },
+    {
+     "heading": "A CAPTURED WORLD",
+     "text": "Scientists think Triton is a Kuiper Belt Object captured by Neptune's gravity millions of years ago.",
+     "source": "nasa-triton"
+    },
+    {
+     "heading": "MADE OF",
+     "text": "Triton consists of a crust of frozen nitrogen over an icy mantle believed to cover a core of rock and metal.",
+     "source": "nasa-triton"
+    },
+    {
+     "heading": "SURFACE",
+     "text": "Spacecraft images show the moon has a sparsely cratered surface with smooth volcanic plains, mounds and round pits formed by icy lava flows.",
+     "source": "nasa-triton"
+    },
+    {
+     "heading": "AIR",
+     "text": "Triton's thin atmosphere is composed mainly of nitrogen with small amounts of methane.",
+     "source": "nasa-triton"
+    },
+    {
+     "heading": "VOLCANOES",
+     "text": "Triton, Io and Venus are the only bodies in the solar system besides Earth that are known to be volcanically active at the present time.",
+     "source": "nasa-triton"
+    },
+    {
+     "heading": "FROST",
+     "text": "It is so cold that most of Triton's nitrogen is condensed as frost, giving its surface an icy sheen that reflects 70 percent of the sunlight that hits it.",
+     "source": "nasa-triton"
+    },
+    {
+     "heading": "GEYSERS",
+     "text": "During its 1989 flyby, Voyager 2 also found Triton has active geysers, making it one of the few geologically active moons in our solar system.",
+     "source": "nasa-triton"
+    }
+   ]
   },
   {
    "id": "SOL-CHARON",
@@ -2424,7 +2685,44 @@
     "year": 1978,
     "by": "J.W. Christy",
     "source": "jpl-sat-disc"
-   }
+   },
+   "features": [
+    {
+     "heading": "SIZE",
+     "text": "At half the size of Pluto, Charon is the largest known satellite relative to its parent body.",
+     "source": "nasa-charon"
+    },
+    {
+     "heading": "FACE TO FACE",
+     "text": "The same surfaces of Charon and Pluto always face each other, a phenomenon called mutual tidal locking.",
+     "source": "nasa-charon"
+    },
+    {
+     "heading": "A DOUBLE WORLD",
+     "text": "Since Charon is so big compared to Pluto - the two are sometimes referred to as a double dwarf planet system.",
+     "source": "nasa-charon"
+    },
+    {
+     "heading": "IN PLUTOS SKY",
+     "text": "Charon neither rises nor sets, but hovers over the same spot on Pluto's surface, and the same side of Charon always faces Pluto.",
+     "source": "nasa-charon"
+    },
+    {
+     "heading": "COLOUR",
+     "text": "Most striking is the reddish north (top) polar region.",
+     "source": "nasa-charon"
+    },
+    {
+     "heading": "FOUND",
+     "text": "Charon was discovered in June 1978 by James Christy and Robert Harrington at the U.S. Naval Observatory in Flagstaff, Arizona - about six miles from where Pluto was discovered at the Lowell Observatory.",
+     "source": "nasa-charon"
+    },
+    {
+     "heading": "ITS NAME",
+     "text": "Christy proposed the name Charon after the mythological ferryman who carried souls across the river Acheron, one of the five mythical rivers that surrounded Pluto's underworld.",
+     "source": "nasa-charon"
+    }
+   ]
   }
  ]
 }

@@ -71,8 +71,7 @@ def test_moon_pages_are_built_from_the_records():
     data = json.loads(DATA.read_text(encoding='utf-8'))
     assert (ROOT / 'web' / 'data' / 'solar.js').read_text(encoding='utf-8') == mod.render_web(data)
     pages = {b['name'] for b in data['bodies'] if b.get('features')}
-    assert {'Moon', 'Io', 'Europa', 'Ganymede', 'Callisto', 'Mimas', 'Enceladus', 'Tethys', 'Dione', 'Rhea', 'Titan',
-            'Iapetus'} <= pages <= {m for ms in mod.ROUND_MOONS.values() for m in ms}
+    assert pages == {m for ms in mod.ROUND_MOONS.values() for m in ms}   # all 19 have a page (SSR-2a to 2e)
     moon = next(b for b in data['bodies'] if b['name'] == 'Moon')
     assert all(f['source'] in data['sources'] for f in moon['features'])
 

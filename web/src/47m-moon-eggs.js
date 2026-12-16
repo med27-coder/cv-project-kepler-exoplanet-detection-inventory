@@ -1,15 +1,18 @@
 // ---------------------------------------------------------------- the round moons as hidden easter eggs
 // Searching a round moon that has its own page (30e-moon-page.js) finds it as an egg and opens that page, from its
-// planet's profile in the Solar System. Its name stays hidden in the Galleria until found. A moon joins this list
-// only once it has a page; the family achievements (GALILEAN MOONS, SATURN'S SEVEN) are EGG_SETS in 48-gallery.js.
+// planet's profile in the Solar System (Charon's from Pluto's). Its name stays hidden in the Galleria until found.
+// All 19 round moons are here; the family achievements (GALILEAN MOONS, SATURN'S SEVEN, URANUS'S FIVE) are EGG_SETS
+// in 48-gallery.js, and ROUND MOONS (all 19 pages opened) is earned in 30e-moon-page.js.
 const MOON_EGGS = {   // egg id -> [the moon's name in data/solar.js, its planet]
   moon: ['Moon', 'Earth'],
   io: ['Io', 'Jupiter'], europa: ['Europa', 'Jupiter'], ganymede: ['Ganymede', 'Jupiter'], callisto: ['Callisto', 'Jupiter'],
   mimas: ['Mimas', 'Saturn'], enceladus: ['Enceladus', 'Saturn'], tethys: ['Tethys', 'Saturn'], dione: ['Dione', 'Saturn'],
   rhea: ['Rhea', 'Saturn'], titan: ['Titan', 'Saturn'], iapetus: ['Iapetus', 'Saturn'],
+  miranda: ['Miranda', 'Uranus'], ariel: ['Ariel', 'Uranus'], umbriel: ['Umbriel', 'Uranus'], titania: ['Titania', 'Uranus'],
+  oberon: ['Oberon', 'Uranus'], triton: ['Triton', 'Neptune'], charon: ['Charon', 'Pluto'],
 };
 // "Europa Clipper" is the spacecraft (45-spaceflight.js); a bare "Europa" is the moon.
-const MOON_EGG_QUERY = /^(?:the )?(moon|luna|io|europa|ganymede|callisto|mimas|enceladus|tethys|dione|rhea|titan|iapetus)$/i;
+const MOON_EGG_QUERY = /^(?:the )?(moon|luna|io|europa|ganymede|callisto|mimas|enceladus|tethys|dione|rhea|titan|iapetus|miranda|ariel|umbriel|titania|oberon|triton|charon)$/i;
 
 function moonEggFor(q) {
   const m = MOON_EGG_QUERY.exec(q);

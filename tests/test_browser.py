@@ -213,7 +213,8 @@ def test_dwarf_planets_and_dwarf_king(browser, site):
 
 def test_moon_eggs(browser, site):
     """The round moons with a page are hidden eggs: a search opens the moon's page from its planet's profile;
-    Jupiter's four earn GALILEAN MOONS, Saturn's seven SATURN'S SEVEN; "Europa Clipper" stays the spacecraft."""
+    Jupiter's four earn GALILEAN MOONS, Saturn's seven SATURN'S SEVEN, Uranus's five URANUS'S FIVE, all 19 pages
+    ROUND MOONS (Charon opens from Pluto); "Europa Clipper" stays the spacecraft."""
     errors = []
     progress = "() => localStorage.getItem('starmap.progress.v1') || ''"
     page = open_page(browser, site, errors)
@@ -232,6 +233,21 @@ def test_moon_eggs(browser, site):
     page.fill('#query', 'Iapetus')
     page.press('#query', 'Enter')
     page.wait_for_function(f"() => ({progress})().includes('saturn-seven')")
+    for name, planet in [('Miranda', 'URANUS'), ('ariel', 'URANUS'), ('Umbriel', 'URANUS'), ('Titania', 'URANUS'),
+                         ('Oberon', 'URANUS'), ('Triton', 'NEPTUNE')]:   # SSR-2d and 2e
+        page.keyboard.press('Escape')
+        page.fill('#query', name)
+        page.press('#query', 'Enter')
+        page.wait_for_function(f"() => document.getElementById('planet-view').dataset.moon === '{name.capitalize()}'")
+        assert f'MOON OF {planet}' in view.inner_text().upper()
+    found = page.evaluate(f"() => JSON.parse(({progress})())")
+    assert 'uranus-five' in found['ach'] and 'round-moons' not in found['ach']   # 18 of the 19
+    page.keyboard.press('Escape')
+    page.fill('#query', 'Charon')                                       # from Pluto's profile
+    page.press('#query', 'Enter')
+    page.wait_for_function("() => document.getElementById('planet-view').dataset.moon === 'Charon'")
+    assert 'MOON OF PLUTO' in view.inner_text().upper() and 'double dwarf planet system' in view.inner_text()
+    page.wait_for_function(f"() => ({progress})().includes('round-moons')")
     page.keyboard.press('Escape')
     page.fill('#query', 'Europa Clipper')
     page.press('#query', 'Enter')
@@ -421,7 +437,7 @@ def test_galleria_game(browser, site):
     page.evaluate("localStorage.clear()")
     page.reload()
     page.click('#open-gallery')
-    assert page.locator('.egg-card').count() == 58   # 38, the seven launch sites (HX-4), the Roadster (HX-2), the 12 round moons
+    assert page.locator('.egg-card').count() == 65   # 38, the seven launch sites (HX-4), the Roadster (HX-2), the 19 round moons
     assert page.locator('.egg-card.found').count() == 0
     page.click('#gallery-close')
     page.fill('#query', 'lucy')
@@ -474,7 +490,7 @@ def test_rank_header_badges_and_podium(browser, site):
                   " ach: Object.fromEntries(ids.map(i => [i, '2026-10-14']))}))", ids)
     page.reload()
     page.wait_for_function("() => document.getElementById('rank-name').textContent === 'RED GIANT'")   # 12 achievements
-    assert page.locator('#rank-count').inner_text() == '12/91 · 13%'
+    assert page.locator('#rank-count').inner_text() == '12/93 · 13%'
     page.click('#rank')                                                                           # the profile
     assert page.locator('#pane-profile .profile-shelf canvas[data-badge]').count() == 1           # famous worlds done
     page.click('#tab-ach')

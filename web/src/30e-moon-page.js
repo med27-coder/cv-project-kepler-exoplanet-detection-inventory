@@ -79,6 +79,7 @@ function openMoonPage(name) {
   if (!progress.moons.includes(name)) { progress.moons.push(name); saveProgress(); }
   if (MOON_PAGE_ACH[name]) achieve(MOON_PAGE_ACH[name]);
   if (OCEAN_MOONS.every(o => progress.moons.includes(o))) achieve('hidden-oceans');
+  if (Object.values(solar.round).flat().every(o => progress.moons.includes(o))) achieve('round-moons');
 }
 
 function drawMoonPicture(canvas, name) {

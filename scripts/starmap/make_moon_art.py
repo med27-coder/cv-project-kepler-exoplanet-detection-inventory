@@ -7,7 +7,8 @@ into a few tones taken from the photo itself, so the dark and bright regions sit
 - the Moon (LRO, approved 15 Dec 2026): by brightness, ring by ring, into dark maria, maria, highlands and the
   bright young craters and rays, with tones a little apart for pixel art;
 - Jupiter's four (Galileo): by colour, the photo's own colours grouped into a few (Io's yellow plains, orange and
-  white deposits and black volcanic spots; Europa's ice and its brown bands).
+  white deposits and black volcanic spots; Europa's ice and its brown bands), and the same for Saturn's seven,
+  Uranus's five (Voyager 2 saw only their southern halves), Triton and Charon.
 
 The result is web/src/30f-moon-art.js, a grid per moon that SOLAR_ART (40-home.js) samples at any size, and a draft
 per moon for the owner, pixel-art/concepts/draft_<moon>.png (the photo, then the art at the profile's size).
@@ -46,10 +47,26 @@ BY_COLOUR = {
     'rhea': ('rhea.jpg', (0, 0, 1, 1), 4, ('bright',)),
     'titan': ('titan.jpg', (0, 0, 1, 1), 3, ()),   # its edge is soft haze: see HAZY
     'iapetus': ('iapetus.jpg', (0, 0, 1, 1), 4, ()),
+    # Uranus's five (Voyager 2, 1986): grey ice; their night sides and Ariel's unseen part are filled from the lit
+    # ground next to them (fill_night), since Voyager 2 saw only their southern halves
+    'miranda': ('miranda.jpg', (0, 0, 1, 1), 4, ()),
+    'ariel': ('ariel.jpg', (0.07, 0.12, 0.955, 0.875), 4, ('bright',)),   # inside the scanned print's border
+    'umbriel': ('umbriel.jpg', (0, 0, 1, 1), 3, ('bright',)),
+    'titania': ('titania.jpg', (0, 0, 1, 1), 4, ('bright',)),
+    'oberon': ('oberon.jpg', (0, 0, 1, 1), 4, ('bright',)),
+    # Triton (Voyager 2, 1989): the pink south polar cap and the darker, bluer north; Charon (New Horizons, 2015):
+    # grey with its red north pole
+    'triton': ('triton.jpg', (0.3, 0.29, 0.7, 0.71), 5, ()),   # around the small disc, away from the specks
+    'charon': ('charon.jpg', (0, 0, 1, 1), 4, ()),
 }
 SPREAD = 1.3   # tones pushed apart from their mean, as with the Moon's, so regions read at pixel size
 # Moons whose edge is soft haze, not a sharp limb: the disc is where the photo is at least half its brightest
 HAZY = {'titan'}
+# Where the night side starts, as a share of the disc's middle brightness (0.3 unless listed): Charon's photo dims
+# slowly toward its shadowed edge, which would otherwise read as dark ground the colour of its red pole
+NIGHT = {'charon': 0.75, 'ariel': 0.95}
+# Photos whose frame cuts the disc: points on the frame are not its edge
+FRAMED = {'ariel'}
 
 
 def disc(img: np.ndarray) -> tuple[float, float, float]:
@@ -58,11 +75,14 @@ def disc(img: np.ndarray) -> tuple[float, float, float]:
     return (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2, (xs.max() - xs.min() + ys.max() - ys.min()) / 4
 
 
-def fit_disc(img: np.ndarray, hazy: bool = False) -> tuple[float, float, float]:
+def fit_disc(img: np.ndarray, hazy: bool = False, framed: bool = False) -> tuple[float, float, float]:
     """A disc's centre and radius from its edge, when part of it is in shadow: the outermost lit pixel of each row
     and column, fitted with a circle; points well inside it (the line between day and night) are dropped and the
     circle fitted again."""
-    lit = img > (0.5 * float(np.quantile(img, 0.99)) if hazy else max(25.0, float(np.quantile(img, 0.5)) * 0.25))
+    # a hazy edge is where the photo reaches half its brightest; a framed photo's sky glows a little, so its edge
+    # is where it reaches a third
+    lit = img > (0.5 * float(np.quantile(img, 0.99)) if hazy else 0.35 * float(np.quantile(img, 0.99)) if framed
+                 else max(25.0, float(np.quantile(img, 0.5)) * 0.25))
     pts = []
     for y in range(lit.shape[0]):
         xs = np.nonzero(lit[y])[0]
@@ -72,7 +92,8 @@ def fit_disc(img: np.ndarray, hazy: bool = False) -> tuple[float, float, float]:
         ys = np.nonzero(lit[:, x])[0]
         if len(ys) > 2:
             pts += [(x, ys[0]), (x, ys[-1])]
-    p = np.array(pts, dtype=float)
+    h, w = lit.shape   # where the photo's own frame cuts the disc (Ariel), its edge is not the limb
+    p = np.array([(x, y) for x, y in pts if not framed or (0 < x < w - 1 and 0 < y < h - 1)], dtype=float)
     for _ in range(6):
         a = np.c_[2 * p[:, 0], 2 * p[:, 1], np.ones(len(p))]
         sol = np.linalg.lstsq(a, (p ** 2).sum(1), rcond=None)[0]
@@ -111,7 +132,8 @@ def colour_grid(file: str, box: tuple[float, float, float, float], k: int,
     photo = Image.open(MOON_REFS / file).convert('RGB')
     w, h = photo.size
     photo = photo.crop((int(box[0] * w), int(box[1] * h), int(box[2] * w), int(box[3] * h)))
-    cx, cy, r = fit_disc(np.asarray(photo.convert('L'), dtype=float), hazy=file.removesuffix('.jpg') in HAZY)
+    cx, cy, r = fit_disc(np.asarray(photo.convert('L'), dtype=float), hazy=file.removesuffix('.jpg') in HAZY,
+                         framed=file.removesuffix('.jpg') in FRAMED)
     square = photo.crop((int(cx - r), int(cy - r), int(cx + r), int(cy + r)))
     small = np.asarray(square.resize((N, N), Image.Resampling.BOX), dtype=float)
     fine = np.asarray(square.convert('L').resize((N * 8, N * 8), Image.Resampling.BOX), dtype=float)
@@ -120,7 +142,7 @@ def colour_grid(file: str, box: tuple[float, float, float, float], k: int,
     rr = np.hypot(gx, gy)
     inside = rr < 0.95
     lum = small.mean(2)
-    night = inside & (lum < np.median(lum[inside]) * 0.3)   # the side away from the Sun: no surface to read
+    night = inside & (lum < np.median(lum[inside]) * NIGHT.get(file.removesuffix('.jpg'), 0.3))   # the side away from the Sun: no surface to read
     day = inside & ~night
     # The light across the disc: a smooth model (a tilt from the Sun's side, and the darkening toward the edge),
     # fitted to the cells and divided out, so a shadowed side is not painted as dark ground.

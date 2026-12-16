@@ -68,6 +68,13 @@ SOURCES = {
     'nasa-rhea': ('NASA Science: Rhea', 'nasa-archive', 'https://science.nasa.gov/saturn/moons/rhea/'),
     'nasa-titan': ('NASA Science: Titan facts', 'nasa-archive', 'https://science.nasa.gov/saturn/moons/titan/facts/'),
     'nasa-iapetus': ('NASA Science: Iapetus', 'nasa-archive', 'https://science.nasa.gov/saturn/moons/iapetus/'),
+    'nasa-miranda': ('NASA Science: Miranda', 'nasa-archive', 'https://science.nasa.gov/uranus/moons/miranda/'),
+    'nasa-ariel': ('NASA Science: Ariel', 'nasa-archive', 'https://science.nasa.gov/uranus/moons/ariel/'),
+    'nasa-umbriel': ('NASA Science: Umbriel', 'nasa-archive', 'https://science.nasa.gov/uranus/moons/umbriel/'),
+    'nasa-titania': ('NASA Science: Titania', 'nasa-archive', 'https://science.nasa.gov/uranus/moons/titania/'),
+    'nasa-oberon': ('NASA Science: Oberon', 'nasa-archive', 'https://science.nasa.gov/uranus/moons/oberon/'),
+    'nasa-triton': ('NASA Science: Triton', 'nasa-archive', 'https://science.nasa.gov/neptune/moons/triton/'),
+    'nasa-charon': ('NASA Science: Charon', 'nasa-archive', 'https://science.nasa.gov/dwarf-planets/pluto/moons/charon/'),
 }
 # Values JPL's tables do not give, from NASA's pages, each checked against its page when read (the quoted words
 # must appear there): (body, key, value, unit, source, words on the page, note).
@@ -344,6 +351,178 @@ FEATURES = [
      ('With its distant, inclined orbit, Iapetus is the only large moon from which there is a nice view '
       'of the rings of Saturn.'),
      'nasa-iapetus'),
+    # SSR-2d, Uranus's five (NASA's overview pages; they have no facts page)
+    ('Miranda', 'FOUND',
+     ('Miranda was discovered in telescopic photos of the Uranian system by Gerard P. Kuiper on Feb. 16, '
+      '1948 at the McDonald Observatory in western Texas.'),
+     'nasa-miranda'),
+    ('Miranda', 'LANDSCAPE',
+     ('Yet Miranda sports one of the strangest and most varied landscapes among extraterrestrial bodies, '
+      'including three large features known as "coronae," which are unique among known objects in our solar'
+      ' system.'),
+     'nasa-miranda'),
+    ('Miranda', 'CANYONS',
+     "Miranda's giant fault canyons are as much as 12 times as deep as the Grand Canyon.",
+     'nasa-miranda'),
+    ('Miranda', 'CLIFFS',
+     ("Due to Miranda's low gravity and large cliffs, a rock dropped off the edge of the highest cliff "
+      'would take a full 10 minutes to reach the foot of the cliff.'),
+     'nasa-miranda'),
+    ('Miranda', 'A PUZZLE',
+     ('One possibility is that the moon may have been smashed apart in some colossal collision, and the '
+      'pieces then haphazardly reassembled.'),
+     'nasa-miranda'),
+    ('Miranda', 'MADE OF',
+     ("All of Uranus' larger moons, including Miranda, are thought to consist mostly of roughly equal "
+      'amounts of water ice and silicate rock.'),
+     'nasa-miranda'),
+    ('Miranda', 'ITS NAME',
+     'Miranda was named for the daughter of Prospero in William Shakespeare\'s play, "The Tempest."',
+     'nasa-miranda'),
+    ('Ariel', 'FOUND',
+     ("Ariel was discovered Oct. 24, 1851 by William Lassell, one of 19th century England's grand amateur "
+      'astronomers, who used the fortune he made in the brewery business to finance his telescopes.'),
+     'nasa-ariel'),
+    ('Ariel', 'SURFACE',
+     "Ariel's surface appears to be the youngest of all the moons of Uranus.",
+     'nasa-ariel'),
+    ('Ariel', 'GEOLOGY',
+     "Ariel is also thought to have had the most recent geologic activity of Uranus' larger moons.",
+     'nasa-ariel'),
+    ('Ariel', 'BRIGHTNESS',
+     ('Ariel has the brightest surface of the five largest Uranian moons, but none of them reflect more '
+      'than about a third of the sunlight that strikes them.'),
+     'nasa-ariel'),
+    ('Ariel', 'CARBON DIOXIDE',
+     'Carbon dioxide has also been detected on Ariel.',
+     'nasa-ariel'),
+    ('Ariel', 'ORBIT',
+     ('Like the other large Uranian moons, Ariel keeps the same face toward Uranus as it orbits the planet '
+      '(just as our Moon keeps the same face always toward Earth).'),
+     'nasa-ariel'),
+    ('Ariel', 'ITS NAME',
+     ('Ariel is the name for a character in both Shakespeare\'s "The Tempest" and Pope\'s poem "The Rape of '
+      'the Lock."'),
+     'nasa-ariel'),
+    ('Umbriel', 'FOUND',
+     'Umbriel was discovered on Oct. 24, 1851 by English astronomer William Lassell.',
+     'nasa-umbriel'),
+    ('Umbriel', 'DARKNESS',
+     "Umbriel is the darkest of Uranus' largest moons.",
+     'nasa-umbriel'),
+    ('Umbriel', 'BRIGHTNESS',
+     ('It reflects only 16 percent of the light that strikes its surface, a feature similar to the highland'
+      " areas of Earth's Moon."),
+     'nasa-umbriel'),
+    ('Umbriel', 'A MYSTERY',
+     "The process by which Umbriel's ancient cratered surface was darkened remains a mystery.",
+     'nasa-umbriel'),
+    ('Umbriel', 'A BRIGHT RING',
+     ('Images taken by Voyager 2 in 1986 revealed a curious bright ring about 90 miles (140 kilometers) in '
+      "diameter on the moon's dark surface."),
+     'nasa-umbriel'),
+    ('Umbriel', 'ITS NAME',
+     ('Umbriel is named for a malevolent spirit in English poet Alexander Pope\'s 18th century poem "Rape of'
+      ' the Lock."'),
+     'nasa-umbriel'),
+    ('Titania', 'FOUND',
+     'Titania was discovered on Jan. 11, 1787 by British astronomer William Herschel.',
+     'nasa-titania'),
+    ('Titania', 'SIZE',
+     "Titania is Uranus' largest moon.",
+     'nasa-titania'),
+    ('Titania', 'VALLEYS',
+     ('A prominent system of fault valleys, some nearly 1,000 miles (1,609 kilometers) long, is visible '
+      'near the terminator (shadow line).'),
+     'nasa-titania'),
+    ('Titania', 'FROST',
+     ('Deposits of highly reflective material, which may represent frost, can be seen along the Sun-facing '
+      'valley walls.'),
+     'nasa-titania'),
+    ('Titania', 'COLOUR',
+     'The neutral gray color of Titania is typical of most of the significant Uranian moons.',
+     'nasa-titania'),
+    ('Titania', 'ITS NAME',
+     ('Titania is named for the queen of the fairies in William Shakespeare\'s 16th century play "A '
+      'Midsummer Night\'s Dream."'),
+     'nasa-titania'),
+    ('Oberon', 'FOUND',
+     'Oberon was discovered in Jan. 11, 1787 by William Herschel.',
+     'nasa-oberon'),
+    ('Oberon', 'SIZE',
+     'Oberon is the second largest moon of Uranus.',
+     'nasa-oberon'),
+    ('Oberon', 'VOYAGER 2',
+     ('Discovered in 1787, little was known about this moon until Voyager 2 passed it during its flyby of '
+      'Uranus in January 1986.'),
+     'nasa-oberon'),
+    ('Oberon', 'MADE OF',
+     "Like all of Uranus' large moons, Oberon is composed of roughly half ice and half rock.",
+     'nasa-oberon'),
+    ('Oberon', 'A MOUNTAIN',
+     'Oberon has at least one large mountain that rises about 6 km off the surface.',
+     'nasa-oberon'),
+    ('Oberon', 'ITS NAME',
+     ('Named by Herschel\'s son John in early 19th century for the king of the fairies in Shakespeare\'s "A '
+      'Midsummer Night\'s Dream."'),
+     'nasa-oberon'),
+    ('Triton', 'FOUND',
+     ('Triton was discovered on Oct. 10, 1846 by British astronomer William Lassell, just 17 days after '
+      'Neptune itself was discovered.'),
+     'nasa-triton'),
+    ('Triton', 'A CAPTURED WORLD',
+     "Scientists think Triton is a Kuiper Belt Object captured by Neptune's gravity millions of years ago.",
+     'nasa-triton'),
+    ('Triton', 'MADE OF',
+     ('Triton consists of a crust of frozen nitrogen over an icy mantle believed to cover a core of rock '
+      'and metal.'),
+     'nasa-triton'),
+    ('Triton', 'SURFACE',
+     ('Spacecraft images show the moon has a sparsely cratered surface with smooth volcanic plains, mounds '
+      'and round pits formed by icy lava flows.'),
+     'nasa-triton'),
+    ('Triton', 'AIR',
+     "Triton's thin atmosphere is composed mainly of nitrogen with small amounts of methane.",
+     'nasa-triton'),
+    ('Triton', 'VOLCANOES',
+     ('Triton, Io and Venus are the only bodies in the solar system besides Earth that are known to be '
+      'volcanically active at the present time.'),
+     'nasa-triton'),
+    ('Triton', 'FROST',
+     ("It is so cold that most of Triton's nitrogen is condensed as frost, giving its surface an icy sheen "
+      'that reflects 70 percent of the sunlight that hits it.'),
+     'nasa-triton'),
+    ('Triton', 'GEYSERS',
+     ('During its 1989 flyby, Voyager 2 also found Triton has active geysers, making it one of the few '
+      'geologically active moons in our solar system.'),
+     'nasa-triton'),
+    ('Charon', 'SIZE',
+     'At half the size of Pluto, Charon is the largest known satellite relative to its parent body.',
+     'nasa-charon'),
+    ('Charon', 'FACE TO FACE',
+     ('The same surfaces of Charon and Pluto always face each other, a phenomenon called mutual tidal '
+      'locking.'),
+     'nasa-charon'),
+    ('Charon', 'A DOUBLE WORLD',
+     ('Since Charon is so big compared to Pluto - the two are sometimes referred to as a double dwarf '
+      'planet system.'),
+     'nasa-charon'),
+    ('Charon', 'IN PLUTOS SKY',
+     ("Charon neither rises nor sets, but hovers over the same spot on Pluto's surface, and the same side "
+      'of Charon always faces Pluto.'),
+     'nasa-charon'),
+    ('Charon', 'COLOUR',
+     'Most striking is the reddish north (top) polar region.',
+     'nasa-charon'),
+    ('Charon', 'FOUND',
+     ('Charon was discovered in June 1978 by James Christy and Robert Harrington at the U.S. Naval '
+      'Observatory in Flagstaff, Arizona - about six miles from where Pluto was discovered at the Lowell '
+      'Observatory.'),
+     'nasa-charon'),
+    ('Charon', 'ITS NAME',
+     ('Christy proposed the name Charon after the mythological ferryman who carried souls across the river '
+      "Acheron, one of the five mythical rivers that surrounded Pluto's underworld."),
+     'nasa-charon'),
 ]
 WEB = ROOT / 'web' / 'data' / 'solar.js'
 SBDB = 'https://ssd-api.jpl.nasa.gov/sbdb.api?'
@@ -601,7 +780,8 @@ def fetch_all() -> dict[str, str]:
     urls |= {k: SOURCES[k][2] for k in ('nasa-uranus', 'nasa-neptune', 'nasa-pluto', 'nasa-eris', 'nasa-haumea',
                                          'nasa-makemake', 'nasa-moon', 'nasa-io', 'nasa-europa',
                                          'nasa-ganymede', 'nasa-callisto', 'nasa-mimas', 'nasa-enceladus',
-                                         'nasa-tethys', 'nasa-dione', 'nasa-rhea', 'nasa-titan', 'nasa-iapetus')}
+                                         'nasa-tethys', 'nasa-dione', 'nasa-rhea', 'nasa-titan', 'nasa-iapetus',
+                                         'nasa-miranda', 'nasa-ariel', 'nasa-umbriel', 'nasa-titania', 'nasa-oberon', 'nasa-triton', 'nasa-charon')}
     urls |= {f'sbdb-{n}': SBDB + urllib.parse.urlencode({'sstr': d, 'phys-par': 1, 'discovery': 1})
              for n, d in DWARFS.items()}
     return {k: download(u) for k, u in urls.items()}
