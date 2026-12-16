@@ -8,6 +8,19 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.9.9.5] - 2026-12-16
+
+### Added
+- **ON THE WAY** (Solar System Renaissance SSR-7, `web/src/30i-links.js`): under a world's flight log, the craft
+  still travelling there, which GCAT cannot list: Europa Clipper (Jupiter and Europa, April 2030) and JUICE (Jupiter
+  and Ganymede, July 2031), quoted word for word from NASA's and ESA's mission pages, and Dragonfly (Titan, late
+  2034), whose date labels the build checks on NASA's page (`NEXT_MISSIONS` in `build_solar_system.py`). A craft that
+  is still a hidden easter egg shows as ??? with only its arrival month.
+- A round moon's page links to its planet's other round moons, each opening in the same window.
+- More of NASA's lines on the dwarf planets' moons (what their names mean; MK 2's estimated size).
+- SSR-6 drafts for the owner: eight worlds drawn from NASA's photos (`scripts/starmap/draft_planet_art.py`,
+  `pixel-art/concepts/draft_planet_*.png`). Drafts only: the map's planets are unchanged.
+
 ## [1.9.9.9.9.4] - 2026-12-16
 
 ### Added
@@ -771,6 +784,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.9.9.5]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.5
 [1.9.9.9.9.4]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.4
 [1.9.9.9.9.3]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.3
 [1.9.9.9.9.2]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.2
