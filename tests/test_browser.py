@@ -253,6 +253,40 @@ def test_flight_log(browser, site):
     assert not errors, errors
 
 
+def test_knowledge_links(browser, site):
+    """SSR-7: ON THE WAY under a world's flight log lists the craft still travelling there, from each mission's page
+    (an egg craft stays ??? until found); a round moon's page links to its planet's other round moons."""
+    errors = []
+    progress = "() => localStorage.getItem('starmap.progress.v1') || ''"
+    page = open_page(browser, site, errors)
+    log = page.locator('#planet-view .flight-log')
+    on_the_way = "() => document.querySelector('#planet-view .on-the-way') !== null"
+    page.fill('#query', 'Titan')
+    page.press('#query', 'Enter')
+    page.wait_for_function(on_the_way)
+    assert "NASA's Dragonfly rotorcraft is to launch no earlier than July 2028 and arrive at Titan in late 2034." in log.inner_text()
+    page.click('#planet-view [data-sibling="Rhea"]')                            # a sibling's page, same window
+    page.wait_for_function("() => document.getElementById('planet-view').dataset.moon === 'Rhea'")
+    assert page.locator('#planet-view [data-sibling="Titan"]').count() == 1
+    page.keyboard.press('Escape')
+    page.fill('#query', 'Europa')
+    page.press('#query', 'Enter')
+    page.wait_for_function(on_the_way)
+    text = ' '.join(log.inner_text().split())
+    assert '???: a craft still to be found, arriving in April 2030.' in text and 'Clipper' not in text   # still an egg
+    page.keyboard.press('Escape')
+    page.fill('#query', 'JUICE')                                                # find the egg
+    page.press('#query', 'Enter')
+    page.wait_for_function(f"() => ({progress})().includes('\"juice\"')")
+    page.goto(site + '#Sun?planet=Jupiter')
+    page.reload()
+    page.wait_for_function(on_the_way)
+    text = ' '.join(log.inner_text().split())
+    assert 'JUICE, arriving in July 2031' in text and 'the first spacecraft to ever orbit a moon in the outer Solar System' in text
+    assert 'arriving in April 2030' in text and 'Clipper' not in text
+    assert not errors, errors
+
+
 def test_outer_solar_system(browser, site):
     """SSR-5: the Kuiper Belt, the scattered disk and the detached objects in NASA's words, opening all three earns
     EDGE OF THE SUN; the two unsettled finds are labelled TENTATIVE and CANDIDATE with their dates; Eris, an egg,

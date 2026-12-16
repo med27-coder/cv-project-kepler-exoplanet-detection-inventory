@@ -76,6 +76,9 @@ SOURCES = {
     'nasa-triton': ('NASA Science: Triton', 'nasa-archive', 'https://science.nasa.gov/neptune/moons/triton/'),
     'nasa-charon': ('NASA Science: Charon', 'nasa-archive', 'https://science.nasa.gov/dwarf-planets/pluto/moons/charon/'),
     'nasa-kuiper': ('NASA Science: Kuiper Belt facts', 'nasa-archive', 'https://science.nasa.gov/solar-system/kuiper-belt/facts/'),
+    'nasa-clipper': ('NASA Science: Europa Clipper', 'nasa-archive', 'https://science.nasa.gov/mission/europa-clipper/'),
+    'esa-juice': ('ESA: Juice factsheet', 'esa', 'https://www.esa.int/Science_Exploration/Space_Science/Juice/Juice_factsheet'),
+    'nasa-dragonfly': ('NASA Science: Dragonfly', 'nasa-archive', 'https://science.nasa.gov/mission/dragonfly/'),
     'fraser-2024': (('Fraser et al., Candidate Distant Trans-Neptunian Objects Detected by the New Horizons Subaru TNO '
                     'Survey (Planetary Science Journal, 2024)'), 'paper', 'https://arxiv.org/abs/2407.21142'),
     'cheng-2026': (('Cheng, Li and Yang, Discovery of a dwarf planet candidate in an extremely wide orbit: 2017 OF201 '
@@ -586,6 +589,22 @@ OUTER_TENTATIVE = [
 # The words each study's page must carry for its dates and for the plain line the map writes about it.
 OUTER_NEEDLES = {'fraser-2024': ['30 Jul 2024', 'Accepted for publication in the Planetary Science Journal', 'gtrsim70'],
                  'cheng-2026': ['21 May 2025', 'The Astrophysical Journal Letters, Volume 998']}
+# SSR-7, ON THE WAY: craft still travelling to a world (GCAT records only arrivals that have happened). Each with its
+# mission page's own sentences, word for word, or, where the page gives the dates only as labels, a plain line the map
+# writes whose words (`needles`) must be on the page: (craft, its easter egg or None, the worlds it is going to,
+# when it arrives, quoted sentences, plain line, needles, source). An egg craft stays ??? until found.
+NEXT_MISSIONS = [
+    ('Europa Clipper', 'clipper', ['Jupiter', 'Europa'], 'April 2030',
+     ['Europa Clipper is traveling 1.8 billion miles (2.9 billion km) to reach Jupiter in April 2030.'], '', [],
+     'nasa-clipper'),
+    ('JUICE', 'juice', ['Jupiter', 'Ganymede'], 'July 2031',
+     [('It will reach Jupiter in July 2031; six months before entering orbit around Jupiter, Juice will begin its nominal '
+      'science phase.'), 'Juice will be the first spacecraft to ever orbit a moon in the outer Solar System (Ganymede).'],
+     '', [], 'esa-juice'),
+    ('Dragonfly', None, ['Saturn', 'Titan'], 'late 2034', [],
+     "NASA's Dragonfly rotorcraft is to launch no earlier than July 2028 and arrive at Titan in late 2034.",
+     ['Launch NET July 2028', 'Arrival Late 2034', 'Rotorcraft'], 'nasa-dragonfly'),
+]
 # The other dwarf planets' moons (JPL's satellite tables list only the planets' and Pluto's), from NASA's page for each
 # dwarf planet, word for word: shown on a dwarf planet's profile once the explorer has found it.
 DWARF_MOONS = {
@@ -824,10 +843,11 @@ def check_curated(pages: dict[str, str]) -> list[str]:
     quoted = [(f'{r} {h}', s, src) for r, lines in OUTER_REGIONS.items() for h, s, src in lines]
     quoted += [(name, s, src) for name, _, _, lines, src in OUTER_TENTATIVE for s in lines]
     quoted += [(dwarf, s, src) for dwarf, (_, lines, src) in DWARF_MOONS.items() for s in lines]
+    quoted += [(craft, s, src) for craft, *_, lines, _, _, src in NEXT_MISSIONS for s in lines]   # SSR-7
     for where, sentence, src in quoted:   # SSR-5, word for word too
         if sentence not in page_text(pages[src]):
             out.append(f'{where}: {sentence[:60]!r}... is not on {SOURCES[src][2]}')
-    for src, needles in OUTER_NEEDLES.items():
+    for src, needles in [*OUTER_NEEDLES.items(), *((m[7], m[6]) for m in NEXT_MISSIONS)]:
         out += [f'{src}: {n!r} is not on {SOURCES[src][2]}' for n in needles if n not in page_text(pages[src])]
     for body, (year, who, src) in MODERN.items():
         text = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', pages[src])).split())
@@ -863,7 +883,8 @@ def fetch_all() -> dict[str, str]:
                                          'nasa-ganymede', 'nasa-callisto', 'nasa-mimas', 'nasa-enceladus',
                                          'nasa-tethys', 'nasa-dione', 'nasa-rhea', 'nasa-titan', 'nasa-iapetus',
                                          'nasa-miranda', 'nasa-ariel', 'nasa-umbriel', 'nasa-titania', 'nasa-oberon', 'nasa-triton', 'nasa-charon',
-                                         'nasa-kuiper', 'fraser-2024', 'cheng-2026')}
+                                         'nasa-kuiper', 'fraser-2024', 'cheng-2026',
+                                         'nasa-clipper', 'esa-juice', 'nasa-dragonfly')}
     urls |= {f'sbdb-{n}': SBDB + urllib.parse.urlencode({'sstr': d, 'phys-par': 1, 'discovery': 1})
              for n, d in DWARFS.items()}
     return {k: download(u) for k, u in urls.items()}
@@ -894,9 +915,12 @@ def render_web(data: dict) -> str:
     dwarf_moons = {d: {'moons': ms, 'lines': ls, 'source': src} for d, (ms, ls, src) in DWARF_MOONS.items()}
     used |= {src for lines in OUTER_REGIONS.values() for *_, src in lines} | {t[4] for t in OUTER_TENTATIVE}
     used |= {src for _, _, src in DWARF_MOONS.values()}
+    upcoming = [{'craft': c, 'egg': egg, 'worlds': ws, 'arrives': when, 'lines': ls, 'plain': plain, 'source': src}
+                for c, egg, ws, when, ls, plain, _, src in NEXT_MISSIONS]
+    used |= {m['source'] for m in upcoming}
     out = {'built': data['built'], 'round': {p: list(ms) for p, ms in ROUND_MOONS.items()},
            'sources': {k: [s['source_name'], s['source_url']] for k, s in data['sources'].items() if k in used},
-           'moons': moons, 'outer': outer, 'dwarf_moons': dwarf_moons}
+           'moons': moons, 'outer': outer, 'dwarf_moons': dwarf_moons, 'next': upcoming}
     return ('// Generated by scripts/knowledge/build_solar_system.py from knowledge/solar-system/bodies.json: do not edit.\n'
             'window.STARMAP_SOLAR = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
 

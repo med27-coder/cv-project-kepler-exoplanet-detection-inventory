@@ -2467,11 +2467,16 @@
       <p class="note">Each line is quoted word for word from NASA's page and checked against it when the map's data was
         built (${esc(solar.built)}).</p>
       <div class="flight-log"></div>
+      ${moonSiblings(name, m.parent)}
       <h3 class="facts-title">SOURCES</h3>
       <ol class="facts">${cited.map(k => `<li><a href="${esc(solar.sources[k][1])}" target="_blank" rel="noopener noreferrer">${esc(solar.sources[k][0])}</a></li>`).join('')}</ol>`;
     const canvas = profileDialog.querySelector('canvas');
     drawMoonPicture(canvas, name);
     fillFlightLog(profileDialog.querySelector('.flight-log'), name, m.parent, () => token === profileToken);   // 30g (SSR-3)
+    profileDialog.querySelectorAll('[data-sibling]').forEach(b => b.addEventListener('click', () => {   // 30i (SSR-7)
+      openMoonPage(b.dataset.sibling);
+      profileDialog.querySelector('#profile-back').focus();
+    }));
     const back = profileDialog.querySelector('#profile-back');
     back.addEventListener('click', () => { renderWorldProfile(); profileDialog.querySelector('#profile-back').focus(); });
     back.focus();
@@ -3805,6 +3810,7 @@
     if (!slot || !place) return;
     loadExplorers().then(data => {
       if (!live()) return;
+      const next = onTheWay(name);   // SSR-7 (30i-links.js)
       const names = Object.fromEntries(data.programmes.map(([s, n]) => [s, n]));
       const list = flightLogEntries(data, place);
       const group = flightGroup(name, parent);
@@ -3812,7 +3818,7 @@
       if (!list.length) {
         slot.innerHTML = `<h3 class="facts-title">FLIGHT LOG</h3>
           <p>${parent ? `GCAT records craft by the world they were sent to: the ones that came to ${esc(name)} are in
-            ${esc(parent)}'s flight log.` : 'No craft in GCAT\'s records has reached it yet.'} ${more}</p>`;
+            ${esc(parent)}'s flight log.` : 'No craft in GCAT\'s records has reached it yet.'} ${more}</p>${next}`;
       } else {
         const first = list[0], last = list[list.length - 1];   // in order; GCAT has no arrival date for some (most Luna craft)
         const when = x => (x.date ? `, ${esc(x.date)}` : x.e.y ? `, launched ${esc(x.e.y)}` : '');
@@ -3827,7 +3833,7 @@
             : `<ul class="facts flight-list">${rows}</ul>`}
           <p class="note">From GCAT (J. McDowell), read ${esc(data.generated)}: an independent catalogue, not yet checked by a
             person. The date is when a craft got there; the words in quotes are GCAT's own on how its trip there ended.
-            ${more}</p>`;
+            ${more}</p>${next}`;
       }
       slot.querySelectorAll('[data-flight]').forEach(b => b.addEventListener('click', () => {
         achieve('flight-log');
@@ -3893,6 +3899,38 @@
       `<li>${esc(l)} <span class="badge">KNOWN</span></li>`).join('')}</ul>
       <p class="note">Worked out from the measured values above and ${esc(m.parent)}'s (NASA's fact sheet). KNOWN:
         arithmetic on measured values.</p>`;
+  }
+
+  // ---------------------------------------------------------------- knowledge links (SSR-7, SOLAR_SYSTEM_RENAISSANCE.md)
+  // What links a world to the rest: the craft still on their way to it (ON THE WAY, under its flight log) and, on a
+  // round moon's page, its planet's other round moons. Only from data/solar.js: the missions' own pages, quoted word for
+  // word or with their date labels checked (NEXT_MISSIONS, build_solar_system.py), and JPL's round moons (SSR-1). A
+  // craft that is an easter egg stays ??? until found, as on EXPLORERS.
+
+  // ON THE WAY for a world: '' when nothing is travelling to it.
+  function onTheWay(name) {
+    const solar = window.STARMAP_SOLAR;
+    const list = ((solar && solar.next) || []).filter(m => m.worlds.includes(name));
+    if (!list.length) return '';
+    const src = s => `<a href="${esc(solar.sources[s][1])}" target="_blank" rel="noopener noreferrer">${esc(solar.sources[s][0])}</a>`;
+    const rows = list.map(m => {
+      if (m.egg && !progress.eggs[m.egg]) {
+        return `<li><b>???</b>: a craft still to be found, arriving in ${esc(m.arrives)}.</li>`;
+      }
+      const said = m.lines.length ? m.lines.map(l => `"${esc(l)}"`).join(' ') : esc(m.plain);
+      return `<li><b>${esc(m.craft)}</b>, arriving in ${esc(m.arrives)}: ${said} <span class="note">(${src(m.source)})</span></li>`;
+    }).join('');
+    return `<h3 class="facts-title">ON THE WAY</h3><ul class="facts on-the-way">${rows}</ul>
+      <p class="note">Craft still travelling here, from each mission's own page; plans can change.</p>`;
+  }
+
+  // A round moon's siblings: buttons that open their pages in the same window.
+  function moonSiblings(name, parent) {
+    const solar = window.STARMAP_SOLAR;
+    const others = ((solar && solar.round[parent]) || []).filter(n => n !== name && moonHasPage(n));
+    if (!others.length) return '';
+    return `<h3 class="facts-title">${esc(parent.toUpperCase())}'S OTHER ROUND MOONS</h3>
+      <p class="moon-siblings">${others.map(n => `<button type="button" class="linkish" data-sibling="${esc(n)}">${esc(n.toUpperCase())}</button>`).join(' ')}</p>`;
   }
 
   // ---------------------------------------------------------------- easter egg: home

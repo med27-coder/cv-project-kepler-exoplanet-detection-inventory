@@ -49,6 +49,7 @@ function fillFlightLog(slot, name, parent, live) {
   if (!slot || !place) return;
   loadExplorers().then(data => {
     if (!live()) return;
+    const next = onTheWay(name);   // SSR-7 (30i-links.js)
     const names = Object.fromEntries(data.programmes.map(([s, n]) => [s, n]));
     const list = flightLogEntries(data, place);
     const group = flightGroup(name, parent);
@@ -56,7 +57,7 @@ function fillFlightLog(slot, name, parent, live) {
     if (!list.length) {
       slot.innerHTML = `<h3 class="facts-title">FLIGHT LOG</h3>
         <p>${parent ? `GCAT records craft by the world they were sent to: the ones that came to ${esc(name)} are in
-          ${esc(parent)}'s flight log.` : 'No craft in GCAT\'s records has reached it yet.'} ${more}</p>`;
+          ${esc(parent)}'s flight log.` : 'No craft in GCAT\'s records has reached it yet.'} ${more}</p>${next}`;
     } else {
       const first = list[0], last = list[list.length - 1];   // in order; GCAT has no arrival date for some (most Luna craft)
       const when = x => (x.date ? `, ${esc(x.date)}` : x.e.y ? `, launched ${esc(x.e.y)}` : '');
@@ -71,7 +72,7 @@ function fillFlightLog(slot, name, parent, live) {
           : `<ul class="facts flight-list">${rows}</ul>`}
         <p class="note">From GCAT (J. McDowell), read ${esc(data.generated)}: an independent catalogue, not yet checked by a
           person. The date is when a craft got there; the words in quotes are GCAT's own on how its trip there ended.
-          ${more}</p>`;
+          ${more}</p>${next}`;
     }
     slot.querySelectorAll('[data-flight]').forEach(b => b.addEventListener('click', () => {
       achieve('flight-log');

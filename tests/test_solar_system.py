@@ -100,3 +100,17 @@ def test_outer_solar_system_is_sourced_and_labelled():
     data = json.loads(DATA.read_text(encoding='utf-8'))
     web = mod.render_web(data)
     assert '"dwarf_moons"' in web and 'Dysnomia' in web and '"status":"CANDIDATE"' in web
+
+
+def test_craft_on_the_way_are_sourced_and_eggs_stay_hidden():
+    """SSR-7: each craft still travelling to a world is quoted from its mission page or has its date labels checked
+    there; an egg craft names a real easter egg (48-gallery.js), so the page can keep it ??? until found."""
+    mod = _module()
+    assert {m[0] for m in mod.NEXT_MISSIONS} == {'Europa Clipper', 'JUICE', 'Dragonfly'}
+    for craft, egg, worlds, arrives, lines, plain, needles, src in mod.NEXT_MISSIONS:
+        assert worlds and arrives and src in mod.SOURCES
+        assert lines or (plain and needles), craft                     # quoted, or a plain line backed by the page
+        if egg:
+            assert f"id: '{egg}'" in (ROOT / 'web' / 'src' / '48-gallery.js').read_text(encoding='utf-8'), egg
+    found = ' '.join(mod.check_curated({k: '<p>nothing here</p>' for k in mod.SOURCES}))
+    assert 'Europa Clipper' in found and "'Arrival Late 2034' is not on" in found

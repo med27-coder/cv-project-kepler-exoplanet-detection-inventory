@@ -71,11 +71,16 @@ function openMoonPage(name) {
     <p class="note">Each line is quoted word for word from NASA's page and checked against it when the map's data was
       built (${esc(solar.built)}).</p>
     <div class="flight-log"></div>
+    ${moonSiblings(name, m.parent)}
     <h3 class="facts-title">SOURCES</h3>
     <ol class="facts">${cited.map(k => `<li><a href="${esc(solar.sources[k][1])}" target="_blank" rel="noopener noreferrer">${esc(solar.sources[k][0])}</a></li>`).join('')}</ol>`;
   const canvas = profileDialog.querySelector('canvas');
   drawMoonPicture(canvas, name);
   fillFlightLog(profileDialog.querySelector('.flight-log'), name, m.parent, () => token === profileToken);   // 30g (SSR-3)
+  profileDialog.querySelectorAll('[data-sibling]').forEach(b => b.addEventListener('click', () => {   // 30i (SSR-7)
+    openMoonPage(b.dataset.sibling);
+    profileDialog.querySelector('#profile-back').focus();
+  }));
   const back = profileDialog.querySelector('#profile-back');
   back.addEventListener('click', () => { renderWorldProfile(); profileDialog.querySelector('#profile-back').focus(); });
   back.focus();

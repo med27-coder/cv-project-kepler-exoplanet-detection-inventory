@@ -212,6 +212,27 @@
    "trust_level": "auto",
    "retrieved": "2026-12-15"
   },
+  "nasa-clipper": {
+   "source_name": "NASA Science: Europa Clipper",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/mission/europa-clipper/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "esa-juice": {
+   "source_name": "ESA: Juice factsheet",
+   "source_type": "esa",
+   "source_url": "https://www.esa.int/Science_Exploration/Space_Science/Juice/Juice_factsheet",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
+  "nasa-dragonfly": {
+   "source_name": "NASA Science: Dragonfly",
+   "source_type": "nasa-archive",
+   "source_url": "https://science.nasa.gov/mission/dragonfly/",
+   "trust_level": "auto",
+   "retrieved": "2026-12-15"
+  },
   "fraser-2024": {
    "source_name": "Fraser et al., Candidate Distant Trans-Neptunian Objects Detected by the New Horizons Subaru TNO Survey (Planetary Science Journal, 2024)",
    "source_type": "paper",

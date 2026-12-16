@@ -48,7 +48,7 @@ to it in layers, player-visible first, each layer gated by its tests and a data 
 | SSR-4 | **Environment explanations** | IF YOU COULD GO THERE for moons and dwarf planets too: can you stand on it, weight, a year, temperature, sky, each tagged KNOWN, LIKELY or POSSIBLE | every line from a sourced value or a stated rule. **Built 16 Dec 2026** (`30h-moon-visit.js`): see below |
 | SSR-5 | **The outer Solar System** | the Kuiper Belt, scattered disk and detached objects as regions in the home view and UNIVERSE; the tentative second belt and 2017 OF201 marked as tentative and candidate; the other dwarf planets' moons (Dysnomia, Hi'iaka, Namaka, MK2) | sources dated; candidate wording tested. **Built 16 Dec 2026** (`47n-outer.js`): see below |
 | SSR-6 | **Pixel models, data first** | redrawn planets and new moon art from NASA colour maps (Europa's cracks, Io's volcanoes, Titan's haze, Enceladus, Triton, Ganymede, Callisto); old art archived | side-by-side drafts for the owner first |
-| SSR-7 | **Knowledge links** | each world links to what orbits it, what visited it and what is going next (Europa: Jupiter, Voyager, Galileo, Juno, Europa Clipper) | links come from SSR-1 and SSR-3 data only |
+| SSR-7 | **Knowledge links** | each world links to what orbits it, what visited it and what is going next (Europa: Jupiter, Voyager, Galileo, Juno, Europa Clipper) | links come from SSR-1 and SSR-3 data only. **Built 16 Dec 2026** (`30i-links.js`): see below |
 | SSR-8 | **Smaller bodies** (later) | minor moons, named asteroids and comets visited by craft (Vesta, Bennu, Ryugu, 67P, Arrokoth) | after SSR-1 to 7 |
 
 Suggested order: SSR-1 and SSR-2 together (the moons are the biggest gap), then SSR-3, SSR-4, SSR-5, the drafts of
@@ -107,6 +107,17 @@ light-travel time, and a year with its planet. The Moon adds its measured temper
 All lines are arithmetic on measured values, so all are KNOWN; no LIKELY or POSSIBLE line was needed. Left out on
 purpose: temperature and air for the other moons (the data has no values for them yet; Titan's air waits for one).
 The dwarf planets already had IF YOU COULD GO THERE through the planet profile (`SOLAR_DWARFS`, 40-home.js).
+
+### SSR-7 as built (16 Dec 2026)
+
+What orbits a world was already its moon list, and what visited it its FLIGHT LOG (SSR-3). SSR-7 adds the rest:
+- ON THE WAY under the flight log: the craft still travelling there, which GCAT cannot list (it records arrivals that
+  happened). `NEXT_MISSIONS` in `build_solar_system.py`: Europa Clipper (Jupiter, Europa; April 2030) quoted from
+  NASA's mission page, JUICE (Jupiter, Ganymede; July 2031) from ESA's factsheet, and Dragonfly (Saturn, Titan; late
+  2034) as a plain line whose date labels ("Launch NET July 2028", "Arrival Late 2034") the build checks on NASA's
+  page. Europa Clipper and JUICE are easter eggs: ??? with only the arrival month until found.
+- On a round moon's page, its planet's other round moons, each opening in the same window.
+- Left out: missions without a page that states a date (BepiColombo's arrival falls about now, so it waits for GCAT).
 
 ### SSR-5 as built (16 Dec 2026)
 
