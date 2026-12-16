@@ -8,6 +8,21 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.9.9.6] - 2026-12-16
+
+### Fixed
+- Screen readers: the drawing beside each page (a planet, a moon, the outer Solar System, the universe's scales) now
+  says what it shows, following the page's title, instead of the star system's zoom help
+  (`sceneLabel()` in `web/src/25-system-controls.js`; the live system keeps index.html's `data-label`). NASA links
+  read as "NASA: <page>" (`solarLink`).
+
+### Changed
+- Player accounts (still local only): tours, the daily expedition, the expeditions completed and the moon pages
+  opened are saved with the rest of the progress (`supabase/migrations/20261216180000_progress_journeys.sql`). The
+  database checks each value with the page's own limits (`JOURNEY_LIMITS` in `web/src/48-gallery.js`), and the page
+  keeps those limits where it writes and merges, so a save is never refused for a value the page made; tests run the
+  page's rules in node against the database's.
+
 ## [1.9.9.9.9.5] - 2026-12-16
 
 ### Added
@@ -784,6 +799,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.9.9.6]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.6
 [1.9.9.9.9.5]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.5
 [1.9.9.9.9.4]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.4
 [1.9.9.9.9.3]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.3

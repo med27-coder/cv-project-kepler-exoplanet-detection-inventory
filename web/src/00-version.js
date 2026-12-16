@@ -6,6 +6,9 @@
 // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
 // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
 const HISTORY = [
+  { v: '1.9.9.9.9.6', date: '16 Dec 2026', notes: [
+    'Fixed: screen readers now hear what each page\'s picture shows.',
+  ] },
   { v: '1.9.9.9.9.5', date: '16 Dec 2026', notes: [
     'New: see which spacecraft are on their way to each world, and hop between a planet\'s moons.',
   ] },
