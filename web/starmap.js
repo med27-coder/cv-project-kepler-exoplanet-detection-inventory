@@ -1350,13 +1350,14 @@
   const liveScene = () => Boolean(scene && !scene.mystery && !scene.custom);
 
   let sceneSince = 0;
-  const SYSTEM_LABEL = sys.getAttribute('aria-label');   // index.html's words for a live star system
+  const SYSTEM_LABEL = sys.getAttribute('aria-label') || 'The selected star system, animated.';   // index.html's words
   // What a screen reader hears for the picture: the zoom and drag help only for a live star system; any other scene (a
   // page's own drawing, or the card shown when details can't load) says what it shows (`label`), or at least whose page
   // it is. 30-info.js refreshes it whenever the title changes, so a page may set its title before or after setScene.
   function sceneLabel() {
     if (!scene || liveScene()) return SYSTEM_LABEL;
-    return scene.label || `${title.textContent}: ${scene.custom ? 'an animated' : 'a'} pixel picture; the details are in the text beside it.`;
+    const name = document.getElementById('sys-title').textContent;   // not 30-info.js's `title`: it may not exist yet
+    return scene.label || `${name}: ${scene.custom ? 'an animated' : 'a'} pixel picture; the details are in the text beside it.`;
   }
   function setScene(next) {   // a new system: reset the view, keep the chosen scale mode
     scene = next;

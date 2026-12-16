@@ -1,7 +1,7 @@
 -- The account rules (docs/plans/ACCOUNTS_AND_ACCESS.md): run with `npx supabase@2.122.1 test db`.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(64);
+select plan(66);
 
 -- helpers: sign up as the auth service would, and act as a signed-in player
 create function pg_temp.sign_up(explorer text, email text default null) returns uuid language plpgsql as $$
@@ -102,6 +102,10 @@ select throws_ok($$ select public.save_progress('{"expedition": {"date": "2026-1
                  'That does not look like saved progress.', 'an expedition of the wrong shape is refused');
 select throws_ok($$ select public.save_progress('{"expedition": {"v": ["Kepler-10"]}}') $$, '22023',
                  'That does not look like saved progress.', 'an expedition without its date is refused (the page would skip it)');
+select lives_ok($$ select public.save_progress('{"expedition": {"date": "", "v": []}}') $$,
+                'a new player''s empty expedition is accepted');
+select throws_ok($$ select public.save_progress('{"expeditions": ["2026-99-99"]}') $$, '22023',
+                 'That does not look like saved progress.', 'a day that does not exist is refused');
 
 -- ---------------------------------------------------------------- the catalog: only real ids are kept
 select lives_ok($$ select public.save_progress('{"eggs": {"no-such-egg": "2026-11-20", "sun": "2026-11-20"}}') $$,

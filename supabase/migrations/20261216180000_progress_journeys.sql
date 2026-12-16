@@ -2,12 +2,13 @@
 -- browser since they shipped, but save_progress kept only the keys it knew, so an account would drop them. They join
 -- the list here, each checked, outside and in, with the page's own limits (mergeProgress, 48-gallery.js):
 --   tours        at most 40, each {s: a date, d: a date or '', v: at most 100 names under 60 characters}
---   expedition   {date: a date, v: at most 20 names under 60 characters}, both required (the page skips it otherwise)
+--   expedition   {date: a date, v: at most 20 names under 60 characters}, both required; or the page's starting
+--                value {date: '', v: []}, which every new player has
 --   expeditions  at most 400 dates
 --   moons        at most 40 names, letters only (the same pattern as 48-gallery.js; tests/test_solar_system.py checks
 --                both and that every moon with a page fits it)
 -- Each value's type is checked on its own before anything looks inside it, so a wrong type always gets the same
--- refusal, never a raw jsonb error.
+-- refusal, never a raw jsonb error. Dates must be real days (2026-99-99 is refused), written in ASCII digits.
 
 create or replace function public.progress_keys() returns text[]
 language sql immutable set search_path = '' as $$
@@ -16,6 +17,18 @@ language sql immutable set search_path = '' as $$
                'astroDays', 'comets', 'asteroids', 'ufos', 'meteors', 'favoriteWorld', 'motto',
                'tours', 'expedition', 'expeditions', 'moons']
 $$;
+
+-- A real day written YYYY-MM-DD.
+create function public.is_day(v text) returns boolean
+language plpgsql immutable set search_path = '' as $$
+begin
+  if v is null or v !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' then
+    return false;
+  end if;
+  return to_char(v::date, 'YYYY-MM-DD') = v;
+exception when others then
+  return false;
+end $$;
 
 -- A list of at most `most` strings, each shorter than 60 characters (the names a tour or an expedition visited).
 create function public.is_name_list(v jsonb, most int) returns boolean
@@ -33,7 +46,6 @@ language plpgsql set search_path = '' as $$
 declare
   bad boolean := false;
   t jsonb;
-  dated constant text := '^\d{4}-\d{2}-\d{2}$';
 begin
   if new.data ? 'tours' then
     t := new.data -> 'tours';
@@ -42,11 +54,12 @@ begin
     elsif (select count(*) from jsonb_object_keys(t)) > 40 then
       bad := true;
     elsif exists (select 1 from jsonb_each(t) e
-                  where e.key !~ '^[\w-]{1,40}$'
+                  where e.key !~ '^[A-Za-z0-9_-]{1,40}$'
                      or jsonb_typeof(e.value) <> 'object'
-                     or coalesce(e.value ->> 's', '') !~ dated
+                     or jsonb_typeof(e.value -> 's') is distinct from 'string'
+                     or not public.is_day(e.value ->> 's')
                      or (e.value ? 'd' and (jsonb_typeof(e.value -> 'd') <> 'string'
-                                            or (e.value ->> 'd') !~ ('(' || dated || ')|^$')))
+                                            or ((e.value ->> 'd') <> '' and not public.is_day(e.value ->> 'd'))))
                      or (e.value ? 'v' and not public.is_name_list(e.value -> 'v', 100))) then
       bad := true;
     end if;
@@ -56,7 +69,9 @@ begin
     t := new.data -> 'expedition';
     if jsonb_typeof(t) <> 'object' then
       bad := true;
-    elsif jsonb_typeof(t -> 'date') is distinct from 'string' or (t ->> 'date') !~ dated
+    elsif t = '{"date": "", "v": []}'::jsonb then
+      null;   -- the page's starting value: no expedition yet
+    elsif jsonb_typeof(t -> 'date') is distinct from 'string' or not public.is_day(t ->> 'date')
           or not public.is_name_list(t -> 'v', 20) then
       bad := true;
     end if;
@@ -66,7 +81,7 @@ begin
     t := new.data -> 'expeditions';
     if jsonb_typeof(t) <> 'array' or jsonb_array_length(t) > 400 then
       bad := true;
-    elsif exists (select 1 from jsonb_array_elements(t) e where jsonb_typeof(e) <> 'string' or (e #>> '{}') !~ dated) then
+    elsif exists (select 1 from jsonb_array_elements(t) e where jsonb_typeof(e) <> 'string' or not public.is_day(e #>> '{}')) then
       bad := true;
     end if;
   end if;
@@ -90,5 +105,6 @@ end $$;
 create trigger check_journeys before insert or update of data on public.progress
   for each row execute function public.check_journeys();
 
--- Only the trigger uses these (inside save_progress, which runs as the owner): no player calls them directly.
-revoke execute on function public.check_journeys(), public.is_name_list(jsonb, int) from public, anon, authenticated;
+-- The trigger itself is never called directly. Its two helpers stay callable: they only answer true or false about
+-- the value given, and a write by any role (a restore, the owner's scripts) must reach the same clean refusal.
+revoke execute on function public.check_journeys() from public, anon, authenticated;
