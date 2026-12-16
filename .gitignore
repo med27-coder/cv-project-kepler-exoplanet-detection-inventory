@@ -65,3 +65,10 @@ coverage.xml
 
 # Serena (code-navigation tool) settings: personal tooling, kept local
 .serena/
+
+# Local cloud demo files: the page's local connection settings and Terraform's providers, state and variables
+web/cloud.local.js
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars

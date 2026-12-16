@@ -381,7 +381,7 @@ const progress = { eggs: {}, ach: {}, systems: [], toasts: true, seen: '', viewe
                    tours: {}, expedition: { date: '', v: [] }, expeditions: [],   // tours and expeditions (49m-tours.js)
                    moons: [] };   // the moon pages opened (30e-moon-page.js)
 // parity:start (tests/test_solar_system.py runs this part in node against the account database's rules)
-const ID = /^[\w-]{1,40}$/, DATE = /^\d{4}-\d{2}-\d{2}$/;
+const ID = /^[\w-]{1,40}$/, DATE = /^\d{4}-\d{2}-\d{2}$/, MOON_NAME = /^[A-Za-z]{2,20}$/;
 // A day that exists (not 2026-99-99, and from the year 1 on, as a database date): what the account database's is_day
 // accepts for tours and expeditions, so a save never carries one it would refuse.
 const realDay = d => typeof d === 'string' && DATE.test(d) && d >= '0001-01-01' && !Number.isNaN(Date.parse(`${d}T00:00:00Z`))
@@ -411,7 +411,7 @@ function mergeProgress(saved) {   // from storage or an imported file; keeps the
     progress.seen = [...new Set([...progress.seen.split(','), ...saved.seen.split(',')].filter(Boolean))].join(',');
   }
   if (Array.isArray(saved.moons)) {
-    progress.moons = [...new Set([...progress.moons, ...saved.moons.filter(v => typeof v === 'string' && /^[A-Za-z]{2,20}$/.test(v))])].slice(0, JOURNEY_LIMITS.moons);
+    progress.moons = [...new Set([...progress.moons, ...saved.moons.filter(v => typeof v === 'string' && MOON_NAME.test(v))])].slice(0, JOURNEY_LIMITS.moons);
   }
   if (Array.isArray(saved.viewed)) progress.viewed = [...new Set([...progress.viewed, ...saved.viewed.filter(v => ID.test(v))])].slice(0, 300);
   if (saved.finalEmblem === 'white-dwarf' || saved.finalEmblem === 'black-hole') progress.finalEmblem = saved.finalEmblem;

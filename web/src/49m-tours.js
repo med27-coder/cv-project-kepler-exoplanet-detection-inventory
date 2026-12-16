@@ -44,8 +44,13 @@ function expeditionFor(date) {
 // Saved state: progress.tours = { tour id: { s: start date, d: done date or '', v: [systems visited] } },
 // progress.expedition = { date, v: [systems] } (today's only), progress.expeditions = [dates completed].
 function tourState(id) { return progress.tours[id]; }
-function startTour(id) {
-  if (progress.tours[id] || Object.keys(progress.tours).length >= JOURNEY_LIMITS.tours) return;
+function startTour(id, quiet = false) {
+  if (progress.tours[id]) return;
+  if (Object.keys(progress.tours).length >= JOURNEY_LIMITS.tours) {
+    if (quiet) return;   // only reachable with more tours than the map has
+    toast('ach tier-common', 'TOUR LOG FULL', `The log keeps ${JOURNEY_LIMITS.tours} tours; this one cannot be added.`, null, null);
+    return;
+  }
   const tour = toursData.tours.find(t => t.id === id);
   // stops opened before the tour began still count (the recent-systems list the game already keeps)
   progress.tours[id] = { s: today(), d: '', v: tour.stops.map(s => s[0]).filter(n => progress.systems.includes(n)).slice(0, JOURNEY_LIMITS.tourStops) };
@@ -145,7 +150,7 @@ function renderTours() {
   pane.querySelectorAll('[data-start]').forEach(b => b.addEventListener('click', () => { startTour(b.dataset.start); renderTours(); }));
   pane.querySelectorAll('[data-stop]').forEach(b => b.addEventListener('click', () => {
     const t = toursData.tours.find(x => x.id === openTour);
-    if (t && !tourState(t.id) && t.stops.some(s => s[0] === b.dataset.stop)) startTour(t.id);   // the first stop starts it
+    if (t && !tourState(t.id) && t.stops.some(s => s[0] === b.dataset.stop)) startTour(t.id, true);   // the first stop starts it (quietly: START says when the log is full)
     openStop(b.dataset.stop);
   }));
 }

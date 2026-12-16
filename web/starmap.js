@@ -1350,7 +1350,7 @@
   const liveScene = () => Boolean(scene && !scene.mystery && !scene.custom);
 
   let sceneSince = 0;
-  const SYSTEM_LABEL = sys.getAttribute('aria-label') || 'The selected star system, animated.';   // index.html's words
+  const SYSTEM_LABEL = sys.dataset.label || 'The selected star system, animated.';   // index.html's words (data-label: never rewritten)
   // What a screen reader hears for the picture: the zoom and drag help only for a live star system; any other scene (a
   // page's own drawing, or the card shown when details can't load) says what it shows (`label`), or at least whose page
   // it is. 30-info.js refreshes it whenever the title changes, so a page may set its title before or after setScene.
@@ -7888,7 +7888,7 @@
                      tours: {}, expedition: { date: '', v: [] }, expeditions: [],   // tours and expeditions (49m-tours.js)
                      moons: [] };   // the moon pages opened (30e-moon-page.js)
   // parity:start (tests/test_solar_system.py runs this part in node against the account database's rules)
-  const ID = /^[\w-]{1,40}$/, DATE = /^\d{4}-\d{2}-\d{2}$/;
+  const ID = /^[\w-]{1,40}$/, DATE = /^\d{4}-\d{2}-\d{2}$/, MOON_NAME = /^[A-Za-z]{2,20}$/;
   // A day that exists (not 2026-99-99, and from the year 1 on, as a database date): what the account database's is_day
   // accepts for tours and expeditions, so a save never carries one it would refuse.
   const realDay = d => typeof d === 'string' && DATE.test(d) && d >= '0001-01-01' && !Number.isNaN(Date.parse(`${d}T00:00:00Z`))
@@ -7918,7 +7918,7 @@
       progress.seen = [...new Set([...progress.seen.split(','), ...saved.seen.split(',')].filter(Boolean))].join(',');
     }
     if (Array.isArray(saved.moons)) {
-      progress.moons = [...new Set([...progress.moons, ...saved.moons.filter(v => typeof v === 'string' && /^[A-Za-z]{2,20}$/.test(v))])].slice(0, JOURNEY_LIMITS.moons);
+      progress.moons = [...new Set([...progress.moons, ...saved.moons.filter(v => typeof v === 'string' && MOON_NAME.test(v))])].slice(0, JOURNEY_LIMITS.moons);
     }
     if (Array.isArray(saved.viewed)) progress.viewed = [...new Set([...progress.viewed, ...saved.viewed.filter(v => ID.test(v))])].slice(0, 300);
     if (saved.finalEmblem === 'white-dwarf' || saved.finalEmblem === 'black-hole') progress.finalEmblem = saved.finalEmblem;
@@ -11663,8 +11663,13 @@
   // Saved state: progress.tours = { tour id: { s: start date, d: done date or '', v: [systems visited] } },
   // progress.expedition = { date, v: [systems] } (today's only), progress.expeditions = [dates completed].
   function tourState(id) { return progress.tours[id]; }
-  function startTour(id) {
-    if (progress.tours[id] || Object.keys(progress.tours).length >= JOURNEY_LIMITS.tours) return;
+  function startTour(id, quiet = false) {
+    if (progress.tours[id]) return;
+    if (Object.keys(progress.tours).length >= JOURNEY_LIMITS.tours) {
+      if (quiet) return;   // only reachable with more tours than the map has
+      toast('ach tier-common', 'TOUR LOG FULL', `The log keeps ${JOURNEY_LIMITS.tours} tours; this one cannot be added.`, null, null);
+      return;
+    }
     const tour = toursData.tours.find(t => t.id === id);
     // stops opened before the tour began still count (the recent-systems list the game already keeps)
     progress.tours[id] = { s: today(), d: '', v: tour.stops.map(s => s[0]).filter(n => progress.systems.includes(n)).slice(0, JOURNEY_LIMITS.tourStops) };
@@ -11764,7 +11769,7 @@
     pane.querySelectorAll('[data-start]').forEach(b => b.addEventListener('click', () => { startTour(b.dataset.start); renderTours(); }));
     pane.querySelectorAll('[data-stop]').forEach(b => b.addEventListener('click', () => {
       const t = toursData.tours.find(x => x.id === openTour);
-      if (t && !tourState(t.id) && t.stops.some(s => s[0] === b.dataset.stop)) startTour(t.id);   // the first stop starts it
+      if (t && !tourState(t.id) && t.stops.some(s => s[0] === b.dataset.stop)) startTour(t.id, true);   // the first stop starts it (quietly: START says when the log is full)
       openStop(b.dataset.stop);
     }));
   }

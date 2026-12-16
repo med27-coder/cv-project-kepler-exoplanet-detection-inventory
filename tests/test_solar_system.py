@@ -121,12 +121,23 @@ def test_moon_names_fit_the_saved_progress_pattern():
     the account database's check_journeys): both must carry the same one, and every moon with a page must fit it, or
     opening that moon would never be saved."""
     import re
-    pattern = '^[A-Za-z]{2,20}$'
-    assert f'/{pattern}/.test(v)' in (ROOT / 'web' / 'src' / '48-gallery.js').read_text(encoding='utf-8')
+    pattern = _page_rules('MOON_NAME.source')   # the page's own pattern, run in node
+    assert pattern == '^[A-Za-z]{2,20}$'
     assert f"!~ '{pattern}'" in (ROOT / 'supabase' / 'migrations' / '20261216180000_progress_journeys.sql').read_text(encoding='utf-8')
     text = (ROOT / 'web' / 'data' / 'solar.js').read_text(encoding='utf-8')
     solar = json.loads(text[text.index('{'):text.rindex('}') + 1])
     assert solar['moons'] and all(re.fullmatch(pattern, name) for name in solar['moons'])
+
+
+def test_the_tours_and_expeditions_fit_the_journey_limits():
+    """The page stops recording a tour's or the expedition's stops at JOURNEY_LIMITS (the account database's caps): a
+    tour or route longer than that could never be completed, and more tours than the log keeps could not all start."""
+    limits = _page_rules('JOURNEY_LIMITS')
+    text = (ROOT / 'web' / 'data' / 'tours.js').read_text(encoding='utf-8')
+    data = json.loads(text[text.index('{'):text.rindex('}') + 1])
+    assert data['tours'] and len(data['tours']) <= limits['tours']
+    assert max(len(t['stops']) for t in data['tours']) <= limits['tourStops']
+    assert sum(n for _cls, n in data['expedition']['plan']) <= limits['expeditionStops']
 
 
 DAY_SAMPLES = ['2026-12-16', '2024-02-29', '2025-02-29', '2026-99-99', '0000-00-00', '0000-01-01', '0001-01-01',

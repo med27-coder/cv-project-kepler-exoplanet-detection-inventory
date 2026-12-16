@@ -5,7 +5,7 @@ const scaleButton = document.getElementById('sys-scale');
 const liveScene = () => Boolean(scene && !scene.mystery && !scene.custom);
 
 let sceneSince = 0;
-const SYSTEM_LABEL = sys.getAttribute('aria-label') || 'The selected star system, animated.';   // index.html's words
+const SYSTEM_LABEL = sys.dataset.label || 'The selected star system, animated.';   // index.html's words (data-label: never rewritten)
 // What a screen reader hears for the picture: the zoom and drag help only for a live star system; any other scene (a
 // page's own drawing, or the card shown when details can't load) says what it shows (`label`), or at least whose page
 // it is. 30-info.js refreshes it whenever the title changes, so a page may set its title before or after setScene.
