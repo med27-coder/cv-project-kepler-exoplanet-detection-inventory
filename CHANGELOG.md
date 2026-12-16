@@ -8,6 +8,31 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.9.9.4] - 2026-12-16
+
+### Added
+- **The outer Solar System** (Solar System Renaissance SSR-5, `web/src/47n-outer.js`): a page with the Kuiper Belt,
+  the scattered disk and the detached objects, each in NASA's words from its Kuiper Belt facts page (checked word
+  for word by `build_solar_system.py`), and a drawing from 20 to 2,000 AU on a scale that shrinks with distance.
+  STILL BEING CHECKED lists the possible second belt beyond about 70 AU (TENTATIVE; Fraser et al. 2024) and
+  2017 OF201 (CANDIDATE; Cheng, Li and Yang 2026), each with its study's dates. Opens from a search or from THE
+  OUTER SOLAR SYSTEM on the Solar System's page.
+- The other dwarf planets' moons (Dysnomia; Namaka and Hi'iaka; MK 2) on their dwarf planet's profile, from NASA's
+  page for each.
+- **THE SOLAR SYSTEM** is the first scale of the UNIVERSE view: the planets' orbits, the Kuiper Belt, the scattered
+  disk and Sedna's path from above, on a log scale; the address strip gains NEAREST STARS.
+- **IF YOU COULD GO THERE on every round moon's page** (SSR-4, `web/src/30h-moon-visit.js`): gravity, escape
+  speed, its planet's width in its sky, the Sun's light and a year there, all arithmetic on the moon's and its
+  planet's measured values.
+- Achievement EDGE OF THE SUN (rare, SOLAR SYSTEM): open all three regions of the outer Solar System. Catalog
+  migration `supabase/migrations/20261216040102_catalog_ids.sql`.
+
+### Changed
+- COSMIC ZOOM now asks for all seven UNIVERSE scales; badges already earned stay.
+
+### Fixed
+- The UNIVERSE address strip's current step was yellow on yellow; it is readable again.
+
 ## [1.9.9.9.9.3] - 2026-12-15
 
 ### Added
@@ -746,6 +771,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.9.9.4]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.4
 [1.9.9.9.9.3]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.3
 [1.9.9.9.9.2]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.2
 [1.9.9.9.9.1]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.1

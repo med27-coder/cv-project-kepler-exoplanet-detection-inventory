@@ -122,6 +122,10 @@
   // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
   // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
   const HISTORY = [
+    { v: '1.9.9.9.9.4', date: '16 Dec 2026', notes: [
+      'New: explore the edge of the Solar System, from the Kuiper Belt to its farthest worlds.',
+      'New: every round moon now says what it would be like to stand there.',
+    ] },
     { v: '1.9.9.9.9.3', date: '15 Dec 2026', notes: [
       'New: every world now has a flight log of the spacecraft that visited it.',
     ] },
