@@ -7,7 +7,7 @@ select plan(14);
 update public.limits set save_gap = interval '0';   -- every case saves at once
 create temp table player as select gen_random_uuid() as id;
 insert into auth.users (id, email, raw_user_meta_data, aud, role)
-  select id, 'journeys@explorers.invalid', '{"explorer_name": "JOURNEY-01"}', 'authenticated', 'authenticated' from player;
+  select id, 'journey-01@explorers.invalid', '{"explorer_name": "JOURNEY-01"}', 'authenticated', 'authenticated' from player;
 select set_config('request.jwt.claims', json_build_object('sub', (select id from player), 'role', 'authenticated')::text, true);
 grant select on player to authenticated;
 set local role authenticated;
