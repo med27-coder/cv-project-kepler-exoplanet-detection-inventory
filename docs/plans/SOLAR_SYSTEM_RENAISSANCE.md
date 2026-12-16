@@ -45,7 +45,7 @@ to it in layers, player-visible first, each layer gated by its tests and a data 
 | SSR-1 | **Solar System data file** | nothing new yet: `knowledge/solar-system/` with one sourced record per planet, dwarf planet and major moon (schema with value, unit, source, URL, date), generated from NASA fact sheets and JPL; validated, no value without a source | schema tests; every value traced to a URL |
 | SSR-2 | **Major moons as worlds** | click a moon in a planet's profile: its own profile (discovery and discoverer, measurements, what it is made of, notable features, missions, sources), same layout as planets; the major moons drawn as pixel worlds | values match JPL to rounding; a person spot-checks 10 |
 | SSR-3 | **Mission history on every world** | each Solar System profile lists the craft that flew by, orbited, landed or drove there, in order, with dates, linking to EXPLORERS and the SPACECRAFT map; a short timeline (discovery, firsts, visits) | joins on GCAT ids only (the HX-2 rule); no name-only matches. **Built 16 Dec 2026** (`30g-flight-log.js`): see below |
-| SSR-4 | **Environment explanations** | IF YOU COULD GO THERE for moons and dwarf planets too: can you stand on it, weight, a year, temperature, sky, each tagged KNOWN, LIKELY or POSSIBLE | every line from a sourced value or a stated rule |
+| SSR-4 | **Environment explanations** | IF YOU COULD GO THERE for moons and dwarf planets too: can you stand on it, weight, a year, temperature, sky, each tagged KNOWN, LIKELY or POSSIBLE | every line from a sourced value or a stated rule. **Built 16 Dec 2026** (`30h-moon-visit.js`): see below |
 | SSR-5 | **The outer Solar System** | the Kuiper Belt, scattered disk and detached objects as regions in the home view and UNIVERSE; the tentative second belt and 2017 OF201 marked as tentative and candidate; the other dwarf planets' moons (Dysnomia, Hi'iaka, Namaka, MK2) | sources dated; candidate wording tested. **Built 16 Dec 2026** (`47n-outer.js`): see below |
 | SSR-6 | **Pixel models, data first** | redrawn planets and new moon art from NASA colour maps (Europa's cracks, Io's volcanoes, Titan's haze, Enceladus, Triton, Ganymede, Callisto); old art archived | side-by-side drafts for the owner first |
 | SSR-7 | **Knowledge links** | each world links to what orbits it, what visited it and what is going next (Europa: Jupiter, Voyager, Galileo, Juno, Europa Clipper) | links come from SSR-1 and SSR-3 data only |
@@ -97,6 +97,16 @@ stays ???.
   other moons point to their planet's log. Earth has none (GCAT's Earth visits are flybys on the way elsewhere).
 - GCAT does not say whether a craft flew by or orbited, so the log says "got there" for both; the discovery line of
   the planned timeline stays with the profile's own measurements.
+
+### SSR-4 as built (16 Dec 2026)
+
+Every round moon's page has IF YOU COULD GO THERE, the twin of the planets' (`worldVisit`): gravity as a backpack
+and a jump, the speed that escapes it (NASA's value, else the square root of 2GM/r from its mass and radius), its
+planet's width in its sky against the full Moon from Earth (both worked out from the data), the Sun's size, light and
+light-travel time, and a year with its planet. The Moon adds its measured temperature and that it has almost no air.
+All lines are arithmetic on measured values, so all are KNOWN; no LIKELY or POSSIBLE line was needed. Left out on
+purpose: temperature and air for the other moons (the data has no values for them yet; Titan's air waits for one).
+The dwarf planets already had IF YOU COULD GO THERE through the planet profile (`SOLAR_DWARFS`, 40-home.js).
 
 ### SSR-5 as built (16 Dec 2026)
 

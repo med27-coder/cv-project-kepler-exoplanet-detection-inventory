@@ -1528,6 +1528,9 @@ def test_the_moons_own_page(browser, site):
     assert 'SOURCES' in text and 'NASA JPL Solar System Dynamics' in text and 'Known since prehistory' in text
     assert 'an exosphere. It is not breathable.' in text and "NASA Science: Earth's Moon facts" in text
     assert page.locator('#planet-view a[href="https://science.nasa.gov/moon/facts/"]').count() >= 9   # 8 lines + the list
+    # SSR-4: IF YOU COULD GO THERE, arithmetic on the moon's and its planet's measured values
+    assert 'IF YOU COULD GO THERE' in text and 'would lift you 3 m' in text and 'would escape the Moon for good' in text
+    assert '3.7 times as wide as the full Moon looks from Earth' in text and 'The Sun would look' not in text
     page.wait_for_function(f"() => ({progress})().includes('where-people-walked')")
     page.keyboard.press('ArrowRight')                                   # no next planet from a moon's page
     assert 'MOON OF EARTH' in view.inner_text()
@@ -1542,6 +1545,7 @@ def test_the_moons_own_page(browser, site):
     page.click('#planet-view [data-moon="Europa"]')
     text = ' '.join(view.inner_text().split())
     assert 'one of its 4 round moons' in text and 'twice as much water' in text and 'Found in 1610' in text
+    assert '23 times as wide as the full Moon' in text and 'Sunlight takes 43 minutes to get there' in text
     page.click('#profile-back')
     page.wait_for_selector('#planet-view [data-moon="Ganymede"]')
     page.click('#planet-view [data-moon="Ganymede"]')
@@ -1557,7 +1561,8 @@ def test_the_moons_own_page(browser, site):
     page.click('#profile-back')
     page.wait_for_selector('#planet-view [data-moon="Titan"]')
     page.click('#planet-view [data-moon="Titan"]')
-    assert 'one of its 7 round moons' in ' '.join(view.inner_text().split())
+    text = ' '.join(view.inner_text().split())
+    assert 'one of its 7 round moons' in text and 'not have had a first birthday here yet: that comes at 29' in text
     page.wait_for_function(f"() => ({progress})().includes('hidden-oceans')")   # Europa, Ganymede, Enceladus, Titan
     page.keyboard.press('Escape')
     assert not errors, errors

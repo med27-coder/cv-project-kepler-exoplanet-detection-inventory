@@ -63,6 +63,7 @@ function openMoonPage(name) {
     </figure>
     <h3 class="facts-title">WHAT IS MEASURED</h3>
     <table class="profile-facts"><tbody>${rows}</tbody></table>
+    ${moonVisit(name, m, solar)}
     <h3 class="facts-title">WHO FOUND IT</h3>
     <p>${esc(found)}</p>
     <h3 class="facts-title">WHAT NASA SAYS ABOUT IT</h3>
