@@ -108,6 +108,15 @@ All lines are arithmetic on measured values, so all are KNOWN; no LIKELY or POSS
 purpose: temperature and air for the other moons (the data has no values for them yet; Titan's air waits for one).
 The dwarf planets already had IF YOU COULD GO THERE through the planet profile (`SOLAR_DWARFS`, 40-home.js).
 
+### SSR-6 drafts (16 Dec 2026, waiting for the owner)
+
+The moons in the row above already have art from NASA's photos (SSR-2). The planets are still drawn by code, so
+`scripts/starmap/draft_planet_art.py` draws Mercury, Venus, Mars, Jupiter, Uranus, Neptune, Pluto and Ceres from
+their photos with the moons' method (`make_moon_art.py`; Jupiter's shadowed side continues its bands row by row) and
+writes only `pixel-art/concepts/draft_planet_<name>.png`. Saturn is left out (its rings and Titan cross the globe in
+the photo); Earth already comes from the Blue Marble map. Nothing on the map changes until the owner picks; the drawn
+planets are archived first if they are replaced.
+
 ### SSR-7 as built (16 Dec 2026)
 
 What orbits a world was already its moon list, and what visited it its FLIGHT LOG (SSR-3). SSR-7 adds the rest:
