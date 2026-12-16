@@ -51,7 +51,7 @@ function showOuter(updateHash = true, query = '') {
         about it; open all three to earn a reward.</p>
       <p class="outer-tabs">${OUTER_ORDER.map(r => `<button type="button" class="linkish" data-outer="${esc(r)}"
         aria-pressed="false">${esc(r.toUpperCase())}</button>`).join(' ')}</p>
-      <div class="outer-region" role="region" aria-live="polite"></div>
+      <div class="outer-region" role="region" aria-live="polite" aria-label="The chosen region"></div>
       <h3 class="facts-title">STILL BEING CHECKED</h3>
       <p>Two recent finds that are not settled yet. TENTATIVE: a result its own authors say needs confirming.
         CANDIDATE: a world that may be a dwarf planet, not yet confirmed as one.</p>
@@ -62,7 +62,8 @@ function showOuter(updateHash = true, query = '') {
     info.querySelectorAll('[data-outer]').forEach(b => b.addEventListener('click', () => openOuterRegion(solar, b.dataset.outer)));
     openOuterRegion(solar, query ? outerRegionFor(query) : 'Kuiper Belt');
   }, () => { if (token === selectToken) info.innerHTML = '<p>The outer Solar System could not be loaded; check your connection.</p>'; });
-  setScene({ custom: seconds => drawOuterScene(seconds) });
+  setScene({ custom: seconds => drawOuterScene(seconds),
+    label: 'The outer Solar System from the Sun outward, on a scale that squeezes greater distances: Neptune, the Kuiper Belt, the scattered disk, Sedna\'s path, and dashed, the two finds still being checked.' });
 }
 
 // The Sun at the left and distance outward on a scale that shrinks with distance (log AU), so 30 AU and 1,000 AU

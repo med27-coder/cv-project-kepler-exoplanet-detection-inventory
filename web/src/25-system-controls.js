@@ -5,8 +5,14 @@ const scaleButton = document.getElementById('sys-scale');
 const liveScene = () => Boolean(scene && !scene.mystery && !scene.custom);
 
 let sceneSince = 0;
+const SYSTEM_LABEL = sys.getAttribute('aria-label');   // index.html's words for a live star system
 function setScene(next) {   // a new system: reset the view, keep the chosen scale mode
   scene = next;
+  // What a screen reader hears for the picture: a page's own drawing says what it shows (`label`), or at least whose
+  // page it is, never the star system's zoom and drag help.
+  sys.setAttribute('aria-label', next && next.custom
+    ? (next.label || `${title.textContent}: an animated pixel picture; the details are in the text beside it.`)
+    : SYSTEM_LABEL);
   sceneSince = performance.now();   // for the Patient Observer achievement
   Object.assign(sview, { zoom: 1, panX: 0, panY: 0 });
   const live = liveScene();

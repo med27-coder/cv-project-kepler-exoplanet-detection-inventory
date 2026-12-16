@@ -299,6 +299,8 @@ def test_outer_solar_system(browser, site):
     page.click('#open-outer')                                           # from the Solar System's own page
     page.wait_for_selector('.outer-region li')
     assert page.inner_text('#sys-title').strip() == 'OUTER SOLAR SYSTEM'
+    label = page.get_attribute('#system', 'aria-label')                 # the drawing says what it shows
+    assert 'Kuiper Belt' in label and 'zoom' not in label
     assert 'In 1930, Pluto became the first Kuiper Belt object to be discovered.' in page.inner_text('.outer-region')
     checked = page.inner_text('.outer-tentative')
     assert 'TENTATIVE' in checked and 'CANDIDATE' in checked and '2017 OF201' in checked and '21 May 2025' in checked
@@ -311,6 +313,7 @@ def test_outer_solar_system(browser, site):
     page.fill('#query', 'Eris')                                         # found: its name shows
     page.press('#query', 'Enter')
     page.wait_for_function(f"() => ({progress})().includes('\"eris\"')")
+    assert page.get_attribute('#system', 'aria-label').startswith('ERIS: an animated pixel picture')   # a page's title at least
     page.keyboard.press('Escape')
     page.fill('#query', 'scattered disk')
     page.press('#query', 'Enter')

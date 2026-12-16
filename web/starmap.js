@@ -1350,8 +1350,14 @@
   const liveScene = () => Boolean(scene && !scene.mystery && !scene.custom);
 
   let sceneSince = 0;
+  const SYSTEM_LABEL = sys.getAttribute('aria-label');   // index.html's words for a live star system
   function setScene(next) {   // a new system: reset the view, keep the chosen scale mode
     scene = next;
+    // What a screen reader hears for the picture: a page's own drawing says what it shows (`label`), or at least whose
+    // page it is, never the star system's zoom and drag help.
+    sys.setAttribute('aria-label', next && next.custom
+      ? (next.label || `${title.textContent}: an animated pixel picture; the details are in the text beside it.`)
+      : SYSTEM_LABEL);
     sceneSince = performance.now();   // for the Patient Observer achievement
     Object.assign(sview, { zoom: 1, panX: 0, panY: 0 });
     const live = liveScene();
@@ -7425,7 +7431,7 @@
           about it; open all three to earn a reward.</p>
         <p class="outer-tabs">${OUTER_ORDER.map(r => `<button type="button" class="linkish" data-outer="${esc(r)}"
           aria-pressed="false">${esc(r.toUpperCase())}</button>`).join(' ')}</p>
-        <div class="outer-region" role="region" aria-live="polite"></div>
+        <div class="outer-region" role="region" aria-live="polite" aria-label="The chosen region"></div>
         <h3 class="facts-title">STILL BEING CHECKED</h3>
         <p>Two recent finds that are not settled yet. TENTATIVE: a result its own authors say needs confirming.
           CANDIDATE: a world that may be a dwarf planet, not yet confirmed as one.</p>
@@ -7436,7 +7442,8 @@
       info.querySelectorAll('[data-outer]').forEach(b => b.addEventListener('click', () => openOuterRegion(solar, b.dataset.outer)));
       openOuterRegion(solar, query ? outerRegionFor(query) : 'Kuiper Belt');
     }, () => { if (token === selectToken) info.innerHTML = '<p>The outer Solar System could not be loaded; check your connection.</p>'; });
-    setScene({ custom: seconds => drawOuterScene(seconds) });
+    setScene({ custom: seconds => drawOuterScene(seconds),
+      label: 'The outer Solar System from the Sun outward, on a scale that squeezes greater distances: Neptune, the Kuiper Belt, the scattered disk, Sedna\'s path, and dashed, the two finds still being checked.' });
   }
 
   // The Sun at the left and distance outward on a scale that shrinks with distance (log AU), so 30 AU and 1,000 AU
