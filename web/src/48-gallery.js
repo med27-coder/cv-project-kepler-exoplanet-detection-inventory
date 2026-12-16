@@ -379,7 +379,7 @@ const progress = { eggs: {}, ach: {}, systems: [], toasts: true, seen: '', viewe
                    model: 'stargazer',   // the case files' score switch (48d-models.js)
                    favoriteWorld: '', motto: '',   // the explorer's identity (49h-profile.js)
                    tours: {}, expedition: { date: '', v: [] }, expeditions: [],   // tours and expeditions (49m-tours.js)
-                   moons: [] };   // the moon pages opened (30e-moon-page.js); on this device only, like the tours, until accounts sync them   // tours and expeditions (49m-tours.js)   // the explorer's identity (49h-profile.js)
+                   moons: [] };   // the moon pages opened (30e-moon-page.js)
 const ID = /^[\w-]{1,40}$/, DATE = /^\d{4}-\d{2}-\d{2}$/;
 // the same limits as the account database (20261128020000_explorer_identity.sql); the motto uses the card's letters
 const FAVORITE = /^[A-Za-z0-9 .+'-]{0,60}$/, MOTTO = /^[A-Za-z0-9 .,/?%:-]{0,40}$/;

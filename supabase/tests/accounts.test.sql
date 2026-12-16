@@ -1,7 +1,7 @@
 -- The account rules (docs/plans/ACCOUNTS_AND_ACCESS.md): run with `npx supabase@2.122.1 test db`.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(55);
+select plan(59);
 
 -- helpers: sign up as the auth service would, and act as a signed-in player
 create function pg_temp.sign_up(explorer text, email text default null) returns uuid language plpgsql as $$
@@ -83,6 +83,14 @@ select lives_ok($$ select public.save_progress('{"favoriteWorld": "Kepler-442 b"
 select throws_ok($$ select public.save_progress('{"motto": "<b>hi</b>"}') $$, '22023',
                  'That does not look like saved progress.', 'a motto with characters the card cannot draw is refused');
 select is(public.load_progress() ->> 'favoriteWorld', 'Kepler-442 b', 'the favourite world loads');
+select lives_ok($$ select public.save_progress('{"moons": ["Europa", "Titan"], "tours": {"first-tour": {"s": "2026-12-16", "d": "", "v": []}},
+                                                  "expedition": {"date": "2026-12-16", "v": []}, "expeditions": ["2026-12-16"]}') $$,
+                'the moon pages opened, tours and expeditions are saved');
+select is(public.load_progress() -> 'moons' ->> 1, 'Titan', 'the moons opened load');
+select throws_ok($$ select public.save_progress('{"moons": ["<script>"]}') $$, '22023',
+                 'That does not look like saved progress.', 'a moon that is not a name is refused');
+select throws_ok($$ select public.save_progress('{"tours": ["not", "an", "object"]}') $$, '22023',
+                 'That does not look like saved progress.', 'tours of the wrong type are refused');
 
 -- ---------------------------------------------------------------- the catalog: only real ids are kept
 select lives_ok($$ select public.save_progress('{"eggs": {"no-such-egg": "2026-11-20", "sun": "2026-11-20"}}') $$,
