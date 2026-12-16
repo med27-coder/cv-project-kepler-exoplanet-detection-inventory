@@ -8,6 +8,24 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.9.9.3] - 2026-12-15
+
+### Added
+- **A flight log on every world** (Solar System Renaissance SSR-3, `web/src/30g-flight-log.js`): each Solar System
+  world's profile and each round moon's page lists every craft GCAT records reaching it, in the order they got
+  there, with the date, how its trip there ended in GCAT's own words, and the landers it carried down; a short
+  timeline (first to get there, latest to arrive) above. Built only from the EXPLORERS records, joined on GCAT ids.
+  ON THE MAP opens a craft on the SPACECRAFT map; a link opens EXPLORERS on that world. Craft still hidden as easter
+  eggs stay ???. GCAT records the craft at the planet, so the Moon and Titan have logs of their own and the other
+  moons point to their planet's.
+- Achievement FLIGHT LOG (common, SOLAR SYSTEM): open a craft on the map from a world's flight log. Catalog migration
+  `supabase/migrations/20261216034511_catalog_ids.sql`.
+
+### Changed
+- `export_explorers.py` keeps GCAT's note on how a craft ended (`l[3]`, and a carried craft's third item), so a
+  craft that missed its world is never shown as landing there.
+- The EXPLORERS page can open already filtered to one world.
+
 ## [1.9.9.9.9.2] - 2026-12-15
 
 ### Added
@@ -728,6 +746,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.9.9.3]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.3
 [1.9.9.9.9.2]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.2
 [1.9.9.9.9.1]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.1
 [1.9.9.9.9]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9

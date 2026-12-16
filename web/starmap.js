@@ -122,6 +122,9 @@
   // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
   // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
   const HISTORY = [
+    { v: '1.9.9.9.9.3', date: '15 Dec 2026', notes: [
+      'New: every world now has a flight log of the spacecraft that visited it.',
+    ] },
     { v: '1.9.9.9.9.2', date: '15 Dec 2026', notes: [
       'New easter eggs have been added in a galaxy near you!',
     ] },
@@ -2228,8 +2231,9 @@
     else if (detail.home) {   // a Solar System planet: its moons and who found them (OS-4)
       loadProfileMoons().then(() => {
         if (token !== profileToken) return;
-        slot.innerHTML = profileMoonList(p.name);
+        slot.innerHTML = `${profileMoonList(p.name)}<div class="flight-log"></div>`;
         slot.querySelectorAll('[data-moon]').forEach(b => b.addEventListener('click', () => openMoonPage(b.dataset.moon)));
+        fillFlightLog(slot.querySelector('.flight-log'), p.name, null, () => token === profileToken);   // 30g (SSR-3)
       },
         () => { if (token === profileToken) slot.innerHTML = ''; });
     } else slot.innerHTML = '';
@@ -2411,7 +2415,7 @@
   function openMoonPage(name) {
     const solar = window.STARMAP_SOLAR, m = solar && solar.moons[name];
     if (!m || !profileDialog.open) return;
-    ++profileToken;
+    const token = ++profileToken;
     profileDialog.dataset.moon = name;
     const cited = [];   // the sources in the order the page first cites them: [1], [2]...
     const src = k => {
@@ -2449,10 +2453,12 @@
       <ul class="facts">${m.features.map(([h, text, from]) => `<li><b>${esc(h)}</b>: "${esc(text)}" <sup>${src(from)}</sup></li>`).join('')}</ul>
       <p class="note">Each line is quoted word for word from NASA's page and checked against it when the map's data was
         built (${esc(solar.built)}).</p>
+      <div class="flight-log"></div>
       <h3 class="facts-title">SOURCES</h3>
       <ol class="facts">${cited.map(k => `<li><a href="${esc(solar.sources[k][1])}" target="_blank" rel="noopener noreferrer">${esc(solar.sources[k][0])}</a></li>`).join('')}</ol>`;
     const canvas = profileDialog.querySelector('canvas');
     drawMoonPicture(canvas, name);
+    fillFlightLog(profileDialog.querySelector('.flight-log'), name, m.parent, () => token === profileToken);   // 30g (SSR-3)
     const back = profileDialog.querySelector('#profile-back');
     back.addEventListener('click', () => { renderWorldProfile(); profileDialog.querySelector('#profile-back').focus(); });
     back.focus();
@@ -3734,6 +3740,93 @@
       '................................................................',
     ] },
   };
+
+  // ---------------------------------------------------------------- a world's flight log (SSR-3)
+  // On a Solar System world's profile and a round moon's page: every craft GCAT records reaching it, in order, with the
+  // date it got there, how its trip there ended in GCAT's own words, and the landers it carried down; a short timeline
+  // above. Built only from the EXPLORERS records (data/explorers.js, 47l-explorers.js), each a GCAT record joined on its
+  // GCAT id: the world is GCAT's own destination for the craft, never a match on a craft's name. A craft that is still a
+  // hidden easter egg stays "???" as it does on the EXPLORERS page. ON THE MAP opens a craft the SPACECRAFT map draws
+  // and earns FLIGHT LOG.
+
+  // A world's name in GCAT's places (export_explorers.py's place()); Earth has none: GCAT's Earth visits are flybys on
+  // the way somewhere else.
+  const flightPlace = name => (name === 'Earth' ? null : name === 'Moon' ? 'the Moon' : name);
+  // The EXPLORERS page's world filter for a world (a moon is listed under its planet; the far dwarfs under Beyond).
+  const FLIGHT_GROUPS = { Moon: 'Moon', Pluto: 'Beyond', Haumea: 'Beyond', Makemake: 'Beyond', Eris: 'Beyond', Ceres: 'Small worlds' };
+  const flightGroup = (name, parent) => FLIGHT_GROUPS[name] || FLIGHT_GROUPS[parent] || parent || name;
+
+  // Each craft that reached the world: [explorer, date it got there, how it ended there ([date, note]), what it carried down].
+  function flightLogEntries(data, place) {
+    const out = [];
+    for (const e of data.explorers) {
+      const reached = (e.to || []).find(([to]) => to === place);
+      const end = e.l && e.l[0] === place ? [e.l[2], e.l[3]] : null;
+      const down = (e.c || []).filter(([, world]) => world === place);
+      if (!reached && !end && !down.length) continue;
+      out.push({ e, date: reached ? reached[1] : null, end, down });
+    }
+    const when = x => x.date || (x.end && x.end[0]) || x.e.y || '';
+    return out.sort((a, b) => when(a).localeCompare(when(b)));
+  }
+
+  function flightLogRow(x, names) {
+    const { e } = x, egg = explorerEgg(e);
+    const blank = text => esc(explorerBlank(text, egg));
+    const name = egg ? '???' : esc(e.n);
+    const parts = [];
+    if (x.date) parts.push(`got there ${esc(x.date)}`);
+    if (x.end) parts.push(`${x.end[1] ? `ended: "${blank(x.end[1])}"` : 'ended its trip there'}${x.end[0] ? ` ${esc(x.end[0])}` : ''}`);
+    if (x.down.length) {
+      parts.push(`carried down: ${x.down.map(([n, , note]) => `${explorerSecret(n) ? '???' : blank(n)}${note ? ` ("${blank(note)}")` : ''}`).join(', ')}`);
+    }
+    const open = e.h && !egg ? ` <button type="button" class="linkish" data-flight="${esc(e.k ? 'Spacecraft' : e.h)}" aria-label="${esc(e.n)} on the map">ON THE MAP</button>` : '';
+    return `<li><b>${name}</b> · ${blank(names[e.s] || e.s || 'unknown')} · launched ${esc((e.y || '?').slice(0, 4))}${open}
+      ${parts.length ? `<br>${parts.join(' · ')}` : ''}</li>`;
+  }
+
+  // Fills `slot` with the flight log of `name` (a planet, dwarf planet or moon; `parent` is a moon's planet). `live` says
+  // whether the page is still the one the player has open.
+  function fillFlightLog(slot, name, parent, live) {
+    const place = flightPlace(name);
+    if (!slot || !place) return;
+    loadExplorers().then(data => {
+      if (!live()) return;
+      const names = Object.fromEntries(data.programmes.map(([s, n]) => [s, n]));
+      const list = flightLogEntries(data, place);
+      const group = flightGroup(name, parent);
+      const more = `<button type="button" class="linkish" data-flight-world="${esc(group)}">EVERY CRAFT TO ${esc(group.toUpperCase())} IN EXPLORERS</button>`;
+      if (!list.length) {
+        slot.innerHTML = `<h3 class="facts-title">FLIGHT LOG</h3>
+          <p>${parent ? `GCAT records craft by the world they were sent to: the ones that came to ${esc(name)} are in
+            ${esc(parent)}'s flight log.` : 'No craft in GCAT\'s records has reached it yet.'} ${more}</p>`;
+      } else {
+        const first = list[0], last = list[list.length - 1];   // in order; GCAT has no arrival date for some (most Luna craft)
+        const when = x => (x.date ? `, ${esc(x.date)}` : x.e.y ? `, launched ${esc(x.e.y)}` : '');
+        const named = x => (explorerEgg(x.e) ? '???' : esc(x.e.n));
+        const rows = list.map(x => flightLogRow(x, names)).join('');
+        slot.innerHTML = `<h3 class="facts-title">FLIGHT LOG (${esc(fmt(list.length))} CRAFT)</h3>
+          <ul class="facts flight-timeline">
+            <li><b>First to get there</b>: ${named(first)}${when(first)}</li>
+            ${list.length > 1 ? `<li><b>Latest to arrive</b>: ${named(last)}${when(last)}</li>` : ''}
+          </ul>
+          ${list.length > 8 ? `<details><summary>Every craft, in the order they got there</summary><ul class="facts flight-list">${rows}</ul></details>`
+            : `<ul class="facts flight-list">${rows}</ul>`}
+          <p class="note">From GCAT (J. McDowell), read ${esc(data.generated)}: an independent catalogue, not yet checked by a
+            person. The date is when a craft got there; the words in quotes are GCAT's own on how its trip there ended.
+            ${more}</p>`;
+      }
+      slot.querySelectorAll('[data-flight]').forEach(b => b.addEventListener('click', () => {
+        achieve('flight-log');
+        closeWorldProfile();
+        lookup(b.dataset.flight);
+      }));
+      slot.querySelector('[data-flight-world]')?.addEventListener('click', ev => {
+        closeWorldProfile();
+        showExplorers(true, ev.currentTarget.dataset.flightWorld);
+      });
+    }, () => { if (live()) slot.innerHTML = ''; });
+  }
 
   // ---------------------------------------------------------------- easter egg: home
   // Our own Solar System, drawn by the same engine with hand-made pixel art (we know what these
@@ -7013,9 +7106,12 @@
 
   const explorerState = { programme: '', world: '', groups: {} };
 
+  // The easter egg a craft still is, if any: a map craft not found yet, or a name an egg would give away.
+  const explorerEgg = e => (e.h && !e.k && !craftFoundByName(e.h) ? EGG.get(craftEggId(e.h)) || { name: e.h } : null)
+    || explorerSecret(e.n) || explorerSecret(e.o);
+
   function explorerRow(e, names) {
-    const egg = (e.h && !e.k && !craftFoundByName(e.h) ? EGG.get(craftEggId(e.h)) || { name: e.h } : null)
-      || explorerSecret(e.n) || explorerSecret(e.o);
+    const egg = explorerEgg(e);
     const blank = text => esc(explorerBlank(text, egg));
     const who = blank(names[e.s] || e.s || 'unknown');
     const trail = (e.to || []).map(([to, when]) => `${blank(to)}${when ? ` <span class="dim">${esc(when)}</span>` : ''}`)
@@ -7047,13 +7143,13 @@
     list?.querySelectorAll('[data-craft]').forEach(b => b.addEventListener('click', () => lookup(b.dataset.craft)));
   }
 
-  function showExplorers(updateHash = true) {
+  function showExplorers(updateHash = true, startWorld = '') {   // startWorld: open on one (a flight log's link, 30g)
     selected = null;
     const token = ++selectToken;
     title.textContent = 'EXPLORERS';
     info.innerHTML = '<p class="status">Loading…</p>';
     if (updateHash) history.replaceState(null, '', '#Explorers');
-    Object.assign(explorerState, { programme: '', world: '', groups: {} });
+    Object.assign(explorerState, { programme: '', world: startWorld, groups: {} });
     loadExplorers().then(data => {
       if (token !== selectToken) return;
       const first = data.explorers[0];
@@ -7068,7 +7164,7 @@
           <label>Programme <select class="explorers-programme"><option value="">All programmes</option>
             ${data.programmes.map(([s, n, k]) => `<option value="${esc(s)}">${esc(n)} (${esc(fmt(k))})</option>`).join('')}</select></label>
           <label>World <select class="explorers-world"><option value="">Every world</option>
-            ${data.groups.map(g => `<option value="${esc(g)}">${esc(g)}</option>`).join('')}</select></label>
+            ${data.groups.map(g => `<option value="${esc(g)}"${g === startWorld ? ' selected' : ''}>${esc(g)}</option>`).join('')}</select></label>
         </p>
         <p class="explorers-count" role="status"></p>
         <ul class="facts explorers-list"></ul>
@@ -7485,6 +7581,7 @@
     { g: 'SOLAR SYSTEM', id: 'saturn-seven', title: "SATURN'S SEVEN", how: "Find Saturn's seven round moons." },
     { g: 'SOLAR SYSTEM', id: 'uranus-five', title: "URANUS'S FIVE", how: "Find Uranus's five round moons, named after characters of Shakespeare and Pope." },
     { g: 'SOLAR SYSTEM', id: 'round-moons', title: 'ROUND MOONS', how: 'Open the profiles of all 19 round moons.' },
+    { g: 'SOLAR SYSTEM', id: 'flight-log', title: 'FLIGHT LOG', how: "From a world's flight log, open a craft on the SPACECRAFT map." },
     { g: 'SECRET', id: 'patient', title: 'PATIENT OBSERVER', how: 'Watch one system for two minutes. Kepler watched for four years.', secret: true },
     { g: 'SECRET', id: 'night', title: 'NIGHT SHIFT', how: 'Go stargazing after midnight.', secret: true },
     { g: 'SECRET', id: 'hollow', title: 'NO SIGNAL', how: "Search for things that aren't there five times in one visit.", secret: true },
@@ -8947,7 +9044,7 @@
     ['first-rock', 'eight-worlds', 'cousin', 'eden', 'puff', 'tiny', 'ocean-world', 'moon-hunter'],
     ['believer', 'skeptic', 'coin'],
     ['red-fleet', 'jupiter-crew', 'sun-chasers', 'l2', 'interstellar', 'dwarf-king'],
-    ['where-people-walked', 'hidden-oceans', 'galilean', 'saturn-seven', 'uranus-five', 'round-moons'],
+    ['where-people-walked', 'hidden-oceans', 'galilean', 'saturn-seven', 'uranus-five', 'round-moons', 'flight-log'],
   ];
 
   // id -> { difficulty, category, worlds: [system names], related: [ids], next: [ids] }
@@ -9522,6 +9619,7 @@
     galilean: 'Galileo saw four points of light circle Jupiter in January 1610: proof that not everything goes round the Earth.',
     'saturn-seven': 'Huygens, Cassini and Herschel found these seven between 1655 and 1789; Cassini, the spacecraft, is named after one of them.',
     'uranus-five': 'Voyager 2 is the only spacecraft to have visited Uranus, in January 1986, and saw all five up close.',
+    'flight-log': 'Luna 2 was the first craft to reach another world: it hit the Moon on 13 September 1959.',
     'round-moons': 'Nineteen moons are big enough for their own gravity to pull them round; Ganymede, the largest, is bigger than Mercury.',
     'moon-hunter': 'No moon outside the Solar System has been confirmed yet; these two are the best-known candidates.',
     seer: 'Oracles read the sky for omens; astronomers read light curves.',
