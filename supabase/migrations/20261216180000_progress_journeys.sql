@@ -42,7 +42,7 @@ begin
 end $$;
 
 create function public.check_journeys() returns trigger
-language plpgsql set search_path = '' as $$
+language plpgsql security definer set search_path = '' as $$
 declare
   bad boolean := false;
   t jsonb;
@@ -105,6 +105,8 @@ end $$;
 create trigger check_journeys before insert or update of data on public.progress
   for each row execute function public.check_journeys();
 
--- The trigger itself is never called directly. Its two helpers stay callable: they only answer true or false about
--- the value given, and a write by any role (a restore, the owner's scripts) must reach the same clean refusal.
-revoke execute on function public.check_journeys() from public, anon, authenticated;
+-- No player calls any of these: the trigger runs as its owner (security definer), so it reaches its two helpers
+-- whoever writes the row (save_progress, a restore, the owner's scripts) and always gives the same clean refusal,
+-- while the helpers are not published as endpoints anyone could call.
+revoke execute on function public.check_journeys(), public.is_day(text), public.is_name_list(jsonb, int)
+  from public, anon, authenticated;

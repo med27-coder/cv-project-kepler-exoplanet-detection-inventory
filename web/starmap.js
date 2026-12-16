@@ -7888,6 +7888,10 @@
                      tours: {}, expedition: { date: '', v: [] }, expeditions: [],   // tours and expeditions (49m-tours.js)
                      moons: [] };   // the moon pages opened (30e-moon-page.js)
   const ID = /^[\w-]{1,40}$/, DATE = /^\d{4}-\d{2}-\d{2}$/;
+  // A day that exists (not 2026-99-99): what the account database's is_day accepts for tours and expeditions, so a save
+  // never carries one it would refuse (tests/test_solar_system.py runs both rules on the same samples).
+  const realDay = d => DATE.test(String(d)) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`))
+    && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
   // the same limits as the account database (20261128020000_explorer_identity.sql); the motto uses the card's letters
   const FAVORITE = /^[A-Za-z0-9 .+'-]{0,60}$/, MOTTO = /^[A-Za-z0-9 .,/?%:-]{0,40}$/;
   function mergeProgress(saved) {   // from storage or an imported file; keeps the earliest date of each
@@ -7943,19 +7947,19 @@
     // tours (49m-tours.js): the earliest start and done dates win, visited stops add up
     const tours = saved.tours && typeof saved.tours === 'object' ? Object.entries(saved.tours).slice(0, 40) : [];
     for (const [id, t] of tours) {
-      if (!ID.test(id) || !t || !DATE.test(String(t.s))) continue;
+      if (!ID.test(id) || !t || !realDay(t.s)) continue;
       const have = progress.tours[id] || { s: t.s, d: '', v: [] };
-      const done = [have.d, DATE.test(String(t.d)) ? t.d : ''].filter(Boolean).sort()[0] || '';
+      const done = [have.d, realDay(t.d) ? t.d : ''].filter(Boolean).sort()[0] || '';
       const v = Array.isArray(t.v) ? t.v.filter(n => typeof n === 'string' && n.length < 60) : [];
       progress.tours[id] = { s: t.s < have.s ? t.s : have.s, d: done, v: [...new Set([...have.v, ...v])].slice(0, 100) };
     }
-    if (saved.expedition && DATE.test(String(saved.expedition.date)) && saved.expedition.date >= progress.expedition.date
+    if (saved.expedition && realDay(saved.expedition.date) && saved.expedition.date >= progress.expedition.date
         && Array.isArray(saved.expedition.v)) {
       const same = saved.expedition.date === progress.expedition.date ? progress.expedition.v : [];
       progress.expedition = { date: saved.expedition.date,
                               v: [...new Set([...same, ...saved.expedition.v.filter(n => typeof n === 'string' && n.length < 60)])].slice(0, 20) };
     }
-    if (Array.isArray(saved.expeditions)) progress.expeditions = [...new Set([...progress.expeditions, ...saved.expeditions.filter(d => DATE.test(String(d)))])].sort().slice(-400);
+    if (Array.isArray(saved.expeditions)) progress.expeditions = [...new Set([...progress.expeditions, ...saved.expeditions.filter(realDay)])].sort().slice(-400);
     if (Array.isArray(saved.notified)) progress.notified = [...new Set([...progress.notified, ...saved.notified.filter(k => /^K\d{5}\.\d{2}$/.test(k))])];
     return true;
   }

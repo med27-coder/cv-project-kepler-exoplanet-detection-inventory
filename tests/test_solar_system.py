@@ -127,3 +127,48 @@ def test_moon_names_fit_the_saved_progress_pattern():
     text = (ROOT / 'web' / 'data' / 'solar.js').read_text(encoding='utf-8')
     solar = json.loads(text[text.index('{'):text.rindex('}') + 1])
     assert solar['moons'] and all(re.fullmatch(pattern, name) for name in solar['moons'])
+
+
+DAY_SAMPLES = ['2026-12-16', '2024-02-29', '2025-02-29', '2026-99-99', '0000-00-00', '2026-13-01', '2026-04-31',
+               '2026-1-01', '20261216', '', 'not a day', '2026-12-16x']
+
+
+def test_the_page_and_the_database_agree_on_a_real_day():
+    """The page drops a tour or expedition day the account database's is_day would refuse, so one bad date can never
+    block a whole save. Both are held to the calendar on the same samples: the page's realDay here (run with node),
+    is_day by supabase/tests/accounts.test.sql (2026-99-99) and by its own definition below."""
+    import datetime
+    import re
+    import subprocess
+    src = (ROOT / 'web' / 'src' / '48-gallery.js').read_text(encoding='utf-8')
+    head = re.search(r"const ID = .*?;\n", src).group(0)
+    real = re.search(r"const realDay = .*?;\n(?:  .*\n)*?", src, re.DOTALL).group(0)
+    script = head + real + f'console.log(JSON.stringify({json.dumps(DAY_SAMPLES)}.map(realDay)));'
+    out = subprocess.run(['node', '-e', script], capture_output=True, text=True, check=True).stdout
+
+    def calendar(d: str) -> bool:
+        try:
+            return re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', d) is not None and datetime.date.fromisoformat(d).isoformat() == d
+        except ValueError:
+            return False
+    assert json.loads(out) == [calendar(d) for d in DAY_SAMPLES]
+    sql = (ROOT / 'supabase' / 'migrations' / '20261216180000_progress_journeys.sql').read_text(encoding='utf-8')
+    assert "'^[0-9]{4}-[0-9]{2}-[0-9]{2}$'" in sql and "to_char(v::date, 'YYYY-MM-DD') = v" in sql
+
+
+def test_the_page_and_the_database_share_the_journey_limits():
+    """Each size limit on tours and expeditions is written twice, in mergeProgress (48-gallery.js) and in
+    check_journeys: both must say the same number, or a full list the page keeps would be refused as a whole."""
+    js = (ROOT / 'web' / 'src' / '48-gallery.js').read_text(encoding='utf-8')
+    sql = (ROOT / 'supabase' / 'migrations' / '20261216180000_progress_journeys.sql').read_text(encoding='utf-8')
+    pairs = {   # what: (the page's words, the database's words)
+        'tours': ('Object.entries(saved.tours).slice(0, 40)', 'jsonb_object_keys(t)) > 40'),
+        'names a tour visited': ('.slice(0, 100) };', "is_name_list(e.value -> 'v', 100)"),
+        'names an expedition visited': ('n.length < 60)])].slice(0, 20)', "is_name_list(t -> 'v', 20)"),
+        'expedition days': ('.sort().slice(-400)', 'jsonb_array_length(t) > 400'),
+        'a name': ("typeof n === 'string' && n.length < 60", "length(e #>> '{}') >= 60"),
+        'moons': ("/^[A-Za-z]{2,20}$/.test(v))])].slice(0, 40)", 'jsonb_array_length(t) > 40'),
+    }
+    for what, (page, database) in pairs.items():
+        assert page in js, f'{what}: the page no longer says {page!r}'
+        assert database in sql, f'{what}: the database no longer says {database!r}'
