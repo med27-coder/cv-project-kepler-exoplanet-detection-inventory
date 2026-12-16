@@ -7896,9 +7896,31 @@
   // accepts for tours and expeditions, so a save never carries one it would refuse.
   const realDay = d => typeof d === 'string' && DATE.test(d) && d >= '0001-01-01' && !Number.isNaN(Date.parse(`${d}T00:00:00Z`))
     && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
-  // The most the account database keeps of each journey list (check_journeys): applied where the lists are written
-  // (49m-tours.js, 30e-moon-page.js) and when progress is merged, so a save is never refused for being too long.
+  // The most the account database keeps of each journey list (check_journeys).
   const JOURNEY_LIMITS = { tours: 40, tourStops: 100, expeditionStops: 20, days: 400, moons: 40, nameChars: 60 };
+  // The one place the page shapes the journeys (tours, today's expedition, the expeditions done, the moons opened) as
+  // the account database accepts them: run on every merge and every save, it drops only the bad items and cuts the
+  // lists to the limits. supabase/tests/journeys.test.sql (made by scripts/accounts/build_journey_cases.py) saves what
+  // it makes of awkward progress, so the database is shown to accept every value it gives.
+  function fitJourneys(p) {
+    const names = (v, most) => (Array.isArray(v) ? [...new Set(v.filter(n => typeof n === 'string'
+      && [...n].length < JOURNEY_LIMITS.nameChars))].slice(0, most) : []);   // characters, as the database counts
+    const tours = {};
+    const saved = p.tours && typeof p.tours === 'object' && !Array.isArray(p.tours) ? p.tours : {};
+    for (const [id, t] of Object.entries(saved)) {
+      if (Object.keys(tours).length >= JOURNEY_LIMITS.tours) break;
+      if (!ID.test(id) || id === '__proto__' || !t || typeof t !== 'object' || !realDay(t.s)) continue;
+      tours[id] = { s: t.s, d: realDay(t.d) ? t.d : '', v: names(t.v, JOURNEY_LIMITS.tourStops) };
+    }
+    const e = p.expedition;
+    return {
+      tours,
+      expedition: e && typeof e === 'object' && realDay(e.date) ? { date: e.date, v: names(e.v, JOURNEY_LIMITS.expeditionStops) }
+        : { date: '', v: [] },
+      expeditions: Array.isArray(p.expeditions) ? [...new Set(p.expeditions.filter(realDay))].sort().slice(-JOURNEY_LIMITS.days) : [],
+      moons: Array.isArray(p.moons) ? [...new Set(p.moons.filter(v => typeof v === 'string' && MOON_NAME.test(v)))].slice(0, JOURNEY_LIMITS.moons) : [],
+    };
+  }
   // parity:end
   // the same limits as the account database (20261128020000_explorer_identity.sql); the motto uses the card's letters
   const FAVORITE = /^[A-Za-z0-9 .+'-]{0,60}$/, MOTTO = /^[A-Za-z0-9 .,/?%:-]{0,40}$/;
@@ -7920,9 +7942,7 @@
     if (typeof saved.seen === 'string' && /^[0-9a-z,]{0,80000}$/.test(saved.seen)) {   // TRUE STAR GAZER: Kepler IDs, base 36
       progress.seen = [...new Set([...progress.seen.split(','), ...saved.seen.split(',')].filter(Boolean))].join(',');
     }
-    if (Array.isArray(saved.moons)) {
-      progress.moons = [...new Set([...progress.moons, ...saved.moons.filter(v => typeof v === 'string' && MOON_NAME.test(v))])].slice(0, JOURNEY_LIMITS.moons);
-    }
+    if (Array.isArray(saved.moons)) progress.moons = [...progress.moons, ...saved.moons];   // fitJourneys, below, keeps the good ones
     if (Array.isArray(saved.viewed)) progress.viewed = [...new Set([...progress.viewed, ...saved.viewed.filter(v => ID.test(v))])].slice(0, 300);
     if (saved.finalEmblem === 'white-dwarf' || saved.finalEmblem === 'black-hole') progress.finalEmblem = saved.finalEmblem;
     if (saved.whiteHole === true) progress.whiteHole = true;
@@ -7953,22 +7973,22 @@
     if (Number.isInteger(saved.lastStars)) progress.lastStars = saved.lastStars;
     if (['animated', 'still', 'plain'].includes(saved.backdrop)) progress.backdrop = saved.backdrop;
     // tours (49m-tours.js): the earliest start and done dates win, visited stops add up
-    const tours = saved.tours && typeof saved.tours === 'object' ? Object.entries(saved.tours).slice(0, JOURNEY_LIMITS.tours) : [];
-    for (const [id, t] of tours) {
-      if (!ID.test(id) || !t || !realDay(t.s)) continue;
-      if (!progress.tours[id] && Object.keys(progress.tours).length >= JOURNEY_LIMITS.tours) continue;   // the merged log stays within the limit too
+    // tours, the expedition and the expeditions done: the two sides joined (the earliest start and done dates win,
+    // visited stops add up), then fitJourneys keeps what the account database accepts
+    const tours = saved.tours && typeof saved.tours === 'object' && !Array.isArray(saved.tours) ? saved.tours : {};
+    for (const [id, t] of Object.entries(tours)) {
+      if (!ID.test(id) || id === '__proto__' || !t || !realDay(t.s)) continue;
       const have = progress.tours[id] || { s: t.s, d: '', v: [] };
       const done = [have.d, realDay(t.d) ? t.d : ''].filter(Boolean).sort()[0] || '';
-      const v = Array.isArray(t.v) ? t.v.filter(n => typeof n === 'string' && [...n].length < JOURNEY_LIMITS.nameChars) : [];   // characters, as the database counts
-      progress.tours[id] = { s: t.s < have.s ? t.s : have.s, d: done, v: [...new Set([...have.v, ...v])].slice(0, JOURNEY_LIMITS.tourStops) };
+      progress.tours[id] = { s: t.s < have.s ? t.s : have.s, d: done, v: [...have.v, ...(Array.isArray(t.v) ? t.v : [])] };
     }
     if (saved.expedition && realDay(saved.expedition.date) && saved.expedition.date >= progress.expedition.date
         && Array.isArray(saved.expedition.v)) {
       const same = saved.expedition.date === progress.expedition.date ? progress.expedition.v : [];
-      progress.expedition = { date: saved.expedition.date,
-                              v: [...new Set([...same, ...saved.expedition.v.filter(n => typeof n === 'string' && [...n].length < JOURNEY_LIMITS.nameChars)])].slice(0, JOURNEY_LIMITS.expeditionStops) };
+      progress.expedition = { date: saved.expedition.date, v: [...same, ...saved.expedition.v] };
     }
-    if (Array.isArray(saved.expeditions)) progress.expeditions = [...new Set([...progress.expeditions, ...saved.expeditions.filter(realDay)])].sort().slice(-JOURNEY_LIMITS.days);
+    if (Array.isArray(saved.expeditions)) progress.expeditions = [...progress.expeditions, ...saved.expeditions];
+    Object.assign(progress, fitJourneys(progress));
     if (Array.isArray(saved.notified)) progress.notified = [...new Set([...progress.notified, ...saved.notified.filter(k => /^K\d{5}\.\d{2}$/.test(k))])];
     return true;
   }
@@ -7996,6 +8016,7 @@
   } catch { /* see above */ }
   function saveProgress() {
     if (newerSave) return;
+    Object.assign(progress, fitJourneys(progress));   // never a journey value the account database would refuse
     try { localStorage.setItem(PROGRESS_KEY, JSON.stringify({ saveFormat: SAVE_FORMAT, gameVersion: VERSION, ...progress })); } catch { /* see above */ }
   }
   const today = () => new Date().toISOString().slice(0, 10);

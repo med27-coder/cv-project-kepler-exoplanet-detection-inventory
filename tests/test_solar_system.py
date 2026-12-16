@@ -193,3 +193,21 @@ def test_the_page_and_the_database_share_the_journey_limits():
     assert set(expected) == set(limits), 'a limit was added on one side only'
     for key, words in expected.items():
         assert words in sql, f'JOURNEY_LIMITS.{key} is {limits[key]} on the page, but check_journeys does not say {words!r}'
+
+
+def test_the_database_accepts_every_journey_the_page_shapes():
+    """supabase/tests/journeys.test.sql saves what the page's fitJourneys makes of awkward progress (the database job
+    in CI runs it); here: it is up to date with the page, and fitJourneys keeps its own limits."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('journey_cases', ROOT / 'scripts' / 'accounts' / 'build_journey_cases.py')
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.OUT.read_text(encoding='utf-8') == mod.render(), 'run scripts/accounts/build_journey_cases.py'
+    limits = _page_rules('JOURNEY_LIMITS')
+    for fit in mod.fitted():
+        assert len(fit['tours']) <= limits['tours'] and len(fit['moons']) <= limits['moons']
+        assert len(fit['expeditions']) <= limits['days'] and len(fit['expedition']['v']) <= limits['expeditionStops']
+        assert all(len(t['v']) <= limits['tourStops'] and all(len(n) < limits['nameChars'] for n in t['v'])
+                   for t in fit['tours'].values())
+        assert '__proto__' not in fit['tours']

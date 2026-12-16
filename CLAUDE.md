@@ -87,6 +87,11 @@ patches, write a script file (scratchpad) and run it, or use the Edit tool.
 - **Saved progress** lives in `localStorage` key `starmap.progress.v1`. Achievement and easter-egg ids must
   never be renamed or removed (`SHIPPED_IDS` in `tests/test_web_data.py`); add new ids there, and run
   `scripts/accounts/build_catalog.py` (the account database's catalog migration; a test fails until you do).
+- **Saved journeys** (tours, expedition, expeditions, moons) have their rules twice: the page's `// parity:` block in
+  `48-gallery.js` (`JOURNEY_LIMITS`, `realDay`, `fitJourneys`, which every merge and save runs) and the database's
+  `journey_ok`. Change both together, never a third copy at a write site, then run
+  `scripts/accounts/build_journey_cases.py` (CI's database job saves every page-shaped case). A new rule must cover
+  all four ways in: a value the page makes, a merge or import, a save, and rows already stored.
 - Browser tests (`tests/test_browser.py`, Playwright) run on a fixed clock (time-of-day achievements), and
   `navigator.webdriver` skips the first-visit tour. Pop-ups queue, so waits must allow for that.
 
