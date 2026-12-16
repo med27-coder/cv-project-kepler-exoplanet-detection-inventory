@@ -129,46 +129,56 @@ def test_moon_names_fit_the_saved_progress_pattern():
     assert solar['moons'] and all(re.fullmatch(pattern, name) for name in solar['moons'])
 
 
-DAY_SAMPLES = ['2026-12-16', '2024-02-29', '2025-02-29', '2026-99-99', '0000-00-00', '2026-13-01', '2026-04-31',
+DAY_SAMPLES = ['2026-12-16', '2024-02-29', '2025-02-29', '2026-99-99', '0000-00-00', '0000-01-01', '0001-01-01',
+               '2026-13-01', '2026-04-31',
                '2026-1-01', '20261216', '', 'not a day', '2026-12-16x']
+
+
+def _page_rules(expr: str):
+    """Run the page's marked rules (48-gallery.js, between // parity:start and // parity:end) in node and return
+    `expr` evaluated there, as JSON."""
+    import subprocess
+    src = (ROOT / 'web' / 'src' / '48-gallery.js').read_text(encoding='utf-8')
+    assert src.count('// parity:start') == 1 and src.count('// parity:end') == 1, 'the parity markers in 48-gallery.js'
+    block = src[src.index('// parity:start'):src.index('// parity:end')]
+    run = subprocess.run(['node', '-e', f'{block}\nconsole.log(JSON.stringify({expr}));'], check=False,
+                         capture_output=True, text=True)
+    assert run.returncode == 0, f'the marked part of 48-gallery.js does not run on its own: {run.stderr[-400:]}'
+    return json.loads(run.stdout)
 
 
 def test_the_page_and_the_database_agree_on_a_real_day():
     """The page drops a tour or expedition day the account database's is_day would refuse, so one bad date can never
-    block a whole save. Both are held to the calendar on the same samples: the page's realDay here (run with node),
-    is_day by supabase/tests/accounts.test.sql (2026-99-99) and by its own definition below."""
+    block a whole save. Both are held to the calendar on the same samples: the page's realDay here (run in node),
+    is_day by supabase/tests/accounts.test.sql and by how it is built (make_date, the year 1 on)."""
     import datetime
     import re
-    import subprocess
-    src = (ROOT / 'web' / 'src' / '48-gallery.js').read_text(encoding='utf-8')
-    head = re.search(r"const ID = .*?;\n", src).group(0)
-    real = re.search(r"const realDay = .*?;\n(?:  .*\n)*?", src, re.DOTALL).group(0)
-    script = head + real + f'console.log(JSON.stringify({json.dumps(DAY_SAMPLES)}.map(realDay)));'
-    out = subprocess.run(['node', '-e', script], capture_output=True, text=True, check=True).stdout
 
-    def calendar(d: str) -> bool:
+    def calendar(d: object) -> bool:
         try:
-            return re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', d) is not None and datetime.date.fromisoformat(d).isoformat() == d
+            return isinstance(d, str) and re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', d) is not None \
+                and datetime.date.fromisoformat(d).isoformat() == d
         except ValueError:
             return False
-    assert json.loads(out) == [calendar(d) for d in DAY_SAMPLES]
+    samples = [*DAY_SAMPLES, ['2026-12-16'], 20261216, None]   # not strings: never a day
+    assert _page_rules(f'{json.dumps(samples)}.map(realDay)') == [calendar(d) for d in samples]
     sql = (ROOT / 'supabase' / 'migrations' / '20261216180000_progress_journeys.sql').read_text(encoding='utf-8')
-    assert "'^[0-9]{4}-[0-9]{2}-[0-9]{2}$'" in sql and "to_char(v::date, 'YYYY-MM-DD') = v" in sql
+    assert "'^[0-9]{4}-[0-9]{2}-[0-9]{2}$'" in sql and 'perform make_date(' in sql
 
 
 def test_the_page_and_the_database_share_the_journey_limits():
-    """Each size limit on tours and expeditions is written twice, in mergeProgress (48-gallery.js) and in
-    check_journeys: both must say the same number, or a full list the page keeps would be refused as a whole."""
-    js = (ROOT / 'web' / 'src' / '48-gallery.js').read_text(encoding='utf-8')
+    """JOURNEY_LIMITS (48-gallery.js) is what the page keeps of each journey list; check_journeys must allow exactly
+    as much, or a full list the page keeps would be refused as a whole."""
+    limits = _page_rules('JOURNEY_LIMITS')
     sql = (ROOT / 'supabase' / 'migrations' / '20261216180000_progress_journeys.sql').read_text(encoding='utf-8')
-    pairs = {   # what: (the page's words, the database's words)
-        'tours': ('Object.entries(saved.tours).slice(0, 40)', 'jsonb_object_keys(t)) > 40'),
-        'names a tour visited': ('.slice(0, 100) };', "is_name_list(e.value -> 'v', 100)"),
-        'names an expedition visited': ('n.length < 60)])].slice(0, 20)', "is_name_list(t -> 'v', 20)"),
-        'expedition days': ('.sort().slice(-400)', 'jsonb_array_length(t) > 400'),
-        'a name': ("typeof n === 'string' && n.length < 60", "length(e #>> '{}') >= 60"),
-        'moons': ("/^[A-Za-z]{2,20}$/.test(v))])].slice(0, 40)", 'jsonb_array_length(t) > 40'),
+    expected = {
+        'tours': f"jsonb_object_keys(t)) > {limits['tours']}",
+        'tourStops': f"is_name_list(e.value -> 'v', {limits['tourStops']})",
+        'expeditionStops': f"is_name_list(t -> 'v', {limits['expeditionStops']})",
+        'days': f"jsonb_array_length(t) > {limits['days']}",
+        'nameChars': f"length(e #>> '{{}}') >= {limits['nameChars']}",
+        'moons': f"jsonb_array_length(t) > {limits['moons']}",
     }
-    for what, (page, database) in pairs.items():
-        assert page in js, f'{what}: the page no longer says {page!r}'
-        assert database in sql, f'{what}: the database no longer says {database!r}'
+    assert set(expected) == set(limits), 'a limit was added on one side only'
+    for key, words in expected.items():
+        assert words in sql, f'JOURNEY_LIMITS.{key} is {limits[key]} on the page, but check_journeys does not say {words!r}'

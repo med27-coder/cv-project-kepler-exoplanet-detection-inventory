@@ -2504,7 +2504,7 @@
     const back = profileDialog.querySelector('#profile-back');
     back.addEventListener('click', () => { renderWorldProfile(); profileDialog.querySelector('#profile-back').focus(); });
     back.focus();
-    if (!progress.moons.includes(name)) { progress.moons.push(name); saveProgress(); }
+    if (!progress.moons.includes(name) && progress.moons.length < JOURNEY_LIMITS.moons) { progress.moons.push(name); saveProgress(); }
     if (MOON_PAGE_ACH[name]) achieve(MOON_PAGE_ACH[name]);
     if (OCEAN_MOONS.every(o => progress.moons.includes(o))) achieve('hidden-oceans');
     if (Object.values(solar.round).flat().every(o => progress.moons.includes(o))) achieve('round-moons');
@@ -7887,11 +7887,16 @@
                      favoriteWorld: '', motto: '',   // the explorer's identity (49h-profile.js)
                      tours: {}, expedition: { date: '', v: [] }, expeditions: [],   // tours and expeditions (49m-tours.js)
                      moons: [] };   // the moon pages opened (30e-moon-page.js)
+  // parity:start (tests/test_solar_system.py runs this part in node against the account database's rules)
   const ID = /^[\w-]{1,40}$/, DATE = /^\d{4}-\d{2}-\d{2}$/;
-  // A day that exists (not 2026-99-99): what the account database's is_day accepts for tours and expeditions, so a save
-  // never carries one it would refuse (tests/test_solar_system.py runs both rules on the same samples).
-  const realDay = d => DATE.test(String(d)) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`))
+  // A day that exists (not 2026-99-99, and from the year 1 on, as a database date): what the account database's is_day
+  // accepts for tours and expeditions, so a save never carries one it would refuse.
+  const realDay = d => typeof d === 'string' && DATE.test(d) && d >= '0001-01-01' && !Number.isNaN(Date.parse(`${d}T00:00:00Z`))
     && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
+  // The most the account database keeps of each journey list (check_journeys): applied where the lists are written
+  // (49m-tours.js, 30e-moon-page.js) and when progress is merged, so a save is never refused for being too long.
+  const JOURNEY_LIMITS = { tours: 40, tourStops: 100, expeditionStops: 20, days: 400, moons: 40, nameChars: 60 };
+  // parity:end
   // the same limits as the account database (20261128020000_explorer_identity.sql); the motto uses the card's letters
   const FAVORITE = /^[A-Za-z0-9 .+'-]{0,60}$/, MOTTO = /^[A-Za-z0-9 .,/?%:-]{0,40}$/;
   function mergeProgress(saved) {   // from storage or an imported file; keeps the earliest date of each
@@ -7913,7 +7918,7 @@
       progress.seen = [...new Set([...progress.seen.split(','), ...saved.seen.split(',')].filter(Boolean))].join(',');
     }
     if (Array.isArray(saved.moons)) {
-      progress.moons = [...new Set([...progress.moons, ...saved.moons.filter(v => typeof v === 'string' && /^[A-Za-z]{2,20}$/.test(v))])].slice(0, 40);
+      progress.moons = [...new Set([...progress.moons, ...saved.moons.filter(v => typeof v === 'string' && /^[A-Za-z]{2,20}$/.test(v))])].slice(0, JOURNEY_LIMITS.moons);
     }
     if (Array.isArray(saved.viewed)) progress.viewed = [...new Set([...progress.viewed, ...saved.viewed.filter(v => ID.test(v))])].slice(0, 300);
     if (saved.finalEmblem === 'white-dwarf' || saved.finalEmblem === 'black-hole') progress.finalEmblem = saved.finalEmblem;
@@ -7945,21 +7950,21 @@
     if (Number.isInteger(saved.lastStars)) progress.lastStars = saved.lastStars;
     if (['animated', 'still', 'plain'].includes(saved.backdrop)) progress.backdrop = saved.backdrop;
     // tours (49m-tours.js): the earliest start and done dates win, visited stops add up
-    const tours = saved.tours && typeof saved.tours === 'object' ? Object.entries(saved.tours).slice(0, 40) : [];
+    const tours = saved.tours && typeof saved.tours === 'object' ? Object.entries(saved.tours).slice(0, JOURNEY_LIMITS.tours) : [];
     for (const [id, t] of tours) {
       if (!ID.test(id) || !t || !realDay(t.s)) continue;
       const have = progress.tours[id] || { s: t.s, d: '', v: [] };
       const done = [have.d, realDay(t.d) ? t.d : ''].filter(Boolean).sort()[0] || '';
-      const v = Array.isArray(t.v) ? t.v.filter(n => typeof n === 'string' && n.length < 60) : [];
-      progress.tours[id] = { s: t.s < have.s ? t.s : have.s, d: done, v: [...new Set([...have.v, ...v])].slice(0, 100) };
+      const v = Array.isArray(t.v) ? t.v.filter(n => typeof n === 'string' && [...n].length < JOURNEY_LIMITS.nameChars) : [];   // characters, as the database counts
+      progress.tours[id] = { s: t.s < have.s ? t.s : have.s, d: done, v: [...new Set([...have.v, ...v])].slice(0, JOURNEY_LIMITS.tourStops) };
     }
     if (saved.expedition && realDay(saved.expedition.date) && saved.expedition.date >= progress.expedition.date
         && Array.isArray(saved.expedition.v)) {
       const same = saved.expedition.date === progress.expedition.date ? progress.expedition.v : [];
       progress.expedition = { date: saved.expedition.date,
-                              v: [...new Set([...same, ...saved.expedition.v.filter(n => typeof n === 'string' && n.length < 60)])].slice(0, 20) };
+                              v: [...new Set([...same, ...saved.expedition.v.filter(n => typeof n === 'string' && [...n].length < JOURNEY_LIMITS.nameChars)])].slice(0, JOURNEY_LIMITS.expeditionStops) };
     }
-    if (Array.isArray(saved.expeditions)) progress.expeditions = [...new Set([...progress.expeditions, ...saved.expeditions.filter(realDay)])].sort().slice(-400);
+    if (Array.isArray(saved.expeditions)) progress.expeditions = [...new Set([...progress.expeditions, ...saved.expeditions.filter(realDay)])].sort().slice(-JOURNEY_LIMITS.days);
     if (Array.isArray(saved.notified)) progress.notified = [...new Set([...progress.notified, ...saved.notified.filter(k => /^K\d{5}\.\d{2}$/.test(k))])];
     return true;
   }
@@ -11659,10 +11664,10 @@
   // progress.expedition = { date, v: [systems] } (today's only), progress.expeditions = [dates completed].
   function tourState(id) { return progress.tours[id]; }
   function startTour(id) {
-    if (progress.tours[id]) return;
+    if (progress.tours[id] || Object.keys(progress.tours).length >= JOURNEY_LIMITS.tours) return;
     const tour = toursData.tours.find(t => t.id === id);
     // stops opened before the tour began still count (the recent-systems list the game already keeps)
-    progress.tours[id] = { s: today(), d: '', v: tour.stops.map(s => s[0]).filter(n => progress.systems.includes(n)) };
+    progress.tours[id] = { s: today(), d: '', v: tour.stops.map(s => s[0]).filter(n => progress.systems.includes(n)).slice(0, JOURNEY_LIMITS.tourStops) };
     checkTour(tour);
     saveProgress();
   }
@@ -11685,7 +11690,7 @@
       let changed = false;
       for (const tour of data.tours) {
         const st = progress.tours[tour.id];
-        if (!st || st.d || st.v.includes(name) || !tour.stops.some(s => s[0] === name)) continue;
+        if (!st || st.d || st.v.includes(name) || !tour.stops.some(s => s[0] === name) || st.v.length >= JOURNEY_LIMITS.tourStops) continue;
         st.v.push(name);
         changed = true;
         checkTour(tour);
@@ -11693,10 +11698,10 @@
       const route = expeditionFor(today());
       if (route.some(r => r.system === name) && !progress.expeditions.includes(today())) {
         if (progress.expedition.date !== today()) progress.expedition = { date: today(), v: [] };
-        if (!progress.expedition.v.includes(name)) progress.expedition.v.push(name);
+        if (!progress.expedition.v.includes(name) && progress.expedition.v.length < JOURNEY_LIMITS.expeditionStops) progress.expedition.v.push(name);
         changed = true;
         if (route.every(r => progress.expedition.v.includes(r.system))) {
-          progress.expeditions = [...progress.expeditions, today()].slice(-400);
+          progress.expeditions = [...progress.expeditions, today()].slice(-JOURNEY_LIMITS.days);
           toast('ach tier-common', 'EXPEDITION COMPLETE', `Today's route is done: ${plural(progress.expeditions.length, 'expedition')} so far.`, null, null);
           if (progress.expeditions.length >= EXPEDITION_GOAL) achieve('ten-expeditions');
         }

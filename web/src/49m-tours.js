@@ -45,10 +45,10 @@ function expeditionFor(date) {
 // progress.expedition = { date, v: [systems] } (today's only), progress.expeditions = [dates completed].
 function tourState(id) { return progress.tours[id]; }
 function startTour(id) {
-  if (progress.tours[id]) return;
+  if (progress.tours[id] || Object.keys(progress.tours).length >= JOURNEY_LIMITS.tours) return;
   const tour = toursData.tours.find(t => t.id === id);
   // stops opened before the tour began still count (the recent-systems list the game already keeps)
-  progress.tours[id] = { s: today(), d: '', v: tour.stops.map(s => s[0]).filter(n => progress.systems.includes(n)) };
+  progress.tours[id] = { s: today(), d: '', v: tour.stops.map(s => s[0]).filter(n => progress.systems.includes(n)).slice(0, JOURNEY_LIMITS.tourStops) };
   checkTour(tour);
   saveProgress();
 }
@@ -71,7 +71,7 @@ function tourVisit(name) {
     let changed = false;
     for (const tour of data.tours) {
       const st = progress.tours[tour.id];
-      if (!st || st.d || st.v.includes(name) || !tour.stops.some(s => s[0] === name)) continue;
+      if (!st || st.d || st.v.includes(name) || !tour.stops.some(s => s[0] === name) || st.v.length >= JOURNEY_LIMITS.tourStops) continue;
       st.v.push(name);
       changed = true;
       checkTour(tour);
@@ -79,10 +79,10 @@ function tourVisit(name) {
     const route = expeditionFor(today());
     if (route.some(r => r.system === name) && !progress.expeditions.includes(today())) {
       if (progress.expedition.date !== today()) progress.expedition = { date: today(), v: [] };
-      if (!progress.expedition.v.includes(name)) progress.expedition.v.push(name);
+      if (!progress.expedition.v.includes(name) && progress.expedition.v.length < JOURNEY_LIMITS.expeditionStops) progress.expedition.v.push(name);
       changed = true;
       if (route.every(r => progress.expedition.v.includes(r.system))) {
-        progress.expeditions = [...progress.expeditions, today()].slice(-400);
+        progress.expeditions = [...progress.expeditions, today()].slice(-JOURNEY_LIMITS.days);
         toast('ach tier-common', 'EXPEDITION COMPLETE', `Today's route is done: ${plural(progress.expeditions.length, 'expedition')} so far.`, null, null);
         if (progress.expeditions.length >= EXPEDITION_GOAL) achieve('ten-expeditions');
       }

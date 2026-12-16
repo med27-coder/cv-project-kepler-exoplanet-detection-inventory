@@ -1,7 +1,7 @@
 -- The account rules (docs/plans/ACCOUNTS_AND_ACCESS.md): run with `npx supabase@2.122.1 test db`.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(68);
+select plan(71);
 
 -- helpers: sign up as the auth service would, and act as a signed-in player
 create function pg_temp.sign_up(explorer text, email text default null) returns uuid language plpgsql as $$
@@ -106,6 +106,10 @@ select lives_ok($$ select public.save_progress('{"expedition": {"date": "", "v":
                 'a new player''s empty expedition is accepted');
 select throws_ok($$ select public.save_progress('{"expeditions": ["2026-99-99"]}') $$, '22023',
                  'That does not look like saved progress.', 'a day that does not exist is refused');
+select throws_ok($$ select public.save_progress('{"expeditions": ["0000-01-01"]}') $$, '22023',
+                 'That does not look like saved progress.', 'the year 0 is refused (the page drops it too)');
+select throws_ok($$ select public.save_progress('{"tours": {"first-tour": {"s": ["2026-12-16"]}}}') $$, '22023',
+                 'That does not look like saved progress.', 'a start day that is not a string is refused');
 select ok(not has_function_privilege('anon', 'public.is_name_list(jsonb, int)', 'execute')
           and not has_function_privilege('authenticated', 'public.is_name_list(jsonb, int)', 'execute'),
           'the progress checks are not endpoints a visitor can call');
@@ -124,6 +128,7 @@ select throws_ok($$ update public.profiles set role = 'tester' $$, '42501', null
 select throws_ok($$ select * from public.audit_log $$, '42501', null, 'a player cannot read the audit log');
 select throws_ok($$ select * from public.catalog $$, '42501', null, 'a player cannot read the catalog');
 reset role;
+select ok(public.is_day('2024-02-29') and not public.is_day('2025-02-29'), 'leap days are judged by the calendar (checked as the owner)');
 select pg_temp.act_as((select orbiter from ids));
 select is((select count(*)::int from public.finds), 0, 'another player sees none of these finds');
 select is((select count(*)::int from public.profiles), 1, 'another player sees only its own profile');

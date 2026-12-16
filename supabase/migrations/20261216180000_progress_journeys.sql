@@ -18,15 +18,17 @@ language sql immutable set search_path = '' as $$
                'tours', 'expedition', 'expeditions', 'moons']
 $$;
 
--- A real day written YYYY-MM-DD.
+-- A real day written YYYY-MM-DD, built from its three numbers (make_date does not depend on the session's DateStyle).
+-- Only a day that does not exist counts as false; any other error (a timeout, say) is raised as it is.
 create function public.is_day(v text) returns boolean
 language plpgsql immutable set search_path = '' as $$
 begin
   if v is null or v !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' then
     return false;
   end if;
-  return to_char(v::date, 'YYYY-MM-DD') = v;
-exception when others then
+  perform make_date(substr(v, 1, 4)::int, substr(v, 6, 2)::int, substr(v, 9, 2)::int);
+  return true;
+exception when datetime_field_overflow or invalid_datetime_format then
   return false;
 end $$;
 
