@@ -7953,6 +7953,7 @@
     const tours = saved.tours && typeof saved.tours === 'object' ? Object.entries(saved.tours).slice(0, JOURNEY_LIMITS.tours) : [];
     for (const [id, t] of tours) {
       if (!ID.test(id) || !t || !realDay(t.s)) continue;
+      if (!progress.tours[id] && Object.keys(progress.tours).length >= JOURNEY_LIMITS.tours) continue;   // the merged log stays within the limit too
       const have = progress.tours[id] || { s: t.s, d: '', v: [] };
       const done = [have.d, realDay(t.d) ? t.d : ''].filter(Boolean).sort()[0] || '';
       const v = Array.isArray(t.v) ? t.v.filter(n => typeof n === 'string' && [...n].length < JOURNEY_LIMITS.nameChars) : [];   // characters, as the database counts
@@ -11702,9 +11703,11 @@
       }
       const route = expeditionFor(today());
       if (route.some(r => r.system === name) && !progress.expeditions.includes(today())) {
-        if (progress.expedition.date !== today()) progress.expedition = { date: today(), v: [] };
-        if (!progress.expedition.v.includes(name) && progress.expedition.v.length < JOURNEY_LIMITS.expeditionStops) progress.expedition.v.push(name);
-        changed = true;
+        if (progress.expedition.date !== today()) { progress.expedition = { date: today(), v: [] }; changed = true; }
+        if (!progress.expedition.v.includes(name) && progress.expedition.v.length < JOURNEY_LIMITS.expeditionStops) {
+          progress.expedition.v.push(name);
+          changed = true;
+        }
         if (route.every(r => progress.expedition.v.includes(r.system))) {
           progress.expeditions = [...progress.expeditions, today()].slice(-JOURNEY_LIMITS.days);
           toast('ach tier-common', 'EXPEDITION COMPLETE', `Today's route is done: ${plural(progress.expeditions.length, 'expedition')} so far.`, null, null);

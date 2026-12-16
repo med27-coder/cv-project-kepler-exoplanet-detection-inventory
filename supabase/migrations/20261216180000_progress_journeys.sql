@@ -43,72 +43,74 @@ begin
                      where jsonb_typeof(e) <> 'string' or length(e #>> '{}') >= 60);
 end $$;
 
+-- Whether one journey key's value keeps the rules above. Each type is checked before anything looks inside it (a
+-- separate step: SQL does not promise to evaluate `or` left to right).
+create function public.journey_ok(k text, t jsonb) returns boolean
+language plpgsql immutable set search_path = '' as $$
+begin
+  if k = 'tours' then
+    if jsonb_typeof(t) <> 'object' then return false; end if;
+    if (select count(*) from jsonb_object_keys(t)) > 40 then return false; end if;
+    return not exists (select 1 from jsonb_each(t) e
+                       where e.key !~ '^[A-Za-z0-9_-]{1,40}$'
+                          or jsonb_typeof(e.value) <> 'object'
+                          or jsonb_typeof(e.value -> 's') is distinct from 'string'
+                          or not public.is_day(e.value ->> 's')
+                          or (e.value ? 'd' and (jsonb_typeof(e.value -> 'd') <> 'string'
+                                                 or ((e.value ->> 'd') <> '' and not public.is_day(e.value ->> 'd'))))
+                          or (e.value ? 'v' and not public.is_name_list(e.value -> 'v', 100)));
+  elsif k = 'expedition' then
+    if jsonb_typeof(t) <> 'object' then return false; end if;
+    if t = '{"date": "", "v": []}'::jsonb then return true; end if;   -- the page's starting value: no expedition yet
+    if jsonb_typeof(t -> 'date') is distinct from 'string' or not public.is_day(t ->> 'date') then return false; end if;
+    return public.is_name_list(t -> 'v', 20);
+  elsif k = 'expeditions' then
+    if jsonb_typeof(t) <> 'array' then return false; end if;
+    if jsonb_array_length(t) > 400 then return false; end if;
+    return not exists (select 1 from jsonb_array_elements(t) e
+                       where jsonb_typeof(e) <> 'string' or not public.is_day(e #>> '{}'));
+  elsif k = 'moons' then
+    if jsonb_typeof(t) <> 'array' then return false; end if;
+    if jsonb_array_length(t) > 40 then return false; end if;
+    return not exists (select 1 from jsonb_array_elements(t) e
+                       where jsonb_typeof(e) <> 'string' or (e #>> '{}') !~ '^[A-Za-z]{2,20}$');
+  end if;
+  return true;
+end $$;
+
+-- Only the keys a write sets or changes are checked, so a value saved before these rules (a restore, say) never
+-- blocks a player's other saves; the cleanup below drops any such value once, here.
 create function public.check_journeys() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare
-  bad boolean := false;
-  t jsonb;
+  k text;
 begin
-  if new.data ? 'tours' then
-    t := new.data -> 'tours';
-    if jsonb_typeof(t) <> 'object' then
-      bad := true;
-    elsif (select count(*) from jsonb_object_keys(t)) > 40 then
-      bad := true;
-    elsif exists (select 1 from jsonb_each(t) e
-                  where e.key !~ '^[A-Za-z0-9_-]{1,40}$'
-                     or jsonb_typeof(e.value) <> 'object'
-                     or jsonb_typeof(e.value -> 's') is distinct from 'string'
-                     or not public.is_day(e.value ->> 's')
-                     or (e.value ? 'd' and (jsonb_typeof(e.value -> 'd') <> 'string'
-                                            or ((e.value ->> 'd') <> '' and not public.is_day(e.value ->> 'd'))))
-                     or (e.value ? 'v' and not public.is_name_list(e.value -> 'v', 100))) then
-      bad := true;
+  foreach k in array array['tours', 'expedition', 'expeditions', 'moons'] loop
+    if new.data ? k then
+      if tg_op = 'INSERT' or (old.data -> k) is distinct from (new.data -> k) then
+        if not public.journey_ok(k, new.data -> k) then
+          raise exception 'That does not look like saved progress.' using errcode = '22023';
+        end if;
+      end if;
     end if;
-  end if;
-
-  if not bad and new.data ? 'expedition' then
-    t := new.data -> 'expedition';
-    if jsonb_typeof(t) <> 'object' then
-      bad := true;
-    elsif t = '{"date": "", "v": []}'::jsonb then
-      null;   -- the page's starting value: no expedition yet
-    elsif jsonb_typeof(t -> 'date') is distinct from 'string' or not public.is_day(t ->> 'date')
-          or not public.is_name_list(t -> 'v', 20) then
-      bad := true;
-    end if;
-  end if;
-
-  if not bad and new.data ? 'expeditions' then
-    t := new.data -> 'expeditions';
-    if jsonb_typeof(t) <> 'array' or jsonb_array_length(t) > 400 then
-      bad := true;
-    elsif exists (select 1 from jsonb_array_elements(t) e where jsonb_typeof(e) <> 'string' or not public.is_day(e #>> '{}')) then
-      bad := true;
-    end if;
-  end if;
-
-  if not bad and new.data ? 'moons' then
-    t := new.data -> 'moons';
-    if jsonb_typeof(t) <> 'array' or jsonb_array_length(t) > 40 then
-      bad := true;
-    elsif exists (select 1 from jsonb_array_elements(t) e
-                  where jsonb_typeof(e) <> 'string' or (e #>> '{}') !~ '^[A-Za-z]{2,20}$') then
-      bad := true;
-    end if;
-  end if;
-
-  if bad then
-    raise exception 'That does not look like saved progress.' using errcode = '22023';
-  end if;
+  end loop;
   return new;
 end $$;
+
+-- Rows saved before this migration (by a restore or by hand) lose any journey value that breaks the rules, so no
+-- account starts out holding one.
+update public.progress p
+   set data = p.data - array(select k from unnest(array['tours', 'expedition', 'expeditions', 'moons']) k
+                             where p.data ? k and not public.journey_ok(k, p.data -> k))
+ where exists (select 1 from unnest(array['tours', 'expedition', 'expeditions', 'moons']) k
+               where p.data ? k and not public.journey_ok(k, p.data -> k));
 
 create trigger check_journeys before insert or update of data on public.progress
   for each row execute function public.check_journeys();
 
--- No player calls any of these: the trigger runs as its owner (security definer), so it reaches its two helpers
+-- No player calls any of these: the trigger runs as its owner (security definer), so it reaches its helpers
 -- whoever writes the row (save_progress, a restore, the owner's scripts) and always gives the same clean refusal,
 -- while the helpers are not published as endpoints anyone could call.
-revoke execute on function public.check_journeys(), public.is_day(text), public.is_name_list(jsonb, int)
+revoke execute on function public.check_journeys(), public.journey_ok(text, jsonb), public.is_day(text),
+                           public.is_name_list(jsonb, int)
   from public, anon, authenticated;

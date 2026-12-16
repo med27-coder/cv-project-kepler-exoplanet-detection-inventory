@@ -186,9 +186,9 @@ def test_the_page_and_the_database_share_the_journey_limits():
         'tours': f"jsonb_object_keys(t)) > {limits['tours']}",
         'tourStops': f"is_name_list(e.value -> 'v', {limits['tourStops']})",
         'expeditionStops': f"is_name_list(t -> 'v', {limits['expeditionStops']})",
-        'days': f"jsonb_array_length(t) > {limits['days']}",
+        'days': f"jsonb_array_length(t) > {limits['days']} then return false",
         'nameChars': f"length(e #>> '{{}}') >= {limits['nameChars']}",
-        'moons': f"jsonb_array_length(t) > {limits['moons']}",
+        'moons': f"jsonb_array_length(t) > {limits['moons']} then return false",
     }
     assert set(expected) == set(limits), 'a limit was added on one side only'
     for key, words in expected.items():

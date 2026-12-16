@@ -83,9 +83,11 @@ function tourVisit(name) {
     }
     const route = expeditionFor(today());
     if (route.some(r => r.system === name) && !progress.expeditions.includes(today())) {
-      if (progress.expedition.date !== today()) progress.expedition = { date: today(), v: [] };
-      if (!progress.expedition.v.includes(name) && progress.expedition.v.length < JOURNEY_LIMITS.expeditionStops) progress.expedition.v.push(name);
-      changed = true;
+      if (progress.expedition.date !== today()) { progress.expedition = { date: today(), v: [] }; changed = true; }
+      if (!progress.expedition.v.includes(name) && progress.expedition.v.length < JOURNEY_LIMITS.expeditionStops) {
+        progress.expedition.v.push(name);
+        changed = true;
+      }
       if (route.every(r => progress.expedition.v.includes(r.system))) {
         progress.expeditions = [...progress.expeditions, today()].slice(-JOURNEY_LIMITS.days);
         toast('ach tier-common', 'EXPEDITION COMPLETE', `Today's route is done: ${plural(progress.expeditions.length, 'expedition')} so far.`, null, null);

@@ -1,7 +1,7 @@
 -- The account rules (docs/plans/ACCOUNTS_AND_ACCESS.md): run with `npx supabase@2.122.1 test db`.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(71);
+select plan(74);
 
 -- helpers: sign up as the auth service would, and act as a signed-in player
 create function pg_temp.sign_up(explorer text, email text default null) returns uuid language plpgsql as $$
@@ -129,9 +129,16 @@ select throws_ok($$ select * from public.audit_log $$, '42501', null, 'a player 
 select throws_ok($$ select * from public.catalog $$, '42501', null, 'a player cannot read the catalog');
 reset role;
 select ok(public.is_day('2024-02-29') and not public.is_day('2025-02-29'), 'leap days are judged by the calendar (checked as the owner)');
+select ok(not has_function_privilege('authenticated', 'public.journey_ok(text, jsonb)', 'execute'), 'nor is the journey check');
+alter table public.progress disable trigger check_journeys;   -- a value saved before the rules (rolled back with the test)
+update public.progress set data = data || '{"moons": ["Not-a-moon"]}' where user_id = (select orbiter from ids);
+alter table public.progress enable trigger check_journeys;
 select pg_temp.act_as((select orbiter from ids));
 select is((select count(*)::int from public.finds), 0, 'another player sees none of these finds');
 select is((select count(*)::int from public.profiles), 1, 'another player sees only its own profile');
+select lives_ok($$ select public.save_progress('{"motto": "Onward"}') $$, 'an old value the rules refuse does not block other saves');
+select throws_ok($$ select public.save_progress('{"moons": ["Not-a-moon", "Io"]}') $$, '22023',
+                 'That does not look like saved progress.', 'but changing it is checked');
 
 -- ---------------------------------------------------------------- the security review's fixes
 reset role;
