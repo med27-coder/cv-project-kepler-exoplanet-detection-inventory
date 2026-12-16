@@ -609,12 +609,19 @@ NEXT_MISSIONS = [
 # dwarf planet, word for word: shown on a dwarf planet's profile once the explorer has found it.
 DWARF_MOONS = {
     'Eris': (['Dysnomia'], ['Eris has a very small moon called Dysnomia.',
-                            'Dysnomia has a nearly circular orbit lasting about 16 days.'], 'nasa-eris'),
+                            'Dysnomia has a nearly circular orbit lasting about 16 days.',
+                            "Eris's moon is named Dysnomia, the demon goddess of lawlessness and the daughter of Eris.",
+                            ('Dysnomia and other small moons around planets and dwarf planets allow astronomers to calculate '
+                             'the mass of the parent body.')], 'nasa-eris'),
     'Haumea': (['Namaka', "Hi'iaka"], ["Haumea has two known moons: Namaka is the inner moon, and Hi'iaka is the outer moon.",
-                                       'Both were discovered in 2005 and named for the mythological daughters of Haumea.'],
+                                       'Both were discovered in 2005 and named for the mythological daughters of Haumea.',
+                                       "Hi'iaka is the patron goddess of the island of Hawaii and of hula dancers.",
+                                       'Namaka is a water spirit in Hawaiian mythology.'],
                'nasa-haumea'),
     'Makemake': (['MK 2'], ["Makemake has one provisional moon, S/2015 (136472) 1, and it's nicknamed MK 2.",
-                            'It is more than 1,300 times fainter than Makemake.'], 'nasa-makemake'),
+                            'It is more than 1,300 times fainter than Makemake.',
+                            ('MK 2 was seen approximately 13,000 miles from the dwarf planet, and its radius is estimated to '
+                             'be about 50 miles (80 kilometers).')], 'nasa-makemake'),
 }
 
 SBDB = 'https://ssd-api.jpl.nasa.gov/sbdb.api?'
