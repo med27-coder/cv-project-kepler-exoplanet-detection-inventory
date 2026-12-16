@@ -211,6 +211,44 @@ def test_dwarf_planets_and_dwarf_king(browser, site):
     assert not errors, errors
 
 
+def test_flight_log(browser, site):
+    """SSR-3: a world's profile and a moon's page list the craft GCAT records reaching it, in order; a craft still
+    hidden as an egg stays ???; ON THE MAP earns FLIGHT LOG; the link opens EXPLORERS on that world."""
+    errors = []
+    progress = "() => localStorage.getItem('starmap.progress.v1') || ''"
+    page = open_page(browser, site, errors)
+    log = page.locator('#planet-view .flight-log')
+    page.fill('#query', 'Titan')
+    page.press('#query', 'Enter')
+    page.wait_for_function("() => document.getElementById('planet-view').dataset.moon === 'Titan'")
+    page.wait_for_selector('#planet-view .flight-log li')
+    assert 'Huygens' in log.inner_text() and 'Cassini' in log.inner_text()       # carried down to Titan
+    page.click('#profile-back')                                                 # Saturn's own log
+    page.wait_for_selector('#planet-view .flight-log .flight-list li')
+    text = log.inner_text()
+    assert 'First to get there: Pioneer 11, 1979-06-07' in text and 'Cassini' in text and 'Deorbited at end of mission' in text
+    assert 'Voyager' not in text and '???' in text                              # the Voyagers are still eggs
+    page.keyboard.press('Escape')
+    page.fill('#query', 'Europa')                                               # GCAT lists it under Jupiter
+    page.press('#query', 'Enter')
+    page.wait_for_function("() => document.getElementById('planet-view').dataset.moon === 'Europa'")
+    page.wait_for_function("() => document.querySelector('#planet-view .flight-log')?.textContent.includes(\"Jupiter's flight log\")")
+    page.click('#profile-back')
+    page.wait_for_selector('#planet-view .flight-log details')                  # Jupiter's 9 fold away
+    page.click('#planet-view .flight-log summary')
+    page.click('#planet-view .flight-log [data-flight="Spacecraft"]')          # Pioneer 10 on the SPACECRAFT map
+    page.wait_for_function(f"() => ({progress})().includes('flight-log')")
+    assert not page.locator('#planet-view').evaluate('d => d.open')
+    page.fill('#query', 'the Moon')
+    page.press('#query', 'Enter')
+    page.wait_for_selector('#planet-view .flight-log details')                  # a long log folds away
+    assert 'First to get there: AMS Luna-1, launched 1959-01-02' in log.inner_text()
+    page.click('#planet-view [data-flight-world]')
+    page.wait_for_selector('.explorers-list li')
+    assert page.input_value('.explorers-world') == 'Moon'
+    assert not errors, errors
+
+
 def test_moon_eggs(browser, site):
     """The round moons with a page are hidden eggs: a search opens the moon's page from its planet's profile;
     Jupiter's four earn GALILEAN MOONS, Saturn's seven SATURN'S SEVEN, Uranus's five URANUS'S FIVE, all 19 pages
@@ -490,7 +528,7 @@ def test_rank_header_badges_and_podium(browser, site):
                   " ach: Object.fromEntries(ids.map(i => [i, '2026-10-14']))}))", ids)
     page.reload()
     page.wait_for_function("() => document.getElementById('rank-name').textContent === 'RED GIANT'")   # 12 achievements
-    assert page.locator('#rank-count').inner_text() == '12/93 · 13%'
+    assert page.locator('#rank-count').inner_text() == '12/94 · 13%'
     page.click('#rank')                                                                           # the profile
     assert page.locator('#pane-profile .profile-shelf canvas[data-badge]').count() == 1           # famous worlds done
     page.click('#tab-ach')

@@ -318,6 +318,7 @@ const ACHIEVEMENTS = [
   { g: 'SOLAR SYSTEM', id: 'saturn-seven', title: "SATURN'S SEVEN", how: "Find Saturn's seven round moons." },
   { g: 'SOLAR SYSTEM', id: 'uranus-five', title: "URANUS'S FIVE", how: "Find Uranus's five round moons, named after characters of Shakespeare and Pope." },
   { g: 'SOLAR SYSTEM', id: 'round-moons', title: 'ROUND MOONS', how: 'Open the profiles of all 19 round moons.' },
+  { g: 'SOLAR SYSTEM', id: 'flight-log', title: 'FLIGHT LOG', how: "From a world's flight log, open a craft on the SPACECRAFT map." },
   { g: 'SECRET', id: 'patient', title: 'PATIENT OBSERVER', how: 'Watch one system for two minutes. Kepler watched for four years.', secret: true },
   { g: 'SECRET', id: 'night', title: 'NIGHT SHIFT', how: 'Go stargazing after midnight.', secret: true },
   { g: 'SECRET', id: 'hollow', title: 'NO SIGNAL', how: "Search for things that aren't there five times in one visit.", secret: true },

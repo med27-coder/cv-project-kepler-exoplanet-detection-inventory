@@ -59,11 +59,13 @@ def explorer(c: dict, children: dict, map_names: dict, nasa: dict) -> dict:
     landed = c.get('landed')
     if landed:
         out['l'] = [place(landed['world']), landed.get('site'), landed.get('date')]
+        if landed.get('note'):   # GCAT's own words on how it ended there ("Lunar lander, missed Moon"): SSR-3's flight log
+            out['l'].append(landed['note'])
     carried, stack = [], list(children.get(c['id'], []))
     while stack:   # every craft it carried, nested ones too (Pragyan on Vikram on Chandrayaan-3)
         k = stack.pop(0)
         kl = k.get('landed')
-        carried.append([k['name'], place(kl['world']) if kl else None])
+        carried.append([k['name'], place(kl['world']) if kl else None] + ([kl['note']] if kl and kl.get('note') else []))
         stack[:0] = children.get(k['id'], [])
     if carried:
         out['c'] = carried

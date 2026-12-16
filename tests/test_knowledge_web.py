@@ -289,8 +289,10 @@ def test_explorers_data():
     assert [p for p, *_ in data['programmes'][:2]] == ['US', 'SU']
     assert [w for w, _ in explorers['Voyager 2']['to']][:4] == ['Jupiter', 'Saturn', 'Uranus', 'Neptune']
     assert explorers['Voyager 2']['h'] == 'Voyager 2' and explorers['Voyager 2']['r'].endswith('1977-076A')
-    assert ['Huygens', 'Titan'] in explorers['Cassini']['c'] and 'Huygens' not in explorers
+    assert ['Huygens', 'Titan', 'Titan lander'] in explorers['Cassini']['c'] and 'Huygens' not in explorers
     assert explorers['Curiosity']['l'][0] == 'Mars' and 'Mars' in explorers['Curiosity']['g']
+    assert explorers['Cassini']['l'][3] == 'Deorbited at end of mission'                 # GCAT's words, for SSR-3
+    assert explorers['Peregrine Mission One']['l'][3] == 'Lunar lander, missed Moon'   # never shown as a landing
     assert sum(e['n'] == 'Luna-16 VA' for e in data['explorers']) <= 1   # a later phase is not another explorer
     assert all(e['g'] and set(e['g']) <= set(data['groups']) for e in data['explorers'])
     # NASA's NSSDCA records, joined on the COSPAR id; the map's non-egg craft are marked (k) and open the map

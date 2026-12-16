@@ -224,7 +224,7 @@ SHIPPED_IDS = {
             'visiting-hours', 'rare-threads', 'runway', 'walk-in-closet', 'lunar-drivers', 'rover-roster', 'shooting-star', 'meteor-catcher', 'meet-star-gazer', 'meet-colossus',
             'comet-catcher', 'rock-hound', 'tail-chaser', 'asteroid-catcher', 'ufo-spotter', 'what-was-that',
             'first-tour', 'historic-tour', 'cousins-tour', 'ten-expeditions', 'ocean-world', 'moon-hunter',
-            'where-people-walked', 'hidden-oceans', 'galilean', 'saturn-seven', 'uranus-five', 'round-moons'},
+            'where-people-walked', 'hidden-oceans', 'galilean', 'saturn-seven', 'uranus-five', 'round-moons', 'flight-log'},
 }
 
 
@@ -242,7 +242,7 @@ def test_progress_ids_are_stable():
 # group that grows would take the badge away from everyone who had it: list its earlier membership in BADGE_EARLIER
 # (web/src/49-ranks.js), then update this count.
 GROUP_SIZES = {'EXPLORER': 7, 'FAMOUS WORLDS': 8, 'SCIENCE': 7, 'MAP AND TOOLS': 9, 'EASTER EGGS': 13, 'WARDROBE': 7,
-               'SKY WATCH': 8, 'TWO SUNS': 2, 'PREDICTIONS': 6, 'DAILY SKY': 2, 'TOURS': 4, 'SOLAR SYSTEM': 6, 'SECRET': 8,
+               'SKY WATCH': 8, 'TWO SUNS': 2, 'PREDICTIONS': 6, 'DAILY SKY': 2, 'TOURS': 4, 'SOLAR SYSTEM': 7, 'SECRET': 8,
                'THE FINAL MISSION': 1}
 
 

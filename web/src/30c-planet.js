@@ -270,8 +270,9 @@ function renderWorldProfile() {
   else if (detail.home) {   // a Solar System planet: its moons and who found them (OS-4)
     loadProfileMoons().then(() => {
       if (token !== profileToken) return;
-      slot.innerHTML = profileMoonList(p.name);
+      slot.innerHTML = `${profileMoonList(p.name)}<div class="flight-log"></div>`;
       slot.querySelectorAll('[data-moon]').forEach(b => b.addEventListener('click', () => openMoonPage(b.dataset.moon)));
+      fillFlightLog(slot.querySelector('.flight-log'), p.name, null, () => token === profileToken);   // 30g (SSR-3)
     },
       () => { if (token === profileToken) slot.innerHTML = ''; });
   } else slot.innerHTML = '';

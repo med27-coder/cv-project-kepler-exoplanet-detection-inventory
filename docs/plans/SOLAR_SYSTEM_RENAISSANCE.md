@@ -44,7 +44,7 @@ to it in layers, player-visible first, each layer gated by its tests and a data 
 |---|---|---|---|
 | SSR-1 | **Solar System data file** | nothing new yet: `knowledge/solar-system/` with one sourced record per planet, dwarf planet and major moon (schema with value, unit, source, URL, date), generated from NASA fact sheets and JPL; validated, no value without a source | schema tests; every value traced to a URL |
 | SSR-2 | **Major moons as worlds** | click a moon in a planet's profile: its own profile (discovery and discoverer, measurements, what it is made of, notable features, missions, sources), same layout as planets; the major moons drawn as pixel worlds | values match JPL to rounding; a person spot-checks 10 |
-| SSR-3 | **Mission history on every world** | each Solar System profile lists the craft that flew by, orbited, landed or drove there, in order, with dates, linking to EXPLORERS and the SPACECRAFT map; a short timeline (discovery, firsts, visits) | joins on GCAT ids only (the HX-2 rule); no name-only matches |
+| SSR-3 | **Mission history on every world** | each Solar System profile lists the craft that flew by, orbited, landed or drove there, in order, with dates, linking to EXPLORERS and the SPACECRAFT map; a short timeline (discovery, firsts, visits) | joins on GCAT ids only (the HX-2 rule); no name-only matches. **Built 16 Dec 2026** (`30g-flight-log.js`): see below |
 | SSR-4 | **Environment explanations** | IF YOU COULD GO THERE for moons and dwarf planets too: can you stand on it, weight, a year, temperature, sky, each tagged KNOWN, LIKELY or POSSIBLE | every line from a sourced value or a stated rule |
 | SSR-5 | **The outer Solar System** | the Kuiper Belt, scattered disk and detached objects as regions in the home view and UNIVERSE; the tentative second belt and 2017 OF201 marked as tentative and candidate; the other dwarf planets' moons (Dysnomia, Hi'iaka, Namaka, MK2) | sources dated; candidate wording tested |
 | SSR-6 | **Pixel models, data first** | redrawn planets and new moon art from NASA colour maps (Europa's cracks, Io's volcanoes, Titan's haze, Enceladus, Triton, Ganymede, Callisto); old art archived | side-by-side drafts for the owner first |
@@ -80,6 +80,23 @@ Moon's is `https://science.nasa.gov/moon/facts/`, with sections on size, orbit, 
 water, atmosphere and magnetic field. Europa's is `.../europa/europa-facts/`; Enceladus and Triton have only their
 overview page (`.../saturn/moons/enceladus/`, `.../neptune/moons/triton/`). Check each address again when its batch
 starts.
+
+### SSR-3 as built (16 Dec 2026)
+
+Each Solar System world's profile (the planets, Pluto, and a dwarf planet once found) and each round moon's page has
+a FLIGHT LOG: a short timeline (the first craft to get there, the latest to arrive) and every craft in the order they
+got there, with the date, how its trip there ended in GCAT's own words ("Deorbited at end of mission", "Lunar
+lander, missed Moon": never called a landing), and the landers it carried down. ON THE MAP opens a craft the
+SPACECRAFT map draws (and earns FLIGHT LOG); a link opens EXPLORERS on that world. A craft that is still a hidden egg
+stays ???.
+
+- Data: only the EXPLORERS records (`web/data/explorers.js`, GCAT joined on GCAT ids); the world is GCAT's own
+  destination for the craft. `export_explorers.py` now keeps GCAT's note on how a craft ended (`l[3]`, and a
+  carried craft's third item).
+- GCAT records the craft at the planet, not at each moon: the Moon and Titan (Huygens) have logs of their own; the
+  other moons point to their planet's log. Earth has none (GCAT's Earth visits are flybys on the way elsewhere).
+- GCAT does not say whether a craft flew by or orbited, so the log says "got there" for both; the discovery line of
+  the planned timeline stays with the profile's own measurements.
 
 ## Decisions (answered by the owner, 15 Dec 2026)
 

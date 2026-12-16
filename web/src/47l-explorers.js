@@ -41,9 +41,12 @@ const explorerBlank = (text, egg) => !egg ? text : String(egg.name).split(/[\s-]
 
 const explorerState = { programme: '', world: '', groups: {} };
 
+// The easter egg a craft still is, if any: a map craft not found yet, or a name an egg would give away.
+const explorerEgg = e => (e.h && !e.k && !craftFoundByName(e.h) ? EGG.get(craftEggId(e.h)) || { name: e.h } : null)
+  || explorerSecret(e.n) || explorerSecret(e.o);
+
 function explorerRow(e, names) {
-  const egg = (e.h && !e.k && !craftFoundByName(e.h) ? EGG.get(craftEggId(e.h)) || { name: e.h } : null)
-    || explorerSecret(e.n) || explorerSecret(e.o);
+  const egg = explorerEgg(e);
   const blank = text => esc(explorerBlank(text, egg));
   const who = blank(names[e.s] || e.s || 'unknown');
   const trail = (e.to || []).map(([to, when]) => `${blank(to)}${when ? ` <span class="dim">${esc(when)}</span>` : ''}`)
@@ -75,13 +78,13 @@ function renderExplorers(data) {
   list?.querySelectorAll('[data-craft]').forEach(b => b.addEventListener('click', () => lookup(b.dataset.craft)));
 }
 
-function showExplorers(updateHash = true) {
+function showExplorers(updateHash = true, startWorld = '') {   // startWorld: open on one (a flight log's link, 30g)
   selected = null;
   const token = ++selectToken;
   title.textContent = 'EXPLORERS';
   info.innerHTML = '<p class="status">Loading…</p>';
   if (updateHash) history.replaceState(null, '', '#Explorers');
-  Object.assign(explorerState, { programme: '', world: '', groups: {} });
+  Object.assign(explorerState, { programme: '', world: startWorld, groups: {} });
   loadExplorers().then(data => {
     if (token !== selectToken) return;
     const first = data.explorers[0];
@@ -96,7 +99,7 @@ function showExplorers(updateHash = true) {
         <label>Programme <select class="explorers-programme"><option value="">All programmes</option>
           ${data.programmes.map(([s, n, k]) => `<option value="${esc(s)}">${esc(n)} (${esc(fmt(k))})</option>`).join('')}</select></label>
         <label>World <select class="explorers-world"><option value="">Every world</option>
-          ${data.groups.map(g => `<option value="${esc(g)}">${esc(g)}</option>`).join('')}</select></label>
+          ${data.groups.map(g => `<option value="${esc(g)}"${g === startWorld ? ' selected' : ''}>${esc(g)}</option>`).join('')}</select></label>
       </p>
       <p class="explorers-count" role="status"></p>
       <ul class="facts explorers-list"></ul>

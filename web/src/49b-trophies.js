@@ -24,6 +24,7 @@ const ARTIFACT_LOG = {
   galilean: 'Galileo saw four points of light circle Jupiter in January 1610: proof that not everything goes round the Earth.',
   'saturn-seven': 'Huygens, Cassini and Herschel found these seven between 1655 and 1789; Cassini, the spacecraft, is named after one of them.',
   'uranus-five': 'Voyager 2 is the only spacecraft to have visited Uranus, in January 1986, and saw all five up close.',
+  'flight-log': 'Luna 2 was the first craft to reach another world: it hit the Moon on 13 September 1959.',
   'round-moons': 'Nineteen moons are big enough for their own gravity to pull them round; Ganymede, the largest, is bigger than Mercury.',
   'moon-hunter': 'No moon outside the Solar System has been confirmed yet; these two are the best-known candidates.',
   seer: 'Oracles read the sky for omens; astronomers read light curves.',

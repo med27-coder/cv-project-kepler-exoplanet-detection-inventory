@@ -31,7 +31,7 @@ const MOON_ROWS = [
 function openMoonPage(name) {
   const solar = window.STARMAP_SOLAR, m = solar && solar.moons[name];
   if (!m || !profileDialog.open) return;
-  ++profileToken;
+  const token = ++profileToken;
   profileDialog.dataset.moon = name;
   const cited = [];   // the sources in the order the page first cites them: [1], [2]...
   const src = k => {
@@ -69,10 +69,12 @@ function openMoonPage(name) {
     <ul class="facts">${m.features.map(([h, text, from]) => `<li><b>${esc(h)}</b>: "${esc(text)}" <sup>${src(from)}</sup></li>`).join('')}</ul>
     <p class="note">Each line is quoted word for word from NASA's page and checked against it when the map's data was
       built (${esc(solar.built)}).</p>
+    <div class="flight-log"></div>
     <h3 class="facts-title">SOURCES</h3>
     <ol class="facts">${cited.map(k => `<li><a href="${esc(solar.sources[k][1])}" target="_blank" rel="noopener noreferrer">${esc(solar.sources[k][0])}</a></li>`).join('')}</ol>`;
   const canvas = profileDialog.querySelector('canvas');
   drawMoonPicture(canvas, name);
+  fillFlightLog(profileDialog.querySelector('.flight-log'), name, m.parent, () => token === profileToken);   // 30g (SSR-3)
   const back = profileDialog.querySelector('#profile-back');
   back.addEventListener('click', () => { renderWorldProfile(); profileDialog.querySelector('#profile-back').focus(); });
   back.focus();
