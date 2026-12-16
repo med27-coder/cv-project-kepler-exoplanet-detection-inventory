@@ -5,6 +5,9 @@ observatory's gold standard, the place everyone already knows (Earth, Mars, Jupi
 Voyager), so that every world page later copies how it is done here. This plan keeps what is already built and adds
 to it in layers, player-visible first, each layer gated by its tests and a data check before it ships.
 
+**Status, 16 Dec 2026:** SSR-1 to SSR-5 and SSR-7 are built and released (1.9.9.9.7 to 1.9.9.9.9.5). SSR-6 has its
+drafts (`pixel-art/concepts/draft_planet_*.png`), waiting for the owner's pick. SSR-8 is for later.
+
 ## What the map already has (audit, 15 Dec 2026)
 
 - **Planets:** the eight and Pluto in the home view (`web/src/40-home.js` `SOLAR`), NASA Planetary Fact Sheet values,
