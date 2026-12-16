@@ -12,6 +12,12 @@ const MOON_PAGE_ACH = { Moon: 'where-people-walked' };
 const OCEAN_MOONS = ['Europa', 'Ganymede', 'Enceladus', 'Titan'];
 
 const moonHasPage = name => Boolean(window.STARMAP_SOLAR && window.STARMAP_SOLAR.moons[name]);
+// A link to one of data/solar.js's sources, opening in a new tab: its name as the text, or `text` (then the name is
+// what a screen reader hears). Used by every page built on solar.js (30c, 30e, 30i, 47n).
+function solarLink(key, text = '') {
+  const [name, url] = window.STARMAP_SOLAR.sources[key];
+  return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer"${text ? ` aria-label="${esc(name)}"` : ''}>${esc(text || name)}</a>`;
+}
 
 // The rows of WHAT IS MEASURED: [label, key, how to show the value]. A value the data lacks is left out.
 const MOON_ROWS = [
@@ -73,7 +79,7 @@ function openMoonPage(name) {
     <div class="flight-log"></div>
     ${moonSiblings(name, m.parent)}
     <h3 class="facts-title">SOURCES</h3>
-    <ol class="facts">${cited.map(k => `<li><a href="${esc(solar.sources[k][1])}" target="_blank" rel="noopener noreferrer">${esc(solar.sources[k][0])}</a></li>`).join('')}</ol>`;
+    <ol class="facts">${cited.map(k => `<li>${solarLink(k)}</li>`).join('')}</ol>`;
   const canvas = profileDialog.querySelector('canvas');
   drawMoonPicture(canvas, name);
   fillFlightLog(profileDialog.querySelector('.flight-log'), name, m.parent, () => token === profileToken);   // 30g (SSR-3)

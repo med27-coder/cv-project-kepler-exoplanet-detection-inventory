@@ -9,13 +9,12 @@ function onTheWay(name) {
   const solar = window.STARMAP_SOLAR;
   const list = ((solar && solar.next) || []).filter(m => m.worlds.includes(name));
   if (!list.length) return '';
-  const src = s => `<a href="${esc(solar.sources[s][1])}" target="_blank" rel="noopener noreferrer">${esc(solar.sources[s][0])}</a>`;
   const rows = list.map(m => {
     if (m.egg && !progress.eggs[m.egg]) {
       return `<li><b>???</b>: a craft still to be found, arriving in ${esc(m.arrives)}.</li>`;
     }
     const said = m.lines.length ? m.lines.map(l => `"${esc(l)}"`).join(' ') : esc(m.plain);
-    return `<li><b>${esc(m.craft)}</b>, arriving in ${esc(m.arrives)}: ${said} <span class="note">(${src(m.source)})</span></li>`;
+    return `<li><b>${esc(m.craft)}</b>, arriving in ${esc(m.arrives)}: ${said} <span class="note">(${solarLink(m.source)})</span></li>`;
   }).join('');
   return `<h3 class="facts-title">ON THE WAY</h3><ul class="facts on-the-way">${rows}</ul>
     <p class="note">Craft still travelling here, from each mission's own page; plans can change.</p>`;

@@ -292,11 +292,10 @@ function profileMoonList(planet) {
   const data = window.STARMAP_MOONS, moons = data && data.planets[planet];
   const dwarf = window.STARMAP_SOLAR && window.STARMAP_SOLAR.dwarf_moons && window.STARMAP_SOLAR.dwarf_moons[planet];
   if ((!moons || !moons.length) && dwarf) {   // SSR-5: JPL's tables list only the planets' and Pluto's moons
-    const [name, url] = window.STARMAP_SOLAR.sources[dwarf.source];
     return `<h3 class="facts-title">MOONS (${esc(fmt(dwarf.moons.length))})</h3>
       <ul class="facts">${dwarf.moons.map(m => `<li><b>${esc(m)}</b></li>`).join('')}</ul>
       <p>${dwarf.lines.map(l => `"${esc(l)}"`).join(' ')}</p>
-      <p class="note">Quoted word for word from <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>.</p>`;
+      <p class="note">Quoted word for word from ${solarLink(dwarf.source)}.</p>`;
   }
   if (!moons || !moons.length) return `<h3 class="facts-title">MOONS</h3><p>None in NASA JPL's table of planetary moons.</p>`;
   const line = ([name, prov, year, by, radius, density]) => `<li><b>${esc(name)}</b>${prov ? ` (${esc(prov)})` : ''}${

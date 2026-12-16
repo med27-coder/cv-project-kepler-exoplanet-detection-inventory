@@ -20,7 +20,7 @@ const outerHide = text => (progress.eggs.eris ? text : String(text).replace(/\bE
 
 function outerLines(solar, region) {
   return solar.outer.regions[region].map(([h, text, from]) => `<li><b>${esc(h)}</b>: "${esc(outerHide(text))}"
-    <a href="${esc(solar.sources[from][1])}" target="_blank" rel="noopener noreferrer" aria-label="${esc(solar.sources[from][0])}">NASA</a></li>`).join('');
+    ${solarLink(from, 'NASA')}</li>`).join('');
 }
 
 function openOuterRegion(solar, region) {
@@ -43,8 +43,7 @@ function showOuter(updateHash = true, query = '') {
     const solar = window.STARMAP_SOLAR, out = solar.outer;
     const study = t => `<li><b>${esc(t.name)}</b> <span class="badge">${esc(t.status)}</span>
       <ul class="facts">${t.lines.map(l => `<li>"${esc(l)}"</li>`).join('')}</ul>
-      <span class="dim">From the study's own summary: <a href="${esc(solar.sources[t.source][1])}" target="_blank"
-        rel="noopener noreferrer">${esc(solar.sources[t.source][0])}</a>, ${esc(t.dates)}.</span></li>`;
+      <span class="dim">From the study's own summary: ${solarLink(t.source)}, ${esc(t.dates)}.</span></li>`;
     info.innerHTML = `
       <p class="big">★ BEYOND NEPTUNE ★</p>
       <p>Past Neptune, the Sun's family thins out into three regions of icy worlds. Pick one to read what NASA says

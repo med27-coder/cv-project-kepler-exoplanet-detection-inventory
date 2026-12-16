@@ -2266,11 +2266,10 @@
     const data = window.STARMAP_MOONS, moons = data && data.planets[planet];
     const dwarf = window.STARMAP_SOLAR && window.STARMAP_SOLAR.dwarf_moons && window.STARMAP_SOLAR.dwarf_moons[planet];
     if ((!moons || !moons.length) && dwarf) {   // SSR-5: JPL's tables list only the planets' and Pluto's moons
-      const [name, url] = window.STARMAP_SOLAR.sources[dwarf.source];
       return `<h3 class="facts-title">MOONS (${esc(fmt(dwarf.moons.length))})</h3>
         <ul class="facts">${dwarf.moons.map(m => `<li><b>${esc(m)}</b></li>`).join('')}</ul>
         <p>${dwarf.lines.map(l => `"${esc(l)}"`).join(' ')}</p>
-        <p class="note">Quoted word for word from <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>.</p>`;
+        <p class="note">Quoted word for word from ${solarLink(dwarf.source)}.</p>`;
     }
     if (!moons || !moons.length) return `<h3 class="facts-title">MOONS</h3><p>None in NASA JPL's table of planetary moons.</p>`;
     const line = ([name, prov, year, by, radius, density]) => `<li><b>${esc(name)}</b>${prov ? ` (${esc(prov)})` : ''}${
@@ -2417,6 +2416,12 @@
   const OCEAN_MOONS = ['Europa', 'Ganymede', 'Enceladus', 'Titan'];
 
   const moonHasPage = name => Boolean(window.STARMAP_SOLAR && window.STARMAP_SOLAR.moons[name]);
+  // A link to one of data/solar.js's sources, opening in a new tab: its name as the text, or `text` (then the name is
+  // what a screen reader hears). Used by every page built on solar.js (30c, 30e, 30i, 47n).
+  function solarLink(key, text = '') {
+    const [name, url] = window.STARMAP_SOLAR.sources[key];
+    return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer"${text ? ` aria-label="${esc(name)}"` : ''}>${esc(text || name)}</a>`;
+  }
 
   // The rows of WHAT IS MEASURED: [label, key, how to show the value]. A value the data lacks is left out.
   const MOON_ROWS = [
@@ -2478,7 +2483,7 @@
       <div class="flight-log"></div>
       ${moonSiblings(name, m.parent)}
       <h3 class="facts-title">SOURCES</h3>
-      <ol class="facts">${cited.map(k => `<li><a href="${esc(solar.sources[k][1])}" target="_blank" rel="noopener noreferrer">${esc(solar.sources[k][0])}</a></li>`).join('')}</ol>`;
+      <ol class="facts">${cited.map(k => `<li>${solarLink(k)}</li>`).join('')}</ol>`;
     const canvas = profileDialog.querySelector('canvas');
     drawMoonPicture(canvas, name);
     fillFlightLog(profileDialog.querySelector('.flight-log'), name, m.parent, () => token === profileToken);   // 30g (SSR-3)
@@ -3921,13 +3926,12 @@
     const solar = window.STARMAP_SOLAR;
     const list = ((solar && solar.next) || []).filter(m => m.worlds.includes(name));
     if (!list.length) return '';
-    const src = s => `<a href="${esc(solar.sources[s][1])}" target="_blank" rel="noopener noreferrer">${esc(solar.sources[s][0])}</a>`;
     const rows = list.map(m => {
       if (m.egg && !progress.eggs[m.egg]) {
         return `<li><b>???</b>: a craft still to be found, arriving in ${esc(m.arrives)}.</li>`;
       }
       const said = m.lines.length ? m.lines.map(l => `"${esc(l)}"`).join(' ') : esc(m.plain);
-      return `<li><b>${esc(m.craft)}</b>, arriving in ${esc(m.arrives)}: ${said} <span class="note">(${src(m.source)})</span></li>`;
+      return `<li><b>${esc(m.craft)}</b>, arriving in ${esc(m.arrives)}: ${said} <span class="note">(${solarLink(m.source)})</span></li>`;
     }).join('');
     return `<h3 class="facts-title">ON THE WAY</h3><ul class="facts on-the-way">${rows}</ul>
       <p class="note">Craft still travelling here, from each mission's own page; plans can change.</p>`;
@@ -7400,7 +7404,7 @@
 
   function outerLines(solar, region) {
     return solar.outer.regions[region].map(([h, text, from]) => `<li><b>${esc(h)}</b>: "${esc(outerHide(text))}"
-      <a href="${esc(solar.sources[from][1])}" target="_blank" rel="noopener noreferrer" aria-label="${esc(solar.sources[from][0])}">NASA</a></li>`).join('');
+      ${solarLink(from, 'NASA')}</li>`).join('');
   }
 
   function openOuterRegion(solar, region) {
@@ -7423,8 +7427,7 @@
       const solar = window.STARMAP_SOLAR, out = solar.outer;
       const study = t => `<li><b>${esc(t.name)}</b> <span class="badge">${esc(t.status)}</span>
         <ul class="facts">${t.lines.map(l => `<li>"${esc(l)}"</li>`).join('')}</ul>
-        <span class="dim">From the study's own summary: <a href="${esc(solar.sources[t.source][1])}" target="_blank"
-          rel="noopener noreferrer">${esc(solar.sources[t.source][0])}</a>, ${esc(t.dates)}.</span></li>`;
+        <span class="dim">From the study's own summary: ${solarLink(t.source)}, ${esc(t.dates)}.</span></li>`;
       info.innerHTML = `
         <p class="big">★ BEYOND NEPTUNE ★</p>
         <p>Past Neptune, the Sun's family thins out into three regions of icy worlds. Pick one to read what NASA says
