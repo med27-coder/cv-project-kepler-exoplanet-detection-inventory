@@ -315,7 +315,8 @@ def test_outer_solar_system(browser, site):
     page.fill('#query', 'Eris')                                         # found: its name shows
     page.press('#query', 'Enter')
     page.wait_for_function(f"() => ({progress})().includes('\"eris\"')")
-    assert page.get_attribute('#system', 'aria-label').startswith('ERIS: an animated pixel picture')   # a page's title at least
+    shown = page.inner_text('#sys-title').strip()                       # a page's own title at least, never the zoom help
+    assert page.get_attribute('#system', 'aria-label').startswith(f'{shown}: ') and 'zoom' not in page.get_attribute('#system', 'aria-label')
     page.evaluate("document.getElementById('sys-title').textContent = 'A LATER TITLE'")   # set after setScene: it follows
     assert page.get_attribute('#system', 'aria-label').startswith('A LATER TITLE: ')
     page.keyboard.press('Escape')

@@ -114,3 +114,16 @@ def test_craft_on_the_way_are_sourced_and_eggs_stay_hidden():
             assert f"id: '{egg}'" in (ROOT / 'web' / 'src' / '48-gallery.js').read_text(encoding='utf-8'), egg
     found = ' '.join(mod.check_curated({k: '<p>nothing here</p>' for k in mod.SOURCES}))
     assert 'Europa Clipper' in found and "'Arrival Late 2034' is not on" in found
+
+
+def test_moon_names_fit_the_saved_progress_pattern():
+    """The moons opened are saved as names matching one pattern, kept in two places (48-gallery.js's mergeProgress and
+    the account database's check_journeys): both must carry the same one, and every moon with a page must fit it, or
+    opening that moon would never be saved."""
+    import re
+    pattern = '^[A-Za-z]{2,20}$'
+    assert f'/{pattern}/.test(v)' in (ROOT / 'web' / 'src' / '48-gallery.js').read_text(encoding='utf-8')
+    assert f"!~ '{pattern}'" in (ROOT / 'supabase' / 'migrations' / '20261216180000_progress_journeys.sql').read_text(encoding='utf-8')
+    text = (ROOT / 'web' / 'data' / 'solar.js').read_text(encoding='utf-8')
+    solar = json.loads(text[text.index('{'):text.rindex('}') + 1])
+    assert solar['moons'] and all(re.fullmatch(pattern, name) for name in solar['moons'])

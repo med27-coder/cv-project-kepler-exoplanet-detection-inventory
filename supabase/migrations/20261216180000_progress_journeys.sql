@@ -2,9 +2,10 @@
 -- browser since they shipped, but save_progress kept only the keys it knew, so an account would drop them. They join
 -- the list here, each checked, outside and in, with the page's own limits (mergeProgress, 48-gallery.js):
 --   tours        at most 40, each {s: a date, d: a date or '', v: at most 100 names under 60 characters}
---   expedition   {date: a date or '', v: at most 20 names under 60 characters}
+--   expedition   {date: a date, v: at most 20 names under 60 characters}, both required (the page skips it otherwise)
 --   expeditions  at most 400 dates
---   moons        at most 40 names, letters only
+--   moons        at most 40 names, letters only (the same pattern as 48-gallery.js; tests/test_solar_system.py checks
+--                both and that every moon with a page fits it)
 -- Each value's type is checked on its own before anything looks inside it, so a wrong type always gets the same
 -- refusal, never a raw jsonb error.
 
@@ -55,8 +56,8 @@ begin
     t := new.data -> 'expedition';
     if jsonb_typeof(t) <> 'object' then
       bad := true;
-    elsif (t ? 'date' and (jsonb_typeof(t -> 'date') <> 'string' or (t ->> 'date') !~ ('(' || dated || ')|^$')))
-          or (t ? 'v' and not public.is_name_list(t -> 'v', 20)) then
+    elsif jsonb_typeof(t -> 'date') is distinct from 'string' or (t ->> 'date') !~ dated
+          or not public.is_name_list(t -> 'v', 20) then
       bad := true;
     end if;
   end if;
