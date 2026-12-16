@@ -128,26 +128,30 @@ def test_fun_facts_shuffle_each_time_a_card_opens(browser, site):
 
 
 def test_universe_sectors_and_lost_astronaut(browser, site):
-    """UNIVERSE swaps the map for the zoom-out ladder; ◀ ▶ and the arrow keys step through six sectors (COSMIC
-    ZOOM); a flare drifts by (forced with ?astronaut) and catching it is LOST IN ORBIT."""
+    """UNIVERSE swaps the map for the zoom-out ladder; ◀ ▶ and the arrow keys step through seven sectors (COSMIC
+    ZOOM; the Solar System first, SSR-5); a flare drifts by (forced with ?astronaut) and catching it is LOST IN ORBIT."""
     errors = []
     page = open_page(browser, site + '?astronaut', errors)
     page.click('#universe')
-    assert page.locator('#uni-title').inner_text().startswith('SCALE 2 / 6')
+    assert page.locator('#uni-title').inner_text() == 'SCALE 2 / 7 · THE SOLAR SYSTEM'
+    assert 'Sedna swings from 76 to about 1,200 AU' in page.locator('#uni-facts').inner_text()
     assert page.locator('#uni-purpose').inner_text().startswith('ATLAS · ')          # what the screen is for
     assert page.locator('#uni-address [aria-current]').inner_text() == 'THE SUN'      # the cosmic address
     page.click('#uni-address button[data-scale="2"]')
+    assert 'OUR NEIGHBOURHOOD' in page.locator('#uni-title').inner_text()
+    page.click('#uni-address button[data-scale="3"]')
     assert 'THE MILKY WAY' in page.locator('#uni-title').inner_text()
     page.click('#uni-address button[data-scale="1"]')
     page.focus('#universe-view')                                      # the keys below step from the view
     assert page.locator('#map').is_hidden() and page.locator('#universe-view').is_visible()
     lit = "() => { const c = document.getElementById('universe-view'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] > 200) n++; return n; }"
     page.wait_for_function(f"({lit})() > 100")
-    for _ in range(4):
+    for _ in range(5):
         page.keyboard.press('ArrowRight')                             # focus is on the universe view
     assert page.locator('#uni-title').inner_text().endswith('THE OBSERVABLE UNIVERSE')
     assert page.locator('#uni-out').is_disabled()
-    page.click('#uni-in'); page.click('#uni-in'); page.click('#uni-in'); page.click('#uni-in'); page.click('#uni-in')
+    for _ in range(6):
+        page.click('#uni-in')
     assert page.locator('#map').is_visible()                            # sector 1 is the map itself
     page.wait_for_function("() => (localStorage.getItem('starmap.progress.v1') || '').includes('cosmic-zoom')")
     page.click('#uni-out')

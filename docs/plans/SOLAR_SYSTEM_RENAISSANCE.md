@@ -123,7 +123,10 @@ about 1,200 AU), and dashed, the two finds still being checked. Opening all thre
 - The other dwarf planets' moons (Dysnomia; Namaka and Hi'iaka; MK 2) from NASA's page for each, on a found dwarf
   planet's profile (JPL's satellite tables list only the planets' and Pluto's).
 - Eris, an easter egg, shows as ??? in NASA's scattered-disk line until found (SSR-D1).
-- Not yet: the regions in the UNIVERSE view (56-universe.js); the home drawing keeps its Kuiper Belt dots.
+- UNIVERSE (16 Dec 2026): a new first ATLAS scale, THE SOLAR SYSTEM (`drawSolarScale`, 56-universe.js): the planets'
+  orbits, the Kuiper Belt, the scattered disk and Sedna's path from above on a log scale (1 to 2,000 AU); the address
+  strip gains NEAREST STARS. COSMIC ZOOM now asks for all seven scales (earned badges stay). The home drawing keeps its
+  Kuiper Belt dots.
 
 ## Decisions (answered by the owner, 15 Dec 2026)
 

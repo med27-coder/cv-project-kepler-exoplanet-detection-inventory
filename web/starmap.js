@@ -12187,6 +12187,8 @@
   const SECTORS = [
     { name: "KEPLER'S FIELD", kind: 'EXPLORE', purpose: 'Explore the systems Kepler watched: click any star on the map.', size: 'the map: stars out to a few thousand light-years',
       facts: 'Every pixel is a star Kepler watched, in Cygnus and Lyra. Half of them are within about 2,800 light-years (NASA, Gaia). Step out with ▶.' },
+    { name: 'THE SOLAR SYSTEM', kind: 'ATLAS', purpose: 'See the Sun\'s family out to its farthest known worlds.', size: 'about 4,000 AU across, on a scale that shrinks outward', draw: drawSolarScale,
+      facts: 'Seen from above, with each step outward squeezed (1 AU is Earth\'s distance from the Sun). The Kuiper Belt begins at Neptune\'s orbit, about 30 AU out, and its main part ends around 50 AU; the scattered disk reaches nearly 1,000 AU, and Sedna swings from 76 to about 1,200 AU (NASA). Sunlight takes about 6 days to cross 1,000 AU, and the nearest star is still about 270,000 AU away. Search OUTER SOLAR SYSTEM for the whole story.' },
     { name: 'OUR NEIGHBOURHOOD', kind: 'ATLAS', purpose: 'Meet the nearest stars and the closest known planets.', size: 'about 13 light-years around the Sun', draw: drawNeighbourhood,
       facts: 'The nearest stars, seen from above the sky\'s north pole, distances to scale. Ringed stars have confirmed planets (NASA Exoplanet Archive): Proxima Centauri b, 4.2 light-years away, is the closest known exoplanet. Even Voyager 1 would need about 75,000 years to get there. The dashed line points toward Kepler\'s field, hundreds of times farther away.' },
     { name: 'THE MILKY WAY', kind: 'ATLAS', purpose: "See where the Sun and Kepler's field sit in our galaxy.", size: 'about 100,000 light-years across', draw: drawMilkyWay,
@@ -12201,7 +12203,7 @@
 
   // The cosmic address strip (docs/plans/UNIVERSE_SECTORS.md section 8): where we are, smallest first; each step opens
   // its scale. Kepler's field looks a few thousand light-years along our arm, the Orion Spur.
-  const ADDRESS = [['THE SUN', 1], ['ORION SPUR', 0], ['MILKY WAY', 2], ['LOCAL GROUP', 3], ['LANIAKEA', 4], ['OBSERVABLE UNIVERSE', 5]];
+  const ADDRESS = [['THE SUN', 1], ['NEAREST STARS', 2], ['ORION SPUR', 0], ['MILKY WAY', 3], ['LOCAL GROUP', 4], ['LANIAKEA', 5], ['OBSERVABLE UNIVERSE', 6]];
   let universeOn = false, sector = 1, lastUni = 0;
   const sectorLayers = new Map();   // the parts of each sector that never change, drawn once
   const uniButton = document.getElementById('universe'), uniNav = document.getElementById('uni-nav');
@@ -12253,7 +12255,41 @@
     for (let k = 0; k < n; k += step) put(Math.round(cx + r * Math.cos(k / r)), Math.round(cy + r * Math.sin(k / r)), colour);
   }
 
-  // ---- 2: the Sun's neighbourhood (equatorial plane, seen from the north celestial pole)
+  // ---- 2: the Solar System from above, out to Sedna (SSR-5). Distances on a log scale, 1 to 2,000 AU; the planets'
+  // orbits as circles, the regions' edges and Sedna's path (perihelion 76 AU, aphelion about 1,200) from NASA's Kuiper
+  // Belt page, the same lines the OUTER SOLAR SYSTEM page quotes (47n-outer.js).
+  function drawSolarScale(put, ctx) {
+    starfield(put, 'ss', 40);
+    const R = au => 8 + Math.log10(au) / Math.log10(2000) * 82;
+    const at = (au, ang) => [Math.round(UCX + R(au) * Math.cos(ang)), Math.round(UCY - R(au) * Math.sin(ang))];
+    const L = labeller(ctx);
+    for (const [au, colour] of [[1, '#2f5f8f'], [5.2, '#5a4a3a'], [9.5, '#4a4530'], [19.2, '#2f4f5f'], [30.1, '#2f3f7f']]) ring(put, UCX, UCY, R(au), colour, au < 2 ? 2 : 3);
+    for (let k = 0; k < 260; k++) {   // the Kuiper Belt's main part, 30 to 50 AU
+      const [x, y] = at(30 + 20 * hash(`kb${k}`), hash(`kba${k}`) * 2 * Math.PI);
+      put(x, y, k % 3 ? '#56708f' : '#8aa0c0');
+    }
+    for (let k = 0; k < 110; k++) {   // the scattered disk, thinning out to nearly 1,000 AU
+      const [x, y] = at(50 * 20 ** (hash(`sd${k}`) ** 1.6), hash(`sda${k}`) * 2 * Math.PI);
+      put(x, y, '#7a6a9a');
+    }
+    const a = (76 + 1200) / 2, e = (1200 - 76) / (1200 + 76), w = 2.4;   // Sedna's ellipse, perihelion toward w
+    for (let k = 0; k < 360; k += 2) {
+      const nu = k * Math.PI / 180, r = a * (1 - e * e) / (1 + e * Math.cos(nu));
+      const [x, y] = at(r, w + nu);
+      if (k % 6 < 4) put(x, y, '#d9785b');
+    }
+    for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1], [-1, 0], [2, 0], [0, -1], [0, 2], [-1, 1], [2, 1], [1, -1], [1, 2]]) put(UCX + dx, UCY + dy, '#ffd34d');
+    L.reserve(UCX, UCY, 3);
+    ring(put, UCX, UCY, R(1000), '#1e2a55');
+    L.put('SUN', UCX, UCY, '#ffd34d', 3);
+    L.put('NEPTUNE', ...at(30.1, 0.5), '#6f86d6', 1);
+    L.put('KUIPER BELT', ...at(40, -0.9), '#8aa0c0', 2);
+    L.put('SCATTERED DISK', ...at(400, -2.3), '#a08ac0', 2);
+    L.put('SEDNA', ...at(76, w), '#d9785b', 1);
+    L.put('1000 AU', ...at(1000, 1.35), '#5a6a9a', 1);
+  }
+
+  // ---- 3: the Sun's neighbourhood (equatorial plane, seen from the north celestial pole)
   function drawNeighbourhood(put, ctx) {
     starfield(put, 'nb', 60);
     const s = 84 / (4.0 * LY_PC);   // pixels per light-year: 4 parsecs to the edge
@@ -12481,7 +12517,7 @@
     for (const id of ['zoom-in', 'zoom-out', 'depth', 'ccd']) document.getElementById(id).disabled = on;
     if (on) {
       if (!nextFlare) planFlare(performance.now());
-      showSector(1);
+      showSector(1);   // the Solar System, then outward
       uniCanvas.focus({ preventScroll: true });
     } else {
       map.hidden = false; uniCanvas.hidden = true; hoverLine.hidden = false; mapLegend.hidden = false;
