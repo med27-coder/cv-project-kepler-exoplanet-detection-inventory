@@ -6,6 +6,9 @@
 // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
 // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
 const HISTORY = [
+  { v: '1.9.9.9.9.7', date: '16 Dec 2026', notes: [
+    'New: a soft click when you press a button (switch it off in Settings).',
+  ] },
   { v: '1.9.9.9.9.6', date: '16 Dec 2026', notes: [
     'Fixed: screen readers now hear what each page\'s picture shows.',
   ] },

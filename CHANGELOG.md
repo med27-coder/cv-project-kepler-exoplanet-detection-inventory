@@ -8,6 +8,22 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.9.9.7] - 2026-12-16
+
+### Added
+- A click sound: a soft 8-bit tick on every press of a button, link, tab, setting, the map and the drawings, on
+  from the first visit and off only through its own Settings switch (`progress.clicks`; `web/src/49b-trophies.js`).
+  A click wakes the browser's audio itself, so the tick is never lost to a sleeping or interrupted sound system.
+  Accounts save the choice (`supabase/migrations/20261216200000_click_sound.sql`).
+
+### Changed
+- Saved journeys have one shape on the page: `fitJourneys` (the parity block in `web/src/48-gallery.js`) runs on
+  every merge and save, drops only what the account database cannot store (bad dates, NUL characters, half of a
+  surrogate pair) and cuts lists to the limits. `scripts/accounts/build_journey_cases.py` writes
+  `supabase/tests/journeys.test.sql`, which saves every page-shaped case and checks each limit one step over.
+- The database checks only the journey values a save changes, and cleans any old value once.
+- `web/CLAUDE.md` holds the roles of the `web/src` parts, loaded only when working on the site.
+
 ## [1.9.9.9.9.6] - 2026-12-16
 
 ### Fixed
@@ -799,6 +815,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.9.9.7]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.7
 [1.9.9.9.9.6]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.6
 [1.9.9.9.9.5]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.5
 [1.9.9.9.9.4]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.4
