@@ -1,7 +1,7 @@
 -- The account rules (docs/plans/ACCOUNTS_AND_ACCESS.md): run with `npx supabase@2.122.1 test db`.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(74);
+select plan(76);
 
 -- helpers: sign up as the auth service would, and act as a signed-in player
 create function pg_temp.sign_up(explorer text, email text default null) returns uuid language plpgsql as $$
@@ -137,6 +137,9 @@ select pg_temp.act_as((select orbiter from ids));
 select is((select count(*)::int from public.finds), 0, 'another player sees none of these finds');
 select is((select count(*)::int from public.profiles), 1, 'another player sees only its own profile');
 select lives_ok($$ select public.save_progress('{"motto": "Onward"}') $$, 'an old value the rules refuse does not block other saves');
+select lives_ok($$ select public.save_progress('{"clicks": false}') $$, 'the click sound switched off is saved');
+select throws_ok($$ select public.save_progress('{"clicks": "off"}') $$, '22023',
+                 'That does not look like saved progress.', 'the click sound is only on or off');
 select throws_ok($$ select public.save_progress('{"moons": ["Not-a-moon", "Io"]}') $$, '22023',
                  'That does not look like saved progress.', 'but changing it is checked');
 

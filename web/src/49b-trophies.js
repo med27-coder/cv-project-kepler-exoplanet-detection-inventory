@@ -210,6 +210,32 @@ function wakeAudio() {
   if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {});
 }
 for (const evt of ['pointerdown', 'keydown', 'touchend']) addEventListener(evt, wakeAudio, { capture: true, passive: true });
+// ---- the click sound: a soft 8-bit tick on every press of something that does something (a button, a link, a tab,
+// a setting, the map and the drawings), on unless switched off in Settings. A click is itself the gesture browsers
+// want before they play sound, so the audio wakes here if it slept (or was interrupted, as on a phone call).
+const CLICKABLE = 'button, a[href], summary, select, input, [role="button"], [role="tab"], [role="option"], canvas';
+addEventListener('click', e => {
+  if (!progress.clicks || !(e.target instanceof Element) || !e.target.closest(CLICKABLE)) return;
+  const ctx = audioContext();
+  if (!ctx) return;
+  if (ctx.state !== 'running') ctx.resume().then(playClick, () => {});
+  else playClick();
+}, { capture: true, passive: true });
+function playClick() {
+  const ctx = audioContext();
+  try {
+    const o = ctx.createOscillator(), g = ctx.createGain(), at = ctx.currentTime;
+    o.type = 'square';
+    o.frequency.setValueAtTime(1400, at);
+    o.frequency.exponentialRampToValueAtTime(700, at + 0.03);
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(0.025, at + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + 0.04);
+    o.connect(g).connect(ctx.destination);
+    o.start(at);
+    o.stop(at + 0.05);
+  } catch { /* no audio in this browser */ }
+}
 function fanfare(tier) {
   if (!progress.sound) return;
   const ctx = audioContext();

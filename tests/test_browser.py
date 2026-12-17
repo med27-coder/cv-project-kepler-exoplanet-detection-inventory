@@ -1246,6 +1246,37 @@ def test_fanfare_is_on_by_default_and_can_be_switched_off(browser, site):
     assert not errors, errors
 
 
+def test_click_sound_plays_until_switched_off(browser, site):
+    """Every press of a button, a tab, a setting or the map plays the click sound (counted here by the sound's
+    1400 Hz tones), from the first visit; only switching it off in Settings stops it, and that choice is remembered."""
+    errors = []
+    page = open_page(browser, site, errors)
+    page.evaluate("""() => {
+      window.clickTones = 0;
+      const set = AudioParam.prototype.setValueAtTime;   // the click starts at 1400 Hz; no fanfare note does
+      AudioParam.prototype.setValueAtTime = function (v, t) { if (v === 1400) window.clickTones++; return set.call(this, v, t); };
+    }""")
+    tones = lambda: page.evaluate('window.clickTones')
+    page.click('#open-gallery')
+    page.wait_for_function('window.clickTones >= 1')
+    before = tones()
+    page.click('#tab-set')
+    page.wait_for_function(f'window.clickTones > {before}')
+    assert page.is_checked('#set-clicks')
+    page.uncheck('#set-clicks')
+    after = tones()
+    page.click('#tab-set')
+    page.keyboard.press('Escape')
+    page.click('#map', position={'x': 40, 'y': 40})
+    page.wait_for_timeout(300)
+    assert tones() == after, 'the click sound still plays after it was switched off'
+    page.reload()
+    page.click('#open-gallery')
+    page.click('#tab-set')
+    assert not page.is_checked('#set-clicks')
+    assert not errors, errors
+
+
 def test_egg_cards_step_with_edge_arrows_and_keys(browser, site):
     """An open Galleria card has ◀ ▶ on its edges and answers the arrow keys, wrapping round all the cards."""
     errors = []

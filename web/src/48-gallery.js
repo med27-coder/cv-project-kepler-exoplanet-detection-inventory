@@ -370,7 +370,7 @@ const ACH = new Map(ACHIEVEMENTS.map(a => [a.id, a]));
 const PROGRESS_KEY = 'starmap.progress.v1';
 const progress = { eggs: {}, ach: {}, systems: [], toasts: true, seen: '', viewed: [], finalEmblem: 'black-hole', whiteHole: false,
                    calls: {}, notified: [],    // predictions (48b-predictions.js)
-                   showcase: [], levels: {}, sound: true, soundChoice: false,   // trophies (49b-trophies.js)
+                   showcase: [], levels: {}, sound: true, soundChoice: false, clicks: true,   // trophies and the click sound (49b-trophies.js)
                    toured: false,   // first-visit tour (49c-ui.js)
                    daily: { last: '', streak: 0 }, lastExport: '', lastStars: 0,   // 49d-connect.js
                    backdrop: 'animated',   // page background (55-backdrop.js)
@@ -456,6 +456,7 @@ function mergeProgress(saved) {   // from storage or an imported file; keeps the
   if (Array.isArray(saved.showcase)) progress.showcase = saved.showcase.filter(v => typeof v === 'string' && ID.test(v)).slice(-3);
   if (saved.levels && Number.isInteger(saved.levels.census)) progress.levels.census = Math.min(3, Math.max(progress.levels.census || 0, saved.levels.census));
   // The fanfare is on unless the visitor switched it off themselves (an old saved "off" was only the old default).
+  if (typeof saved.clicks === 'boolean') progress.clicks = saved.clicks;   // the click sound: on unless the player turned it off
   if (saved.soundChoice === true && typeof saved.sound === 'boolean') { progress.sound = saved.sound; progress.soundChoice = true; }
   if (saved.toured === true) progress.toured = true;
   if (typeof saved.favoriteWorld === 'string' && FAVORITE.test(saved.favoriteWorld)) progress.favoriteWorld = saved.favoriteWorld;
@@ -1088,6 +1089,9 @@ galleryDialog.addEventListener('keydown', e => {
 const soundSetting = document.getElementById('set-sound');
 soundSetting.checked = progress.sound;
 soundSetting.addEventListener('change', () => { progress.sound = soundSetting.checked; progress.soundChoice = true; saveProgress(); if (progress.sound) fanfare('rare'); });
+const clickSetting = document.getElementById('set-clicks');
+clickSetting.checked = progress.clicks;
+clickSetting.addEventListener('change', () => { progress.clicks = clickSetting.checked; saveProgress(); });
 const toastSetting = document.getElementById('set-toasts');
 toastSetting.checked = progress.toasts;
 toastSetting.addEventListener('change', () => { progress.toasts = toastSetting.checked; saveProgress(); });

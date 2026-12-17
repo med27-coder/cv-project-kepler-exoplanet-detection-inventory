@@ -7880,7 +7880,7 @@
   const PROGRESS_KEY = 'starmap.progress.v1';
   const progress = { eggs: {}, ach: {}, systems: [], toasts: true, seen: '', viewed: [], finalEmblem: 'black-hole', whiteHole: false,
                      calls: {}, notified: [],    // predictions (48b-predictions.js)
-                     showcase: [], levels: {}, sound: true, soundChoice: false,   // trophies (49b-trophies.js)
+                     showcase: [], levels: {}, sound: true, soundChoice: false, clicks: true,   // trophies and the click sound (49b-trophies.js)
                      toured: false,   // first-visit tour (49c-ui.js)
                      daily: { last: '', streak: 0 }, lastExport: '', lastStars: 0,   // 49d-connect.js
                      backdrop: 'animated',   // page background (55-backdrop.js)
@@ -7966,6 +7966,7 @@
     if (Array.isArray(saved.showcase)) progress.showcase = saved.showcase.filter(v => typeof v === 'string' && ID.test(v)).slice(-3);
     if (saved.levels && Number.isInteger(saved.levels.census)) progress.levels.census = Math.min(3, Math.max(progress.levels.census || 0, saved.levels.census));
     // The fanfare is on unless the visitor switched it off themselves (an old saved "off" was only the old default).
+    if (typeof saved.clicks === 'boolean') progress.clicks = saved.clicks;   // the click sound: on unless the player turned it off
     if (saved.soundChoice === true && typeof saved.sound === 'boolean') { progress.sound = saved.sound; progress.soundChoice = true; }
     if (saved.toured === true) progress.toured = true;
     if (typeof saved.favoriteWorld === 'string' && FAVORITE.test(saved.favoriteWorld)) progress.favoriteWorld = saved.favoriteWorld;
@@ -8598,6 +8599,9 @@
   const soundSetting = document.getElementById('set-sound');
   soundSetting.checked = progress.sound;
   soundSetting.addEventListener('change', () => { progress.sound = soundSetting.checked; progress.soundChoice = true; saveProgress(); if (progress.sound) fanfare('rare'); });
+  const clickSetting = document.getElementById('set-clicks');
+  clickSetting.checked = progress.clicks;
+  clickSetting.addEventListener('change', () => { progress.clicks = clickSetting.checked; saveProgress(); });
   const toastSetting = document.getElementById('set-toasts');
   toastSetting.checked = progress.toasts;
   toastSetting.addEventListener('change', () => { progress.toasts = toastSetting.checked; saveProgress(); });
@@ -10088,6 +10092,32 @@
     if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {});
   }
   for (const evt of ['pointerdown', 'keydown', 'touchend']) addEventListener(evt, wakeAudio, { capture: true, passive: true });
+  // ---- the click sound: a soft 8-bit tick on every press of something that does something (a button, a link, a tab,
+  // a setting, the map and the drawings), on unless switched off in Settings. A click is itself the gesture browsers
+  // want before they play sound, so the audio wakes here if it slept (or was interrupted, as on a phone call).
+  const CLICKABLE = 'button, a[href], summary, select, input, [role="button"], [role="tab"], [role="option"], canvas';
+  addEventListener('click', e => {
+    if (!progress.clicks || !(e.target instanceof Element) || !e.target.closest(CLICKABLE)) return;
+    const ctx = audioContext();
+    if (!ctx) return;
+    if (ctx.state !== 'running') ctx.resume().then(playClick, () => {});
+    else playClick();
+  }, { capture: true, passive: true });
+  function playClick() {
+    const ctx = audioContext();
+    try {
+      const o = ctx.createOscillator(), g = ctx.createGain(), at = ctx.currentTime;
+      o.type = 'square';
+      o.frequency.setValueAtTime(1400, at);
+      o.frequency.exponentialRampToValueAtTime(700, at + 0.03);
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(0.025, at + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + 0.04);
+      o.connect(g).connect(ctx.destination);
+      o.start(at);
+      o.stop(at + 0.05);
+    } catch { /* no audio in this browser */ }
+  }
   function fanfare(tier) {
     if (!progress.sound) return;
     const ctx = audioContext();
