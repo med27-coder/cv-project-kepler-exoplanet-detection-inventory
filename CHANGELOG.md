@@ -8,6 +8,15 @@ planned release adds one more (1.9.9.1.1), so they always read in order. The NAS
 `web/src/00-version.js`; each version also gets a git tag and a GitHub Release. Star Gazer, the model, has its own
 history in `docs/star-gazer/`.
 
+## [1.9.9.9.9.7.1] - 2026-12-17
+
+### Fixed
+- The click sound (review of 17 Dec, `docs/plans/REVIEW_FIXES_2026-12-17.md`): presses made while the audio wakes
+  play one click instead of a burst (one shared wake, `whenAwake`, also used by the fanfare); the end of a drag is
+  silent (`DRAG_PX`, the map's own drag threshold); the press that switches the sound off is silent. The browser test
+  now covers all three and no longer depends on listener order.
+- CLAUDE.md: the content rules that bind the data and art scripts as well as the page are back in the root file.
+
 ## [1.9.9.9.9.7] - 2026-12-16
 
 ### Added
@@ -815,6 +824,7 @@ The first full release, gathering everything built since the star map went onlin
 - Easter eggs searched again open their view without an extra pop-up; the UNSEEN highlight updates as you explore.
 - Animation trails after the tab was in the background; a timing race in Settings; stacked animation loops.
 
+[1.9.9.9.9.7.1]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.7.1
 [1.9.9.9.9.7]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.7
 [1.9.9.9.9.6]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.6
 [1.9.9.9.9.5]: https://github.com/med27-coder/cv-project-kepler-exoplanet-detection-inventory/releases/tag/v1.9.9.9.9.5

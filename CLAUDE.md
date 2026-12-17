@@ -30,7 +30,7 @@ CI (`.github/workflows/tests.yml`) runs ruff, mypy, pytest with coverage, `build
 `node --check web/starmap.js`. Dependencies are hash-locked (`requirements*.lock`, regenerated with
 `scripts/tools/lock_requirements.py`; never let it bump unrelated pins silently).
 
-Tooling: the project's plugins (`.claude/settings.json`; configs: `[tool.pyright]` in `pyproject.toml`, root `jsconfig.json`), so edits come back
+Tooling: the project enables language-server and security plugins (`.claude/settings.json`; configs: `[tool.pyright]` in `pyproject.toml`, root `jsconfig.json`), so edits come back
 with diagnostics. Pyright is advisory (8 known numpy/pandas typing quirks); mypy is the type check of record.
 The GitHub CLI (`gh`) is installed: use `gh run list` / `gh run view --log-failed` for CI.
 Hooks (`.claude/hooks/`, wired in `.claude/settings.json`): `guard_secrets.py` (Bash and PowerShell) reads git commands as a
@@ -74,8 +74,11 @@ patches, write a script file (scratchpad) and run it, or use the Edit tool.
 - All parts share one scope: a function name declared twice silently keeps the later one (check with grep before
   naming a new function). Function declarations are hoisted across parts, but `const`s are not: code that runs at load and calls into a
   later part must be deferred with `queueMicrotask`.
-- What each `web/src` part does, and the content rules that go with it: `web/CLAUDE.md` (loaded when working
-  under `web/`).
+- What each `web/src` part does: `web/CLAUDE.md` (loaded when working under `web/`).
+- **Content rules** (for the page and the scripts that make its data and art alike): pixel-art drafts go to the owner
+  before they replace anything on the map; NASA's lines are quoted word for word (the builders check them); a craft
+  that missed is never "landed" (GCAT's own words); IF YOU COULD GO THERE gives no temperature or air where the data
+  has none; an easter egg's name stays hidden (???) until found.
 - **Strict CSP**: no inline scripts, styles or `style=` attributes in HTML strings (set `el.style` from JS);
   escape every interpolated value with `esc()`.
 - The canvas pixel font (`GLYPHS` in `20-system.js`) has only A-Z, digits, space and `. - / ? % : ,`.

@@ -205,21 +205,37 @@ function audioContext() {
   try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); } catch { audio = null; }
   return audio;
 }
+// One wake at a time: every sound that arrives while the audio sleeps waits on the same resume.
+let waking = null;
+function whenAwake(ctx) {
+  if (ctx.state === 'running') return Promise.resolve();
+  if (!waking) waking = ctx.resume().finally(() => { waking = null; });
+  return waking;
+}
 function wakeAudio() {
-  const ctx = progress.sound && audioContext();
-  if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {});
+  const ctx = (progress.sound || progress.clicks) && audioContext();
+  if (ctx) whenAwake(ctx).catch(() => {});
 }
 for (const evt of ['pointerdown', 'keydown', 'touchend']) addEventListener(evt, wakeAudio, { capture: true, passive: true });
 // ---- the click sound: a soft 8-bit tick on every press of something that does something (a button, a link, a tab,
 // a setting, the map and the drawings), on unless switched off in Settings. A click is itself the gesture browsers
-// want before they play sound, so the audio wakes here if it slept (or was interrupted, as on a phone call).
+// want before they play sound, so the audio wakes here if it slept (or was interrupted, as on a phone call). While it
+// wakes, presses wait as one click, never a burst; the end of a drag is not a press; and the press that switches the
+// sound off is silent (this listener runs before the setting's own, so it reads the box itself).
 const CLICKABLE = 'button, a[href], summary, select, input, [role="button"], [role="tab"], [role="option"], canvas';
+let pressFrom = null, clickWaiting = false;
+addEventListener('pointerdown', e => { pressFrom = [e.clientX, e.clientY]; }, { capture: true, passive: true });
 addEventListener('click', e => {
-  if (!progress.clicks || !(e.target instanceof Element) || !e.target.closest(CLICKABLE)) return;
+  const t = e.target;
+  if (!(t instanceof Element) || !t.closest(CLICKABLE)) return;
+  if (!(t.id === 'set-clicks' ? t.checked : progress.clicks)) return;
+  if (e.detail > 0 && pressFrom && Math.hypot(e.clientX - pressFrom[0], e.clientY - pressFrom[1]) >= DRAG_PX) return;
   const ctx = audioContext();
   if (!ctx) return;
-  if (ctx.state !== 'running') ctx.resume().then(playClick, () => {});
-  else playClick();
+  if (ctx.state === 'running') { playClick(); return; }
+  if (clickWaiting) return;
+  clickWaiting = true;
+  whenAwake(ctx).then(playClick, () => {}).finally(() => { clickWaiting = false; });
 }, { capture: true, passive: true });
 function playClick() {
   const ctx = audioContext();
@@ -240,7 +256,7 @@ function fanfare(tier) {
   if (!progress.sound) return;
   const ctx = audioContext();
   if (!ctx) return;
-  if (ctx.state !== 'running') { ctx.resume().then(() => playFanfare(tier), () => {}); return; }
+  if (ctx.state !== 'running') { whenAwake(ctx).then(() => playFanfare(tier), () => {}); return; }
   playFanfare(tier);
 }
 function playFanfare(tier) {

@@ -6,6 +6,9 @@
 // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
 // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
 const HISTORY = [
+  { v: '1.9.9.9.9.7.1', date: '17 Dec 2026', notes: [
+    'Fixed: the click no longer plays after dragging the map, or as a burst after the sound wakes.',
+  ] },
   { v: '1.9.9.9.9.7', date: '16 Dec 2026', notes: [
     'New: a soft click when you press a button (switch it off in Settings).',
   ] },

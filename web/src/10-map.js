@@ -251,6 +251,7 @@ function neighbour(from, dx, dy) {
 const hoverLine = document.getElementById('hover');
 const HOVER_HINT = hoverLine.textContent;
 let drag = null;   // {x, y, cx, cy, moved} while a pointer is down on the map
+const DRAG_PX = 5;   // a press that moves this far is a drag, not a click (the click sound, 49b-trophies.js, agrees)
 
 map.addEventListener('pointerdown', e => {
   drag = { x: e.clientX, y: e.clientY, cx: view.cx, cy: view.cy, moved: false };
@@ -258,7 +259,7 @@ map.addEventListener('pointerdown', e => {
 });
 map.addEventListener('pointermove', e => {
   if (drag) {
-    if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return;
+    if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < DRAG_PX) return;
     drag.moved = true;
     if (view.zoom > 1) {
       const r = map.getBoundingClientRect();

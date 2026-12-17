@@ -1248,23 +1248,43 @@ def test_fanfare_is_on_by_default_and_can_be_switched_off(browser, site):
 
 def test_click_sound_plays_until_switched_off(browser, site):
     """Every press of a button, a tab, a setting or the map plays the click sound (counted here by the sound's
-    1400 Hz tones), from the first visit; only switching it off in Settings stops it, and that choice is remembered."""
+    1400 Hz tones), from the first visit; presses made while the audio wakes play one click, not a burst; the end of a
+    drag is silent; only switching it off in Settings stops it (that press is silent too), and the choice is kept."""
     errors = []
     page = open_page(browser, site, errors)
     page.evaluate("""() => {
       window.clickTones = 0;
       const set = AudioParam.prototype.setValueAtTime;   // the click starts at 1400 Hz; no fanfare note does
       AudioParam.prototype.setValueAtTime = function (v, t) { if (v === 1400) window.clickTones++; return set.call(this, v, t); };
+      const make = AudioContext.prototype.createOscillator;
+      AudioContext.prototype.createOscillator = function () { window.audioCtx = this; return make.call(this); };
     }""")
     tones = lambda: page.evaluate('window.clickTones')
+
+    def settled():   # the count once no tone has arrived for a while
+        page.wait_for_timeout(400)
+        return tones()
+
     page.click('#open-gallery')
-    page.wait_for_function('window.clickTones >= 1')
-    before = tones()
+    page.wait_for_function('() => window.clickTones >= 1')
+    before = settled()
     page.click('#tab-set')
-    page.wait_for_function(f'window.clickTones > {before}')
+    page.wait_for_function('n => window.clickTones > n', arg=before)
+    # three presses while the audio is asleep (and slow to wake) play as one click
+    before = settled()
+    page.evaluate("""async () => {
+      await window.audioCtx.suspend();
+      const resume = AudioContext.prototype.resume;
+      AudioContext.prototype.resume = function () { return new Promise(r => setTimeout(r, 300)).then(() => resume.call(this)); };
+      for (let i = 0; i < 3; i++) document.getElementById('tab-set').click();
+    }""")
+    page.wait_for_function('n => window.clickTones > n', arg=before)
+    assert settled() == before + 1, 'presses made while the audio woke played as a burst'
     assert page.is_checked('#set-clicks')
+    before = settled()
     page.uncheck('#set-clicks')
-    after = tones()
+    after = settled()
+    assert after == before, 'switching the click sound off played a click'
     page.click('#tab-set')
     page.keyboard.press('Escape')
     page.click('#map', position={'x': 40, 'y': 40})
@@ -1274,6 +1294,29 @@ def test_click_sound_plays_until_switched_off(browser, site):
     page.click('#open-gallery')
     page.click('#tab-set')
     assert not page.is_checked('#set-clicks')
+    assert not errors, errors
+
+
+def test_click_sound_skips_the_end_of_a_drag(browser, site):
+    """Dragging the map to pan it plays no click when the button is released; a still click on it does."""
+    errors = []
+    page = open_page(browser, site, errors)
+    page.evaluate("""() => {
+      window.clickTones = 0;
+      const set = AudioParam.prototype.setValueAtTime;
+      AudioParam.prototype.setValueAtTime = function (v, t) { if (v === 1400) window.clickTones++; return set.call(this, v, t); };
+    }""")
+    box = page.locator('#map').bounding_box()
+    assert box
+    x, y = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x + 100, y + 40, steps=8)
+    page.mouse.up()
+    page.wait_for_timeout(400)
+    assert page.evaluate('window.clickTones') == 0, 'the end of a drag played a click'
+    page.mouse.click(x + 100, y + 40)
+    page.wait_for_function('() => window.clickTones >= 1')
     assert not errors, errors
 
 
