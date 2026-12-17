@@ -5,7 +5,8 @@
 // yet. The landing itself holds no form and sends nothing.
 // LC-002 (docs/plans/LANDING_CAMPSITE.md): the first screen is the observer's camp (49l-campsite.js), with START
 // EXPLORING as the one main action and SIGN IN / CREATE ACCOUNT small at the top right; the rest follows below.
-// LC-005: it opens by itself on every visit (the quick tour follows a new visitor's first one); ?landing opens it under tests.
+// LC-005: it opens by itself on a first visit and after an hour away (the quick tour follows a new visitor's first one);
+// ?landing opens it under tests.
 // Every claim on it must stay literally true of what is built.
 
 Object.assign(ICONS, {
@@ -261,19 +262,44 @@ function closeLanding() {
 const landingOpen = () => !!document.getElementById('landing');
 let landingInert = [];   // what showLanding made inert, given back by closeLanding
 
-// The camp opens on every visit, whatever link brought the explorer here (14 Dec 2026, the owner's choice): it lies
-// over the page, so a shared link (#system or another ?switch) is waiting underneath when they start exploring. Never
-// under automated testing unless a test asks (?landing). The quick tour still follows only a new visitor's first
-// camp (LC-005: nothing found yet, tour not taken).
+// The camp opens on a first visit, whatever link brought the explorer here, and again once they have been away an hour
+// (17 Dec 2026, the owner's choice; it opened on every visit from 14 Dec): a refresh or a quick return goes straight
+// to the map. "Away" is an hour with no press, key or scroll, in any tab (the time is kept in localStorage); a tab
+// left open that long shows the camp when the explorer comes back to it. It lies over the page, so a shared link
+// (#system or another ?switch) is waiting underneath when they start exploring. Never under automated testing unless a
+// test asks: ?landing always opens it, ?landingrule applies this rule. The quick tour still follows only a new
+// visitor's first camp (LC-005: nothing found yet, tour not taken).
 let landingFirstVisit = false;
 function isFirstVisit() {
   return !progress.toured && !Object.keys(progress.ach).length && !progress.systems.length
     && !location.hash && !location.search && !navigator.webdriver;
 }
 
+const ACTIVE_KEY = 'starmap.lastActive', LANDING_AWAY = 60 * 60 * 1000;
+function landingDue() {   // never here before, or away for an hour
+  let last = 0;
+  try { last = Number(localStorage.getItem(ACTIVE_KEY)) || 0; } catch { /* storage blocked: treat as new */ }
+  return Date.now() - last > LANDING_AWAY;
+}
+let activeWritten = 0;
+function markActive() {   // at most every 30 seconds
+  if (Date.now() - activeWritten < 30_000) return;
+  activeWritten = Date.now();
+  try { localStorage.setItem(ACTIVE_KEY, String(activeWritten)); } catch { /* storage blocked */ }
+}
+const landingRule = !navigator.webdriver || /[?&]landingrule\b/.test(location.search);
+function landingIfAway() {   // only presses and loads count as being here; this check never does
+  if (landingRule && !landingOpen() && !document.hidden && landingDue()) showLanding();
+}
 queueMicrotask(() => {
   landingFirstVisit = isFirstVisit();
-  if (!navigator.webdriver || /[?&]landing\b/.test(location.search)) showLanding();
+  if (/[?&]landing\b/.test(location.search)) { showLanding(); markActive(); }
+  else landingIfAway();
+  if (!landingRule) return;
+  markActive();   // this visit counts
+  for (const evt of ['pointerdown', 'keydown', 'wheel', 'touchstart']) addEventListener(evt, markActive, { capture: true, passive: true });
+  document.addEventListener('visibilitychange', landingIfAway);   // back to a tab left open
+  setInterval(landingIfAway, 60_000);   // an open, visible tab left alone for an hour
 });
 
 // Settings: OPEN THE WELCOME SCREEN brings the camp back at any time, with the explorer's trophies.

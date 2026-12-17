@@ -100,3 +100,11 @@ outfit; the van stays as drawn (the retro camper); the scene is always night (no
   `?landing` opens the camp any time. Never under automated testing (`navigator.webdriver`), like the tour.
 - Leaving the camp on that first visit (START EXPLORING, or Escape) starts the quick tour at step 1.
 - The footer line reads COMING instead of PREVIEW.
+
+## When the camp opens (17 December 2026, the owner's change)
+
+From 14 December it opened on every visit. Now it opens on a first visit (over any link) and again after an hour away:
+an hour with no press, key or scroll in any tab, kept as `starmap.lastActive` in localStorage. A refresh or a quick
+return goes straight to the map; a tab left open for an hour shows the camp when the explorer comes back to it.
+SETTINGS > OPEN THE WELCOME SCREEN still opens it at any time. Built in `49f-landing.js` (`landingDue`,
+`landingIfAway`); `test_landing_first_visit` covers the refresh, the return after two hours and the tab left open.

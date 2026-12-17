@@ -905,8 +905,9 @@ def test_landing_camp_animates(browser, site):
 
 
 def test_landing_first_visit(browser, site):
-    """The camp opens on every visit, over any link: a new visitor's quick tour follows it (LC-005); a returning one
-    goes back to the map, and a shared link's page is waiting underneath."""
+    """The camp opens on a first visit, over any link: a new visitor's quick tour follows it (LC-005). A refresh or a
+    quick return goes straight to the map; after an hour away (on loading, or on coming back to a tab left open) the
+    camp opens again, with no tour. A shared link's page is waiting underneath."""
     errors: list[str] = []
     human = "Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false });"   # the real first visit
     page = open_page(browser, site, errors, init_script=human)
@@ -919,11 +920,22 @@ def test_landing_first_visit(browser, site):
     assert page.locator('.tour .tour-step').inner_text().startswith('1 /')
     page.click('.tour [data-tour="skip"]')
     page.reload()
-    page.wait_for_selector('#landing')                                    # returning: the camp again
+    page.wait_for_selector('#query')
+    page.wait_for_timeout(600)
+    assert page.locator('#landing').count() == 0                          # a refresh: straight to the map
+    away = "localStorage.setItem('starmap.lastActive', String(Date.now() - 2 * 3600 * 1000))"
+    page.evaluate(away)
+    page.reload()
+    page.wait_for_selector('#landing')                                    # back after two hours: the camp again
     page.keyboard.press('Enter')
     page.wait_for_selector('#landing', state='detached', timeout=5000)
     page.wait_for_timeout(600)
     assert page.locator('.tour').count() == 0                             # ...but no tour this time
+    page.evaluate(away)                                                   # a tab left open for two hours
+    page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    page.wait_for_selector('#landing')
+    page.keyboard.press('Enter')
+    page.wait_for_selector('#landing', state='detached', timeout=5000)
     fresh = open_page(browser, site + '#Kepler-16', errors, init_script=human)
     fresh.wait_for_selector('#landing')                                   # a shared link: the camp first
     fresh.keyboard.press('Enter')
