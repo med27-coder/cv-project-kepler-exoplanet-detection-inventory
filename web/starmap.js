@@ -122,6 +122,9 @@
   // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
   // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
   const HISTORY = [
+    { v: '1.9.9.9.9.7.2', date: '19 Dec 2026', notes: [
+      "Fixed: the welcome screen no longer shows on every refresh, only after you've been away an hour.",
+    ] },
     { v: '1.9.9.9.9.7.1', date: '17 Dec 2026', notes: [
       'Fixed: the click no longer plays after dragging the map, or as a burst after the sound wakes.',
     ] },
