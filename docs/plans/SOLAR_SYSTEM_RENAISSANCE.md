@@ -125,6 +125,10 @@ planets are archived first if they are replaced.
 no longer turn. Their drawn art is in `pixel-art/archive/solar-system/`. Mercury, Uranus, Pluto and Ceres keep their
 drawn art.
 
+**Later (owner, 20 Dec 2026):** make these planets turn again without losing the photo art. A photo shows one
+face; turning needs a map of the whole surface per planet, wrapped on the globe as Earth's Blue Marble is
+(`earthSurface` in `40-home.js`). Not a release blocker; to look into which NASA global maps exist for each.
+
 ### SSR-7 as built (16 Dec 2026)
 
 What orbits a world was already its moon list, and what visited it its FLIGHT LOG (SSR-3). SSR-7 adds the rest:
