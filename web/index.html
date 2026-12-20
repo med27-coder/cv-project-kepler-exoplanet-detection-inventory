@@ -27,6 +27,10 @@
   <link rel="stylesheet" href="style.css?v=1.9.9.9.9.8">
 </head>
 <body>
+  <nav class="skip-links" aria-label="Skip links">
+    <button type="button" class="skip" data-skip="map">Skip to the map</button>
+    <button type="button" class="skip" data-skip="system">Skip to the star system</button>
+  </nav>
   <canvas id="backdrop" aria-hidden="true"></canvas>
   <div id="loading" class="loading" role="status" aria-label="Loading the star map">
     <picture>
@@ -64,7 +68,22 @@
     <button type="submit">SCAN</button>
     <button type="button" id="random" class="ghost" title="Surprise me" aria-label="Surprise me: a random system"><canvas class="icon" width="12" height="12" data-icon="dice" aria-hidden="true"></canvas></button>
   </form>
-  <div id="chips" aria-label="Spotlight systems"></div>
+  <div id="chips" aria-label="Spotlight systems">
+    <button type="button" class="chip" data-name="Kepler-10">Kepler-10</button>
+    <button type="button" class="chip" data-name="Kepler-11">Kepler-11</button>
+    <button type="button" class="chip" data-name="Kepler-20">Kepler-20</button>
+    <button type="button" class="chip" data-name="Kepler-22">Kepler-22</button>
+    <button type="button" class="chip" data-name="Kepler-37">Kepler-37</button>
+    <button type="button" class="chip" data-name="Kepler-62">Kepler-62</button>
+    <button type="button" class="chip" data-name="Kepler-69">Kepler-69</button>
+    <button type="button" class="chip" data-name="Kepler-80">Kepler-80</button>
+    <button type="button" class="chip" data-name="Kepler-90">Kepler-90</button>
+    <button type="button" class="chip" data-name="Kepler-186">Kepler-186</button>
+    <button type="button" class="chip" data-name="Kepler-442">Kepler-442</button>
+    <button type="button" class="chip" data-name="Kepler-444">Kepler-444</button>
+    <button type="button" class="chip" data-name="Kepler-452">Kepler-452</button>
+    <button type="button" class="chip" data-name="Kepler-1649">Kepler-1649</button>
+  </div>
 
   <main>
     <section class="panel" aria-labelledby="map-title">
@@ -107,6 +126,7 @@
     <section class="panel" aria-live="polite" aria-labelledby="sys-title">
       <div class="panel-head">
         <h2 id="sys-title">PICK A STAR</h2>
+        <button type="button" id="sys-map" class="ghost" aria-label="Back up to the map">MAP ↑</button>
         <div class="zoom" id="sys-tools" hidden>
           <button type="button" id="sys-scale" class="ghost" aria-pressed="false"
                   title="Real distances and sizes instead of the spaced-out overview">TRUE SCALE</button>

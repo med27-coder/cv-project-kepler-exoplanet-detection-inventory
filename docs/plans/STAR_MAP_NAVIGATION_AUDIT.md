@@ -1,7 +1,7 @@
 # Star map navigation audit: scope and method (20 December 2026)
 
-**Status, 20 Dec 2026:** run on v1.9.9.9.9.8; 16 findings (2 high, 7 medium, 7 low). Waiting for the owner's
-review before any fix is built.
+**Status, 20 Dec 2026:** run on v1.9.9.9.9.8; 16 findings (2 high, 7 medium, 7 low). Sprint 1 (NAV-002, 004,
+009, 010, 014) built the same day at the owner's go-ahead; the rest waits for review.
 
 The owner asked for an audit of how people move around the Kepler Star Map before any new navigation is built
 (the proposed Sector Explorer included). This file is the scope and method, written before the audit ran. The

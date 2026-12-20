@@ -286,9 +286,9 @@ map.addEventListener('pointerup', e => {
   drag = null;
   if (wasDrag) return;
   if (catchSkyEvent(...canvasPoint(e))) return;
-  if (overKepler(e)) { input.value = 'Kepler'; lookup('Kepler'); return; }
+  if (overKepler(e)) { input.value = 'Kepler'; lookup('Kepler'); revealPick(); return; }
   const s = starAt(e);
-  if (s) { session.hops = 0; select(s); }
+  if (s) { session.hops = 0; select(s); revealPick(); }
 });
 map.addEventListener('pointercancel', () => { drag = null; });
 map.addEventListener('pointerleave', () => { hovered = null; map.classList.remove('on-kepler'); hoverLine.textContent = HOVER_HINT; });

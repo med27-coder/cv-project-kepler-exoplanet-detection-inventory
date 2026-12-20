@@ -185,10 +185,11 @@ Area: search · Severity: Low · Regression risk: Low · Complexity: Low · Reco
 
 Area: performance · Severity: Low · Regression risk: Low · Complexity: Low · Recommendation: fix now
 
-- **Evidence:** CLS 0.099 in two lab runs (the target is 0.1 or less): the header's right side grows from 20 to
-  40 px after load and pushes the page down 50 px. One earlier run measured 0.328 while the welcome screen and
+- **Evidence:** CLS 0.099 in two lab runs (the target is 0.1 or less): the page moves down 50 px after load.
+  Measured while building the fix: the cause is the 14 spotlight chips, added by the script after the first paint
+  (0 px, then 50 px tall on a desktop, 204 px on a 390 px phone, 288 px at 320 px). One earlier run measured 0.328 while the welcome screen and
   tour were opening; it was not seen again, so it is noted, not counted.
-- **Improvement:** reserve the header's height from the start.
+- **Improvement:** the chips in index.html from the start (built in Sprint 1, written by `build_web.py`).
 
 ## NAV-015: the Galleria is slow to open on a slow phone
 

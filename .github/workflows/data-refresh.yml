@@ -49,7 +49,7 @@ jobs:
           python -c "from kepler_cnn import star_gazer as S; S.load_catalog()"
           python scripts/data/fetch_extra_data.py gaia_stars
       - name: Re-export the star map (downloads the planet and TESS tables)
-        run: python scripts/starmap/export_starmap.py
+        run: python scripts/starmap/export_starmap.py && python scripts/starmap/build_web.py
       - name: Update spacecraft positions
         run: python scripts/starmap/fetch_spacecraft.py
       - name: The Solar System's moons and who discovered them, from NASA JPL (web/data/moons.js, OS-4)
@@ -102,6 +102,7 @@ jobs:
           body-path: ${{ runner.temp }}/pr-body.md   # the intro and the knowledge report
           add-paths: |
             web/data/**
+            web/index.html
             README.md
             web/og.png
             results/scoreboard/**

@@ -5,6 +5,33 @@ document.getElementById('search').addEventListener('submit', e => {
   e.preventDefault();
   closeSuggestions();
   lookup(input.value);
+  revealPick();
+});
+
+// NAV-002: on a narrow screen the system panel sits under the map, so whatever the player picks (a tap on the map,
+// a search, a chip, the dice, a suggestion) is brought into view; MAP ↑ goes back. A link opened on load is left
+// where it lands. The width is the one at which the panels stack (style.css, main).
+const NARROW = window.matchMedia('(max-width: 760px)');
+const sysPanel = document.getElementById('sys-title').closest('.panel');
+const mapPanel = document.getElementById('map').closest('.panel');
+function revealPick() {
+  if (!NARROW.matches) return;
+  const top = sysPanel.getBoundingClientRect().top;
+  if (top >= 0 && top <= innerHeight * 0.4) return;   // already in view
+  sysPanel.scrollIntoView({ block: 'start', behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+}
+document.getElementById('sys-map').addEventListener('click', () => {
+  mapPanel.scrollIntoView({ block: 'start', behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+  document.getElementById('map').focus({ preventScroll: true });
+});
+
+// NAV-009: skip links to the map and the system view, the first stops for a keyboard.
+document.querySelector('.skip-links').addEventListener('click', e => {
+  const b = e.target.closest('[data-skip]');
+  if (!b) return;
+  const target = document.getElementById(b.dataset.skip);
+  target.scrollIntoView({ block: 'center' });
+  target.focus({ preventScroll: true });
 });
 
 // Type-ahead: system names and KOI numbers, spotlight and drawn systems first.
@@ -69,6 +96,7 @@ function choose(s) {
   input.value = s[COL.name];
   closeSuggestions();
   select(s);
+  revealPick();
 }
 
 input.addEventListener('input', () => {   // emojis typed or pasted into the search box disappear at once
@@ -124,13 +152,23 @@ board.innerHTML = `${iconCanvas('trophy')} next planets`;   // pixel trophy (49c
 board.addEventListener('click', showLeaderboard);
 highlightBox.appendChild(board);
 
+// The spotlight chips are written into index.html by build_web.py, so the page does not jump when this runs (NAV-014).
+// If they ever differ from the data (a data refresh before a rebuild), they are made again here.
 const chips = document.getElementById('chips');
-for (const name of SPOTLIGHT) {
-  const b = document.createElement('button');
-  b.type = 'button'; b.className = 'chip'; b.textContent = name; b.dataset.name = name;
-  b.addEventListener('click', () => { input.value = name; lookup(name); });
-  chips.appendChild(b);
+if ([...chips.querySelectorAll('button[data-name]')].map(b => b.dataset.name).join('\n') !== SPOTLIGHT.join('\n')) {
+  chips.replaceChildren(...SPOTLIGHT.map(name => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = name; b.dataset.name = name;
+    return b;
+  }));
 }
+chips.addEventListener('click', e => {
+  const b = e.target.closest('button[data-name]');
+  if (!b) return;
+  input.value = b.dataset.name;
+  lookup(b.dataset.name);
+  revealPick();
+});
 
 document.getElementById('legend-sg').hidden = !DATA.scored;
 document.getElementById('exported').textContent = `Exported ${DATA.exported}.`;

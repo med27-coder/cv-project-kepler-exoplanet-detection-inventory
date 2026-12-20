@@ -825,9 +825,9 @@
     drag = null;
     if (wasDrag) return;
     if (catchSkyEvent(...canvasPoint(e))) return;
-    if (overKepler(e)) { input.value = 'Kepler'; lookup('Kepler'); return; }
+    if (overKepler(e)) { input.value = 'Kepler'; lookup('Kepler'); revealPick(); return; }
     const s = starAt(e);
-    if (s) { session.hops = 0; select(s); }
+    if (s) { session.hops = 0; select(s); revealPick(); }
   });
   map.addEventListener('pointercancel', () => { drag = null; });
   map.addEventListener('pointerleave', () => { hovered = null; map.classList.remove('on-kepler'); hoverLine.textContent = HOVER_HINT; });
@@ -4250,6 +4250,9 @@
   // Values: NASA Planetary Fact Sheet. Temperatures are equilibrium temperatures worked out the
   // way the Kepler catalog does (Bond albedo 0.3: 255 K / sqrt(AU)), so colours compare fairly.
   const HOME_QUERY = /^(the )?(sun|sol|solar system|earth|home|you are here)$/i;
+  // NAV-004: a planet's name opens the Solar System with its profile, as a moon's name does (47m-moon-eggs.js). Earth
+  // is home itself and Pluto an easter egg (47b-dwarfs.js): both keep their own routes, which come first.
+  const PLANET_QUERY = /^(the planet )?(mercury|venus|mars|jupiter|saturn|uranus|neptune)$/i;
   const NASA_SCIENCE = 'https://science.nasa.gov/';
   const SOLAR = {
     home: true, teff: 5772, srad: 1, smass: 1, age: 4.6, met: 0, spectype: 'G2 V',
@@ -4554,6 +4557,8 @@
     if (dwarf) { showDwarf(dwarf, updateHash); unlockEgg(dwarf); return; }
     const moon = moonEggFor(q);   // the round moons with a page (47m-moon-eggs.js)
     if (moon) { showMoonEgg(moon, updateHash); unlockEgg(moon); return; }
+    const planet = PLANET_QUERY.exec(q);
+    if (planet) { showHome(updateHash); openWorldProfile(planet[2][0].toUpperCase() + planet[2].slice(1).toLowerCase()); return; }
     if (HOME_QUERY.test(q)) { showHome(updateHash); unlockEgg(eggForQuery(q)); return; }
     if (ISS_QUERY.test(q)) { showISS(updateHash); unlockEgg('iss'); return; }
     if (KEPLER_QUERY.test(q)) { showKepler(updateHash); unlockEgg('kepler'); return; }
@@ -12302,6 +12307,33 @@
     e.preventDefault();
     closeSuggestions();
     lookup(input.value);
+    revealPick();
+  });
+
+  // NAV-002: on a narrow screen the system panel sits under the map, so whatever the player picks (a tap on the map,
+  // a search, a chip, the dice, a suggestion) is brought into view; MAP ↑ goes back. A link opened on load is left
+  // where it lands. The width is the one at which the panels stack (style.css, main).
+  const NARROW = window.matchMedia('(max-width: 760px)');
+  const sysPanel = document.getElementById('sys-title').closest('.panel');
+  const mapPanel = document.getElementById('map').closest('.panel');
+  function revealPick() {
+    if (!NARROW.matches) return;
+    const top = sysPanel.getBoundingClientRect().top;
+    if (top >= 0 && top <= innerHeight * 0.4) return;   // already in view
+    sysPanel.scrollIntoView({ block: 'start', behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+  }
+  document.getElementById('sys-map').addEventListener('click', () => {
+    mapPanel.scrollIntoView({ block: 'start', behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+    document.getElementById('map').focus({ preventScroll: true });
+  });
+
+  // NAV-009: skip links to the map and the system view, the first stops for a keyboard.
+  document.querySelector('.skip-links').addEventListener('click', e => {
+    const b = e.target.closest('[data-skip]');
+    if (!b) return;
+    const target = document.getElementById(b.dataset.skip);
+    target.scrollIntoView({ block: 'center' });
+    target.focus({ preventScroll: true });
   });
 
   // Type-ahead: system names and KOI numbers, spotlight and drawn systems first.
@@ -12366,6 +12398,7 @@
     input.value = s[COL.name];
     closeSuggestions();
     select(s);
+    revealPick();
   }
 
   input.addEventListener('input', () => {   // emojis typed or pasted into the search box disappear at once
@@ -12421,13 +12454,23 @@
   board.addEventListener('click', showLeaderboard);
   highlightBox.appendChild(board);
 
+  // The spotlight chips are written into index.html by build_web.py, so the page does not jump when this runs (NAV-014).
+  // If they ever differ from the data (a data refresh before a rebuild), they are made again here.
   const chips = document.getElementById('chips');
-  for (const name of SPOTLIGHT) {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip'; b.textContent = name; b.dataset.name = name;
-    b.addEventListener('click', () => { input.value = name; lookup(name); });
-    chips.appendChild(b);
+  if ([...chips.querySelectorAll('button[data-name]')].map(b => b.dataset.name).join('\n') !== SPOTLIGHT.join('\n')) {
+    chips.replaceChildren(...SPOTLIGHT.map(name => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = name; b.dataset.name = name;
+      return b;
+    }));
   }
+  chips.addEventListener('click', e => {
+    const b = e.target.closest('button[data-name]');
+    if (!b) return;
+    input.value = b.dataset.name;
+    lookup(b.dataset.name);
+    revealPick();
+  });
 
   document.getElementById('legend-sg').hidden = !DATA.scored;
   document.getElementById('exported').textContent = `Exported ${DATA.exported}.`;

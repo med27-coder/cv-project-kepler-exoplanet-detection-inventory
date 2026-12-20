@@ -14,13 +14,17 @@ screen, tours, achievements and easter eggs keep working as they are.
 
 ## Sprint 1: small, safe, player-visible (fix now)
 
+**Built 20 Dec 2026** (owner's go-ahead), on the branch, not yet released: browser tests
+`test_phone_shows_what_was_picked`, `test_wide_screen_keeps_its_place_and_skip_links`, `test_planets_found_by_name`.
+A planet's name opens its profile without finding the Solar System egg, as a moon's name already did.
+
 | Finding | Change | Risk |
 |---|---|---|
 | NAV-002 | phones: after a pick, scroll the system into view; a `MAP ↑` button back | Low |
-| NAV-004 | search Mercury to Neptune and Pluto: the Solar System with that planet's profile | Low |
+| NAV-004 | search Mercury to Neptune: the Solar System with that planet's profile (Earth stays home, Pluto an egg) | Low |
 | NAV-009 | skip links to the map and the system | Low |
 | NAV-010 | zoom buttons and the animation menu at least 24 px on phones | Low |
-| NAV-014 | reserve the header's height (no shift at load) | Low |
+| NAV-014 | the spotlight chips written into index.html by `build_web.py` (no shift at load) | Low |
 
 ## Sprint 2: Back, search and the paths between views
 

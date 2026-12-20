@@ -92,6 +92,17 @@ button.ghost:hover { border-color: var(--accent); }
 .highlights .chip[aria-pressed="true"] { border-color: #b56cff; color: #c99bff; }
 
 #chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+/* NAV-009: skip links, out of sight until a keyboard reaches them */
+.skip-links .skip:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-links .skip:focus { position: fixed; top: 8px; left: 8px; z-index: 1000; }
+/* NAV-002: on narrow screens the system panel sits under the map; MAP ↑ goes back up */
+#sys-map { display: none; }
+@media (max-width: 760px) {
+  #sys-map { display: inline-block; font-size: 12px; padding: 4px 8px; min-height: 28px; }
+  /* NAV-010: touch targets of at least 24 px (WCAG 2.2, 2.5.8) */
+  .zoom button { min-height: 28px; min-width: 28px; }
+  .fps select { min-height: 28px; }
+}
 .chip {
   font: 18px var(--body);
   color: var(--ink);

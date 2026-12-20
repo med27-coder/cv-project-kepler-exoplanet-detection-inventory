@@ -183,6 +183,86 @@ def test_phone_controls_fit_on_screen(browser, site):
     assert not errors, errors
 
 
+def test_phone_shows_what_was_picked(browser, site):
+    """Navigation Sprint 1 on a phone (docs/plans/NAVIGATION_FINDINGS.md): a pick brings the system into view
+    (NAV-002) and MAP ↑ goes back up; the map's controls are at least 24 px (NAV-010); the page does not jump while
+    it loads, the spotlight chips being in index.html from the start (NAV-014)."""
+    errors = []
+    page = browser.new_page(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
+    page.add_init_script("""window.__cls = 0; new PerformanceObserver(l => { for (const e of l.getEntries())
+        if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true });""")
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.goto(site)
+    page.wait_for_function("() => !document.getElementById('loading')")
+    page.wait_for_timeout(500)
+    assert page.evaluate('window.__cls') < 0.05                       # NAV-014 (0.099 on a desktop before, more here)
+    assert page.locator('#chips button[data-name]').count() == 14
+    small = page.evaluate("""() => ['zoom-in', 'zoom-out', 'fps'].map(id => document.getElementById(id).getBoundingClientRect())
+        .filter(r => r.width < 24 || r.height < 24).length""")
+    assert small == 0                                                  # NAV-010
+    in_view = "() => { const r = document.getElementById('sys-title').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }"
+    assert not page.evaluate(in_view)                                  # the system panel starts below the map
+    page.locator('#chips button[data-name="Kepler-90"]').tap()
+    page.wait_for_function(in_view, timeout=3000)                     # NAV-002: the pick comes into view
+    assert 'KEPLER-90' in page.locator('#sys-title').inner_text()
+    page.locator('#sys-map').tap()
+    page.wait_for_function("() => { const r = document.getElementById('map').getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight / 2; }", timeout=3000)
+    assert page.evaluate('document.activeElement.id') == 'map'
+    box = page.locator('#map').bounding_box()
+    page.touchscreen.tap(box['x'] + box['width'] * 0.55, box['y'] + box['height'] * 0.5)   # a star on the map
+    page.wait_for_function(in_view, timeout=3000)
+    assert not errors, errors
+
+
+def test_wide_screen_keeps_its_place_and_skip_links(browser, site):
+    """On a wide screen a pick does not scroll (the map and system sit side by side); the first Tab stops are the
+    skip links to the map and the system view (NAV-009)."""
+    errors = []
+    page = open_page(browser, site, errors)
+    page.wait_for_function("() => !document.getElementById('loading')")
+    assert not page.locator('#sys-map').is_visible()
+    page.keyboard.press('Tab')                                         # a fresh page: the first stop
+    assert page.evaluate('document.activeElement.textContent') == 'Skip to the map'
+    assert page.locator('.skip-links .skip').first.is_visible()
+    page.keyboard.press('Enter')
+    assert page.evaluate('document.activeElement.id') == 'map'
+    page.reload()
+    page.wait_for_function("() => !document.getElementById('loading')")
+    page.keyboard.press('Tab')
+    page.keyboard.press('Tab')
+    page.keyboard.press('Enter')
+    assert page.evaluate('document.activeElement.id') == 'system'
+    page.evaluate('scrollTo(0, 0)')
+    page.locator('#chips button[data-name="Kepler-22"]').click()
+    page.wait_for_timeout(500)
+    assert page.evaluate('scrollY') == 0
+    assert not errors, errors
+
+
+def test_planets_found_by_name(browser, site):
+    """NAV-004: a planet's name opens the Solar System with its profile, as a moon's name does; Earth stays home and
+    Pluto stays an easter egg."""
+    errors = []
+    page = open_page(browser, site, errors)
+    page.wait_for_function("() => !document.getElementById('loading')")
+    for query, name in (('Mars', 'MARS'), ('the planet neptune', 'NEPTUNE'), ('JUPITER', 'JUPITER')):
+        page.fill('#query', query)
+        page.press('#query', 'Enter')
+        page.wait_for_selector('#planet-view[open]', timeout=3000)
+        assert page.locator('#sys-title').inner_text() == 'THE SOLAR SYSTEM'
+        assert name in page.locator('#planet-view').inner_text().upper()
+        page.wait_for_function("n => decodeURIComponent(location.hash) === '#Sun?planet=' + n",
+                               arg=name.capitalize(), timeout=3000)
+        page.keyboard.press('Escape')
+        page.wait_for_selector('#planet-view[open]', state='detached', timeout=3000)
+    assert page.evaluate("JSON.parse(localStorage.getItem('starmap.progress.v1') || '{}').eggs?.sun") is None   # not found by a planet
+    page.fill('#query', 'Pluto')
+    page.press('#query', 'Enter')
+    page.wait_for_timeout(600)
+    assert page.evaluate("JSON.parse(localStorage.getItem('starmap.progress.v1')).eggs.pluto") is not None
+    assert not errors, errors
+
+
 def test_loading_screen_and_lost_in_orbit(browser, site):
     """The loading screen goes once the page is ready; the empty system view is LOST IN ORBIT, with a button that
     jumps to a random system."""

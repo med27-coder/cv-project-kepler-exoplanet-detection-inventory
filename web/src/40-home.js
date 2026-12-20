@@ -5,6 +5,9 @@
 // Values: NASA Planetary Fact Sheet. Temperatures are equilibrium temperatures worked out the
 // way the Kepler catalog does (Bond albedo 0.3: 255 K / sqrt(AU)), so colours compare fairly.
 const HOME_QUERY = /^(the )?(sun|sol|solar system|earth|home|you are here)$/i;
+// NAV-004: a planet's name opens the Solar System with its profile, as a moon's name does (47m-moon-eggs.js). Earth
+// is home itself and Pluto an easter egg (47b-dwarfs.js): both keep their own routes, which come first.
+const PLANET_QUERY = /^(the planet )?(mercury|venus|mars|jupiter|saturn|uranus|neptune)$/i;
 const NASA_SCIENCE = 'https://science.nasa.gov/';
 const SOLAR = {
   home: true, teff: 5772, srad: 1, smass: 1, age: 4.6, met: 0, spectype: 'G2 V',
@@ -309,6 +312,8 @@ function lookup(query, updateHash = true) {
   if (dwarf) { showDwarf(dwarf, updateHash); unlockEgg(dwarf); return; }
   const moon = moonEggFor(q);   // the round moons with a page (47m-moon-eggs.js)
   if (moon) { showMoonEgg(moon, updateHash); unlockEgg(moon); return; }
+  const planet = PLANET_QUERY.exec(q);
+  if (planet) { showHome(updateHash); openWorldProfile(planet[2][0].toUpperCase() + planet[2].slice(1).toLowerCase()); return; }
   if (HOME_QUERY.test(q)) { showHome(updateHash); unlockEgg(eggForQuery(q)); return; }
   if (ISS_QUERY.test(q)) { showISS(updateHash); unlockEgg('iss'); return; }
   if (KEPLER_QUERY.test(q)) { showKepler(updateHash); unlockEgg('kepler'); return; }
