@@ -5,8 +5,8 @@ observatory's gold standard, the place everyone already knows (Earth, Mars, Jupi
 Voyager), so that every world page later copies how it is done here. This plan keeps what is already built and adds
 to it in layers, player-visible first, each layer gated by its tests and a data check before it ships.
 
-**Status, 16 Dec 2026:** SSR-1 to SSR-5 and SSR-7 are built and released (1.9.9.9.7 to 1.9.9.9.9.5). SSR-6 has its
-drafts (`pixel-art/concepts/draft_planet_*.png`), waiting for the owner's pick. SSR-8 is for later.
+**Status, 16 Dec 2026:** SSR-1 to SSR-5 and SSR-7 are built and released (1.9.9.9.7 to 1.9.9.9.9.5). SSR-6: the owner
+picked Venus, Mars, Jupiter and Neptune (20 Dec 2026), now drawn from NASA's photos. SSR-8 is for later.
 
 ## What the map already has (audit, 15 Dec 2026)
 
@@ -119,6 +119,11 @@ their photos with the moons' method (`make_moon_art.py`; Jupiter's shadowed side
 writes only `pixel-art/concepts/draft_planet_<name>.png`. Saturn is left out (its rings and Titan cross the globe in
 the photo); Earth already comes from the Blue Marble map. Nothing on the map changes until the owner picks; the drawn
 planets are archived first if they are replaced.
+
+**The owner's pick (20 Dec 2026):** Venus, Mars, Jupiter and Neptune. `draft_planet_art.py` writes their grids to
+`web/src/30j-planet-art.js` (`PICKED`), and `SOLAR_ART` samples them like the moons'; a photo shows one face, so they
+no longer turn. Their drawn art is in `pixel-art/archive/solar-system/`. Mercury, Uranus, Pluto and Ceres keep their
+drawn art.
 
 ### SSR-7 as built (16 Dec 2026)
 

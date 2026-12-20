@@ -48,8 +48,8 @@ function solarBody([name, radius, mass, period, sma, ecc, year, sprite]) {
 // Pixel colour of each Solar System planet at (dx, dy) on a disc of radius r; `spin` (pixels)
 // scrolls surface features sideways so the planet turns.
 // A moon's grid (30f-moon-art.js) sampled at any size: the cell under (dx, dy) on a disc of radius r.
-function moonPhotoArt(name, dx, dy, r) {
-  const art = MOON_ART[name], n = art.grid.length;
+function moonPhotoArt(name, dx, dy, r, table = MOON_ART) {
+  const art = table[name], n = art.grid.length;
   const at = d => Math.min(n - 1, Math.max(0, Math.floor((d / r + 1) / 2 * n)));
   const v = art.grid[at(dy)][at(dx)];
   return art.tones[v === '.' ? art.edge : Number(v)];   // the very edge, outside the photo's disc
@@ -58,7 +58,12 @@ const SOLAR_ART = {
   ceres: (dx, dy, r, spin) => DWARFS.ceres.art(dx, dy, r, spin), haumea: (dx, dy, r, spin) => DWARFS.haumea.art(dx, dy, r, spin),
   makemake: (dx, dy, r, spin) => DWARFS.makemake.art(dx, dy, r, spin), eris: (dx, dy, r, spin) => DWARFS.eris.art(dx, dy, r, spin),
   mercury: (dx, dy, r, spin) => (hash(`me${Math.floor(dx + spin)},${dy}`) < 0.25 ? '#6f6a66' : '#9c9792'),
-  venus: (dx, dy, r, spin) => (hash(`ve${Math.floor((dx + spin) / 2)},${dy}`) < 0.3 ? '#d4c08a' : '#eadcaf'),
+  // Venus, Mars, Jupiter and Neptune from NASA's photo of each (30j-planet-art.js, draft_planet_art.py; SSR-6, the
+  // owner's pick). A photo shows one face, so like the moons they do not turn.
+  venus: (dx, dy, r) => moonPhotoArt('venus', dx, dy, r, PLANET_ART),
+  mars: (dx, dy, r) => moonPhotoArt('mars', dx, dy, r, PLANET_ART),
+  jupiter: (dx, dy, r) => moonPhotoArt('jupiter', dx, dy, r, PLANET_ART),
+  neptune: (dx, dy, r) => moonPhotoArt('neptune', dx, dy, r, PLANET_ART),
   // The round moons, each from NASA's photo of it (30f-moon-art.js, make_moon_art.py). They always show their planet
   // the same face, so they do not turn.
   moon: (dx, dy, r) => moonPhotoArt('moon', dx, dy, r), io: (dx, dy, r) => moonPhotoArt('io', dx, dy, r),
@@ -73,15 +78,6 @@ const SOLAR_ART = {
   oberon: (dx, dy, r) => moonPhotoArt('oberon', dx, dy, r),
   triton: (dx, dy, r) => moonPhotoArt('triton', dx, dy, r), charon: (dx, dy, r) => moonPhotoArt('charon', dx, dy, r),
   earth: (dx, dy, r, spin) => earthSurface(dx, dy, r, spin),
-  mars: (dx, dy, r, spin) => {
-    if (dy <= -r) return '#f3ede4';                                         // north polar cap
-    return hash(`ma${Math.floor((dx + spin) / 2)},${dy}`) < 0.3 ? '#8e3d22' : '#c45a32';
-  },
-  jupiter: (dx, dy, r, spin) => {
-    const span = 4 * r, spot = ((spin * 0.7) % span + span) % span - 2 * r;   // Great Red Spot drifts across
-    if (dy === Math.round(r * 0.4) && Math.abs(dx - spot) <= 1) return '#c4533a';
-    return ['#f0e3c4', '#c9a473', '#e6d3a8', '#a8774c', '#efe0bd'][Math.floor((dy + r) / (2 * r + 1) * 5)];
-  },
   saturn: (dx, dy, r) => ['#eadcab', '#d3b77c', '#e6d09a', '#c9ab72'][Math.floor((dy + r) / (2 * r + 1) * 4)],
   uranus: (dx, dy, r) => (dy % 3 === 0 ? '#98d6dc' : '#ace6eb'),
   pluto: (dx, dy, r, spin) => {   // the bright "heart" (Tombaugh Regio) next to dark Cthulhu
@@ -90,10 +86,6 @@ const SOLAR_ART = {
     if ((x - 0.45) ** 2 + (y + 0.25) ** 2 < 0.36 || (y >= -0.25 && x + y * 0.75 < 0.8)) return '#f2ece2';
     if (((u + h * 2.4) / (h * 1.2)) ** 2 + ((dy - r * 0.15) / (r * 0.3)) ** 2 < 1) return '#6e4f3c';   // Cthulhu
     return hash(`pl${Math.floor((dx + spin) / 2)},${dy}`) < 0.2 ? '#bb9d78' : '#d1b48e';
-  },
-  neptune: (dx, dy, r) => {
-    if (Math.abs(dx + Math.round(r * 0.3)) <= 1 && dy === -Math.round(r * 0.3)) return '#1c357a';   // dark spot
-    return dy % 2 === 0 ? '#3b6bd6' : '#335fc4';
   },
 };
 
