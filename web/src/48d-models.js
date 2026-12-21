@@ -85,7 +85,7 @@ function drawModelScene(m, seconds) {
   if (Math.floor(t) % 4 < 3) pixelText(sctx, line, Math.round((SW - textWidth(line)) / 2), SH - 40, '#e8ecff');
 }
 
-function showModel(id, updateHash = true) {
+function showModel(id, updateHash = true, fromLink = false) {
   const m = MODELS[id];
   selected = null;
   ++selectToken;
@@ -96,9 +96,16 @@ function showModel(id, updateHash = true) {
     <h3 class="facts-title">${id === 'colossus' ? 'THE REGISTERED TEST' : 'HOW GOOD IT IS'}</h3>
     <ul class="facts">${m.facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
     <p><a href="${id === 'colossus' ? '#star-gazer' : '#colossus'}">${id === 'colossus' ? 'meet Star Gazer, the model of record' : 'meet Colossus, the experimental rival'}</a></p>
-    <p class="note">Both are model outputs for education, not discoveries or classifications · you found a hidden page!</p>`;
+    <p class="note">Both are model outputs for education, not discoveries or classifications${fromLink ? '' : ' · you found a hidden page!'}</p>`;
   setScene({ custom: seconds => drawModelScene(m, seconds) });
-  achieve(m.ach);
+  if (!fromLink) achieve(m.ach);   // MEET STAR GAZER stays a search until its reviewed redesign (owner, 20 Dec)
   document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
-  if (updateHash) history.replaceState(null, '', `#${m.hash}`);
+  if (updateHash) setHash(`#${m.hash}`);
 }
+// Star Gazer's page is linked wherever its scores are (NAV-007): the map legend, a candidate system, RESEARCH.
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-star-gazer]')) return;
+  if (galleryDialog.open) galleryDialog.close();
+  showModel('stargazer', true, true);
+  revealPick();
+});

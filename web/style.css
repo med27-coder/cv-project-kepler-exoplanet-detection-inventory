@@ -291,6 +291,7 @@ button.fav { background: none; border: 0; padding: 0 4px 0 0; color: var(--accen
 .log-kind { grid-column: 2; }
 .log-title { grid-column: 2; font-family: var(--pixel); font-size: 11px; color: var(--accent); font-weight: normal; }
 .log-text { grid-column: 2; }
+button.log-title { font-family: var(--pixel); font-size: 11px; text-align: left; justify-self: start; }
 .log-date { grid-row: 1 / span 3; padding-top: 1px; }
 #log-firsts { margin-left: auto; }
 @media (max-width: 520px) {

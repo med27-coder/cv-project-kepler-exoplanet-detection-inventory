@@ -68,5 +68,5 @@ function showHubble(updateHash = true) {
       easter egg!</p>`;
   setScene({ custom: drawHubble });
   document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
-  if (updateHash) history.replaceState(null, '', '#hubble');
+  if (updateHash) setHash('#hubble');
 }

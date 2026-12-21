@@ -316,5 +316,5 @@ function showLaunchSite(key, updateHash = true) {
     <p class="note">Pixel art by the Kepler Star Map from public photos of the real hardware: an impression, not an
       official image, with no agency logos · you found an easter egg!</p>`;
   setScene({ custom: seconds => drawLaunchSite(sctx, SW, SH, seconds, key, true) });
-  if (updateHash) history.replaceState(null, '', '#' + encodeURIComponent(s.hash));
+  if (updateHash) setHash('#' + encodeURIComponent(s.hash));
 }

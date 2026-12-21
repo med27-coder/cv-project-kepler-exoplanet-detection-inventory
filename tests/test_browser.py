@@ -11,6 +11,7 @@ import http.server
 import json
 import re
 import threading
+import time
 from pathlib import Path
 
 import pytest
@@ -211,6 +212,85 @@ def test_phone_shows_what_was_picked(browser, site):
     box = page.locator('#map').bounding_box()
     page.touchscreen.tap(box['x'] + box['width'] * 0.55, box['y'] + box['height'] * 0.5)   # a star on the map
     page.wait_for_function(in_view, timeout=3000)
+    assert not errors, errors
+
+
+def test_first_visit_fonts_do_not_shift_the_page(browser, site):
+    """NAV-014 on a first visit: over a real network the pixel fonts used to arrive after the first paint and move
+    the whole page (0.47 on a wide screen); index.html preloads them. Every request waits 0.1 s, as on the web."""
+    page = browser.new_page(viewport={'width': 1280, 'height': 1000})   # a new context: nothing cached
+    page.add_init_script("""window.__cls = 0; new PerformanceObserver(l => { for (const e of l.getEntries())
+        if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true });""")
+
+    def slow(route):
+        time.sleep(0.1)
+        route.continue_()
+    page.route('**/*', slow)
+    page.goto(site)
+    page.wait_for_function("() => !document.getElementById('loading')", timeout=60000)
+    page.wait_for_timeout(1500)
+    assert page.evaluate('window.__cls') < 0.05
+    page.context.close()
+
+
+def test_back_and_forward_stay_on_the_map(browser, site):
+    """NAV-001, NAV-006, NAV-013: each new place is a history entry, so Back and Forward walk the systems and pages
+    seen (an open profile closes first) and Back to the first page is the start screen, not another site; a zoom
+    replaces the entry; NO SIGNAL has its own address; "Kepler-22 b" opens that planet's profile."""
+    errors = []
+    page = open_page(browser, site, errors)
+    page.wait_for_function("() => !document.getElementById('loading')")
+    title = page.locator('#sys-title')
+
+    def shows(text):
+        page.wait_for_function("t => document.getElementById('sys-title').textContent === t", arg=text, timeout=5000)
+
+    def search(q):
+        page.fill('#query', q)
+        page.press('#query', 'Enter')
+
+    page.click('#chips .chip[data-name="Kepler-10"]')
+    shows('KEPLER-10')
+    search('Kepler-90')
+    shows('KEPLER-90')
+    page.wait_for_timeout(300)
+    length = page.evaluate('history.length')
+    page.click('#sys-in')
+    page.wait_for_timeout(600)
+    assert page.evaluate('history.length') == length                  # a zoom replaces, never pushes
+    search('Mars')
+    page.wait_for_selector('#planet-view[open]', timeout=3000)
+    page.go_back()
+    shows('KEPLER-90')
+    page.wait_for_selector('#planet-view[open]', state='detached', timeout=3000)
+    page.go_back()
+    shows('KEPLER-10')
+    page.go_forward()
+    shows('KEPLER-90')
+    page.go_back()
+    page.go_back()
+    shows('PICK A STAR')
+    assert page.url.startswith(site.rsplit('/', 1)[0])                # still on the map
+    search('nothing-here-at-all')
+    shows('NO SIGNAL')
+    assert page.evaluate('decodeURIComponent(location.hash)') == '#nothing-here-at-all'
+    search('Kepler-22 b')
+    page.wait_for_selector('#planet-view[open]', timeout=5000)
+    assert 'KEPLER-22 B' in page.locator('#planet-view-title').inner_text().upper()
+    page.wait_for_function("""() => location.hash.startsWith('#Kepler-22?')
+        && new URLSearchParams(location.hash.split('?')[1]).get('planet') === 'Kepler-22 b'""", timeout=3000)
+    page.go_back()
+    shows('NO SIGNAL')
+    assert title.inner_text() == 'NO SIGNAL'
+    page.go_forward()
+    page.wait_for_selector('#planet-view[open]', timeout=5000)        # Forward reopens the planet
+    page.reload()
+    page.wait_for_selector('#planet-view[open]', timeout=5000)        # and so does a refresh
+    assert 'KEPLER-22 B' in page.locator('#planet-view-title').inner_text().upper()
+    page.goto(site + '#Kepler-22?planet=Kepler-22%20z')                # a planet the system lacks: just the system
+    shows('KEPLER-22')
+    page.goto(site + '#%E0%A4%A')                                      # a broken escape: ignored, nothing breaks
+    page.wait_for_timeout(300)
     assert not errors, errors
 
 
@@ -471,7 +551,7 @@ def test_astronaut_wardrobe(browser, site):
     assert page.locator('#sys-title').inner_text() == 'NO SIGNAL'          # not found yet: no hint
     page.evaluate("localStorage.setItem('starmap.progress.v1', JSON.stringify({eggs: {}, systems: [], toured: true,"
                   " toasts: false, ach: {'lost-in-orbit': '2026-10-14'}}))")
-    page.reload()
+    page.goto(site)                       # not reload(): NO SIGNAL's own address (#astronaut) would search again
     visit = lambda: (page.fill('#query', 'astronaut'), page.press('#query', 'Enter'))
     visit()
     assert 'glad to see' in page.locator('#info').inner_text()           # 1st visit: nothing yet
@@ -851,6 +931,37 @@ def test_captains_log(browser, site):
     kinds = page.locator('#pane-log .log-kind').all_inner_texts()
     assert len(kinds) == 4 and 'STAR HOPPER' not in page.locator('#pane-log').inner_text()
     assert any('FIRST CORRECT CALL' in k for k in kinds)
+    page.click('#log-firsts')                                          # NAV-008: entries naming a world open it
+    page.locator('#pane-log .log-go', has_text='K03444.01: A PLANET').click()
+    page.wait_for_function("() => !document.getElementById('gallery').open")
+    page.wait_for_function("() => document.getElementById('sys-title').textContent === 'KOI-3444'", timeout=5000)
+    page.click('#open-gallery')
+    page.click('#tab-log')
+    page.locator('#pane-log .log-go', has_text='PLUTO').click()
+    page.wait_for_function("() => location.hash === '#Pluto'", timeout=5000)
+    assert page.locator('#pane-log .log-go', has_text='STAR HOPPER').count() == 0   # achievements name no world
+    assert not errors, errors
+
+
+def test_star_gazer_is_linked_from_its_scores(browser, site):
+    """NAV-007: the map legend, a candidate system and the RESEARCH tab link Star Gazer's page; MEET STAR GAZER
+    is still earned by searching for it (its redesign is a separate, reviewed change)."""
+    errors = []
+    page = open_page(browser, site, errors)
+    page.wait_for_function("() => !document.getElementById('loading')")
+    meet = "JSON.parse(localStorage.getItem('starmap.progress.v1') || '{}').ach?.['meet-star-gazer']"
+    page.click('#legend-sg [data-star-gazer]')
+    page.wait_for_function("() => document.getElementById('sys-title').textContent === 'STAR GAZER'", timeout=3000)
+    assert page.evaluate('location.hash') == '#star-gazer'
+    assert 'hidden page' not in page.locator('#info').inner_text()
+    assert page.evaluate(meet) is None
+    page.click('#open-gallery')
+    page.click('#tab-journal')
+    page.click('#pane-journal [data-star-gazer]')
+    page.wait_for_function("() => !document.getElementById('gallery').open")
+    page.fill('#query', 'star gazer')
+    page.press('#query', 'Enter')
+    page.wait_for_function(f'() => {meet} != null', timeout=3000)
     assert not errors, errors
 
 

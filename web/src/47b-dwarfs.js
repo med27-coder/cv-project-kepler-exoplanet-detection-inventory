@@ -153,5 +153,5 @@ function showDwarf(key, updateHash = true) {
       the drawing is pixel art, not a photo · you found an easter egg!</p>`;
   setScene({ custom: seconds => drawDwarf(key, seconds) });
   document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
-  if (updateHash) history.replaceState(null, '', '#' + d.name);
+  if (updateHash) setHash('#' + d.name);
 }

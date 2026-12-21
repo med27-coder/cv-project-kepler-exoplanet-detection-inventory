@@ -1395,6 +1395,18 @@
     pendingView = null;
   }
 
+  // Back and Forward (NAV-001): a new place (a system, a page) gets its own history entry; the same place with a new
+  // zoom, scale or open profile replaces it. fromHash (50-wiring.js) answers Back and Forward.
+  let handledHash = null;
+  function hashPlace(hash) {
+    try { return decodeURIComponent(hash.replace(/^#/, '')).split('?')[0].trim().toLowerCase(); } catch { return hash; }
+  }
+  function setHash(hash) {
+    if (hashPlace(hash) === hashPlace(location.hash)) history.replaceState(null, '', hash);
+    else history.pushState(null, '', hash);
+    handledHash = location.hash;
+  }
+
   // Shareable views: the URL remembers zoom, true scale, Kepler's view and an open planet profile
   // (#Kepler-90?view=true&zoom=4&planet=Kepler-90 h).
   let pendingView = null, hashTimer = 0;
@@ -1421,6 +1433,7 @@
       if (worldProfileName()) params.set('planet', worldProfileName());   // an open planet profile (30c-planet.js)
       const extra = params.toString();
       history.replaceState(null, '', '#' + name + (extra ? '?' + extra : ''));
+      handledHash = location.hash;
     }, 400);
   }
 
@@ -1756,7 +1769,7 @@
       <p class="big">✦ ${esc(line.toUpperCase())} ✦</p>
       <div class="head">${skyThumb(detail.ra, detail.dec)}<div>
         <p>Star: ${starLine(detail)}</p>
-        <p>${plural(detail.planets.length, 'unconfirmed candidate')}, drawn as ghosts until Star Gazer scores them
+        <p>${plural(detail.planets.length, 'unconfirmed candidate')}, drawn as ghosts until <button type="button" class="linkish" data-star-gazer>Star Gazer</button> scores them
            and NASA decides · ${skyLink(detail.ra, detail.dec)}</p>
       </div></div>
       ${planetTable(detail)}
@@ -1816,9 +1829,9 @@
     setScene({ custom: drawPodium });   // a podium of the top three, not an empty drawing (49-ranks.js)
   }
 
-  function showUnknown(query) {
+  function showUnknown(query, searched = true) {
     ++selectToken;   // a system still loading must not replace this page when it arrives
-    noSignal();
+    if (searched) noSignal();   // not again on Back or a reload
     title.textContent = 'NO SIGNAL';
     info.innerHTML = `
       <p class="big alert">✖ NO SIGNAL</p>
@@ -4515,7 +4528,7 @@
     info.querySelector('#open-outer')?.addEventListener('click', () => lookup('outer solar system'));   // 47n (SSR-5)
     setScene(buildScene(home));
     document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
-    if (updateHash) history.replaceState(null, '', '#Sun');
+    if (updateHash) setHash('#Sun');
   }
 
   let selectToken = 0;   // a slow chunk load must not overwrite a newer selection
@@ -4533,7 +4546,7 @@
     }
     keepInView(s);
     document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', String(c.dataset.name === s[COL.name])));
-    if (updateHash) history.replaceState(null, '', '#' + encodeURIComponent(s[COL.name]));
+    if (updateHash) setHash('#' + encodeURIComponent(s[COL.name]));
   }
 
   // The search takes names, not pictures: emojis (and their joiners, skin tones and flags) are dropped everywhere.
@@ -4576,8 +4589,17 @@
       return;
     }
     if (/^(the )?tatooine$/i.test(q)) { const k16 = find('Kepler-16'); if (k16) { select(k16, updateHash); tatooineFound(); return; } }
-    const s = find(query);
-    if (s) select(s, updateHash); else { showUnknown(query); nearMiss(q); }
+    // "Kepler-22 b": the system, with that planet's profile open (NAV-006); only a planet the system has
+    const lettered = /^(.*\d)[\s-]*([b-i])$/i.exec(query.trim());
+    const s = find(query) || (lettered && find(lettered[1]));
+    if (!s) {
+      showUnknown(query, updateHash);
+      if (updateHash) setHash('#' + encodeURIComponent(query.trim()));
+      nearMiss(q);
+      return;
+    }
+    if (lettered && find(lettered[1]) === s) pendingView = { ...pendingView, planet: `${s[COL.name]} ${lettered[2].toLowerCase()}` };
+    select(s, updateHash);
   }
 
   // ---------------------------------------------------------------- easter eggs: spacecraft and the ISS
@@ -4770,7 +4792,7 @@
     const token = ++selectToken, focus = craftFocus(query);
     title.textContent = focus ? focus.toUpperCase() : 'SPACECRAFT';
     info.innerHTML = '<p class="status">Loading positions…</p>';
-    if (updateHash) history.replaceState(null, '', focus ? '#' + encodeURIComponent(query) : '#Spacecraft');
+    if (updateHash) setHash(focus ? '#' + encodeURIComponent(query) : '#Spacecraft');
     loadCraft().then(data => {
       if (token !== selectToken) return;
       const rovers = data.rovers.map(r => !craftFound(r) && r.name !== focus
@@ -4996,7 +5018,7 @@
     issMeteorNext = performance.now() / 1000 + 5 + Math.random() * 10;   // the first one soon after you arrive
     setScene({ custom: drawISS, onTap: catchIssMeteor });
     document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
-    if (updateHash) history.replaceState(null, '', '#ISS');
+    if (updateHash) setHash('#ISS');
   }
 
   // ---------------------------------------------------------------- spacecraft pixel art
@@ -5607,7 +5629,7 @@
         shown at a steady rate) · you found an easter egg!</p>`;
     setScene({ custom: drawKeplerStory });
     document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
-    if (updateHash) history.replaceState(null, '', '#Kepler');
+    if (updateHash) setHash('#Kepler');
   }
 
   // ---------------------------------------------------------------- easter eggs: the five dwarf planets
@@ -5765,7 +5787,7 @@
         the drawing is pixel art, not a photo · you found an easter egg!</p>`;
     setScene({ custom: seconds => drawDwarf(key, seconds) });
     document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
-    if (updateHash) history.replaceState(null, '', '#' + d.name);
+    if (updateHash) setHash('#' + d.name);
   }
 
   // ---------------------------------------------------------------- the lost astronaut and their wardrobe
@@ -5958,7 +5980,7 @@
       pixelText(sctx, label, Math.round((SW - textWidth(label)) / 2), SH - 14, wearing && wearing.tier === 'legendary' ? '#ffd34d' : '#c8d0ff');
     } });
     document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
-    if (updateHash) history.replaceState(null, '', '#astronaut');
+    if (updateHash) setHash('#astronaut');
   }
 
   function renderAstronautCard(visit) {
@@ -6114,7 +6136,7 @@
       pixelText(sctx, crop, SW - textWidth(crop) - 4, SH - 10, '#fff1d6');
     } });
     document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
-    if (updateHash) history.replaceState(null, '', '#martian-man');
+    if (updateHash) setHash('#martian-man');
   }
 
   // ---------------------------------------------------------------- easter eggs: the Mars rovers at work
@@ -6549,7 +6571,7 @@
       r.draw(sctx, SW, SH, REDUCED_MOTION ? 0 : seconds);
     } });
     document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
-    if (updateHash) history.replaceState(null, '', `#${r.hash}`);
+    if (updateHash) setHash(`#${r.hash}`);
   }
 
   // ---------------------------------------------------------------- easter egg: the Hubble Space Telescope
@@ -6622,7 +6644,7 @@
         easter egg!</p>`;
     setScene({ custom: drawHubble });
     document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
-    if (updateHash) history.replaceState(null, '', '#hubble');
+    if (updateHash) setHash('#hubble');
   }
 
   // ---------------------------------------------------------------- Tau Ceti, and a nod to Project Hail Mary
@@ -6713,7 +6735,7 @@
       <p class="note">Planet candidates from Feng et al. 2017; sizes and the ship are illustrative${found ? ' · you found an easter egg!' : ''}.</p>`;
     setScene({ custom: drawTauCeti });
     document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
-    if (updateHash) history.replaceState(null, '', '#tau-ceti');
+    if (updateHash) setHash('#tau-ceti');
   }
 
   // ---------------------------------------------------------------- easter eggs: the rovers on the Moon
@@ -7014,7 +7036,7 @@
     title.textContent = 'DISCOVERY TELESCOPES';
     info.innerHTML = '<p class="status">Loading…</p>';
     // Its own hash only where the name is this page's (#TESS); Kepler, Hubble and JWST have their own pages.
-    if (updateHash) history.replaceState(null, '', focus && telescopeFocus(focus) ? `#${focus.toUpperCase()}` : '#Telescopes');
+    if (updateHash) setHash(focus && telescopeFocus(focus) ? `#${focus.toUpperCase()}` : '#Telescopes');
     loadTelescopes().then(data => {
       if (token !== selectToken) return;
       const all = data.telescopes, total = all.reduce((n, t) => n + t.archive.planets, 0);
@@ -7389,7 +7411,7 @@
       <p class="note">Pixel art by the Kepler Star Map from public photos of the real hardware: an impression, not an
         official image, with no agency logos · you found an easter egg!</p>`;
     setScene({ custom: seconds => drawLaunchSite(sctx, SW, SH, seconds, key, true) });
-    if (updateHash) history.replaceState(null, '', '#' + encodeURIComponent(s.hash));
+    if (updateHash) setHash('#' + encodeURIComponent(s.hash));
   }
 
   // ---------------------------------------------------------------- easter egg: the Tesla Roadster on its orbit (HX-2)
@@ -7447,7 +7469,7 @@
     const token = ++selectToken;
     title.textContent = 'THE TESLA ROADSTER';
     info.innerHTML = '<p class="status">Loading…</p>';
-    if (updateHash) history.replaceState(null, '', '#Roadster');
+    if (updateHash) setHash('#Roadster');
     setScene({ custom: seconds => drawRoadsterScene(seconds) });
     loadRoadster().then(d => {
       if (token !== selectToken) return;
@@ -7567,7 +7589,7 @@
     const token = ++selectToken;
     title.textContent = 'EXPLORERS';
     info.innerHTML = '<p class="status">Loading…</p>';
-    if (updateHash) history.replaceState(null, '', '#Explorers');
+    if (updateHash) setHash('#Explorers');
     Object.assign(explorerState, { programme: '', world: startWorld, groups: {} });
     loadExplorers().then(data => {
       if (token !== selectToken) return;
@@ -7719,7 +7741,7 @@
     const token = ++selectToken;
     title.textContent = 'OUTER SOLAR SYSTEM';
     info.innerHTML = '<p class="status">Loading…</p>';
-    if (updateHash) history.replaceState(null, '', '#Outer-Solar-System');
+    if (updateHash) setHash('#Outer-Solar-System');
     loadProfileMoons().then(() => {
       if (token !== selectToken) return;
       const solar = window.STARMAP_SOLAR, out = solar.outer;
@@ -9570,7 +9592,7 @@
     if (Math.floor(t) % 4 < 3) pixelText(sctx, line, Math.round((SW - textWidth(line)) / 2), SH - 40, '#e8ecff');
   }
 
-  function showModel(id, updateHash = true) {
+  function showModel(id, updateHash = true, fromLink = false) {
     const m = MODELS[id];
     selected = null;
     ++selectToken;
@@ -9581,12 +9603,19 @@
       <h3 class="facts-title">${id === 'colossus' ? 'THE REGISTERED TEST' : 'HOW GOOD IT IS'}</h3>
       <ul class="facts">${m.facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
       <p><a href="${id === 'colossus' ? '#star-gazer' : '#colossus'}">${id === 'colossus' ? 'meet Star Gazer, the model of record' : 'meet Colossus, the experimental rival'}</a></p>
-      <p class="note">Both are model outputs for education, not discoveries or classifications · you found a hidden page!</p>`;
+      <p class="note">Both are model outputs for education, not discoveries or classifications${fromLink ? '' : ' · you found a hidden page!'}</p>`;
     setScene({ custom: seconds => drawModelScene(m, seconds) });
-    achieve(m.ach);
+    if (!fromLink) achieve(m.ach);   // MEET STAR GAZER stays a search until its reviewed redesign (owner, 20 Dec)
     document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
-    if (updateHash) history.replaceState(null, '', `#${m.hash}`);
+    if (updateHash) setHash(`#${m.hash}`);
   }
+  // Star Gazer's page is linked wherever its scores are (NAV-007): the map legend, a candidate system, RESEARCH.
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-star-gazer]')) return;
+    if (galleryDialog.open) galleryDialog.close();
+    showModel('stargazer', true, true);
+    revealPick();
+  });
 
   // ---------------------------------------------------------------- achievement metadata (KF-013)
   // docs/plans/KNOWLEDGE_FOUNDATIONS.md: each achievement's difficulty (its trophy tier), category (its group), the
@@ -11087,19 +11116,21 @@
     }
     for (const [id, date] of Object.entries(progress.eggs)) {
       const e = EGG.get(id);
-      if (e) out.push({ date, kind: 'EASTER EGG', title: e.name.toUpperCase(), text: `Found: ${e.toast}.`, firsts: ['egg'] });
+      if (e) out.push({ date, kind: 'EASTER EGG', title: e.name.toUpperCase(), text: `Found: ${e.toast}.`, firsts: ['egg'], go: { q: e.query } });
     }
     for (const [koi, c] of Object.entries(progress.calls)) {
       if (!Array.isArray(c) || !CALL_WORD[c[0]] || !DATE.test(String(c[1]))) continue;
       const sg = CALL_WORD[c[2]];
       out.push({ date: c[1], kind: 'CALL', title: `${koi}: ${CALL_WORD[c[0]]}`,
-                 text: `${c[3] ? `In ${c[3]}. ` : ''}${sg ? `Star Gazer said ${sg}.` : 'Your own call.'}`, firsts: ['call'] });
+                 text: `${c[3] ? `In ${c[3]}. ` : ''}${sg ? `Star Gazer said ${sg}.` : 'Your own call.'}`, firsts: ['call'],
+                 go: c[3] ? { system: c[3] } : null });
       const o = callOutcome(koi);
       if (o.state === 'right' || o.state === 'wrong') {
         const days = Math.round((Date.parse(o.date) - Date.parse(c[1])) / 86_400_000);
         out.push({ date: o.date, kind: 'NASA RULED', title: `${koi}: ${o.ruling === 'confirmed' ? 'A PLANET' : 'NOT A PLANET'}`,
                    text: `${o.state === 'right' ? 'You called it' : 'Not this time'}, after ${days} day${days === 1 ? '' : 's'} of waiting.`,
-                   firsts: o.state === 'right' ? ['settled', 'right'] : ['settled'] });
+                   firsts: o.state === 'right' ? ['settled', 'right'] : ['settled'],
+                   go: c[3] ? { system: c[3] } : null });
       }
     }
     // milestones that the saved dates can prove: the 10th, 50th and 100th call (stars seen carry no dates)
@@ -11136,10 +11167,22 @@
       ${shown.length ? `<ol class="log">${shown.map(e => `<li class="log-entry">
           <span class="log-date">${esc(niceDate(e.date))}</span>
           <span class="log-kind">${esc(e.kind)}${e.first ? ` · ★ ${esc(e.first)}` : ''}</span>
-          <b class="log-title">${esc(e.title)}</b>
+          ${e.go ? `<button type="button" class="linkish log-title log-go" data-q="${esc(e.go.q || '')}"
+            data-system="${esc(e.go.system || '')}" aria-label="Open ${esc(e.title)}">${esc(e.title)}</button>`
+            : `<b class="log-title">${esc(e.title)}</b>`}
           <span class="log-text">${esc(e.text)}</span></li>`).join('')}</ol>`
         : '<p class="status">Every explorer has a first step. Your discoveries, achievements, predictions and milestones will be recorded here as your journey unfolds. Start exploring to build your log.</p>'}`;
     pane.querySelector('#log-firsts').addEventListener('click', () => { logFirstsOnly = !logFirstsOnly; renderLog(); });
+    // an entry that names a world opens it (NAV-008): a call's system, a found egg's own search
+    pane.querySelectorAll('.log-go').forEach(b => b.addEventListener('click', () => {
+      galleryDialog.close();
+      const star = b.dataset.system && byName.get(b.dataset.system.toLowerCase());
+      if (star) { choose(star); return; }
+      if (!b.dataset.q) return;
+      input.value = b.dataset.q;
+      lookup(b.dataset.q);
+      revealPick();
+    }));
   }
 
   // ---------------------------------------------------------------- the explorer profile (the rank in the header opens it)
@@ -12205,7 +12248,8 @@
     pane.innerHTML = `
       <p class="gallery-progress"><b>RESEARCH JOURNAL</b></p>
       <p class="note">Every prediction here was published with its date before NASA ruled, and NASA's ruling settles
-        it once. The counts are the true ones, zero included.</p>
+        it once. The counts are the true ones, zero included.
+        <button type="button" class="linkish" data-star-gazer>How Star Gazer works</button></p>
       <div class="dash" aria-label="The scoreboard">
         ${card('STAR GAZER', `${fmt(sg.scored)} open candidates scored${since ? ` on ${since}` : ''}`, record(sg.right, sg.wrong))}
         ${card('COLOSSUS', `${fmt(co.scored)} giant candidates scored (experimental)`, record(co.right, co.wrong))}
@@ -12479,7 +12523,20 @@
   document.getElementById('legend-sg').hidden = !DATA.scored;
   document.getElementById('exported').textContent = `Exported ${DATA.exported}.`;
 
+  const START_INFO = info.innerHTML;   // the start screen, for Back to the first page of a visit
+  function showStart() {
+    ++selectToken;
+    title.textContent = 'PICK A STAR';
+    info.innerHTML = START_INFO;
+    setScene(null);
+    selected = null;
+    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
+  }
   function fromHash() {
+    if (location.hash === handledHash) return;
+    handledHash = location.hash;
+    clearTimeout(hashTimer);   // a zoom still waiting to be written belongs to the page we left
+    if (!location.hash) { closeWorldProfile(); showStart(); return; }
     let q;
     try {
       q = decodeURIComponent(location.hash.slice(1)).slice(0, MAX_QUERY);
@@ -12490,9 +12547,11 @@
     const params = new URLSearchParams(query);
     pendingView = { view: params.get('view'), zoom: params.get('zoom'), edge: params.get('edge'), planet: params.get('planet') };
     if (query) achieve('link');
+    closeWorldProfile();   // Back from an open profile: the page it belonged to
     if (name) { input.value = name; lookup(name, false); }
   }
   window.addEventListener('hashchange', fromHash);
+  window.addEventListener('popstate', fromHash);
   renderBase();
   fromHash();
 

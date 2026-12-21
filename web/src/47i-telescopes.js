@@ -78,7 +78,7 @@ function showTelescopes(updateHash = true, query = '') {
   title.textContent = 'DISCOVERY TELESCOPES';
   info.innerHTML = '<p class="status">Loading…</p>';
   // Its own hash only where the name is this page's (#TESS); Kepler, Hubble and JWST have their own pages.
-  if (updateHash) history.replaceState(null, '', focus && telescopeFocus(focus) ? `#${focus.toUpperCase()}` : '#Telescopes');
+  if (updateHash) setHash(focus && telescopeFocus(focus) ? `#${focus.toUpperCase()}` : '#Telescopes');
   loadTelescopes().then(data => {
     if (token !== selectToken) return;
     const all = data.telescopes, total = all.reduce((n, t) => n + t.archive.planets, 0);

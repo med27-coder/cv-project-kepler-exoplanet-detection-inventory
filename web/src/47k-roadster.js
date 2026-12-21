@@ -53,7 +53,7 @@ function showRoadster(updateHash = true) {
   const token = ++selectToken;
   title.textContent = 'THE TESLA ROADSTER';
   info.innerHTML = '<p class="status">Loading…</p>';
-  if (updateHash) history.replaceState(null, '', '#Roadster');
+  if (updateHash) setHash('#Roadster');
   setScene({ custom: seconds => drawRoadsterScene(seconds) });
   loadRoadster().then(d => {
     if (token !== selectToken) return;

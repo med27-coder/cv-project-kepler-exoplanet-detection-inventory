@@ -188,7 +188,7 @@ function showAstronaut(updateHash = true) {
     pixelText(sctx, label, Math.round((SW - textWidth(label)) / 2), SH - 14, wearing && wearing.tier === 'legendary' ? '#ffd34d' : '#c8d0ff');
   } });
   document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
-  if (updateHash) history.replaceState(null, '', '#astronaut');
+  if (updateHash) setHash('#astronaut');
 }
 
 function renderAstronautCard(visit) {

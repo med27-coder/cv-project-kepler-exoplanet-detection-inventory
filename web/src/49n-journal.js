@@ -41,7 +41,8 @@ function renderJournal() {
   pane.innerHTML = `
     <p class="gallery-progress"><b>RESEARCH JOURNAL</b></p>
     <p class="note">Every prediction here was published with its date before NASA ruled, and NASA's ruling settles
-      it once. The counts are the true ones, zero included.</p>
+      it once. The counts are the true ones, zero included.
+      <button type="button" class="linkish" data-star-gazer>How Star Gazer works</button></p>
     <div class="dash" aria-label="The scoreboard">
       ${card('STAR GAZER', `${fmt(sg.scored)} open candidates scored${since ? ` on ${since}` : ''}`, record(sg.right, sg.wrong))}
       ${card('COLOSSUS', `${fmt(co.scored)} giant candidates scored (experimental)`, record(co.right, co.wrong))}

@@ -173,7 +173,20 @@ chips.addEventListener('click', e => {
 document.getElementById('legend-sg').hidden = !DATA.scored;
 document.getElementById('exported').textContent = `Exported ${DATA.exported}.`;
 
+const START_INFO = info.innerHTML;   // the start screen, for Back to the first page of a visit
+function showStart() {
+  ++selectToken;
+  title.textContent = 'PICK A STAR';
+  info.innerHTML = START_INFO;
+  setScene(null);
+  selected = null;
+  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
+}
 function fromHash() {
+  if (location.hash === handledHash) return;
+  handledHash = location.hash;
+  clearTimeout(hashTimer);   // a zoom still waiting to be written belongs to the page we left
+  if (!location.hash) { closeWorldProfile(); showStart(); return; }
   let q;
   try {
     q = decodeURIComponent(location.hash.slice(1)).slice(0, MAX_QUERY);
@@ -184,8 +197,10 @@ function fromHash() {
   const params = new URLSearchParams(query);
   pendingView = { view: params.get('view'), zoom: params.get('zoom'), edge: params.get('edge'), planet: params.get('planet') };
   if (query) achieve('link');
+  closeWorldProfile();   // Back from an open profile: the page it belonged to
   if (name) { input.value = name; lookup(name, false); }
 }
 window.addEventListener('hashchange', fromHash);
+window.addEventListener('popstate', fromHash);
 renderBase();
 fromHash();

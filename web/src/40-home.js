@@ -266,7 +266,7 @@ function showHome(updateHash = true) {
   info.querySelector('#open-outer')?.addEventListener('click', () => lookup('outer solar system'));   // 47n (SSR-5)
   setScene(buildScene(home));
   document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
-  if (updateHash) history.replaceState(null, '', '#Sun');
+  if (updateHash) setHash('#Sun');
 }
 
 let selectToken = 0;   // a slow chunk load must not overwrite a newer selection
@@ -284,7 +284,7 @@ function select(s, updateHash = true) {
   }
   keepInView(s);
   document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', String(c.dataset.name === s[COL.name])));
-  if (updateHash) history.replaceState(null, '', '#' + encodeURIComponent(s[COL.name]));
+  if (updateHash) setHash('#' + encodeURIComponent(s[COL.name]));
 }
 
 // The search takes names, not pictures: emojis (and their joiners, skin tones and flags) are dropped everywhere.
@@ -327,6 +327,15 @@ function lookup(query, updateHash = true) {
     return;
   }
   if (/^(the )?tatooine$/i.test(q)) { const k16 = find('Kepler-16'); if (k16) { select(k16, updateHash); tatooineFound(); return; } }
-  const s = find(query);
-  if (s) select(s, updateHash); else { showUnknown(query); nearMiss(q); }
+  // "Kepler-22 b": the system, with that planet's profile open (NAV-006); only a planet the system has
+  const lettered = /^(.*\d)[\s-]*([b-i])$/i.exec(query.trim());
+  const s = find(query) || (lettered && find(lettered[1]));
+  if (!s) {
+    showUnknown(query, updateHash);
+    if (updateHash) setHash('#' + encodeURIComponent(query.trim()));
+    nearMiss(q);
+    return;
+  }
+  if (lettered && find(lettered[1]) === s) pendingView = { ...pendingView, planet: `${s[COL.name]} ${lettered[2].toLowerCase()}` };
+  select(s, updateHash);
 }

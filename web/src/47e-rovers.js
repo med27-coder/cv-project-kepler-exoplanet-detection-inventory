@@ -430,5 +430,5 @@ function showRover(id, updateHash = true) {
     r.draw(sctx, SW, SH, REDUCED_MOTION ? 0 : seconds);
   } });
   document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
-  if (updateHash) history.replaceState(null, '', `#${r.hash}`);
+  if (updateHash) setHash(`#${r.hash}`);
 }

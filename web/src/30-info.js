@@ -217,7 +217,7 @@ function showUnconfirmed(s, detail) {
     <p class="big">✦ ${esc(line.toUpperCase())} ✦</p>
     <div class="head">${skyThumb(detail.ra, detail.dec)}<div>
       <p>Star: ${starLine(detail)}</p>
-      <p>${plural(detail.planets.length, 'unconfirmed candidate')}, drawn as ghosts until Star Gazer scores them
+      <p>${plural(detail.planets.length, 'unconfirmed candidate')}, drawn as ghosts until <button type="button" class="linkish" data-star-gazer>Star Gazer</button> scores them
          and NASA decides · ${skyLink(detail.ra, detail.dec)}</p>
     </div></div>
     ${planetTable(detail)}
@@ -277,9 +277,9 @@ function showLeaderboard() {
   setScene({ custom: drawPodium });   // a podium of the top three, not an empty drawing (49-ranks.js)
 }
 
-function showUnknown(query) {
+function showUnknown(query, searched = true) {
   ++selectToken;   // a system still loading must not replace this page when it arrives
-  noSignal();
+  if (searched) noSignal();   // not again on Back or a reload
   title.textContent = 'NO SIGNAL';
   info.innerHTML = `
     <p class="big alert">✖ NO SIGNAL</p>

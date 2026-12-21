@@ -30,6 +30,18 @@ function setScene(next) {   // a new system: reset the view, keep the chosen sca
   pendingView = null;
 }
 
+// Back and Forward (NAV-001): a new place (a system, a page) gets its own history entry; the same place with a new
+// zoom, scale or open profile replaces it. fromHash (50-wiring.js) answers Back and Forward.
+let handledHash = null;
+function hashPlace(hash) {
+  try { return decodeURIComponent(hash.replace(/^#/, '')).split('?')[0].trim().toLowerCase(); } catch { return hash; }
+}
+function setHash(hash) {
+  if (hashPlace(hash) === hashPlace(location.hash)) history.replaceState(null, '', hash);
+  else history.pushState(null, '', hash);
+  handledHash = location.hash;
+}
+
 // Shareable views: the URL remembers zoom, true scale, Kepler's view and an open planet profile
 // (#Kepler-90?view=true&zoom=4&planet=Kepler-90 h).
 let pendingView = null, hashTimer = 0;
@@ -56,6 +68,7 @@ function rememberView() {
     if (worldProfileName()) params.set('planet', worldProfileName());   // an open planet profile (30c-planet.js)
     const extra = params.toString();
     history.replaceState(null, '', '#' + name + (extra ? '?' + extra : ''));
+    handledHash = location.hash;
   }, 400);
 }
 

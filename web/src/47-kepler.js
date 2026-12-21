@@ -164,5 +164,5 @@ function showKepler(updateHash = true) {
       shown at a steady rate) · you found an easter egg!</p>`;
   setScene({ custom: drawKeplerStory });
   document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
-  if (updateHash) history.replaceState(null, '', '#Kepler');
+  if (updateHash) setHash('#Kepler');
 }

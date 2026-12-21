@@ -37,7 +37,7 @@ function showOuter(updateHash = true, query = '') {
   const token = ++selectToken;
   title.textContent = 'OUTER SOLAR SYSTEM';
   info.innerHTML = '<p class="status">Loading…</p>';
-  if (updateHash) history.replaceState(null, '', '#Outer-Solar-System');
+  if (updateHash) setHash('#Outer-Solar-System');
   loadProfileMoons().then(() => {
     if (token !== selectToken) return;
     const solar = window.STARMAP_SOLAR, out = solar.outer;

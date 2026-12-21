@@ -188,7 +188,7 @@ function showSpacecraft(updateHash = true, query = '') {
   const token = ++selectToken, focus = craftFocus(query);
   title.textContent = focus ? focus.toUpperCase() : 'SPACECRAFT';
   info.innerHTML = '<p class="status">Loading positions…</p>';
-  if (updateHash) history.replaceState(null, '', focus ? '#' + encodeURIComponent(query) : '#Spacecraft');
+  if (updateHash) setHash(focus ? '#' + encodeURIComponent(query) : '#Spacecraft');
   loadCraft().then(data => {
     if (token !== selectToken) return;
     const rovers = data.rovers.map(r => !craftFound(r) && r.name !== focus
@@ -414,5 +414,5 @@ function showISS(updateHash = true) {
   issMeteorNext = performance.now() / 1000 + 5 + Math.random() * 10;   // the first one soon after you arrive
   setScene({ custom: drawISS, onTap: catchIssMeteor });
   document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
-  if (updateHash) history.replaceState(null, '', '#ISS');
+  if (updateHash) setHash('#ISS');
 }

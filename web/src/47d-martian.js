@@ -118,5 +118,5 @@ function showMartian(updateHash = true) {
     pixelText(sctx, crop, SW - textWidth(crop) - 4, SH - 10, '#fff1d6');
   } });
   document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
-  if (updateHash) history.replaceState(null, '', '#martian-man');
+  if (updateHash) setHash('#martian-man');
 }

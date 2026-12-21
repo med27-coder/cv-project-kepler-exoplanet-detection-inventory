@@ -86,5 +86,5 @@ function showTauCeti(updateHash = true) {
     <p class="note">Planet candidates from Feng et al. 2017; sizes and the ship are illustrative${found ? ' · you found an easter egg!' : ''}.</p>`;
   setScene({ custom: drawTauCeti });
   document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-current', 'false'));
-  if (updateHash) history.replaceState(null, '', '#tau-ceti');
+  if (updateHash) setHash('#tau-ceti');
 }

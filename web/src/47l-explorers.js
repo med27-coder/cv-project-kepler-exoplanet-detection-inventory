@@ -83,7 +83,7 @@ function showExplorers(updateHash = true, startWorld = '') {   // startWorld: op
   const token = ++selectToken;
   title.textContent = 'EXPLORERS';
   info.innerHTML = '<p class="status">Loading…</p>';
-  if (updateHash) history.replaceState(null, '', '#Explorers');
+  if (updateHash) setHash('#Explorers');
   Object.assign(explorerState, { programme: '', world: startWorld, groups: {} });
   loadExplorers().then(data => {
     if (token !== selectToken) return;
