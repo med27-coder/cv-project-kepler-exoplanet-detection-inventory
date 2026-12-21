@@ -122,6 +122,10 @@
   // words, no spoilers for hidden easter eggs, and only "new" and "fixed" (no technical or security details; those
   // live in CHANGELOG.md). Its first entry is the WHAT'S NEW the antenna announces.
   const HISTORY = [
+    { v: '1.9.9.9.9.9', date: '20 Dec 2026', notes: [
+      'Fixed: on phones the star system you pick now comes into view, with MAP to go back up.',
+      'New: search for a planet like Mars or Jupiter to open its page.',
+    ] },
     { v: '1.9.9.9.9.8', date: '20 Dec 2026', notes: [
       "New: Venus, Mars, Jupiter and Neptune are now drawn from NASA's photos of them.",
     ] },
